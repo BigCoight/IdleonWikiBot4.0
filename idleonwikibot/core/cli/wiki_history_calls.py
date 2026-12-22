@@ -29,16 +29,16 @@ running it again.
 from __future__ import annotations
 
 import argparse
-import json
 import re
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from dataclasses import dataclass, field
-from typing import Any
 
 from idleonwikibot.core.cli.common import add_api, add_exported_root, api_for, fail
 from idleonwikibot.core.store import generated_files
-from idleonwikibot.core.wiki import changelog_history, upload
+from idleonwikibot.core.wiki import upload
 from idleonwikibot.core.wiki.client import Wiki, WikiError
+from idleonwikibot.core.wiki.history import pages
+from idleonwikibot.core.wiki.history.subject import SYSTEM
 from idleonwikibot.core.wiki.read_client import Revision
 from idleonwikibot.core.wiki.trees import Tree, folder_of
 
@@ -66,7 +66,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     )
     calls.add_argument("version", help="The build whose written History index names the pages, e.g. 1.23.")
     calls.add_argument(
-        "--kind", choices=(changelog_history.SYSTEM, *INFOBOXES), required=True,
+        "--kind", choices=(SYSTEM, *INFOBOXES), required=True,
         help="Which pages this batch edits: system, item or enemy pages.",
     )
     calls.add_argument("--upload", action="store_true", help="Save the edits. Without it, print the plan only.")
@@ -75,9 +75,19 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     calls.set_defaults(handler=run_wiki_history_calls)
 
 
+def subpage_title(title: str) -> str:
+    """The page drawing every build of a system: ``Spelunking/History``."""
+    return f"{title}/History"
+
+
+def subpage_text(title: str) -> str:
+    """What that page holds: the call for its article."""
+    return f"{{{{History|page={title}}}}}\n"
+
+
 def call(kind: str) -> str:
     """The footer's call for a kind of page."""
-    return "{{History}}" if kind == changelog_history.SYSTEM else f"{{{{History|{kind}}}}}"
+    return "{{History}}" if kind == SYSTEM else f"{{{{History|{kind}}}}}"
 
 
 def entity_kind(text: str) -> str:
@@ -104,10 +114,10 @@ class Plan:
         self.left.setdefault(why, []).append(title)
 
 
-def plan(index: Mapping[str, Any], kind: str, live: Mapping[str, Revision | None]) -> Plan:
+def plan(index: Mapping[str, Collection[str]], kind: str, live: Mapping[str, Revision | None]) -> Plan:
     """The batch for one kind, from the pages' live text."""
     found = Plan()
-    for title in sorted(index.get(kind, {})):
+    for title in sorted(index.get(kind, ())):
         revision = live.get(title)
         if revision is None:
             found.leave("missing", title)
@@ -117,10 +127,10 @@ def plan(index: Mapping[str, Any], kind: str, live: Mapping[str, Revision | None
             found.leave("called already", title)
         else:
             entity = entity_kind(revision.text)
-            if kind == changelog_history.SYSTEM:
+            if kind == SYSTEM:
                 # A system's article that is also an entity's takes the entity's
                 # call, which draws both: one History per page.
-                found.edits[title] = call(entity if title in index.get(entity, {}) else kind)
+                found.edits[title] = call(entity if title in index.get(entity, ()) else kind)
             elif entity == kind:
                 found.edits[title] = call(kind)
             else:
@@ -129,20 +139,15 @@ def plan(index: Mapping[str, Any], kind: str, live: Mapping[str, Revision | None
 
 
 def run_wiki_history_calls(args: argparse.Namespace) -> int:
-    root = generated_files.place(folder_of(args.exported_root / args.version, Tree.CHANGES) / changelog_history.FOLDER)
-    path = root / "data.json"
-    if not generated_files.exists(path):
-        return fail(f"no History index at {path}: run wiki-changes <old> {args.version} first")
-    index = json.loads(generated_files.read_bytes(path))
+    root = generated_files.place(folder_of(args.exported_root / args.version, Tree.CHANGES) / pages.FOLDER)
+    index = pages.article_titles(root)
+    if not index:
+        return fail(f"no History at {root}: run wiki-changes <old> {args.version} first")
     wiki = Wiki(api_for(args.api))
     try:
-        live = wiki.revisions(sorted(index.get(args.kind, {})))
+        live = wiki.revisions(sorted(index.get(args.kind, ())))
         batch = plan(index, args.kind, live)
-        subpages = [
-            changelog_history.subpage_title(title)
-            for title, entry in index.get(changelog_history.SYSTEM, {}).items()
-            if args.kind == changelog_history.SYSTEM and entry.get("subpage")
-        ]
+        subpages = [subpage_title(title) for title in sorted(index.get(SYSTEM, ()))] if args.kind == SYSTEM else []
         missing_subpages = [title for title, one in wiki.revisions(subpages).items() if one is None] if subpages else []
     except WikiError as error:
         return fail(error)
@@ -154,7 +159,7 @@ def run_wiki_history_calls(args: argparse.Namespace) -> int:
         last = (revision.text.rstrip().splitlines() or [""])[-1] if revision else ""
         print(f"  {title}: + {wanted}  (last line now: {last[:80]!r})")
     for title in missing_subpages:
-        print(f"  create {title}: {changelog_history.subpage_text(title.rpartition('/')[0]).strip()}")
+        print(f"  create {title}: {subpage_text(title.rpartition('/')[0]).strip()}")
     if not args.upload:
         print(f"Dry run: {len(batch.edits)} edit(s), {len(missing_subpages)} subpage(s); nothing was sent.")
         return 0
@@ -178,7 +183,7 @@ def _send(wiki: Wiki, batch: Plan, live: Mapping[str, Revision | None], subpages
         saved += 1
     for title in subpages:
         if wiki.revisions([title]).get(title) is None:
-            wiki.edit(title, changelog_history.subpage_text(title.rpartition("/")[0]), SUMMARY)
+            wiki.edit(title, subpage_text(title.rpartition("/")[0]), SUMMARY)
             saved += 1
     print(f"saved {saved}; moved since read, left: {len(moved)}")
     for title in moved:

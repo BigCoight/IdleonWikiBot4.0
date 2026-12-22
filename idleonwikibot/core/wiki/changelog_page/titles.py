@@ -5,11 +5,15 @@ from __future__ import annotations
 import json
 from collections.abc import Mapping, Sequence
 from pathlib import Path
-from typing import Any
+from typing import Any, TypedDict
+
+from pydantic import TypeAdapter
 
 from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.core.wiki.client import Wiki
+from idleonwikibot.models.overrides.archive.former_labels import FormerLabelsFile
+from idleonwikibot.repos._core.overrides.files import override_file
 
 MODULE = changes.MODULE
 
@@ -17,6 +21,12 @@ MODULE = changes.MODULE
 def page_title(build: str) -> str:
     """The build's page: ``Changelog/1.23``."""
     return changes.hub_title(build)
+
+
+def former_name(build: str) -> str:
+    """What the wiki called a build before it was renamed (``0.2.35`` was ``EA2.35``), or ``""``."""
+    label = override_file(FormerLabelsFile).labels.get(build)
+    return changes.wiki_label(label) if label else ""
 
 
 def data_title(build: str) -> str:
@@ -140,18 +150,32 @@ def builds(
         counts = {"tables": 0, "new": 0, "changed": 0, "removed": 0}
         _counted(page.get("areas", []), counts)
         one = {"build": changes.wiki_label(label), "old": page.get("old", ""), **counts}
+        if was := former_name(label):
+            one["was"] = was
         if (dates or {}).get(label):
             one["date"] = (dates or {})[label]
-        if (root / SPLIT_FILE).is_file():
-            one["areas"] = (_split_record(root) or {}).get("areas", [])
+        if (record := _split_record(root)) is not None:
+            one["areas"] = record["areas"]
         found.append(one)
     return {"_generated": {"from": found[-1]["build"] if found else ""}, "builds": found}
 
 
-def write_builds(root: Path, listed: Mapping[str, Any]) -> Path:
+def write_builds(root: Path, exported_root: Path, order: Sequence[str], dates: Mapping[str, str | None]) -> Path:
+    """The list of every written build page (:func:`builds`), into a changelog tree."""
     path = root / BUILDS_FILE
+    listed = builds(exported_root, order, dates)
     path.write_text(json.dumps(listed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     return path
+
+
+class SplitRecord(TypedDict):
+    """The areas drawn a page each, and by area the systems that are too, with how many parts each takes."""
+
+    areas: list[str]
+    units: dict[str, dict[str, int]]
+
+
+_SPLIT = TypeAdapter(SplitRecord)
 
 
 def split(root: Path, areas: list[str], units: Mapping[str, Mapping[str, int]] | None = None) -> None:
@@ -161,12 +185,9 @@ def split(root: Path, areas: list[str], units: Mapping[str, Mapping[str, int]] |
     (root / SPLIT_FILE).write_text(json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
-def _split_record(root: Path) -> dict[str, Any] | None:
+def _split_record(root: Path) -> SplitRecord | None:
     path = root / SPLIT_FILE
-    if not path.is_file():
-        return None
-    found = json.loads(path.read_text(encoding="utf-8"))
-    return {"areas": found, "units": {}} if isinstance(found, list) else found
+    return _SPLIT.validate_json(path.read_bytes()) if path.is_file() else None
 
 
 # ----------------------------------------------------------------------

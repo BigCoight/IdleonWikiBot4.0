@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import argparse
 import time
+from collections.abc import Collection, Mapping
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.core.cli.changelog_history import build_order, days_of, write_history
 from idleonwikibot.core.cli.common import (
     add_api,
     add_archive_root,
@@ -16,12 +18,12 @@ from idleonwikibot.core.cli.common import (
     api_for,
     fail,
 )
-from idleonwikibot.core.diff import stored_change
+from idleonwikibot.core.diff import fingerprints, stored_change
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion, holding_data
 from idleonwikibot.core.store.entry import VersionEntry
-from idleonwikibot.core.store.published import pacific_day, published
+from idleonwikibot.core.store.published import years
 from idleonwikibot.core.store.rederive import (
     CannotRederive,
     needs_rederiving,
@@ -30,7 +32,7 @@ from idleonwikibot.core.store.rederive import (
 )
 from idleonwikibot.core.store.report import AT_THE_TIME, DATA_LIMIT, REDERIVED, Changelog
 from idleonwikibot.core.store.report import _data as report_data
-from idleonwikibot.core.wiki import changelog_history, changelog_store, changes, handover
+from idleonwikibot.core.wiki import changelog_store, changes, handover
 from idleonwikibot.core.wiki.changelog_page.page import write
 from idleonwikibot.core.wiki.changelog_page.rows import units_of
 from idleonwikibot.core.wiki.changelog_page.titles import (
@@ -46,13 +48,11 @@ from idleonwikibot.core.wiki.changelog_page.titles import (
     split,
     unit_text,
     unit_title,
-    write_builds,
 )
-from idleonwikibot.core.wiki.changelog_page.titles import builds as changelog_page_builds
-from idleonwikibot.core.wiki.client import Wiki, WikiError
+from idleonwikibot.core.wiki.changelog_store import Pending
+from idleonwikibot.core.wiki.client import Wiki
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.trees import Tree, folder_of
-from idleonwikibot.paths import ARCHIVE_ROOT, OLD_ARCHIVE_ROOT
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.views.picture_index import MissingIndex, PictureIndex
 
@@ -81,6 +81,14 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
             "The cache is keyed on the format and renderer versions and on the "
             "code that derived it, so this is needed only where the archive's "
             "inputs themselves are in doubt."
+        ),
+    )
+    patch.add_argument(
+        "--notes",
+        action="store_true",
+        help=(
+            "Read the entries editors added (Data:Changelog <year> Notes) and write "
+            "the newest build's History with them, comparing and drawing nothing else."
         ),
     )
     _add_backfill(patch)
@@ -122,10 +130,12 @@ def _add_backfill(patch: argparse.ArgumentParser) -> None:
     )
     patch.add_argument(
         "--recompare",
-        action="store_true",
+        nargs="*",
+        metavar="REPOSITORY",
         help=(
-            "With --backfill: compare every pair in the range again, for a change "
-            "to what is compared (a model, a fact, the comparison itself)."
+            "With --backfill: compare again each stored pair holding a repository "
+            "whose code moved since, and only what moved. With names or patterns "
+            "('Gem*'), those alone, in a pair that recorded no code too."
         ),
     )
     patch.add_argument(
@@ -137,8 +147,8 @@ def _add_backfill(patch: argparse.ArgumentParser) -> None:
         "--offline",
         action="store_true",
         help=(
-            "Write the History without measuring each system article's room "
-            "under the include cap; its footer then draws every build."
+            "Draw without measuring any page's render, so a page past the "
+            "include cap is not split, and take editors' entries as last read."
         ),
     )
 
@@ -163,9 +173,12 @@ def _names_for(label: str, sections_root: Path) -> Names:
 
 
 def _compare(
-    archive: Archive, old: ArchivedVersion, new: ArchivedVersion, args: argparse.Namespace
+    archive: Archive, old: ArchivedVersion, new: ArchivedVersion, args: argparse.Namespace, moved: Collection[str] = ()
 ) -> stored_change.Stored:
     """Compare a pair once and store it: the only step that reads both captures.
+
+    Args:
+        moved: The repositories of the pair's stored change to compare again; none compares every one.
 
     Raises:
         CannotRederive: If either side cannot be re-derived from the archive.
@@ -191,10 +204,14 @@ def _compare(
             rebuild=args.rebuild,
         )
         mode = REDERIVED
+    names, root = _names_of(new, args.sections_root), stored_change.root_of(args.exported_root)
+    previous = stored_change.load(root, old.label, new.label) if moved else None
+    if previous is not None and previous.mode == mode:
+        return changelog_store.compared_again(old, new, previous, moved, names, root, others=not args.recompare)[0]
     # The data comparison only: the stored change is drawn from it alone, and
     # the other four (sections, logic, assets, maps) cost most of a pair's time.
     report = Changelog(old=old, new=new, comparisons=[report_data(old, new, DATA_LIMIT)], mode=mode)
-    return changelog_store.kept(report, _names_of(new, args.sections_root), stored_change.root_of(args.exported_root))
+    return changelog_store.kept(report, names, root)
 
 
 def _stored(old: ArchivedVersion, new: ArchivedVersion, exported_root: Path) -> stored_change.Stored | None:
@@ -218,23 +235,30 @@ def _names_of(version: ArchivedVersion, sections_root: Path) -> Names:
     return _names_for(version.label, sections_root)
 
 
+def _index(label: str, exported_root: Path) -> PictureIndex | None:
+    try:
+        return PictureIndex.load(label, exported_root)
+    except MissingIndex:
+        return None
+
+
 def _pictures_for(label: str, order: list[str], exported_root: Path) -> PictureIndex | None:
     """The build's picture index, else the newest one written; ``None`` where none is."""
     for one in [label, *reversed(order)]:
-        try:
-            index = PictureIndex.load(one, exported_root)
-        except MissingIndex:
-            continue
-        if one != label:
-            print(f"  {label} has no picture index; its rows' pictures are read from {one}'s")
-        return index
+        index = _index(one, exported_root)
+        if index is not None:
+            if one != label:
+                print(f"  {label} has no picture index; its rows' pictures are read from {one}'s")
+            return index
     return None
 
 
 def _draw(
-    stored: stored_change.Stored, order: list[str], exported_root: Path, wiki: Wiki | None = None
+    stored: stored_change.Stored, days: Mapping[str, str | None], exported_root: Path, wiki: Wiki | None = None
 ) -> Path:
     """Draw one build's page from its stored change into the build's changelog tree.
+
+    ``days`` is every build's publication day, in build order.
 
     With ``wiki``, the page's render is measured (nothing saved) and a page past
     :data:`SPLIT_AT` is split by area.
@@ -247,8 +271,8 @@ def _draw(
     # listing.
     cleared = changes.empty(root)
     changes.write_pair(root, stored.old, stored.new, stored.mode)
-    built = changelog_store.draw(stored, _pictures_for(stored.new, order, exported_root))
-    path = write(root, built)
+    built = changelog_store.draw(stored, _pictures_for(stored.new, list(days), exported_root))
+    path = write(root, built, years(days).get(stored.new, ""))
     print(f"{stored.old} -> {stored.new}: {built.tables} tables -> {path}")
     if wiki is not None:
         data = path.read_text(encoding="utf-8")
@@ -272,15 +296,6 @@ def _draw(
     for one in built.undecided:
         print(f"  UNDECIDED {one}: a chance or a rate number_templates.toml does not answer; published as written")
     return root
-
-
-def _build_order(archive: Archive) -> list[ArchivedVersion]:
-    """Every archived build in build order: ``archive-old/``'s early-access builds,
-    then the archive's own, so the pair across the renumbering (EA2.41 -> 1.00)
-    is one pair like any other."""
-    old = Archive(OLD_ARCHIVE_ROOT) if archive.root == ARCHIVE_ROOT and OLD_ARCHIVE_ROOT.is_dir() else None
-    early = [old.open(entry) for entry in old.in_build_order()] if old is not None else []
-    return [*early, *(archive.open(entry) for entry in archive.in_build_order())]
 
 
 def _split(build: str, page: dict[str, Any], data: str, root: Path, wiki: Wiki) -> None:
@@ -317,33 +332,11 @@ def _split(build: str, page: dict[str, Any], data: str, root: Path, wiki: Wiki) 
 
 
 def _history(archive: Archive, new: ArchivedVersion, root: Path, args: argparse.Namespace) -> int:
-    """The list of every build page and the History slices and index, from every
-    build page written up to ``new``."""
-    everything = _build_order(archive)
-    order = [one.label for one in everything]
-    dates = {one.label: pacific_day(published(one.entry)) for one in everything}
-    listed = write_builds(root, changelog_page_builds(args.exported_root, order, dates))
-    print(f"  builds: {listed}")
+    """The list of every build page written, and the History from every stored pair, up to ``new``."""
     names = _names_for(new.label, args.sections_root)
-    history, first = changelog_history.from_archive(archive, args.exported_root, new, names, order)
-    if not args.offline:
-        systems = [title for kind, title in history.pages if kind == changelog_history.SYSTEM]
-        try:
-            wiki = Wiki(api_for(args.api))
-            history.articles = changelog_history.articles(wiki, systems)
-            history.room = changelog_history.rooms(wiki, {history.article(one) for one in systems} - {""})
-        except WikiError as error:
-            return fail(f"measuring the system pages' room: {error} (--offline writes without it)")
-        print(f"  History: room measured on {len(history.room)} of {len(systems)} system page(s)")
-        for title, article in sorted(history.articles.items()):
-            print(f"  History of {title} on " + (article or "no article (its title leads to none)"))
-        for _kind, title in sorted(history.subpages()):
-            print(f"  History SUBPAGE {changelog_history.subpage_title(title)}: the whole History does not fit "
-                  f"{title}'s room of {history.room[title]:,} bytes")
-    changelog_history.write(root / changelog_history.FOLDER, history, first)
-    print(f"  History: {len(history.builds)} build page(s), {len(history.slices)} system(s), "
-          f"{len(history.pages)} page(s) -> {root / changelog_history.FOLDER}")
-    return 0
+    if not isinstance(names, Source):
+        return fail(f"the History names its articles from {new.label}'s repositories: extract it")
+    return write_history(build_order(archive), new, names, root, args.exported_root, None if args.offline else Wiki(api_for(args.api)))
 
 
 @holding_data()
@@ -354,11 +347,12 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
     exported_root: Path = args.exported_root
     try:
         old, new = archive.resolve_pair(args.old, args.new)
+        if args.notes:
+            return _history(archive, new, folder_of(exported_root / new.label, Tree.CHANGES), args)
         stored = (_stored(old, new, exported_root) if args.stored else None) or _compare(archive, old, new, args)
     except (KeyError, ValueError, CannotRederive) as error:
         return fail(error)
-    order = [one.label for one in _build_order(archive)]
-    root = _draw(stored, order, exported_root, None if args.offline else Wiki(api_for(args.api)))
+    root = _draw(stored, days_of(build_order(archive)), exported_root, None if args.offline else Wiki(api_for(args.api)))
     if (code := _history(archive, new, root, args)) != 0:
         return code
     print(f"  {data_title(new.label)} and {page_title(new.label)}")
@@ -375,11 +369,11 @@ def _derive_one(job: tuple[Archive, VersionEntry]) -> tuple[str, str]:
     return entry.label, ""
 
 
-def _compare_one(job: tuple[Archive, ArchivedVersion, ArchivedVersion, argparse.Namespace]) -> str:
+def _compare_one(job: tuple[Archive, Pending, argparse.Namespace]) -> str:
     """One pair compared and stored, in a worker: an error, or nothing."""
-    archive, old, new, args = job
+    archive, (old, new, _why, moved), args = job
     try:
-        _compare(archive, old, new, args)
+        _compare(archive, old, new, args, moved)
     except Exception as error:  # noqa: BLE001 - returned as text: an exception that cannot cross back breaks the pool
         return f"{type(error).__name__}: {error}"
     return ""
@@ -388,11 +382,11 @@ def _compare_one(job: tuple[Archive, ArchivedVersion, ArchivedVersion, argparse.
 def _run_backfill(archive: Archive, args: argparse.Namespace) -> int:
     """Every consecutive pair of the archive: compare what no stored change answers, then draw all.
 
-    ``--redraw`` compares nothing: every pair must already be stored. A pair
-    stored by other code is named and drawn as stored; ``--recompare`` compares
-    every pair in the range again.
+    ``--redraw`` compares nothing: every pair must already be stored. A stored
+    pair is drawn as stored, whatever code compared it; ``--recompare`` compares
+    again the repositories whose code moved since.
     """
-    builds = _build_order(archive)
+    builds = build_order(archive)
     order = [one.label for one in builds]
     first: str | None = args.old
     last: str | None = args.new
@@ -400,21 +394,18 @@ def _run_backfill(archive: Archive, args: argparse.Namespace) -> int:
     end = order.index(last) + 1 if last in order else len(order)
     pairs = list(zip(builds[start:end - 1], builds[start + 1:end], strict=True))
     store_root = stored_change.root_of(args.exported_root)
-    todo: list[tuple[ArchivedVersion, ArchivedVersion]] = []
-    for old, new in pairs:
-        found = stored_change.load(store_root, old.label, new.label)
-        why = changelog_store.stale(found)
-        if why is None and found is not None and not args.recompare:
-            continue
-        if args.redraw:
-            return fail(f"{old.label} -> {new.label}: {why or '--recompare'}; run --backfill to compare it")
-        todo.append((old, new))
+    if unknown := fingerprints.unknown(args.recompare or ()):
+        return fail(f"no repository answers to {', '.join(unknown)}")
+    todo = changelog_store.pending(pairs, store_root, args.recompare)
+    if todo and args.redraw:
+        old, new, why, _moved = todo[0]
+        return fail(f"{old.label} -> {new.label}: {why}; run --backfill to compare it")
     if todo:
         print(f"{len(todo)} pair(s) to compare, {args.jobs} at a time")
         if args.jobs > 1 and not args.at_the_time:
             # Every capture the pairs need, derived side by side first, so the
             # comparisons below read each from the cache.
-            wanted = {one.entry.sha256: one for pair in todo for one in pair}
+            wanted = {one.entry.sha256: one for pair in todo for one in pair[:2]}
             began = time.monotonic()
             with ProcessPoolExecutor(max_workers=args.jobs) as pool:
                 for label, error in pool.map(_derive_one, [(one.archive or archive, one.entry) for one in wanted.values()]):
@@ -422,7 +413,7 @@ def _run_backfill(archive: Archive, args: argparse.Namespace) -> int:
             print(f"  derived {len(wanted)} build(s) in {time.monotonic() - began:.0f} s")
         began = time.monotonic()
         with ProcessPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-            for (old, new), error in zip(todo, pool.map(_compare_one, [(archive, old, new, args) for old, new in todo]), strict=True):
+            for (old, new, *_), error in zip(todo, pool.map(_compare_one, [(archive, one, args) for one in todo]), strict=True):
                 print(f"{old.label} -> {new.label}: " + (f"FAILED {error}" if error else "compared and stored"))
         print(f"  compared {len(todo)} pair(s) in {time.monotonic() - began:.0f} s")
     # Drawn from what is stored: a pair that failed is named and left out, and
@@ -440,7 +431,7 @@ def _run_backfill(archive: Archive, args: argparse.Namespace) -> int:
     root = None
     wiki = None if args.offline else Wiki(api_for(args.api))
     for one in stored:
-        root = _draw(one, order, args.exported_root, wiki)
+        root = _draw(one, days_of(builds), args.exported_root, wiki)
     if root is None:
         return fail("no pair to draw")
     return _history(archive, builds[order.index(stored[-1].new)], root, args)

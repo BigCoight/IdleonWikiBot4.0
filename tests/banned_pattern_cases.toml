@@ -14,7 +14,6 @@
 "core/tools/reports/repo_overlap.py" = 1
 "core/wiki/animation_files.py" = 1
 "core/wiki/asset_files.py" = 1
-"core/wiki/changelog_history.py" = 1
 "core/wiki/draft_guess.py" = 1
 "core/wiki/files.py" = 1
 "core/wiki/files_client.py" = 1
@@ -342,7 +341,6 @@
 "core/tools/scenes/map_picture/created.py" = 2
 "core/tools/scenes/map_picture/paste.py" = 5
 "core/wiki/bonus_notes_check.py" = 4
-"core/wiki/changelog_history.py" = 1
 "core/wiki/columns.py" = 3
 "core/wiki/data_pages.py" = 2
 "core/wiki/draft_schema.py" = 1
@@ -521,7 +519,6 @@
 "core/bonuses/resolve.py" = 3
 "core/cli/progress.py" = 2
 "core/cli/wiki_changes.py" = 2
-"core/cli/wiki_history_calls.py" = 2
 "core/cli/wiki_pictures.py" = 3
 "core/coverage/column_reads.py" = 11
 "core/coverage/fact_reads.py" = 3
@@ -529,11 +526,11 @@
 "core/diff/changelog/common.py" = 6
 "core/diff/changelog/one_sided.py" = 8
 "core/diff/changelog/rows.py" = 2
-"core/diff/changelog/values.py" = 9
+"core/diff/changelog/values.py" = 8
 "core/diff/changelog/within.py" = 7
 "core/diff/presentation/model_style.py" = 2
 "core/diff/presentation/row_style.py" = 4
-"core/diff/stored_change.py" = 4
+"core/diff/stored_change.py" = 3
 "core/diff/subjects.py" = 3
 "core/export/find_index.py" = 3
 "core/export/images.py" = 2
@@ -625,12 +622,9 @@
 "core/tools/scenes/map_picture/gates.py" = 2
 "core/tools/scenes/map_picture/loading.py" = 2
 "core/wiki/bonus_notes_check.py" = 4
-"core/wiki/changelog_history.py" = 17
-"core/wiki/changelog_page/cells.py" = 10
 "core/wiki/changelog_page/marking.py" = 2
 "core/wiki/changelog_page/page.py" = 9
-"core/wiki/changelog_page/rows.py" = 14
-"core/wiki/changelog_page/titles.py" = 5
+"core/wiki/changelog_page/titles.py" = 3
 "core/wiki/changelog_store.py" = 8
 "core/wiki/client.py" = 3
 "core/wiki/columns.py" = 19

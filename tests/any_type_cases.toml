@@ -1113,10 +1113,6 @@
 ["idleonwikibot/core/wiki/card_check.py"]
 "misc" = 20
 
-["idleonwikibot/core/wiki/changelog_history.py"]
-"explicit-any" = 18
-"misc" = 185
-
 ["idleonwikibot/core/wiki/changelog_page/cells.py"]
 "call-overload" = 1
 "explicit-any" = 11
@@ -4157,11 +4153,6 @@
 ["tests/test_changelog_hiding.py"]
 "explicit-any" = 14
 "misc" = 91
-
-["tests/test_changelog_history.py"]
-"explicit-any" = 5
-"misc" = 130
-"type-var" = 1
 
 ["tests/test_changelog_maps.py"]
 "explicit-any" = 3

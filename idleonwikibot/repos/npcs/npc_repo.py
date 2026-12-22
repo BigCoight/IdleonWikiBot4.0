@@ -28,6 +28,7 @@ from idleonwikibot.models.npcs.npc_place import NpcPlace, PlacementEvidence
 from idleonwikibot.models.npcs.quests.quest_name import QuestName
 from idleonwikibot.overrides.constants.npcs import REQUIREMENT_WIDTH
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.enemies.map_scene_repo import MapSceneRepo
@@ -61,6 +62,7 @@ class NpcRepo(Repository[Npc]):
     first_lines = Section(DialogueDefinitions, "scripts.DialogueDefinitions", keyed=True)
     second_lines = Section(DialogueDefinitions, "scripts.DialogueDefinitions2", keyed=True, optional=True)
     place = Place("NPCs")
+    keys_are = NameSource.NPC
     #: The decoded map files, read here rather than through `MapLayoutRepo`, which cannot be built for a
     #: capture extracted before the map reader existed: an NPC's dialogue must not stop arriving because a
     #: section a later patch added is missing.

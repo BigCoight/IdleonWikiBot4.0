@@ -25,6 +25,8 @@ class DailyGiftCodeRun(Model):
 
     class Meta:
         match_on = "code"
+        # The code a player types.
+        show = ("code",)
 
     def render(self) -> str:
         return self.code

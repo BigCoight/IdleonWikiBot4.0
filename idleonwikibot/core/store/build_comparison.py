@@ -13,6 +13,7 @@ from idleonwikibot.core.diff import stored_change
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import holding_data
 from idleonwikibot.core.store.new import write_new
+from idleonwikibot.core.store.published import pacific_day, published, years
 from idleonwikibot.core.store.rederive import (
     CannotRederive,
     needs_rederiving,
@@ -154,6 +155,7 @@ def _wiki_pages(
     try:
         stored = changelog_store.kept(report, names, stored_change.root_of(exported_root))
         built = changelog_store.draw(stored, pictures)
+        year = years({one.label: pacific_day(published(one.entry)) for one in (report.old, report.new)}).get(label, "")
     except ValueError:
         return root, []
-    return root, [write(root, built)]
+    return root, [write(root, built, year)]

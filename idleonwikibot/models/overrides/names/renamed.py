@@ -13,4 +13,5 @@ class RenamedFile(OverrideFile):
     stem: ClassVar[str] = "renamed"
 
     repositories: dict[str, str] = {}
+    stored: dict[str, str] = {}
     fields: dict[str, dict[str, str | dict[str, str]]] = {}

@@ -19,6 +19,8 @@ from idleonwikibot.core.diff.data import (
     RepoDiff,
     RowChange,
 )
+from idleonwikibot.core.store import generated_files
+from idleonwikibot.models._core.exported_data import ExportedRow
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.read_inputs import note_file, note_listing, note_part
 from idleonwikibot.repos._core.reads import recording
@@ -59,7 +61,11 @@ class Stored:
     #: Every name the drawing looked up in the newer build (``item:<id>`` ...).
     names: dict[str, str] = field(default_factory=dict)
     #: The newer build's rows a ``name`` rule read: ``Folder/Repo -> key -> row``.
-    rows: dict[str, dict[str, Any]] = field(default_factory=dict)
+    rows: dict[str, dict[str, ExportedRow]] = field(default_factory=dict)
+    #: By repository, the digest of its rows on both builds and of the code it was compared with
+    #: (:mod:`core.diff.fingerprints`); empty where the pair recorded none.
+    rows_digests: dict[str, str] = field(default_factory=dict[str, str])
+    code_digests: dict[str, str] = field(default_factory=dict[str, str])
     format: int = FORMAT
 
 
@@ -98,6 +104,8 @@ def from_json(payload: Mapping[str, Any]) -> Stored:
         absent_before=list(payload["absent_before"]),
         names=dict(payload["names"]),
         rows={key: dict(rows) for key, rows in payload["rows"].items()},
+        rows_digests=dict(payload.get("rows_digests", {})),
+        code_digests=dict(payload.get("code_digests", {})),
         format=payload["format"],
     )
 
@@ -118,7 +126,7 @@ def load_repository(root: Path, old: str, new: str, name: str) -> RepoDiff | Non
 def stored_before(root: Path, new: str) -> str | None:
     """The build whose stored change ends at ``new``: none where no stored change does, or more than one."""
     note_listing(root, file_name("*", new))
-    found = sorted(root.glob(file_name("*", new)))
+    found = [one for one in generated_files.json_files(root) if one.match(file_name("*", new))]
     return found[0].name.removesuffix(file_name("", new)) if len(found) == 1 else None
 
 
@@ -126,6 +134,8 @@ def load(root: Path, old: str, new: str) -> Stored | None:
     """The pair's stored change, or ``None`` where none is stored."""
     path = root / file_name(old, new)
     note_file(path)
-    if not path.is_file():
+    if not generated_files.exists(path):
         return None
-    return from_json(json.loads(path.read_text(encoding="utf-8")))
+    from idleonwikibot.core.diff.stored_names import under_current_names
+
+    return under_current_names(from_json(json.loads(generated_files.read_text(path))))

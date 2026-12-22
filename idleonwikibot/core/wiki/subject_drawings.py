@@ -29,6 +29,8 @@ DRAWN = {
     SubjectKind.Monster: "MonsterDisplay",
     SubjectKind.Coins: "Coindisplay",
     SubjectKind.Talent: "TalentDisplay",
+    SubjectKind.Liquid: "Liquid",
+    SubjectKind.Essence: "#invoke:Summoning|essence",
 }
 
 

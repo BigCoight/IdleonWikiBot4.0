@@ -15,7 +15,7 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot import paths
+from idleonwikibot import paths, views
 from idleonwikibot.core.diff import changelog_render
 from idleonwikibot.core.diff.changelog.common import ABSENT
 from idleonwikibot.core.diff.changelog.one_sided import _fields_of
@@ -28,6 +28,7 @@ from idleonwikibot.core.diff.presentation.row_style import RowStyle
 from idleonwikibot.core.diff.presentation.words import internal, unconfirmed
 from idleonwikibot.core.diff.subjects import Subject, SubjectKind
 from idleonwikibot.core.wiki import changes
+from idleonwikibot.core.wiki.subject import defined_in
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.subclasses import descendants
 from idleonwikibot.models.items.item_source import ItemSource, ItemSources
@@ -836,9 +837,9 @@ def test_an_npcs_placement_is_ours_and_is_not_a_patch_note() -> None:
 
 
 def _reachable() -> list[type[Model]]:
-    """Every model a repository's rows reach: roots, their subclasses, held models."""
+    """Every model a repository's rows or a view's reach: roots, their subclasses, held models."""
     seen: set[type[Model]] = set()
-    queue = [repo.model_class() for repo in all_repositories()]
+    queue = [*(repo.model_class() for repo in all_repositories()), *defined_in(views, Model)]
     while queue:
         model = queue.pop()
         if model in seen:
