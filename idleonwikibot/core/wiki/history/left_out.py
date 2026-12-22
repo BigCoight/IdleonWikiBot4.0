@@ -5,10 +5,9 @@ from __future__ import annotations
 import json
 import re
 
+from idleonwikibot.core.wiki.changelog_page.curve_levels import AT_LEVEL
 from idleonwikibot.core.wiki.history.shapes import SIDES, Entry, objects, text
 
-#: A curve's value at a few levels, said once a row.
-AT_LEVEL = "At level"
 #: Labels saying a curve the row draws already, when one of :data:`CURVES` is beside them.
 SECOND_WORDINGS = frozenset({"Bonus per level", "Per level", "Dollar curve"})
 #: What a recipe says that is worked out from its components' own recipes: every component opened into raw

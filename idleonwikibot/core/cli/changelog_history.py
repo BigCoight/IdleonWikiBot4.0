@@ -56,7 +56,7 @@ def write_history(
     found = entities(new.data().values, names)
     upto = order[: order.index(new.label) + 1]
     pictured = next((one for one in reversed(upto) if _pictured(one, exported_root)), "")
-    pairs, missing = read_pairs(exported_root, upto, found.titles(), pictured)
+    pairs, missing = read_pairs(exported_root, upto, found.names, pictured)
     for gap in missing:
         print(f"  History: NOT STORED {gap}: drawn without it")
     if not pairs:

@@ -30,6 +30,8 @@ patterns = ['^Unread column [0-9]+$']
 [placeholders]
 texts = ["fillername", "desc", "name"]
 phrases = ["who knows", "not officially in the game"]
+# The game's text for an empty one: left off on either side.
+empty = ["blank420q"]
 
 # How one system's rows read. Every key is optional.
 #   name    What a row is called where its key is an index: a format over the
@@ -41,6 +43,9 @@ phrases = ["who knows", "not officially in the game"]
 #   fill    What a `{` in the row's name stands for where no curve fills it: a
 #           format over the row's fields.
 #   rename  A field's label, as the wiki says it.
+#   filled_by  In a table keyed by place (a shop slot), the field naming what
+#           fills the place: another thing there is drawn as one that came and
+#           one that left.
 #   hide    Fields of this system only that a reader has no use for.
 [readable.AlchemyBubbleRepo]
 hide = ["Index", "Bonus key"]
@@ -81,6 +86,7 @@ hide = ["Steps"]
 hide = ["Kind", "Level requirement", "Level type"]
 
 [readable.GemShopItemRepo]
+filled_by = "item"
 name = "{shopName}"
 
 [readable.MenagerieJellyPanelRepo]

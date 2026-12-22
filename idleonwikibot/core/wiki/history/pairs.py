@@ -69,14 +69,14 @@ def _claims(repo: RepoDiff) -> dict[Row, Page]:
 
 
 def pair_of(stored: Stored, pictures: PictureIndex | None = None, named: Mapping[str, str] | None = None) -> Pair:
-    """A stored change as the History keeps it; ``named`` gives an item its title by key."""
+    """A stored change as the History keeps it; ``named`` gives an item the newest build's name by key."""
     names = dict(named or {})
 
     def item(key: str) -> str:
         return wiki_names().get(f"item:{key}") or names.get(key) or stored.names.get(f"item:{key}") or key
 
     pair = Pair(stored.old, stored.new, held=frozenset(name for name, count in stored.rows_before.items() if count))
-    page: Entry = changelog_store.draw(stored, pictures).page
+    page: Entry = changelog_store.draw(stored, pictures, names).page
     for area in objects(page.get("areas")):
         for system in objects(area.get("systems")):
             where = (text(area, "name"), text(system, "name"))
@@ -107,7 +107,7 @@ def read_pairs(
     """Every stored pair of the builds in ``order``, oldest first, and each pair no stored change answers.
 
     Args:
-        named: Each item's title by key.
+        named: Each item's name in the newest build, by key.
         pictured: The build whose picture index draws the rows; ``""`` draws none.
     """
     root = stored_change.root_of(exported_root)

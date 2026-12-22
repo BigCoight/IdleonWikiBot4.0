@@ -9,12 +9,14 @@ from functools import cache
 from typing import Any
 
 from idleonwikibot.core.wiki import changes
+from idleonwikibot.models.overrides.layout.changelog_systems import ChangelogSystemsFile
 from idleonwikibot.repos._core import overrides, places
 from idleonwikibot.repos._core.combined_captures import (
     holding_repositories,
     source_names,
 )
 from idleonwikibot.repos._core.overrides import placeholder_names
+from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.registry import all_repositories
 
 # ----------------------------------------------------------------------
@@ -32,6 +34,12 @@ class Marking:
     #: phrase within one (``who knows``).
     sentinels: frozenset[str] = frozenset()
     sentinel_phrases: tuple[str, ...] = ()
+    #: The game's texts for an empty one, said by neither side.
+    empties: frozenset[str] = frozenset()
+
+    def empty(self, value: str) -> bool:
+        """Whether a side is the game's text for nothing."""
+        return value.strip().lower() in self.empties
 
     def sentinel(self, value: str) -> bool:
         """Whether a side is the game's placeholder rather than a value."""
@@ -40,6 +48,7 @@ class Marking:
             said in placeholder_names()
             or "filler" in said
             or said in self.sentinels
+            or said in self.empties
             or any(one in said for one in self.sentinel_phrases)
         )
 
@@ -65,6 +74,7 @@ def marking() -> Marking:
         hidden=frozenset(raw.get("hide", {}).get("labels", [])),
         hidden_patterns=tuple(re.compile(one) for one in raw.get("hide", {}).get("patterns", [])),
         sentinels=frozenset(str(one).lower() for one in raw.get("placeholders", {}).get("texts", [])),
+        empties=frozenset(str(one).lower() for one in override_file(ChangelogSystemsFile).placeholders.empty),
         sentinel_phrases=tuple(str(one).lower() for one in raw.get("placeholders", {}).get("phrases", [])),
     )
 

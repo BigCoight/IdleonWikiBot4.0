@@ -14,6 +14,7 @@ from idleonwikibot.core.diff.data import (
 )
 from idleonwikibot.core.diff.stored_change import Stored
 from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.wiki.changelog_page.marking import marking
 from idleonwikibot.core.wiki.history import pages
 from idleonwikibot.core.wiki.history.entities import Entities
 from idleonwikibot.core.wiki.history.left_out import kept_fields, kept_table
@@ -150,6 +151,10 @@ def test_no_place_or_internal_table_name_stands_alone() -> None:
     assert table == {"name": "Dialogue", "repository": "X", "new": [
         {"name": "Dialogue 36", "key": "36", "fields": [
             {"label": "Drops", "inside": [{"label": "Drops 3", "after": "Shared drop table (0.1)"}]}]}]}
+
+
+def test_what_a_dialogue_line_checks_is_said_by_its_quest() -> None:
+    assert all(marking().hides("NpcRepo", label) for label in ("Level requirement", "Level type"))
 
 
 def test_the_cut_pages_are_the_shape_the_module_draws() -> None:

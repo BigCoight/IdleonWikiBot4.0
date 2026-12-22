@@ -55,6 +55,8 @@ class Entities:
     pages: Mapping[Row, Page] = field(default_factory=dict[Row, Page])
     #: Every row of an entity's repository, with an article or without.
     known: frozenset[Row] = frozenset()
+    #: Each item's name by its key, with an article or without.
+    names: Mapping[str, str] = field(default_factory=dict[str, str])
 
     def page_of(self, repository: str, key: str, drawn: str) -> Page | None:
         """The article a row is on, ``drawn`` being the name it was drawn with; ``None`` where it is on none."""
@@ -79,6 +81,7 @@ def entities(data: Mapping[str, Mapping[str, ExportedRow]], source: Source) -> E
     off = omit.items_off(source)
     pages: dict[Row, Page] = {}
     known: set[Row] = set()
+    names: dict[str, str] = {}
     for path, rows in data.items():
         repository = path.rpartition("/")[2]
         kind = kind_of(repository)
@@ -93,6 +96,8 @@ def entities(data: Mapping[str, Mapping[str, ExportedRow]], source: Source) -> E
             if not name or name == key:
                 card = source.card_name(key)
                 name = "" if card == key else card
+            if kind == KIND[NameSource.ITEM] and name and not marking().sentinel(name):
+                names.setdefault(key, name)
             if name and not marking().sentinel(name) and not (kind == KIND[NameSource.ITEM] and key in off):
                 pages[repository, key] = (kind, name)
-    return Entities(pages, frozenset(known))
+    return Entities(pages, frozenset(known), names)

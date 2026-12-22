@@ -527,7 +527,7 @@
 "core/diff/changelog/common.py" = 6
 "core/diff/changelog/one_sided.py" = 8
 "core/diff/changelog/rows.py" = 2
-"core/diff/changelog/values.py" = 9
+"core/diff/changelog/values.py" = 8
 "core/diff/changelog/within.py" = 7
 "core/diff/presentation/model_style.py" = 2
 "core/diff/presentation/row_style.py" = 4
@@ -623,10 +623,8 @@
 "core/tools/scenes/map_picture/gates.py" = 2
 "core/tools/scenes/map_picture/loading.py" = 2
 "core/wiki/bonus_notes_check.py" = 4
-"core/wiki/changelog_page/cells.py" = 10
 "core/wiki/changelog_page/marking.py" = 2
 "core/wiki/changelog_page/page.py" = 9
-"core/wiki/changelog_page/rows.py" = 14
 "core/wiki/changelog_page/titles.py" = 3
 "core/wiki/changelog_store.py" = 8
 "core/wiki/client.py" = 3

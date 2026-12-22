@@ -114,11 +114,13 @@ class _Replayed:
     without comparing a single pair again.
     """
 
-    def __init__(self, said: Mapping[str, str]) -> None:
+    def __init__(self, said: Mapping[str, str], later: Mapping[str, str]) -> None:
         self.said = said
+        self.later = later
 
     def item_name(self, internal: str) -> str:
-        return wiki_names().get(f"item:{internal}") or self.said.get(f"item:{internal}", UNRESOLVED.item_name(internal))
+        said = wiki_names().get(f"item:{internal}") or self.said.get(f"item:{internal}", UNRESOLVED.item_name(internal))
+        return self.later.get(internal, said) if said == internal else said
 
     def card_name(self, internal: str) -> str:
         return wiki_names().get(f"item:{internal}") or self.said.get(f"card:{internal}", UNRESOLVED.card_name(internal))
@@ -232,9 +234,12 @@ def _drawn(
     return built
 
 
-def draw(stored: Stored, pictures: PictureIndex | None = None) -> Built:
-    """The build's data page from its stored change alone: no capture read, nothing compared."""
-    return _drawn(stored, pictures, _Replayed(stored.names), stored.rows)
+def draw(stored: Stored, pictures: PictureIndex | None = None, later: Mapping[str, str] | None = None) -> Built:
+    """The build's data page from its stored change alone: no capture read, nothing compared.
+
+    ``later`` is the name a later build gives an item, by its id, for one this build could not name.
+    """
+    return _drawn(stored, pictures, _Replayed(stored.names, later or {}), stored.rows)
 
 
 # ----------------------------------------------------------------------
