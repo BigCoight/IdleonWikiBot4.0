@@ -33,10 +33,11 @@ from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.report import AT_THE_TIME
-from idleonwikibot.core.wiki import changelog_history, changes, upload
+from idleonwikibot.core.wiki import changes, upload
 from idleonwikibot.core.wiki.changelog_page import hub
 from idleonwikibot.core.wiki.changelog_page.page import written
 from idleonwikibot.core.wiki.client import Wiki, WikiError
+from idleonwikibot.core.wiki.history import pages as history_pages
 from idleonwikibot.core.wiki.trees import Tree, root_of, title_of
 
 
@@ -141,7 +142,7 @@ def _written_pages(
         return [
             (title, text)
             for title, text in written(root / tree.value, version)
-            + changelog_history.written(root / tree.value / changelog_history.FOLDER)
+            + history_pages.written(root / tree.value / history_pages.FOLDER)
             if not only or only in title
         ]
     found: list[tuple[str, str]] = []

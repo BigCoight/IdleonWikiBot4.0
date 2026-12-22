@@ -30,7 +30,7 @@ from idleonwikibot.core.store.rederive import (
 )
 from idleonwikibot.core.store.report import AT_THE_TIME, DATA_LIMIT, REDERIVED, Changelog
 from idleonwikibot.core.store.report import _data as report_data
-from idleonwikibot.core.wiki import changelog_history, changelog_store, changes, handover
+from idleonwikibot.core.wiki import changelog_store, changes, handover
 from idleonwikibot.core.wiki.changelog_page.page import write
 from idleonwikibot.core.wiki.changelog_page.rows import units_of
 from idleonwikibot.core.wiki.changelog_page.titles import (
@@ -49,7 +49,10 @@ from idleonwikibot.core.wiki.changelog_page.titles import (
     write_builds,
 )
 from idleonwikibot.core.wiki.changelog_page.titles import builds as changelog_page_builds
-from idleonwikibot.core.wiki.client import Wiki, WikiError
+from idleonwikibot.core.wiki.client import Wiki
+from idleonwikibot.core.wiki.history import pages
+from idleonwikibot.core.wiki.history.entities import entities
+from idleonwikibot.core.wiki.history.pairs import read_pairs
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.trees import Tree, folder_of
 from idleonwikibot.paths import ARCHIVE_ROOT, OLD_ARCHIVE_ROOT
@@ -137,8 +140,8 @@ def _add_backfill(patch: argparse.ArgumentParser) -> None:
         "--offline",
         action="store_true",
         help=(
-            "Write the History without measuring each system article's room "
-            "under the include cap; its footer then draws every build."
+            "Draw without measuring any page's render, so a page past the "
+            "include cap is not split."
         ),
     )
 
@@ -218,16 +221,21 @@ def _names_of(version: ArchivedVersion, sections_root: Path) -> Names:
     return _names_for(version.label, sections_root)
 
 
+def _index(label: str, exported_root: Path) -> PictureIndex | None:
+    try:
+        return PictureIndex.load(label, exported_root)
+    except MissingIndex:
+        return None
+
+
 def _pictures_for(label: str, order: list[str], exported_root: Path) -> PictureIndex | None:
     """The build's picture index, else the newest one written; ``None`` where none is."""
     for one in [label, *reversed(order)]:
-        try:
-            index = PictureIndex.load(one, exported_root)
-        except MissingIndex:
-            continue
-        if one != label:
-            print(f"  {label} has no picture index; its rows' pictures are read from {one}'s")
-        return index
+        index = _index(one, exported_root)
+        if index is not None:
+            if one != label:
+                print(f"  {label} has no picture index; its rows' pictures are read from {one}'s")
+            return index
     return None
 
 
@@ -317,32 +325,27 @@ def _split(build: str, page: dict[str, Any], data: str, root: Path, wiki: Wiki) 
 
 
 def _history(archive: Archive, new: ArchivedVersion, root: Path, args: argparse.Namespace) -> int:
-    """The list of every build page and the History slices and index, from every
-    build page written up to ``new``."""
+    """The list of every build page written, and the History from every stored pair, up to ``new``."""
     everything = _build_order(archive)
     order = [one.label for one in everything]
     dates = {one.label: pacific_day(published(one.entry)) for one in everything}
     listed = write_builds(root, changelog_page_builds(args.exported_root, order, dates))
     print(f"  builds: {listed}")
     names = _names_for(new.label, args.sections_root)
-    history, first = changelog_history.from_archive(archive, args.exported_root, new, names, order)
-    if not args.offline:
-        systems = [title for kind, title in history.pages if kind == changelog_history.SYSTEM]
-        try:
-            wiki = Wiki(api_for(args.api))
-            history.articles = changelog_history.articles(wiki, systems)
-            history.room = changelog_history.rooms(wiki, {history.article(one) for one in systems} - {""})
-        except WikiError as error:
-            return fail(f"measuring the system pages' room: {error} (--offline writes without it)")
-        print(f"  History: room measured on {len(history.room)} of {len(systems)} system page(s)")
-        for title, article in sorted(history.articles.items()):
-            print(f"  History of {title} on " + (article or "no article (its title leads to none)"))
-        for _kind, title in sorted(history.subpages()):
-            print(f"  History SUBPAGE {changelog_history.subpage_title(title)}: the whole History does not fit "
-                  f"{title}'s room of {history.room[title]:,} bytes")
-    changelog_history.write(root / changelog_history.FOLDER, history, first)
-    print(f"  History: {len(history.builds)} build page(s), {len(history.slices)} system(s), "
-          f"{len(history.pages)} page(s) -> {root / changelog_history.FOLDER}")
+    if not isinstance(names, Source):
+        return fail(f"the History names its articles from {new.label}'s repositories: extract it")
+    found = entities(new.data().values, names)
+    upto = order[: order.index(new.label) + 1]
+    pictured = next((one for one in reversed(upto) if _index(one, args.exported_root) is not None), "")
+    pairs, missing = read_pairs(args.exported_root, upto, found.titles(), pictured)
+    for gap in missing:
+        print(f"  History: NOT STORED {gap}: drawn without it")
+    if not pairs:
+        return fail("no stored pair to draw a History from")
+    history = pages.histories(pairs, found, dates)
+    written = pages.write(root / pages.FOLDER, history)
+    print(f"  History: {len(pairs)} pair(s), {len(history.systems)} system article(s), {len(history.entities)} entities "
+          f"in {len(written)} page(s) -> {root / pages.FOLDER}")
     return 0
 
 

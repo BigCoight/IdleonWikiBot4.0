@@ -18,7 +18,9 @@ labels = [
   "Icon x", "Icon y", "Screen x", "Screen y", "Background x", "Background y",
   "Level x", "Level y", "Level offset x", "Level offset y", "Description x",
   "Description y", "Description width", "Particle hue", "Image id", "Filler",
-  "Sprite offset x", "Sprite offset y",
+  "Sprite offset x", "Sprite offset y", "Value marks", "Mark curves",
+  # A rule's record: which rule the code runs, and what it is given.
+  "Fact", "Rule", "Arguments", "Input",
 ]
 patterns = ['^Unread column [0-9]+$']
 
@@ -69,6 +71,14 @@ name = "Level {level}"
 
 [readable.DancingCoralUpgradeRepo]
 name = "{shrine}"
+
+# A recipe's steps are its components' own recipes, each said on its own item.
+[readable.ItemRepo]
+hide = ["Steps"]
+
+# What a dialogue line asks for is said by its quest.
+[readable.NpcRepo]
+hide = ["Kind", "Level requirement", "Level type"]
 
 [readable.GemShopItemRepo]
 name = "{shopName}"

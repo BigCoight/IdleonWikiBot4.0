@@ -14,7 +14,6 @@
 "core/tools/reports/repo_overlap.py" = 1
 "core/wiki/animation_files.py" = 1
 "core/wiki/asset_files.py" = 1
-"core/wiki/changelog_history.py" = 1
 "core/wiki/draft_guess.py" = 1
 "core/wiki/files.py" = 1
 "core/wiki/files_client.py" = 1
@@ -343,7 +342,6 @@
 "core/tools/scenes/map_picture/created.py" = 2
 "core/tools/scenes/map_picture/paste.py" = 5
 "core/wiki/bonus_notes_check.py" = 4
-"core/wiki/changelog_history.py" = 1
 "core/wiki/columns.py" = 3
 "core/wiki/data_pages.py" = 2
 "core/wiki/draft_schema.py" = 1
@@ -626,7 +624,6 @@
 "core/tools/scenes/map_picture/gates.py" = 2
 "core/tools/scenes/map_picture/loading.py" = 2
 "core/wiki/bonus_notes_check.py" = 4
-"core/wiki/changelog_history.py" = 17
 "core/wiki/changelog_page/cells.py" = 10
 "core/wiki/changelog_page/marking.py" = 2
 "core/wiki/changelog_page/page.py" = 9

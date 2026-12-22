@@ -275,6 +275,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 
 - class `Subject` (`core.wiki.subject`): A wiki subject: its declared tables, published to ``Module:<name>/data.json``
 - `discover` (`core.wiki.subject`): Every `Subject` subclass defined in a module under ``package``, by page title
+- `defined_in` (`core.wiki.subject`): Every subclass of ``base`` defined in a module under ``package``, in the modules' order
 - class `RowMethod` (`core.wiki.subject`): A subject's method that reads one field of a row
 - class `Sample` (`core.wiki.sampled`): One step: the step as the page numbers it, then each rule's figure there
 - class `Series` (`core.wiki.sampled`): One row's steps, keyed as the repositories' rows
