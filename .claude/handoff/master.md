@@ -6,7 +6,7 @@
 - **W26** started 2026-12-23 (`local_5844a214-c4b8-4871-a8ac-9cb62f816c33`, branch `claude/task-w26-20d1a4`): its list of caps waits for the maintainer's pick; then clear the session and resume from its `handoff/W26.md`. L4 follows.
 - **History**: the data (W27) and the timeline (W28) are merged, not on the wiki. W29 is merged too. **W30**, the release, started 2026-12-23 (`local_e5bb338c-d81c-4329-beee-dbb2144347c7`, branch `claude/task-w30-d5cce6`) on its dry runs: four gos, and the data waits for the dates of 1.25 to 1.27a. The release sends every changelog page's data again (new wording, `year`, The Slab). Known false arrival: Tempest Gear on 1.00e. L5 (logic drafts) waits for L2's formula parts. C4 needs nobody else writing code.
 - **W24** merged and live; the Gift Codes box on #14 stays open until its dates show (SteamDB rows for 1.25 to 1.27a needed in `docs/steam-manifests.md`; 1.27a's manifest is 7035348944154185679).
-- **L6** filed 2026-12-23: issue #2's new Part 7, six boxes. Starts on the maintainer's word.
+- **L6** merged 2026-12-23: issue #2's Part 7 is answered in `context/state/issue-2-part-7.md`. Posting its seven comments waits for the maintainer's go (`local_7db4d7a6-8de6-4cfb-b726-3190c5ee1a15`).
 - **L3** merged; its write-ups are posted on #2.
 - **Archived 2026-12-22:** the L3, T4, D4, W24 and W121 sessions. W121's 225 unmerged commits are also on `keep/w121-cool-solomon`.
 - **C1** has 4 unmerged commits and an uncommitted change; `handoff/C1.md` in its worktree lists what is left.
