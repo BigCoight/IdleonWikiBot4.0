@@ -11,6 +11,15 @@
 3. The module, the template and its styles.
 4. `core/cli/wiki_history_calls.py`: one call per article, about 2,650 edits, a little over 2 hours at 3 seconds a write. It resumes where it stopped and never adds a second call.
 
+## Known before starting (2026-12-23)
+
+- **Every changelog page's data is sent again** in step 2: new wording, `year`, `was`, and The Slab's additions and removals.
+- **Dates:** 1.25, 1.26, 1.27 and 1.27a have none: their captures hold no manifest id and `docs/steam-manifests.md` stops at 22 October. The maintainer pastes the SteamDB rows. Step 2 waits for them; steps 1 and the dry runs do not.
+- Run `wiki-changes --notes` online before step 2, so entries editors saved are in the History.
+- `Template:History` and its styles go out with `Module:History` in step 3. `Gadget-GameTableFolds` is already live.
+- `wiki-history-calls` knows the infoboxes of items and enemies only: NPC and class articles, and system articles, need their place for the call found before step 4.
+- The sandbox module, template and data are under `/test`; clear them after the release, with a go.
+
 ## Rules
 
 - Nothing is written to the wiki, sandbox included, without the maintainer's go in the session: a dry run, the ask, then the write.
