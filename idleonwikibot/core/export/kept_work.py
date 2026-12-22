@@ -116,7 +116,8 @@ class KeptWork[M: Work]:
         self.shape = shape
         self.machinery = machinery
         self.digests = InputDigests(version)
-        self._classes = {one.__name__: one for one in walked_repositories()}
+        #: Each known repository, by name.
+        self.classes = {one.__name__: one for one in walked_repositories()}
         self._sections: list[str] | None = None
 
     def find(self, name: str, owner: str) -> M | None:
@@ -151,7 +152,7 @@ class KeptWork[M: Work]:
     def _key(self, result: M, owner: str) -> str | None:
         """The fingerprint of what ``result`` read as it is now; None where a module it needs is not known."""
         reach = package_reach()
-        known = {name: one.__module__ for name, one in self._classes.items()} | result.modules
+        known = {name: one.__module__ for name, one in self.classes.items()} | result.modules
         named = result.named()
         entries = {*self.machinery, owner, *result.models, *(known[one] for one in named if one in known)}
         if not named <= known.keys() or not entries <= reach.files.keys():
@@ -169,7 +170,7 @@ class KeptWork[M: Work]:
 
     def _listed(self, named: set[str]) -> list[str]:
         """The sections the repositories reading by a section's prefix are given."""
-        prefixes = tuple(one for name in named if name in self._classes and (one := self._classes[name].section_prefix))
+        prefixes = tuple(one for name in named if name in self.classes and (one := self.classes[name].section_prefix))
         if not prefixes:
             return []
         if self._sections is None:

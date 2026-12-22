@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.export.json_export import export_repository
+from idleonwikibot.core.export.kept_repositories import keeping
 from idleonwikibot.core.export.references import check_references
 from idleonwikibot.core.export.ts_export import TsPlan, ts_plan
 from idleonwikibot.models._core.base import Model
@@ -115,9 +116,10 @@ def build_one(
 _worker: dict[str, Any] = {}
 
 
-def start_worker(label: str, sections_root: str, strict: bool) -> None:
-    """Pool initialiser: one ``Version`` per worker, so its dependencies build once there."""
-    _worker["version"] = Version(label, Path(sections_root), strict)
+def start_worker(label: str, sections_root: str, strict: bool, keep: bool) -> None:
+    """Pool initialiser: one ``Version`` per worker, so its dependencies build once there; with ``keep``, once in all."""
+    version = Version(label, Path(sections_root), strict)
+    _worker["version"] = keeping(version) if keep else version
 
 
 def work(name: str, root: str, typescript: bool, tolerant: bool) -> RepoResult:

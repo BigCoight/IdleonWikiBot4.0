@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Protocol
 
 from idleonwikibot.core.extract.errors import Carried
 from idleonwikibot.core.logic import new_account
@@ -21,6 +21,16 @@ class DependencyCycle(Carried):
         super().__init__("Repository dependency cycle: " + " -> ".join(chain))
 
 
+class Kept(Protocol):
+    """Where built repositories are kept between processes (:mod:`core.export.kept_repositories`)."""
+
+    def restore(self, repository: type[AnyRepository]) -> AnyRepository | None:
+        """The repository as it was built, or None where it must be built."""
+
+    def keep(self, built: AnyRepository) -> None:
+        """Keep a repository just built."""
+
+
 class Loader:
     """Builds repositories in dependency order, once each per version."""
 
@@ -30,6 +40,8 @@ class Loader:
         self._building: list[str] = []
         #: What each built repository read: its dependencies, sections and code facts.
         self.repo_reads: dict[str, Reads] = {}
+        #: Where repositories are taken from instead of built, and kept once built; None builds each.
+        self.kept: Kept | None = None
 
     @classmethod
     def for_version(cls, version: Version) -> Loader:
@@ -56,6 +68,9 @@ class Loader:
 
         if name in self._building:
             raise DependencyCycle([*self._building, name])
+        restored = self._restored(repo_cls)
+        if isinstance(restored, repo_cls):
+            return restored
         self._building.append(name)
         own = Reads()
         try:
@@ -74,7 +89,22 @@ class Loader:
             self.repo_reads[name] = own
 
         self._built[repo_cls] = instance
+        if self.kept is not None:
+            self.kept.keep(instance)
         return instance
+
+    def _restored(self, repo_cls: type[AnyRepository]) -> AnyRepository | None:
+        """The instance kept from an earlier build, its problems recorded as its own; None where it must be built."""
+        if self.kept is None:
+            return None
+        self._building.append(repo_cls.__name__)
+        try:
+            found = self.kept.restore(repo_cls)
+        finally:
+            self._building.pop()
+        if found is not None:
+            self._built[repo_cls] = found
+        return found
 
     def built(self) -> list[AnyRepository]:
         """Everything built so far, in the order it finished building."""
