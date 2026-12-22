@@ -1,267 +1,507 @@
--- The History footer: at the foot of an entity's or a system's page, every build
--- that changed it, the newest open and the older folded, every changed field
--- before -> after. Module:History/data.json names, for each page title,
--- the system slices it reads (Module:History/<area>/<system>/data.json)
--- and the rows it draws from each: every row on a system page, on an entity page
--- its own rows and the rows naming it. A table the build brings is one line
--- linked to the build's changelog; in a table, new rows come first. An entity
--- is its kind and its title ({{History|item}}, {{History|enemy}}): an item and
--- a monster sharing a name are two pages. Called by Template:History; |page= draws
--- another page's history. Rows and fields are drawn by Module:Changelog's own
--- functions, so a row reads the same on both.
+-- The History section, the last of an item's, enemy's, NPC's, class's or system's
+-- article: a timeline of the builds that changed it, newest first, each build's
+-- values facing each other in three columns, What, Before and After.
+--
+-- {{History|item}}, {{History|enemy}}, {{History|npc}}, {{History|class}}; {{History}}
+-- on a system's page. The bot writes the data:
+--   * Module:History/pages/<00-ff>/data.json: the entities by "<kind>:<title>", on the
+--     page the first two hex digits of that text's MD5 name;
+--   * Module:History/systems/data.json: a system's article -> its data pages;
+--   * Module:History/<area>/<system>/data.json: one system's builds.
+-- A system's article draws each table's newest change, its /History page every build.
+--
+-- A build's changes are a tree: tables, subtables, and an entity's nested fields.
+-- p.slim keeps a heading only where it holds more than one thing. A cell is wikitext
+-- (a drawn item, a number through Numdisplay), each distinct template call run once.
+-- Template:History/styles.css draws the timeline; the folds are MediaWiki's own, and
+-- Gadget-GameTableFolds runs "Fold all".
 
 local p = {}
 
-local C = require('Module:Changelog')
-local count, counted, rows, badge, anchor, STYLES = C.count, C.counted, C.rows, C.badge, C.anchor, C.STYLES
+local DATA = 'Module:History/%s/data.json'
+local STYLES = 'Template:History/styles.css'
+local PICTURE = '[[File:%s|26px|link=]] '
+local MONTHS = { 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec' }
 
-local PATH = ' › '
+-- The newest builds drawn open, and the changes an older one may hold to be open too.
+local OPEN_BUILDS, OPEN_CHANGES = 4, 3
 
-local HISTORY = 'Module:History'
-local OWN_STYLES = 'Template:History/styles.css'
+-- A page naming items more often than this draws them without their hover cards: a card is
+-- about 0.8 KB each time and a query of its own, and a long history passes the page's limits.
+local HOVER_CARDS = 200
 
--- A row is drawn on the grid's whole width where its longest line, as read,
--- passes WIDE characters; narrower rows sit several to a line.
-local WIDE = 60
+local SIDES = { 'changed', 'new', 'removed' }
 
-local function plain(text)
-	text = tostring(text or '')
-	text = text:gsub('%[%[File:[^%]]*%]%]', '')
-	text = text:gsub('{{%w+[Dd]isplay|([^|}]*)[^}]*}}', '%1')
-	text = text:gsub('%[%[[^|%]]*|([^%]]*)%]%]', '%1')
-	text = text:gsub('%[%[([^%]]*)%]%]', '%1')
-	text = text:gsub('<[^>]+>', '')
-	return text
+-- Two names of a path as one: "Cove: Upgrade". A list's entry is named after its list
+-- ("Drops 3" in Drops), which is then said once.
+local function joined(above, name)
+	if not above or above == '' or name == above then
+		return name
+	end
+	if not name or name == '' then
+		return above
+	end
+	return name:sub(1, #above + 1) == above .. ' ' and name or above .. ': ' .. name
 end
 
-local function widest(fields, depth)
-	local most = 0
-	for _, one in ipairs(fields or {}) do
-		local n
-		if one.inside then
-			n = widest(one.inside, depth + 1)
-		else
-			n = 3 * depth + mw.ustring.len(plain(one.label)) + mw.ustring.len(plain(one.before))
-				+ mw.ustring.len(plain(one.after)) + 3
+-- ---------------------------------------------------------------- the one-row rule
+
+local function node(name)
+	return { name = name, items = {}, kids = {} }
+end
+
+-- The node a path of names leads to, made where it is not there yet.
+local function at_path(root, path)
+	local at = root
+	for _, name in ipairs(path) do
+		local found
+		for _, kid in ipairs(at.kids) do
+			found = found or kid.name == name and kid
 		end
-		if n > most then
-			most = n
+		if not found then
+			found = node(name)
+			table.insert(at.kids, found)
+		end
+		at = found
+	end
+	return at
+end
+
+-- Whether every change of a node is to one value of one row.
+local function one_value(items)
+	for _, one in ipairs(items) do
+		if one.kind ~= 'changed' or one.row ~= items[1].row or one.label ~= items[1].label then
+			return false
 		end
 	end
-	return most
+	return #items > 0
 end
 
-local function wide(row)
-	return widest(row.fields, 0) > WIDE
-end
-
--- A table's rows the page draws: all of them, or those ``keep`` names. A row
--- naming the entity is drawn whole.
--- Two parts of one table as one: the rows of each side, one after the other.
-local function joined(one, other)
-	local out = { name = one.name, table = one.table, place = one.place, arrived = one.arrived, repository = one.repository }
-	for _, kind in ipairs({ 'changed', 'new', 'removed' }) do
-		for _, part in ipairs({ one, other }) do
-			for _, row in ipairs(part[kind] or {}) do
-				out[kind] = out[kind] or {}
-				table.insert(out[kind], row)
+-- A tree with a heading only where it holds more than one thing: one change is a row
+-- named by its path, a heading over one heading is one heading.
+function p.slim(tree)
+	local out = node(tree.name)
+	for _, one in ipairs(tree.items) do
+		table.insert(out.items, one)
+	end
+	for _, kid in ipairs(tree.kids) do
+		kid = p.slim(kid)
+		if #kid.items == 0 and #kid.kids == 1 then
+			local only = kid.kids[1]
+			kid = { name = joined(kid.name, only.name), items = only.items, kids = only.kids }
+		end
+		if #kid.kids == 0 and one_value(kid.items) then
+			for _, one in ipairs(kid.items) do
+				table.insert(out.items, { kind = 'changed', label = joined(joined(kid.name, one.row), one.label),
+					before = one.before, after = one.after })
 			end
+		elseif #kid.items + #kid.kids > 0 then
+			table.insert(out.kids, kid)
 		end
 	end
 	return out
 end
 
-local function picked(one, keep)
-	if not keep then
-		return one
+-- ------------------------------------------------------------------- a build's tree
+
+local function row_name(row)
+	return (row.picture and PICTURE:format(row.picture) or '') .. row.name
+end
+
+-- A row's fields, the nested ones named by their path: ``add(path, label, field)``.
+local function each_field(fields, path, add)
+	for _, one in ipairs(fields or {}) do
+		if one.inside then
+			local below = {}
+			for _, name in ipairs(path) do
+				table.insert(below, name)
+			end
+			table.insert(below, one.label)
+			each_field(one.inside, below, add)
+		else
+			add(path, one.label, one)
+		end
 	end
-	local out, any = { name = one.name, table = one.table, place = one.place, arrived = one.arrived }, false
-	for _, kind in ipairs({ 'changed', 'new', 'removed' }) do
-		for _, row in ipairs(one[kind] or {}) do
-			if keep[one.repository .. '|' .. row.key] then
-				out[kind] = out[kind] or {}
-				table.insert(out[kind], row)
-				any = true
+end
+
+-- The headings a table's changes are under. A table filed under its area's own system
+-- (Items, Enemies) is the entity's own, so its fields have none.
+local function table_path(one, entity)
+	local path, depth = {}, 0
+	for at, name in ipairs(one.place) do
+		depth = at
+		if at > 2 or entity and at == 2 then
+			table.insert(path, name)
+		end
+	end
+	if entity and depth == 2 and one.place[1] == one.place[2] then
+		return {}
+	end
+	if path[#path] ~= one.name then
+		table.insert(path, one.name)
+	end
+	return path
+end
+
+local function rows_of(one)
+	local n = 0
+	for _, side in ipairs(SIDES) do
+		for _ in ipairs(one[side] or {}) do
+			n = n + 1
+		end
+	end
+	return n
+end
+
+local function add_table(root, one, entity)
+	local path = table_path(one, entity)
+	local under = at_path(root, path)
+	-- An entity's only row in a table is the entity itself, which the page names.
+	local itself = entity and rows_of(one) == 1
+	for _, row in ipairs(one.changed or {}) do
+		local name = not itself and row_name(row) or nil
+		each_field(row.fields, {}, function(inside, label, field)
+			local change = { kind = 'changed', row = name, label = label, before = field.before, after = field.after }
+			if itself then
+				table.insert(at_path(under, inside).items, change)
+				return
+			end
+			for at = #inside, 1, -1 do
+				change.label = joined(inside[at], change.label)
+			end
+			table.insert(under.items, change)
+		end)
+	end
+	for _, side in ipairs({ 'new', 'removed' }) do
+		for _, row in ipairs(one[side] or {}) do
+			local kind = side == 'new' and one.arrived and not entity and 'arrived' or side
+			table.insert(under.items, { kind = kind, row = row_name(row), fields = row.fields })
+		end
+	end
+end
+
+-- A build's changes as a tree of headings, each holding its changes.
+function p.tree(build, entity)
+	local root = node()
+	for _, one in ipairs(build.tables or {}) do
+		add_table(root, one, entity)
+	end
+	for _, one in ipairs(build.sources or {}) do
+		table.insert(at_path(root, { one.kind }).items,
+			{ kind = 'changed', label = one.name, before = one.before, after = one.after })
+	end
+	return root
+end
+
+-- ---------------------------------------------------------------------- the drawing
+
+local function counts(tree, into)
+	into = into or { new = 0, changed = 0, removed = 0, all = 0 }
+	for _, one in ipairs(tree.items) do
+		local kind = one.kind == 'arrived' and 'new' or one.kind
+		into[kind], into.all = into[kind] + 1, into.all + 1
+	end
+	for _, kid in ipairs(tree.kids) do
+		counts(kid, into)
+	end
+	return into
+end
+
+local function counted(tree)
+	local found, said = counts(tree), {}
+	for _, kind in ipairs({ 'new', 'changed', 'removed' }) do
+		if found[kind] > 0 then
+			table.insert(said, found[kind] .. ' ' .. kind)
+		end
+	end
+	return table.concat(said, ', ')
+end
+
+local function cell(text)
+	return (tostring(text):gsub('\n', '<br>'))
+end
+
+-- One row: what changed, its old value and its new one, either of them ``nil``.
+-- Returns the cell holding the new value.
+local function draw_row(parent, what, before, after)
+	local line = parent:tag('div'):addClass('hs-row')
+	line:tag('div'):wikitext(what)
+	local old, new = line:tag('div'), line:tag('div')
+	if before then
+		old:addClass('hs-old'):wikitext(cell(before))
+	end
+	if after then
+		new:addClass('hs-new'):wikitext(cell(after))
+	end
+	return new
+end
+
+-- MediaWiki's own fold: the box, its toggle and what it folds.
+local function fold(parent, class, shut)
+	local box = parent:tag('div'):addClass(class .. ' mw-collapsible')
+	if shut then
+		box:addClass('mw-collapsed')
+	end
+	return box:tag('div'):addClass('mw-collapsible-toggle'), box:tag('div'):addClass('mw-collapsible-content')
+end
+
+local function names(items)
+	local said = {}
+	for _, one in ipairs(items) do
+		table.insert(said, one.row)
+	end
+	return table.concat(said, ', ')
+end
+
+-- What each new row holds, in a closed fold; a row alone is named beside it already.
+local function draw_values(parent, items)
+	local inside
+	for _, one in ipairs(items) do
+		local lines = {}
+		each_field(one.fields, {}, function(path, label, field)
+			for at = #path, 1, -1 do
+				label = joined(path[at], label)
+			end
+			table.insert(lines, field.after and label .. ': ' .. cell(field.after) or label)
+		end)
+		if #lines > 0 then
+			if not inside then
+				local head, content = fold(parent, 'hs-more', true)
+				head:wikitext('Values')
+				inside = content
+			end
+			if #items > 1 then
+				inside:tag('b'):wikitext(one.row)
+			end
+			inside:tag('div'):wikitext(table.concat(lines, '<br>'))
+		end
+	end
+end
+
+-- A node's own changes: each changed value a row, then its new rows and its removed
+-- rows on a line each. ``above`` names the node where no heading does.
+local function draw_items(parent, items, above)
+	local by = { arrived = {}, new = {}, removed = {} }
+	for _, one in ipairs(items) do
+		if one.kind == 'changed' then
+			local what = joined(above, one.label) or ''
+			draw_row(parent, one.row and "'''" .. one.row .. "'''<br>" .. what or what, one.before, one.after)
+		else
+			table.insert(by[one.kind], one)
+		end
+	end
+	if #by.arrived > 0 then
+		local new = draw_row(parent, above and joined(above, 'new table') or 'New table', nil, '')
+		local head, content = fold(new, 'hs-more', true)
+		head:wikitext(#by.arrived .. (#by.arrived == 1 and ' row' or ' rows'))
+		content:wikitext(names(by.arrived))
+	end
+	if #by.new > 0 then
+		draw_values(draw_row(parent, joined(above, #by.new .. ' new'), nil, names(by.new)), by.new)
+	end
+	if #by.removed > 0 then
+		draw_row(parent, joined(above, #by.removed .. ' removed'), names(by.removed), nil)
+	end
+end
+
+-- Whether a node is one line without a heading: its rows are all new, or all removed.
+local function one_line(tree)
+	for _, one in ipairs(tree.items) do
+		if one.kind == 'changed' or one.kind ~= tree.items[1].kind then
+			return false
+		end
+	end
+	return #tree.kids == 0
+end
+
+local function draw_tree(parent, tree, depth)
+	draw_items(parent, tree.items)
+	for _, kid in ipairs(tree.kids) do
+		if one_line(kid) then
+			draw_items(parent, kid.items, kid.name)
+		else
+			local head, content = fold(parent, 'hs-table hs-depth-' .. math.min(depth, 3))
+			head:wikitext(kid.name .. ' '):tag('small'):wikitext(counted(kid))
+			draw_tree(content, kid, depth + 1)
+		end
+	end
+end
+
+local function build_link(build)
+	return '[[Changelog/' .. build .. '|' .. build .. ']]'
+end
+
+local function day(date)
+	local year, month, number = (date or ''):match('^(%d+)-(%d+)-(%d+)$')
+	return year and tonumber(number) .. ' ' .. MONTHS[tonumber(month)] .. ' ' .. year or ''
+end
+
+local function draw_build(parent, at, build, tree)
+	local shut = at > OPEN_BUILDS and counts(tree).all > OPEN_CHANGES
+	local head, content = fold(parent, 'hs-build', shut)
+	local when = head:tag('div'):addClass('hs-when')
+	when:tag('b'):wikitext(build_link(build.build))
+	when:tag('small'):wikitext(day(build.date))
+	head:tag('div'):addClass('hs-sum'):wikitext(counted(tree))
+	draw_tree(content, p.slim(tree), 1)
+end
+
+local function draw_top(root, introduced, last)
+	local said = {}
+	if introduced then
+		table.insert(said, "'''Introduced''' " .. (introduced.before and 'before ' or '') .. build_link(introduced.build)
+			.. ' <small>' .. (introduced.before and '(before the Steam release)' or day(introduced.date)) .. '</small>')
+	end
+	if last then
+		table.insert(said, "'''Last changed''' " .. build_link(last.build) .. ' <small>' .. day(last.date) .. '</small>')
+	end
+	root:tag('div'):addClass('hs-top'):wikitext(table.concat(said, ' · '))
+end
+
+-- The periods an item was a Limited Special, one still on offer having no last build.
+local function draw_limited(root, periods)
+	local said = {}
+	for _, one in ipairs(periods) do
+		local first, last = one[1], one[2]
+		table.insert(said, last == '' and 'since ' .. first or first == last and first or first .. ' to ' .. last)
+	end
+	root:tag('div'):addClass('hs-foot'):wikitext("'''Gem Shop: Limited Specials:''' " .. table.concat(said, ' · '))
+end
+
+-- ------------------------------------------------------------------------- the data
+
+-- A build's name as it sorts, its numbers all of one width.
+local function order(build)
+	return (build:gsub('%d+', function(digits)
+		return ('%05d'):format(tonumber(digits))
+	end))
+end
+
+-- A system's History from its data pages, the builds of several put in one order.
+local function system_history(title)
+	local pages = mw.loadJsonData(DATA:format('systems')).articles[title]
+	if not pages then
+		return nil
+	end
+	if not pages[2] then
+		return mw.loadJsonData(DATA:format(pages[1])).history
+	end
+	local out, by = { builds = {} }, {}
+	for _, page in ipairs(pages) do
+		local held = mw.loadJsonData(DATA:format(page)).history
+		local came = held.introduced
+		if came and (not out.introduced or order(came.build) < order(out.introduced.build)) then
+			out.introduced = came
+		end
+		for _, build in ipairs(held.builds) do
+			local one = by[build.build]
+			if not one then
+				one = { build = build.build, date = build.date, tables = {} }
+				by[build.build] = one
+				table.insert(out.builds, one)
+			end
+			for _, drawn in ipairs(build.tables) do
+				table.insert(one.tables, drawn)
 			end
 		end
 	end
-	return any and out or nil
+	table.sort(out.builds, function(a, b)
+		return order(a.build) > order(b.build)
+	end)
+	return out
 end
 
--- A table's name under its place: its subsystem first where it has one.
-local function table_title(one, system, whole)
-	local parts = {}
-	if not whole then
-		table.insert(parts, system)
+-- The builds with each table's newest change only, and whether any was left out.
+local function newest(builds)
+	local seen, out, held = {}, {}, false
+	for _, build in ipairs(builds) do
+		local kept = {}
+		for _, one in ipairs(build.tables) do
+			local key = table.concat(table_path(one), '|') .. '|' .. one.table
+			if seen[key] then
+				held = true
+			else
+				seen[key] = true
+				table.insert(kept, one)
+			end
+		end
+		if #kept > 0 then
+			table.insert(out, { build = build.build, date = build.date, tables = kept })
+		end
 	end
-	for at = 3, count(one.place) do
-		table.insert(parts, one.place[at])
-	end
-	if one.name ~= parts[#parts] then
-		table.insert(parts, one.name)
-	end
-	return table.concat(parts, PATH)
+	return out, held
 end
 
--- A table the build brings, on a system page: one line linking to the build's
--- changelog, never its rows.
-local function arrived_table(parent, found, build)
-	local one = found.table
-	local new = count(one.new)
-	local line = parent:tag('div'):addClass('cl-col-head cl-history-arrived')
-	line:wikitext(table_title(one, found.system, found.whole) .. ' ')
-	badge(line, 'NEW TABLE')
-	line:tag('span'):addClass('cl-count'):wikitext('[[Changelog/' .. build .. '#' .. anchor(one.table) .. '|'
-		.. new .. (new == 1 and ' row' or ' rows') .. ' in the changelog]]')
+-- An article's History as wikitext, or '' where it has none.
+function p.drawn(kind, title)
+	local entity, whole = kind ~= '', false
+	local history
+	if entity then
+		local key = kind .. ':' .. title
+		history = mw.loadJsonData(DATA:format('pages/' .. mw.hash.hashValue('md5', key):sub(1, 2))).entities[key]
+	else
+		history = system_history(title)
+		if not history then
+			title = title:gsub('/History$', '')
+			history, whole = system_history(title), true
+		end
+	end
+	if not history then
+		return ''
+	end
+	local builds, held = history.builds, false
+	local last = builds[1]
+	if not entity and not whole then
+		builds, held = newest(builds)
+	end
+	if not last and not history.introduced then
+		return ''
+	end
+	local root = mw.html.create('div'):addClass('hs')
+	draw_top(root, history.introduced, last)
+	if last then
+		local head = root:tag('div'):addClass('hs-head')
+		head:tag('div'):addClass('hs-all')
+		local columns = head:tag('div'):addClass('hs-row')
+		for _, name in ipairs({ 'What', 'Before', 'After' }) do
+			columns:tag('div'):wikitext(name)
+		end
+		for at, build in ipairs(builds) do
+			draw_build(root, at, build, p.tree(build, entity))
+		end
+	end
+	if history.limited then
+		draw_limited(root, history.limited)
+	end
+	if held then
+		root:tag('div'):addClass('hs-foot'):wikitext('[[' .. title .. '/History|Every build]]')
+	end
+	return tostring(root)
 end
 
--- A table's rows as a fold: new first, then changed, then removed.
-local function history_table(parent, found, folded)
-	local one = found.table
-	local box = parent:tag('div'):addClass('cl-fold cl-table mw-collapsible')
-	if folded then
-		box:addClass('mw-collapsed')
+-- The drawing with its template calls run, each distinct one once.
+function p.expanded(frame, drawn)
+	local _, named = drawn:gsub('{{ItemDisplay|', '')
+	if named > HOVER_CARDS then
+		drawn = drawn:gsub('{{ItemDisplay|([^|{}]+)}}', '{{ItemDisplay|%1|notext=1}}[[%1]]')
 	end
-	local head = box:tag('div'):addClass('cl-head mw-collapsible-toggle')
-	head:wikitext(table_title(one, found.system, found.whole) .. ' ')
-	head:tag('span'):addClass('cl-count'):wikitext(counted(count(one.new), count(one.changed), count(one.removed)))
-	local col = box:tag('div'):addClass('mw-collapsible-content')
-		:tag('div'):addClass('cl-cols cl-one'):tag('div'):addClass('cl-col')
-	rows(col, one.new, 'new', 'New', not one.arrived, wide)
-	rows(col, one.changed, 'changed', 'Changed', false, wide)
-	rows(col, one.removed, 'removed', 'Removed', false, wide)
+	local run = {}
+	return (drawn:gsub('{%b{}}', function(call)
+		run[call] = run[call] or frame:preprocess(call)
+		return run[call]
+	end))
 end
 
 function p.history(frame)
-	local parent = frame:getParent()
-	local title = mw.text.trim(frame.args.page or (parent and parent.args.page) or '')
+	local title = mw.text.trim(frame.args.page or '')
 	if title == '' then
-		title = mw.title.getCurrentTitle().text
+		title = mw.title.getCurrentTitle().prefixedText
 	end
-	-- An entity page names its kind (item, enemy); a system page names none.
-	local kind = mw.text.trim(frame.args[1] or (parent and parent.args[1]) or '')
-	if kind == '' then
-		kind = 'system'
-	end
-	local index = mw.loadJsonData(HISTORY .. '/data.json')
-	-- One History per page: an entity's page also draws any system filed under
-	-- its title (a system whose article it is).
-	local own = index[kind] and index[kind][title]
-	local system = kind ~= 'system' and index.system and index.system[title] or nil
-	local entry = own or system
-	if own and system then
-		entry = { slices = {}, introduced = own.introduced, subpage = system.subpage }
-		for _, one in ipairs({ own, system }) do
-			for where, wanted in pairs(one.slices) do
-				entry.slices[where] = wanted
-			end
-		end
-	end
-	if not entry then
+	local drawn = p.drawn(mw.text.trim(frame.args[1] or ''), title)
+	if drawn == '' then
 		return ''
 	end
-	local by_build = {}
-	for where, wanted in pairs(entry.slices) do
-		local keep
-		if wanted ~= true then
-			keep = {}
-			for _, one in ipairs(wanted) do
-				keep[one[1] .. '|' .. one[2]] = true
-			end
-		end
-		local data = mw.loadJsonData(HISTORY .. '/' .. where .. '/data.json')
-		for _, b in ipairs(data.builds) do
-			for _, one in ipairs(b.tables) do
-				local drawn = picked(one, keep)
-				if drawn then
-					by_build[b.build] = by_build[b.build] or {}
-					-- A slice too large for one page is split by row key into parts:
-					-- a table's rows from several parts are joined into one table.
-					local same
-					for _, seen in ipairs(by_build[b.build]) do
-						if seen.system == data.system and seen.table.table == drawn.table then
-							same = seen
-						end
-					end
-					if same then
-						same.table = joined(same.table, drawn)
-					else
-						table.insert(by_build[b.build], { table = drawn, system = data.system, whole = wanted == true })
-					end
-				end
-			end
-		end
-	end
-	local root = mw.html.create('div'):addClass('cl-page cl-history')
-	local first = true
-	-- A system's own page draws each table's latest change and links its History
-	-- subpage, which draws every build; an entity's page draws every build.
-	local here = mw.title.getCurrentTitle()
-	local latest = kind == 'system' and (here.text == title or here.subpageText == title)
-	local held = false
-	if latest then
-		local seen, kept = {}, {}
-		for _, build in ipairs(index.builds) do
-			for _, one in ipairs(by_build[build] or {}) do
-				local key = one.system .. '|' .. one.table.table
-				if seen[key] then
-					held = true
-				else
-					seen[key] = true
-					kept[build] = kept[build] or {}
-					table.insert(kept[build], one)
-				end
-			end
-		end
-		by_build = kept
-	end
-	for _, build in ipairs(index.builds) do
-		local found = by_build[build]
-		if found then
-			local new, changed, removed = 0, 0, 0
-			for _, one in ipairs(found) do
-				new, changed, removed = new + count(one.table.new), changed + count(one.table.changed), removed + count(one.table.removed)
-			end
-			local newest = first
-			first = false
-			local box = root:tag('div'):addClass('cl-fold cl-system mw-collapsible')
-			if not newest then
-				box:addClass('mw-collapsed')
-			end
-			local head = box:tag('div'):addClass('cl-head mw-collapsible-toggle')
-			head:wikitext(build .. ' ')
-			head:tag('span'):addClass('cl-count'):wikitext(counted(new, changed, removed))
-			local content = box:tag('div'):addClass('mw-collapsible-content')
-			for _, one in ipairs(found) do
-				if one.table.arrived and one.whole then
-					arrived_table(content, one, build)
-				end
-			end
-			for _, one in ipairs(found) do
-				if not (one.table.arrived and one.whole) then
-					history_table(content, one, not newest)
-				end
-			end
-			content:tag('div'):addClass('cl-history-link'):wikitext('[[Changelog/' .. build .. '|Every change in ' .. build .. ']]')
-		end
-	end
-	if held then
-		root:tag('div'):addClass('cl-history-link'):wikitext("'''Full history:''' [[" .. title .. '/History]]')
-	end
-	if entry.introduced then
-		local said = entry.introduced
-		if said ~= 'before 1.00' then
-			said = '[[Changelog/' .. said .. '|' .. said .. ']]'
-		end
-		root:tag('div'):addClass('cl-introduced'):wikitext("'''Introduced:''' " .. said)
-	end
-	if first and not held and not entry.introduced then
-		-- Nothing recorded: no section at all.
-		return ''
-	end
-	local styles = frame:extensionTag('templatestyles', '', { src = STYLES })
-		.. frame:extensionTag('templatestyles', '', { src = OWN_STYLES })
-	return '\n== History ==\n' .. styles .. frame:preprocess(tostring(root))
+	return '\n== History ==\n' .. frame:extensionTag('templatestyles', '', { src = STYLES }) .. p.expanded(frame, drawn)
 end
 
 return p

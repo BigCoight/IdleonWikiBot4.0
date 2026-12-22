@@ -1,20 +1,22 @@
 <noinclude>
-The History section at the foot of an entity's or a system's page: every game build that changed it, the newest open and the older folded, every changed field before → after. Drawn by [[Module:History]] from the data the bot writes ([[Module:History/data.json]] and one page per system), built from each build's changelog (<code>Changelog/&lt;build&gt;</code>).
+The History section, the last of an article: every game build that changed the page's item, enemy, NPC, class or system, newest first, with the old and the new values facing each other. Drawn by [[Module:History]] from the data the bot writes from the game's files.
 
 === Usage ===
 <pre>{{History|item}}     on an item's page
-{{History|enemy}}    on a monster's page
-{{History}}          on a system's page (Arcade, Spelunking)</pre>
-The last line of the article. It takes no rows: the page's title and the kind say which entity or system it is. An item and a monster sharing a name are two entities.
+{{History|enemy}}    on an enemy's page
+{{History|npc}}      on an NPC's page
+{{History|class}}    on a class's page
+{{History}}          on a system's page (Arcade, Spelunking) and on its /History page</pre>
+The call takes no rows: the kind and the page's title say what it is about. An item and an enemy sharing a name are two histories. It draws its own heading, and nothing where the game's files hold nothing about the page.
+
+A system's page shows the newest change of each of its tables; its <code>/History</code> page shows every build.
 
 === Parameters ===
 {| class="wikitable"
 ! Parameter !! Notes
 |-
-| <code>1</code> || <code>item</code> or <code>enemy</code> on an entity's page; left out on a system's page.
+| <code>1</code> || <code>item</code>, <code>enemy</code>, <code>npc</code> or <code>class</code>; left out on a system's page.
 |-
-| <code>page</code> || Another page's history, by its title. Only needed where the article's title is not the entity's or the system's name.
+| <code>page</code> || Another page's history, by its title.
 |}
-
-An entity page (an item, a monster) draws the entity's own rows; a system page (Arcade, Spelunking) draws every table of its system. A page with nothing recorded draws nothing.
-</noinclude><includeonly>{{#invoke:History|history|{{{1|}}}|page={{{page|}}}}}</includeonly>
+</noinclude><includeonly>{{#invoke:History|history|{{{1|}}}|page={{{page|}}}}}[[Category:Pages with GameTable folds]]</includeonly>
