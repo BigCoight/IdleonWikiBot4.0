@@ -250,9 +250,13 @@ def _closure(name: str, build: Version) -> dict[str, Reads]:
 
 
 def _named_file(name: str) -> Path | None:
-    if not name.startswith("file "):
+    """The file an input is, or is a part of."""
+    if name.startswith("file "):
+        place = name.removeprefix("file ")
+    elif name.startswith("part "):
+        place = name.removeprefix("part ").partition("|")[0]
+    else:
         return None
-    place = name.removeprefix("file ")
     kind, _, relative = place.partition(":")
     if kind == "generated":
         found = generated_files.located(paths.GENERATED_ROOT / relative)

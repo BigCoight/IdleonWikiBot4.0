@@ -8,13 +8,14 @@ exported, and it is still counted on the page it does not appear on.
 from __future__ import annotations
 
 import ast
+import inspect
 import json
 from dataclasses import replace
 from typing import Any
 
 import pytest
 
-from idleonwikibot import paths
+from idleonwikibot import paths, views
 from idleonwikibot.core.diff import changelog_render
 from idleonwikibot.core.diff.changelog.common import ABSENT
 from idleonwikibot.core.diff.changelog.one_sided import _fields_of
@@ -27,6 +28,7 @@ from idleonwikibot.core.diff.presentation.row_style import RowStyle
 from idleonwikibot.core.diff.presentation.words import internal, unconfirmed
 from idleonwikibot.core.diff.subjects import Subject, SubjectKind
 from idleonwikibot.core.wiki import changes
+from idleonwikibot.core.wiki.subject import defined_in
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.subclasses import descendants
 from idleonwikibot.models.items.item_source import ItemSource, ItemSources
@@ -720,14 +722,12 @@ def test_a_row_that_arrived_keeps_its_heading_whatever_else_it_has() -> None:
 
 
 def test_capturing_a_build_writes_its_wiki_changelog_pages() -> None:
-    # A page somebody has to remember to generate is a page that goes missing on
-    # the patch nobody was watching. `run_update` is the one run certain to have
-    # happened, so the comparison step writes them. Read off the code rather
-    # than restated, because the failure this guards is the call being dropped.
-    from idleonwikibot.core.store import build_comparison, update
+    # A page somebody has to remember to generate is a page that goes missing. The comparison step of
+    # `run_update` writes them; read off the code, because the failure this guards is the call being dropped.
+    from idleonwikibot.core.store import build_comparison, update_state
 
-    assert "_wiki_pages" in build_comparison.compare.__code__.co_names
-    assert "wiki_pages" in update.UpdateResult.__dataclass_fields__
+    assert "_wiki_pages(" in inspect.getsource(build_comparison.compare)
+    assert "wiki_pages" in update_state.UpdateResult.__dataclass_fields__
 
 
 def test_the_pages_a_capture_wrote_are_reported_by_name() -> None:
@@ -744,9 +744,9 @@ def test_the_root_those_pages_are_named_under_comes_from_the_writer() -> None:
     # first page's parent is that page's category, and 1.21's other seven
     # categories all raised against it -- after every one of its 24 pages had
     # been written correctly.
-    from idleonwikibot.core.store import build_comparison, update
+    from idleonwikibot.core.store import build_comparison, update_state
 
-    assert "wiki_root" in update.UpdateResult.__dataclass_fields__
+    assert "wiki_root" in update_state.UpdateResult.__dataclass_fields__
     assert "folder_of" in build_comparison._wiki_pages.__code__.co_names
 
 
@@ -837,9 +837,9 @@ def test_an_npcs_placement_is_ours_and_is_not_a_patch_note() -> None:
 
 
 def _reachable() -> list[type[Model]]:
-    """Every model a repository's rows reach: roots, their subclasses, held models."""
+    """Every model a repository's rows or a view's reach: roots, their subclasses, held models."""
     seen: set[type[Model]] = set()
-    queue = [repo.model_class() for repo in all_repositories()]
+    queue = [*(repo.model_class() for repo in all_repositories()), *defined_in(views, Model)]
     while queue:
         model = queue.pop()
         if model in seen:

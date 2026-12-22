@@ -24,7 +24,7 @@ from idleonwikibot.repos._core.reads import Reads
 from idleonwikibot.repos._core.version import Version
 
 #: What one process building pages peaks at: the repositories the pages read and the rules they run.
-PER_WORKER = bot_parameter(2_500 * 2**20, why="what one page worker peaks at on the largest build, rounded up")
+PER_WORKER = bot_parameter(2_500 * 2**20, why="the peak of a process building every page, measured on the largest build")
 
 #: Fewer pages than this are built here: a process loads the repositories before its first page.
 FEW = bot_parameter(8, why="where a process that must load the repositories first stops paying for itself")

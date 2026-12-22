@@ -58,6 +58,10 @@ class BonusName(Model):
     #: Whether its system's ``{`` is the player's own save, not a curve of the row (``[[system]] reads_save``).
     reads_save: bool | None = None
 
+    class Meta:
+        # What the code reads, not what the bonus gives.
+        hide = ("reads_save",)
+
 
 class BonusRows(View[BonusName]):
     """How the page lists each bonus `BonusEntryRepo` holds (`BonusName`), by the bonus's key there;

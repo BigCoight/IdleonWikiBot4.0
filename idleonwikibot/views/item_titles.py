@@ -49,6 +49,7 @@ class ItemTitle(Model):
 
     class Meta:
         match_on = "key"
+        hide = ("key",)
 
 
 #: How the game marks a dungeon copy of an item: its craft category, the start of its

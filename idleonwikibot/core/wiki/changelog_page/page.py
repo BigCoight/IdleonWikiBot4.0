@@ -16,7 +16,7 @@ from idleonwikibot.core.export.run import PROBLEMS
 from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.core.wiki.changelog_page.marking import marking, published_in
-from idleonwikibot.core.wiki.changelog_page.rows import system
+from idleonwikibot.core.wiki.changelog_page.rows import cards_kept, system
 from idleonwikibot.core.wiki.changelog_page.titles import (
     BUILDS_FILE,
     BUILDS_TITLE,
@@ -185,6 +185,8 @@ def data_page(
         drawn = system(page, repos[page.slug], undecided, export, pictures, names)
         if drawn is None:
             continue
+        if page.slug in arrived:
+            drawn = cards_kept(drawn)
         at = place(page.slug, page.category)
         title = marking().title_of(page.slug)
         drawn = {

@@ -25,7 +25,12 @@ from idleonwikibot.core.extract.facts import Fact, Record
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.watched_source import Span
 from idleonwikibot.core.store.code_reach import package_reach
-from idleonwikibot.core.store.fingerprint import newest_first, short_key
+from idleonwikibot.core.store.fingerprint import (
+    drop_past,
+    newest_first,
+    place_kept,
+    short_key,
+)
 from idleonwikibot.facts._core.registry import declaring_modules
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.paths import CACHE_ROOT
@@ -117,8 +122,7 @@ class KeptFacts:
             every = self._every if name in read.asked else None
             _write(path, {**answer, "every": every, "seconds": read.seconds.get(name, 0.0),
                           "spans": [at for span in _outermost(read.spans.get(name, set())) for at in span]})
-            for old in newest_first(self.folder.glob(f"{name}.*.json"))[ANSWERS:]:
-                old.unlink(missing_ok=True)
+            drop_past(self.folder.glob(f"{name}.*.json"), ANSWERS)
         os.utime(self.folder)
         for old in newest_first(one for one in self.folder.parent.iterdir() if one.is_dir())[BUNDLES:]:
             shutil.rmtree(old, ignore_errors=True)
@@ -158,4 +162,4 @@ def _read(path: Path) -> dict[str, Json] | None:
 def _write(path: Path, held: dict[str, Json]) -> None:
     partial = path.with_name(f"{path.name}.{os.getpid()}.part")
     partial.write_text(json.dumps(held, ensure_ascii=False), encoding="utf-8")
-    os.replace(partial, path)
+    place_kept(partial, path)

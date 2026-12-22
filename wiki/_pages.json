@@ -56,6 +56,10 @@
   "title": "Data:Caverns Notes"
  },
  {
+  "file": "Data_Changelog_2026_Notes.wiki",
+  "title": "Data:Changelog 2026 Notes"
+ },
+ {
   "file": "Data_Clamworks_Notes.wiki",
   "title": "Data:Clamworks Notes"
  },
@@ -1810,6 +1814,10 @@
  {
   "file": "Module_Changelog.lua",
   "title": "Module:Changelog"
+ },
+ {
+  "file": "Template_Changelog.wiki",
+  "title": "Template:Changelog"
  },
  {
   "file": "Template_Changelog_styles.css",

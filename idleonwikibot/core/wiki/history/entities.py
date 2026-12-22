@@ -39,12 +39,12 @@ def kind_of(repository: str) -> str | None:
 
 
 def named_by(text: str) -> str:
-    """The one thing a drawn name names: a display template's argument, or the text itself."""
+    """The one thing a drawn name names: a display template's argument, a link's page, or the text itself."""
     for namespace in (NameSource.ITEM, NameSource.MONSTER):
         head = "{{" + DRAWN[DISPLAY[namespace]] + "|"
         if text.startswith(head):
             return text.removeprefix(head).partition("}")[0].partition("|")[0].strip()
-    return text
+    return text.removeprefix("[[").removesuffix("]]")
 
 
 @dataclass(frozen=True)

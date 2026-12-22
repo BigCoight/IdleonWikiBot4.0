@@ -11,12 +11,22 @@
 -- Every row the data page holds is drawn; a system starts folded.
 --
 -- Called from Changelog/<build> as {{#invoke:Changelog|build|<build>}}.
+--
+-- Entries editors add are {{Changelog}} calls on Data:Changelog <year> Notes, read
+-- through Module:Notes and drawn at the bottom of the heading each names, with an
+-- Editor tag. An entry's heading the build does not have is made: below the last one
+-- found, or as an area of its own at the end of the page.
 -- A cell is wikitext (a drawn item, a number through Numdisplay), so the whole
 -- output is preprocessed once.
 
 local p = {}
 
 local STYLES = 'Template:Changelog/styles.css'
+
+local Notes = require('Module:Notes')
+
+-- The notes page holding the entries for the builds published in a year.
+local NOTES_PAGE = 'Data:Changelog %s Notes'
 
 -- A row's picture, where the data page names a file the wiki holds.
 local PICTURE = '[[File:%s|32px|link=]]'
@@ -46,26 +56,47 @@ local function tables_said(n)
 	return n == 1 and '1 table' or n .. ' tables'
 end
 
--- What a system or subsystem holds, in order: its own tables, then its subsystems.
+-- A heading's own line, where it holds no table made by the game: its counts alone.
+local function totals(tables, counts)
+	return tables > 0 and tables_said(tables) .. ' · ' .. counts or counts
+end
+
+-- What a system, a subsystem or a table's foot holds, in order: its own tables, its
+-- subsystems, then the entries editors added. A table's group no entry names is left out.
 local function children(node)
 	local out = {}
 	for _, one in ipairs(node.tables or {}) do
 		table.insert(out, { table = one })
 	end
 	for _, one in ipairs(node.subsystems or {}) do
-		table.insert(out, { node = one })
+		if not one.group or count(one.entries) + count(one.subsystems) > 0 then
+			table.insert(out, { node = one })
+		end
+	end
+	if count(node.entries) > 0 then
+		table.insert(out, { entries = node.entries })
 	end
 	return out
 end
 
+-- What editors added below a table's rows.
+local function foot(one)
+	return { subsystems = one.subsystems, entries = one.entries }
+end
+
 -- New, changed and removed rows, and the tables, under a table or a node.
 local function tally(item)
-	if item.table then
-		local one = item.table
-		return count(one.new), count(one.changed), count(one.removed), 1
-	end
 	local new, changed, removed, tables = 0, 0, 0, 0
-	for _, kid in ipairs(children(item.node)) do
+	for _, one in ipairs(item.entries or {}) do
+		new = new + (one.side == 'new' and 1 or 0)
+		changed = changed + (one.side == 'changed' and 1 or 0)
+		removed = removed + (one.side == 'removed' and 1 or 0)
+	end
+	local one = item.table
+	if one then
+		new, changed, removed, tables = count(one.new), count(one.changed), count(one.removed), 1
+	end
+	for _, kid in ipairs(children(one and foot(one) or item.node or {})) do
 		local a, c, r, t = tally(kid)
 		new, changed, removed, tables = new + a, changed + c, removed + r, tables + t
 	end
@@ -98,19 +129,9 @@ local KINDS = {
 
 local field
 
--- A changed entry naming the same thing on both sides names it once:
--- "Magmaspike: 1 in 10 K -> 1 in 100 M". Its odds or amount are in brackets.
-local function once(one)
-	local named, was = tostring(one.before):match('^(.-) %((.*)%)$')
-	local now_named, now = tostring(one.after):match('^(.-) %((.*)%)$')
-	if named and named == now_named then
-		return { label = named .. ':', before = was, after = now }
-	end
-	return { label = '', before = one.before, after = one.after }
-end
-
 -- A list's entries without their places: on a changed row grouped as added,
--- changed and removed; on a new or removed row, listed.
+-- changed and removed, each entry whole on both sides (a changed chance shows
+-- the whole drop); on a new or removed row, listed.
 local function entries(line, list, side)
 	local inside = line:tag('div'):addClass('cl-inside')
 	if side ~= 'changed' then
@@ -131,7 +152,7 @@ local function entries(line, list, side)
 			part:tag('span'):addClass('cl-label'):wikitext(kind[1])
 			local box = part:tag('div'):addClass('cl-inside')
 			for _, one in ipairs(found) do
-				field(box, once(one), side)
+				field(box, { label = '', before = one.before, after = one.after }, side)
 			end
 		end
 	end
@@ -174,6 +195,30 @@ local function badge(parent, text)
 	parent:tag('span'):addClass('cl-badge'):wikitext(text)
 end
 
+-- A row's box under its picture and name, and the name's own box.
+local function named(parent, row, side)
+	local box = parent:tag('div'):addClass('cl-row'):addClass('cl-' .. side)
+	local name = box:tag('div'):addClass('cl-name')
+	if row.picture then
+		name:tag('span'):addClass('cl-picture'):wikitext(string.format(PICTURE, row.picture))
+	end
+	name:tag(side == 'removed' and 's' or 'span'):wikitext(row.name)
+	return box, name
+end
+
+-- The entries editors added under one heading, in the order they are written.
+local function added(parent, list)
+	if count(list) == 0 then
+		return
+	end
+	local col = parent:tag('div'):addClass('cl-cols cl-one'):tag('div'):addClass('cl-col')
+	for _, one in ipairs(list) do
+		local box, name = named(col, one, one.side)
+		badge(name, 'Editor')
+		field(box, { label = '', before = one.before, after = one.after }, one.side)
+	end
+end
+
 -- A row's tag says it is new only inside a table that was already there: in a
 -- table the build brings, every row is new and the table's badge says so.
 -- ``wide``, where given, says which rows take a grid's whole width.
@@ -193,18 +238,9 @@ local function rows(parent, list, side, heading, tagged, wide)
 	head:wikitext(heading .. ' '):tag('span'):addClass('cl-count'):wikitext(n)
 	for at, row in ipairs(list) do
 	if not WINDOW or (at >= WINDOW[1] and at <= WINDOW[2]) then
-		local box = parent:tag('div'):addClass('cl-row'):addClass('cl-' .. side)
+		local box, name = named(parent, row, side)
 		if wide and wide(row) then
 			box:css('grid-column', '1 / -1')
-		end
-		local name = box:tag('div'):addClass('cl-name')
-		if row.picture then
-			name:tag('span'):addClass('cl-picture'):wikitext(string.format(PICTURE, row.picture))
-		end
-		if side == 'removed' then
-			name:tag('s'):wikitext(row.name)
-		else
-			name:tag('span'):wikitext(row.name)
 		end
 		if tagged then
 			badge(name, 'NEW')
@@ -248,9 +284,66 @@ local function fold(parent, ids, title, said, counts, level)
 	return box:tag('div'):addClass('mw-collapsible-content')
 end
 
--- A table's rows: changed and removed on the left, new on the right.
-local function columns(parent, one)
+-- A table's rows by the group each names (a bubble's cauldron), in the order the
+-- groups first appear; a row naming none is under the table's own name. Nil where
+-- the rows make one group only.
+local function groups_of(one)
+	local order, by = {}, {}
+	for _, kind in ipairs({ 'changed', 'new', 'removed' }) do
+		for _, row in ipairs(one[kind] or {}) do
+			local name = row.group or one.name
+			local group = by[name]
+			if not group then
+				group = { name = name, arrived = one.arrived }
+				by[name] = group
+				table.insert(order, group)
+			end
+			group[kind] = group[kind] or {}
+			table.insert(group[kind], row)
+		end
+	end
+	return #order > 1 and order or nil
+end
+
+local draw
+
+-- What editors added below a table's rows: the headings they made, then the
+-- entries. ``drawn`` names the groups already drawn with theirs.
+local function draw_foot(parent, area, one, drawn)
+	for _, kid in ipairs(children(foot(one))) do
+		if kid.entries then
+			added(parent, kid.entries)
+		elseif not drawn[kid.node.name] then
+			draw(parent, area, kid, kid.node.name, true, 'subsystem')
+		end
+	end
+end
+
+-- A table's rows: changed and removed on the left, new on the right; a table
+-- whose rows fall into groups draws a fold per group. A part of a table too large
+-- for one page counts its rows across the whole table, so it is never grouped.
+local function columns(parent, area, one)
+	local groups = not WINDOW and groups_of(one)
+	if groups then
+		local drawn = {}
+		for _, group in ipairs(groups) do
+			for _, kid in ipairs(one.subsystems or {}) do
+				if kid.group and kid.name == group.name then
+					group.subsystems, group.entries = kid.subsystems, kid.entries
+				end
+			end
+			drawn[group.name] = true
+			local counts = counted(tally({ table = group }))
+			columns(fold(parent, { anchor(one.table .. ' ' .. group.name) }, group.name, nil, counts, 'table'), area, group)
+		end
+		draw_foot(parent, area, one, drawn)
+		return
+	end
 	local new, changed, removed = count(one.new), count(one.changed), count(one.removed)
+	if new + changed + removed == 0 then
+		draw_foot(parent, area, one, {})
+		return
+	end
 	local cols = parent:tag('div'):addClass('cl-cols')
 	-- A table with rows on one side only gives that side the whole width.
 	if new == 0 or changed + removed == 0 then
@@ -264,6 +357,7 @@ local function columns(parent, one)
 	if new > 0 then
 		rows(cols:tag('div'):addClass('cl-col'), one.new, 'new', 'New', not one.arrived)
 	end
+	draw_foot(parent, area, one, {})
 end
 
 local function level_of(item, top)
@@ -287,14 +381,14 @@ end
 
 -- A system, a subsystem or a table under its title. A level holding one thing
 -- only hands its title, badge and anchor down instead of drawing a fold.
-local function draw(parent, area, item, title, parent_arrived, level, said, ids)
+function draw(parent, area, item, title, parent_arrived, level, said, ids)
 	said = said or brought(item, parent_arrived, level)
 	ids = ids or {}
 	table.insert(ids, id_of(area, item))
 	local arrived = parent_arrived or said ~= nil
 	if item.node then
 		local kids = children(item.node)
-		if #kids == 1 then
+		if #kids == 1 and not kids[1].entries then
 			local kid = kids[1]
 			local deeper = kid.node and (title .. PATH .. kid.node.name) or title
 			local below = level_of(kid, false)
@@ -304,12 +398,16 @@ local function draw(parent, area, item, title, parent_arrived, level, said, ids)
 	local new, changed, removed, tables = tally(item)
 	local counts = counted(new, changed, removed)
 	if item.table then
-		columns(fold(parent, ids, title, said, counts, level), item.table)
+		columns(fold(parent, ids, title, said, counts, level), area, item.table)
 		return
 	end
-	local content = fold(parent, ids, title, said, tables_said(tables) .. ' · ' .. counts, level)
+	local content = fold(parent, ids, title, said, totals(tables, counts), level)
 	for _, kid in ipairs(children(item.node)) do
-		draw(content, area, kid, kid.table and kid.table.name or kid.node.name, arrived, level_of(kid, false))
+		if kid.entries then
+			added(content, kid.entries)
+		else
+			draw(content, area, kid, kid.table and kid.table.name or kid.node.name, arrived, level_of(kid, false))
+		end
 	end
 end
 
@@ -349,12 +447,198 @@ local function contents(picker, index, link)
 	end
 end
 
+-- Every build page the bot has written, oldest first: Module:Changelog/builds.json.
+local function listed()
+	return mw.loadJsonData('Module:Changelog/builds.json').builds
+end
+
+-- A build's name as it is compared: an early build answers to both of its names,
+-- EA1.91a and 0.1.91a.
+local function same_name(build)
+	return (mw.ustring.lower(mw.text.trim(build)):gsub('^ea%s*(%d+%.%d)', '0.%1'))
+end
+
+-- The year whose notes page holds a build's entries, or nil for a build the list
+-- does not have. A build the list gives no day is of the year of the one before it.
+local function year_of(version)
+	local wanted, year = same_name(version), nil
+	for _, one in ipairs(listed()) do
+		year = one.date and one.date:sub(1, 4) or year
+		if same_name(one.build) == wanted or one.was and same_name(one.was) == wanted then
+			return year, one
+		end
+	end
+	return nil
+end
+
+-- A system or subsystem that takes entries: a copy, the data page's own being read-only.
+local function open_node(node)
+	local out = { name = node.name, arrived = node.arrived, tables = {}, subsystems = {}, entries = {} }
+	for _, one in ipairs(node.tables or {}) do
+		local copy = { name = one.name, table = one.table, arrived = one.arrived,
+			new = one.new, changed = one.changed, removed = one.removed, subsystems = {}, entries = {} }
+		for _, group in ipairs(groups_of(one) or {}) do
+			table.insert(copy.subsystems, { name = group.name, group = true, tables = {}, subsystems = {}, entries = {} })
+		end
+		table.insert(out.tables, copy)
+	end
+	for _, one in ipairs(node.subsystems or {}) do
+		table.insert(out.subsystems, open_node(one))
+	end
+	return out
+end
+
+-- The headings directly below a place, as the page draws them: below the page its
+-- areas, then every area's systems; below an area its systems, and the parts of a
+-- system named as its area.
+local function headings(place)
+	local out = {}
+	local function add(list)
+		for _, one in ipairs(list or {}) do
+			table.insert(out, one)
+		end
+	end
+	add(place.areas)
+	for _, area in ipairs(place.areas or { place }) do
+		for _, system in ipairs(area.systems or {}) do
+			if system.name ~= area.name then
+				table.insert(out, system)
+			elseif not place.areas then
+				add(system.tables)
+				add(system.subsystems)
+			end
+		end
+	end
+	add(place.tables)
+	add(place.subsystems)
+	return out
+end
+
+-- The heading a group starts with and what follows it, ignoring case. The longest
+-- wins, so a heading that holds a comma is matched whole.
+local function leading(group, found)
+	local best, rest
+	local lowered = mw.ustring.lower(group)
+	for _, one in ipairs(found) do
+		local name = mw.ustring.lower(one.name)
+		local after = lowered:sub(1, #name) == name and group:sub(#name + 1):match('^%s*(.*)$')
+		if after and (after == '' or after:sub(1, 1) == ',') and (not best or #name > #best.name) then
+			best, rest = one, after:sub(2)
+		end
+	end
+	return best, rest
+end
+
+-- A heading the build does not have, at the end of the place it belongs to.
+local function make_heading(place, name)
+	local one = { name = name, by_hand = true, tables = {}, subsystems = {}, entries = {} }
+	if place.areas then
+		one.systems = {}
+	end
+	table.insert(place.areas or place.systems or place.subsystems, one)
+	return one
+end
+
+-- Puts one call at the bottom of the deepest heading its group names, making the
+-- headings the build does not have.
+local function put(page, args)
+	local place, last = page, nil
+	local rest = mw.text.trim(args.group or '')
+	while rest ~= '' do
+		local found, after = leading(rest, headings(place))
+		if found then
+			place, last = found, found.name
+		else
+			local name
+			name, after = rest:match('^([^,]*),?(.*)$')
+			name = mw.text.trim(name)
+			if name ~= '' then
+				place, last = make_heading(place, name), name
+			end
+		end
+		rest = mw.text.trim(after)
+	end
+	if last then
+		local before, after = args.before, args.after
+		table.insert(place.entries, {
+			name = args.what or last, before = before, after = after,
+			side = before and after and 'changed' or after and 'new' or 'removed',
+		})
+	end
+end
+
+-- An argument left empty is one not given.
+local function given(args)
+	local out = {}
+	for key, value in pairs(args) do
+		if value ~= '' then
+			out[key] = value
+		end
+	end
+	return out
+end
+
+-- A build's areas with the entries of its year's notes page in them. The data page's
+-- own ``year`` is used where it has one, so the page need not read the list of builds.
+local function with_entries(data, build)
+	local year, was = data.year, data.was
+	if not year then
+		local one
+		year, one = year_of(build)
+		was = one and one.was
+	end
+	local mine = {}
+	for _, note in ipairs(year and Notes.read(NOTES_PAGE:format(year), 'Changelog').notes or {}) do
+		local args = given(note.args)
+		local names = args.version and same_name(args.version)
+		if names and args.group and (args.before or args.after)
+			and (names == same_name(build) or was and names == same_name(was)) then
+			table.insert(mine, args)
+		end
+	end
+	if #mine == 0 then
+		return data.areas
+	end
+	local page = { areas = {} }
+	for _, area in ipairs(data.areas) do
+		local copy = { name = area.name, systems = {}, entries = {} }
+		for _, system in ipairs(area.systems) do
+			table.insert(copy.systems, open_node(system))
+		end
+		table.insert(page.areas, copy)
+	end
+	for _, args in ipairs(mine) do
+		put(page, args)
+	end
+	return page.areas
+end
+
+-- A system or table with its rows left out: what editors added to it alone, or nil.
+local function only_added(item)
+	local one = item.table
+	if one then
+		local out = { table = { name = one.name, table = one.table, subsystems = one.subsystems, entries = one.entries } }
+		return #children(foot(one)) > 0 and out or nil
+	end
+	local out = { name = item.node.name, tables = {}, subsystems = {}, entries = item.node.entries }
+	for _, kid in ipairs(children(item.node)) do
+		local kept = not kid.entries and only_added(kid)
+		if kept then
+			table.insert(kept.table and out.tables or out.subsystems, kept.table or kept.node)
+		end
+	end
+	return #children(out) > 0 and { node = out } or nil
+end
+
 -- An area's parts when it is drawn a page each: its systems, or, for a system
--- named as its area (Items), that system's tables and subsystems.
+-- named as its area (Items), that system's tables and subsystems. A heading editors
+-- made has no page of its own.
 local function units_of(area)
 	local out = {}
 	for _, system in ipairs(area.systems) do
-		if system.name == area.name then
+		if system.by_hand then
+			-- Drawn on the area's own page.
+		elseif system.name == area.name then
 			for _, kid in ipairs(children(system)) do
 				table.insert(out, { name = kid.table and kid.table.name or kid.node.name, item = kid })
 			end
@@ -382,8 +666,15 @@ function p.build(frame)
 	local parts = tonumber(frame.args.parts or '')
 	WINDOW = part and { (part - 1) * PART_ROWS + 1, part * PART_ROWS } or nil
 	local data = mw.loadJsonData('Module:Changelog/' .. build .. '/data.json')
+	-- A part's page draws the game's rows alone: the page listing the parts draws the entries.
+	local all = part and data.areas or with_entries(data, build)
+	local made = {}
+	for _, area in ipairs(all) do
+		made[area.name] = area.by_hand
+	end
+	-- An area editors made has no page of its own: the contents page draws it.
 	local function link(area, id)
-		return paged and ('Changelog/' .. build .. '/Areas/' .. area .. '#' .. id) or ('#' .. id)
+		return paged and not made[area] and ('Changelog/' .. build .. '/Areas/' .. area .. '#' .. id) or ('#' .. id)
 	end
 	local root = mw.html.create('div'):addClass('cl-page')
 	local area_page = 'Changelog/' .. build .. '/Areas/' .. only
@@ -397,7 +688,7 @@ function p.build(frame)
 	else
 		root:tag('p'):wikitext('What the game changed from ' .. data.old .. ' to ' .. data.new .. '.')
 	end
-	if count(data.areas) == 0 then
+	if count(all) == 0 then
 		root:tag('p'):wikitext('This build changed nothing the changelog publishes.')
 	end
 	local news = root:tag('div'):addClass('cl-arrivals')
@@ -408,36 +699,43 @@ function p.build(frame)
 	-- Where an area's list of system or part pages goes: inside its box, so the
 	-- box's toggle folds something.
 	local holder = root
-	for _, area in ipairs(data.areas) do
+	for _, area in ipairs(all) do
 		if only == '' or area.name == only then
 			table.insert(areas, area)
 		end
 	end
 	for _, area in ipairs(areas) do
 		local id = anchor(area.name)
+		local contents_only = paged and not area.by_hand
 		-- A contents-only page draws no area: its box is never shown.
-		local box = (paged and mw.html.create('div') or root:tag('div')):addClass('cl-area mw-collapsible'):attr('id', id)
+		local box = (contents_only and mw.html.create('div') or root:tag('div')):addClass('cl-area mw-collapsible'):attr('id', id)
 		local head = box:tag('div'):addClass('cl-head mw-collapsible-toggle')
 		local content = box:tag('div'):addClass('mw-collapsible-content')
 		if only ~= '' then
-			holder = content
+			holder = content:tag('div')
 		end
 		local listed = { name = area.name, id = id, systems = {}, new = 0, changed = 0, removed = 0 }
 		local tables = 0
+		-- A contents page counts the rows; the pages it lists draw them. What editors
+		-- added where no listed page draws it is drawn here.
+		local function show(item, name, by_hand)
+			if contents_only or (units_paged and not by_hand) or (only_unit ~= '' and only_unit ~= name) then
+				return
+			end
+			item = parts and only_added(item) or not parts and item
+			if item then
+				draw(content, area.name, item, name, false, level_of(item, true))
+			end
+		end
 		for _, system in ipairs(area.systems) do
 			local item = { node = system }
-			if paged or units_paged or parts then
-				-- A contents page counts the rows; the pages it lists draw them.
-			elseif system.name == area.name then
+			if system.name == area.name then
 				-- A system named as its area (Items, Cards) is the area itself.
 				for _, kid in ipairs(children(system)) do
-					local name = kid.table and kid.table.name or kid.node.name
-					if only_unit == '' or only_unit == name then
-						draw(content, area.name, kid, name, false, level_of(kid, true))
-					end
+					show(kid, kid.table and kid.table.name or kid.node.name)
 				end
-			elseif only_unit == '' or only_unit == system.name then
-				draw(content, area.name, item, system.name, false, 'system')
+			else
+				show(item, system.name, system.by_hand)
 			end
 			arrivals(area.name, item, false, found, 'system')
 			local a, c, r, t = tally(item)
@@ -447,11 +745,30 @@ function p.build(frame)
 				new = a, changed = c, removed = r,
 			})
 		end
+		if count(area.entries) > 0 then
+			if not contents_only and only_unit == '' then
+				added(content, area.entries)
+			end
+			local a, c, r = tally({ entries = area.entries })
+			listed.new, listed.changed, listed.removed = listed.new + a, listed.changed + c, listed.removed + r
+			local line
+			for _, one in ipairs(listed.systems) do
+				line = one.name == area.name and one or line
+			end
+			if not line then
+				line = { name = area.name, id = id, new = 0, changed = 0, removed = 0 }
+				table.insert(listed.systems, line)
+			end
+			line.new, line.changed, line.removed = line.new + a, line.changed + c, line.removed + r
+		end
 		table.insert(index, listed)
 		head:wikitext(area.name .. ' ')
 		local systems = count(area.systems)
-		local said = (systems == 1 and '1 system' or systems .. ' systems') .. ' · ' .. tables_said(tables)
-		head:tag('span'):addClass('cl-count'):wikitext(said .. ' · ' .. counted(listed.new, listed.changed, listed.removed))
+		local said = totals(tables, counted(listed.new, listed.changed, listed.removed))
+		if systems > 0 then
+			said = (systems == 1 and '1 system' or systems .. ' systems') .. ' · ' .. said
+		end
+		head:tag('span'):addClass('cl-count'):wikitext(said)
 	end
 	if only == '' then
 		contents(picker, index, link)
@@ -486,17 +803,33 @@ function p.build(frame)
 	return styles .. frame:preprocess(tostring(root))
 end
 
+-- What is wrong with a call's version, for {{Changelog}} to say on its notes page:
+-- nothing, ``unknown`` for a build no page is of, or the year whose notes page the
+-- call belongs on.
+function p.check(frame)
+	local year = year_of(frame.args[1] or '')
+	local here = mw.title.getCurrentTitle().prefixedText:match('^' .. NOTES_PAGE:format('(%d+)') .. '$')
+	if not year then
+		return 'unknown'
+	end
+	return here and here ~= year and year or ''
+end
+
+-- The calls on the notes page being drawn that could not be read, a line each.
+function p.unread()
+	local out = {}
+	for _, problem in ipairs(Notes.read(mw.title.getCurrentTitle().prefixedText, 'Changelog').problems) do
+		table.insert(out, '* ' .. problem)
+	end
+	return table.concat(out, '\n')
+end
+
 -- A build's publication day (Steam's, on US Pacific time), as the wiki writes a date.
 local function dated(one)
 	if not one.date then
 		return ''
 	end
 	return mw.getContentLanguage():formatDate('F j, Y', one.date)
-end
-
--- Every build page the bot has written, oldest first: Module:Changelog/builds.json.
-local function listed()
-	return mw.loadJsonData('Module:Changelog/builds.json').builds
 end
 
 -- The builds from ``first`` to ``last`` (both included, in build order); with no
@@ -592,5 +925,6 @@ end
 
 -- Shared with Module:History, which draws a page's history from the same rows.
 p.count, p.counted, p.rows, p.badge, p.anchor, p.STYLES = count, counted, rows, badge, anchor, STYLES
+p.groups_of = groups_of
 
 return p

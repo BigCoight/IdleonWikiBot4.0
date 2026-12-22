@@ -50,6 +50,21 @@ comparison. Read that page and work down it.
 python -m idleonwikibot update
 ```
 
+### `promote-overlay`
+
+Moves the steps a merged branch already ran on a build out of its overlay and
+into the shared `generated/`, wherever the code that ran them is the checkout's
+own. Run it on the main checkout after the merge; the next `update` runs only
+the rest.
+
+- `--version 1.24` -- one build. Omit it for every build the overlay holds a
+  run of.
+- `--dry-run` -- say what would move, and move nothing.
+
+```bash
+python -m idleonwikibot promote-overlay a-merged-branch --dry-run
+```
+
 ### `facts-history`
 
 Runs every fact on every archived build and keeps what each read, or why it

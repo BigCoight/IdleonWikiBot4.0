@@ -20,6 +20,7 @@ from idleonwikibot.core.wiki.changelog_page.slots import refilled
 from idleonwikibot.core.wiki.history.shapes import SIDES, Entry, objects, text
 from idleonwikibot.core.wiki.part import with_breaks
 from idleonwikibot.core.wiki.subject_drawings import heading_kind, is_drawn
+from idleonwikibot.overrides.constants import wiki_choice
 from idleonwikibot.views.picture_index import PictureIndex
 
 
@@ -206,6 +207,22 @@ def _refills(rows: dict[str, list[dict[str, Json]]], page: Page, repo: RepoDiff,
         came, left = refilled(row, dict(_heading(lines[key], page, rule, _old_row(repo, key), cells)))
         rows["new"].append(came)
         rows["removed"].append(left)
+
+
+#: A table a build brings whole that draws more items than this links them by name: an item's hover card is
+#: some 4 KB of a page's 2 MB. `Module:History`'s ``HOVER_CARDS`` is the same limit.
+HOVER_CARDS = wiki_choice(200, why="Module:History draws a history naming more items than this without their cards")
+
+#: A row's name that is one item's drawing.
+_ITEM = re.compile(re.escape(template.inline("ItemDisplay", "\0")).replace("\0", r"([^|{}]+)"))
+
+
+def cards_kept(table: Mapping[str, Json]) -> dict[str, Json]:
+    """A table a build brings, its items as links by name where it draws more than :data:`HOVER_CARDS`."""
+    rows = objects(table.get("new"))
+    if sum(_ITEM.fullmatch(text(one, "name")) is not None for one in rows) <= HOVER_CARDS:
+        return dict(table)
+    return {**table, "new": [{**one, "name": _ITEM.sub(r"[[\1]]", text(one, "name"))} for one in rows]}
 
 
 def said_once(rows: list[dict[str, Json]]) -> list[dict[str, Json]]:

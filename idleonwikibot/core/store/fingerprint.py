@@ -16,6 +16,7 @@ import hashlib
 import json
 import os
 from collections.abc import Iterable
+from contextlib import suppress
 from pathlib import Path
 from typing import Any
 
@@ -53,6 +54,26 @@ def digest_text(*parts: str) -> str:
 def newest_first(paths: Iterable[Path]) -> list[Path]:
     """Files or folders by when they were last written or used, the latest first."""
     return sorted(paths, key=_written, reverse=True)
+
+
+def place_kept(partial: Path, path: Path) -> None:
+    """Move a finished copy to where it is kept.
+
+    A file another process has open cannot be replaced on Windows. A kept file is named by the key of what it
+    holds, so the one there is as good: the copy is dropped, and the work that made it goes on.
+    """
+    try:
+        os.replace(partial, path)
+    except PermissionError:
+        with suppress(PermissionError):
+            partial.unlink(missing_ok=True)
+
+
+def drop_past(paths: Iterable[Path], keep: int) -> None:
+    """Remove all but the ``keep`` files last used; one another process has open is left for the next time."""
+    for old in newest_first(paths)[keep:]:
+        with suppress(PermissionError):
+            old.unlink(missing_ok=True)
 
 
 def _written(path: Path) -> int:

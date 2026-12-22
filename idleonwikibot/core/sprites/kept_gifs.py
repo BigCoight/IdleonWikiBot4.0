@@ -17,7 +17,7 @@ import PIL
 from PIL.Image import Image
 
 from idleonwikibot.core.sprites import transparent_gif
-from idleonwikibot.core.store.fingerprint import digest_file, digest_text
+from idleonwikibot.core.store.fingerprint import digest_file, digest_text, place_kept
 from idleonwikibot.paths import CACHE_ROOT
 
 #: Where the GIFs are kept, two characters of the key deep.
@@ -45,4 +45,4 @@ def save_transparent_gif(images: Sequence[Image], durations: int | Sequence[int]
     held.parent.mkdir(parents=True, exist_ok=True)
     partial = held.with_name(f"{key}.{os.getpid()}.part")
     shutil.copyfile(save_file, partial)
-    os.replace(partial, held)
+    place_kept(partial, held)

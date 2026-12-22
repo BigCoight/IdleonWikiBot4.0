@@ -204,7 +204,7 @@ def build_each(
     jobs = _jobs(only, titles)
     found = results(source, version, jobs, kept, workers)
     for job, result, reads in zip(jobs, found, reads_in_order(found, worked_out), strict=True):
-        page = result.data_page
+        page = result.page
         if page is None:
             done.refused[job.title or job.owner] = result.refused
             continue

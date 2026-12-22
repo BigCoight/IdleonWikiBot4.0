@@ -187,6 +187,10 @@ class StatPlace(Model):
     fixed: float | None = None
     icon: str = ""
 
+    class Meta:
+        # The game's name for the place; its label is what a page draws.
+        hide = ("id",)
+
 
 class StatListed(Model):
     """One named stat's list by the names the page lists its bonuses under, with its groups and places."""

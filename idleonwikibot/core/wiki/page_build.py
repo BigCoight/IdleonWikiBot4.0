@@ -29,17 +29,13 @@ FACT_MISSING = "fact missing: "
 class PageResult(Work):
     """What building one page gave: the page, or why there is none, and all it read."""
 
-    page: dict[str, str] | None = None
+    page: DataPage | None = None
     #: Why the page could not be built, or ``""``.
     refused: str = ""
     #: Whether that is a code fact the build lacks: a refusal that stands while what was read does.
     fact_missing: bool = False
     #: Each join of the source the page used (:attr:`Source.joins`), to what working it out read.
     joins: dict[str, Asked] = {}
-
-    @property
-    def data_page(self) -> DataPage | None:
-        return None if self.page is None else DataPage(**self.page)
 
     @property
     def stands(self) -> bool:
@@ -71,9 +67,7 @@ class PageBuilder:
         below = self.beneath.reads({name for one in (reads, *joins.values()) for name in one.repositories})
         built = self.beneath.built(below)
         return PageResult(
-            page=None if page is None else {"title": page.title, "text": page.text,
-                                            "content_model": page.content_model, "filename": page.filename},
-            refused=refused, fact_missing=fact_missing, asked=Asked.of(reads),
+            page=page, refused=refused, fact_missing=fact_missing, asked=Asked.of(reads),
             joins={name: Asked.of(one) for name, one in joins.items()},
             repositories={name: Asked.of(one) for name, one in below.items()},
             modules={name: type(one).__module__ for name, one in sorted(built.items())},

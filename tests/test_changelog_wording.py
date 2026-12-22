@@ -15,8 +15,8 @@ from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.changelog_page.curve_levels import level_line
 from idleonwikibot.core.wiki.changelog_page.fills import entry_of, filled
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay
-from idleonwikibot.core.wiki.changelog_page.rows import system
-from idleonwikibot.core.wiki.history.entities import kind_of
+from idleonwikibot.core.wiki.changelog_page.rows import HOVER_CARDS, system
+from idleonwikibot.core.wiki.history.entities import kind_of, named_by
 from idleonwikibot.core.wiki.history.pairs import DrawnTable, pair_of
 from idleonwikibot.core.wiki.history.shapes import objects, text
 from idleonwikibot.core.wiki.subject_drawings import drawing
@@ -128,6 +128,23 @@ def test_the_slab_says_which_items_came_and_left_and_never_where_they_moved() ->
     assert objects(came.entry["new"])[0]["fields"] == []
     left, = _slab_tables(_slab(["Red", "Blue"], ["Blue"]))
     assert ([text(one, "key") for one in objects(left.entry["removed"])], "changed" in left.entry, "new" in left.entry) == (["Red"], False, False)
+
+
+def test_a_table_a_build_brings_links_its_items_by_name_past_the_limit() -> None:
+    def names(count: int, held: int) -> set[str]:
+        """How the rows of a list of ``count`` items read, the older build holding ``held`` rows of it."""
+        repo = _slab([], [f"Hat{at}" for at in range(count)])
+        stored = Stored("a", "b", "", "", ExportDiff("a", "b", [repo]), {repo.name: held}, {repo.name: count})
+        return {text(one, "name").replace(text(one, "key"), "")
+                for table in pair_of(stored).tables for one in objects(table.entry["new"])}
+
+    assert names(HOVER_CARDS, 0) == {"{{ItemDisplay| hat}}"}
+    assert names(HOVER_CARDS + 1, 0) == {"[[ hat]]"}
+    assert names(HOVER_CARDS + 1, 5) == {"{{ItemDisplay| hat}}"}
+
+
+def test_a_linked_item_names_its_article() -> None:
+    assert named_by("[[Red hat]]") == named_by("{{ItemDisplay|Red hat}}") == "Red hat"
 
 
 def test_a_reordered_slab_draws_nothing() -> None:
