@@ -7,6 +7,7 @@
 - **W25** (`local_b5cde263-c427-4af6-8ea2-5d45b1008660`): History design, waiting on the maintainer's pick (Timeline for every page kind, systems included?).
 - **W24** merged and live; the Gift Codes box on #14 stays open until its dates show (SteamDB rows for 1.25 to 1.27a needed in `docs/steam-manifests.md`; 1.27a's manifest is 7035348944154185679).
 - **L3** merged; its write-ups are posted on #2.
+- **Archived 2026-12-22:** the L3, T4, D4, W24 and W121 sessions. W121's 225 unmerged commits are also on `keep/w121-cool-solomon`.
 - **C1** has 4 unmerged commits and an uncommitted change; `handoff/C1.md` in its worktree lists what is left.
 - **Disk**: Chrome's leftovers cleared (150 GB). Offered, not answered: compressing `generated`'s big folders after T6 (about 82 GB), removing merged worktrees, moving the old Bot 3.0 copies.
 
