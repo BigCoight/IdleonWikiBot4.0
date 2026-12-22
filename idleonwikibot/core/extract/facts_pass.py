@@ -16,14 +16,16 @@ import json
 from collections.abc import Collection
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from typing import Any
 
+from pydantic import BaseModel
 from tree_sitter import Tree
 
 from idleonwikibot.core.extract.early_output import is_early, normalise
 from idleonwikibot.core.extract.facts import FACTS_SECTION, Fact, Record, read_facts
+from idleonwikibot.core.extract.kept_facts import Answers, KeptFacts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.report import SectionResult
+from idleonwikibot.core.extract.watched_source import WatchedSource
 from idleonwikibot.core.extract.workers import worker_count
 from idleonwikibot.core.store import generated_files
 from idleonwikibot.facts._core.registry import all_facts, fact_named
@@ -32,7 +34,7 @@ __all__ = ["FACTS_SECTION", "facts_pass"]
 
 
 def facts_pass(
-    tree: Tree,
+    tree: Tree | None,
     source: bytes,
     destination: Path,
     indent: int,
@@ -49,7 +51,11 @@ def facts_pass(
     :func:`~core.extract.early_output.normalise`, which rewrites its forms into
     the ones the facts are written for; ``tree`` is then not used.
 
+    A fact read from this bundle before by the same code is not read again
+    (:mod:`core.extract.kept_facts`).
+
     Args:
+        tree: The bundle's tree; None to parse it only if a fact is read.
         only: Read just these facts, by name, and merge them into the records
             already written; empty reads every fact and replaces the file. A
             fact named here that could not be read keeps no stale record.
@@ -60,13 +66,12 @@ def facts_pass(
         KeyError: If ``only`` names a fact no module declares.
     """
     if is_early(source):
-        source = normalise(source)
-        tree = parse(source)
-    wanted: tuple[Fact[Any], ...] = (
+        source, tree = normalise(source), None
+    wanted: tuple[Fact[BaseModel], ...] = (
         tuple(fact_named(name) for name in only) if only else all_facts()
     )
-    seconds: dict[str, float] = {}
-    records, refused = read_in_parallel(tree, source, wanted, seconds, workers, _last_seconds(destination))
+    found = answers_for(tree, source, wanted, workers, _last_seconds(destination))
+    records, refused, seconds = found.records, found.refused, found.seconds
     results = [
         SectionResult(
             name=f"{FACTS_SECTION}.{name}",
@@ -110,47 +115,65 @@ PER_WORKER = 2_400 * 2**20
 FEW = 8
 
 
-def read_in_parallel(
-    tree: Tree,
+def answers_for(
+    tree: Tree | None,
     source: bytes,
-    facts: tuple[Fact[Any], ...],
-    seconds: dict[str, float],
+    facts: tuple[Fact[BaseModel], ...],
     workers: int | None = None,
     last: dict[str, float] | None = None,
-) -> tuple[dict[str, Record], dict[str, str]]:
+) -> Answers:
+    """What each of ``facts`` answers on ``source``: kept from when this code last read it, or read now and kept."""
+    kept = KeptFacts(source)
+    found = kept.answers(facts)
+    missing = tuple(one for one in facts if one.name not in found.seconds)
+    if missing:
+        read = read_in_parallel(tree, source, missing, workers, last)
+        kept.keep(read)
+        found.add(read)
+    return found
+
+
+def read_in_parallel(
+    tree: Tree | None,
+    source: bytes,
+    facts: tuple[Fact[BaseModel], ...],
+    workers: int | None = None,
+    last: dict[str, float] | None = None,
+) -> Answers:
     """:func:`~core.extract.facts.read_facts`, with the facts shared among processes.
 
     Each fact is read on its own, so the records are the serial read's. The facts
     are split by the time each took last (``last``), longest first onto the
-    least loaded process; this process reads one share on ``tree``.
+    least loaded process; this process reads one share, on ``tree`` where it is given.
     """
     count = 1 if len(facts) < FEW else worker_count(PER_WORKER, len(facts), workers)
-    if count == 1:
-        return read_facts(tree, source, facts, seconds)
     took = dict(last or {})
     usual = sorted(took.values())[len(took) // 2] if took else 1.0
-    shares: list[list[Fact[Any]]] = [[] for _ in range(count)]
+    shares: list[list[Fact[BaseModel]]] = [[] for _ in range(count)]
     loads = [0.0] * count
     for fact in sorted(facts, key=lambda one: -took.get(one.name, usual)):
         least = loads.index(min(loads))
         shares[least].append(fact)
         loads[least] += took.get(fact.name, usual)
+    if count == 1:
+        return _read(tree or parse(source), source, facts)
     with ProcessPoolExecutor(count - 1) as pool:
         jobs = [pool.submit(_read_share, source, [fact.name for fact in share]) for share in shares[1:]]
-        records, refused = read_facts(tree, source, tuple(shares[0]), seconds)
+        found = _read(tree or parse(source), source, tuple(shares[0]))
         for job in jobs:
-            more, refusals, spent = job.result()
-            records.update(more)
-            refused.update(refusals)
-            seconds.update(spent)
-    return records, refused
+            found.add(job.result())
+    return found
 
 
-def _read_share(source: bytes, names: list[str]) -> tuple[dict[str, Record], dict[str, str], dict[str, float]]:
+def _read(tree: Tree, source: bytes, facts: tuple[Fact[BaseModel], ...]) -> Answers:
+    found = Answers()
+    found.records, found.refused = read_facts(tree, WatchedSource(source), facts, found.seconds, found.asked, found.spans)
+    return found
+
+
+def _read_share(source: bytes, names: list[str]) -> Answers:
     """Read ``names`` on a parse of ``source`` of this process's own. Run in a worker."""
-    seconds: dict[str, float] = {}
-    records, refused = read_facts(parse(source), source, tuple(fact_named(name) for name in names), seconds)
-    return records, refused, seconds
+    return _read(parse(source), source, tuple(fact_named(name) for name in names))
 
 
 def _last_seconds(destination: Path) -> dict[str, float]:

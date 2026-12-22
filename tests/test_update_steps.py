@@ -138,7 +138,8 @@ class TestResuming:
         calls: list[str] = []
         run_steps(_chain(tmp_path, calls), tmp_path)
         calls.clear()
-        monkeypatch.setattr(Step, "digest", lambda self: "changed" if self.name == "b" else code_digest(only=self.code))
+        real = Step.digest
+        monkeypatch.setattr(Step, "digest", lambda self: "changed" if self.name == "b" else real(self))
         run_steps(_chain(tmp_path, calls), tmp_path)
         assert calls == ["b", "c"]
 
@@ -223,4 +224,4 @@ def test_an_event_key_no_edition_files_is_listed_with_its_patch_notes(
 def test_a_scoped_code_digest_covers_only_its_scope() -> None:
     assert code_digest(only=("core/store/steps.py",)) != code_digest()
     assert code_digest(only=("core/store/steps.py",)) == code_digest(only=("core/store/steps.py",))
-    assert code_digest(only=steps.WHOLE) != code_digest()
+    assert code_digest(only=(".",)) != code_digest()

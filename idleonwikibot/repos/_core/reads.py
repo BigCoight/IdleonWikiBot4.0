@@ -26,10 +26,14 @@ class Reads:
     sections: set[str] = field(default_factory=set)
     #: A code fact by name, and whether the build holds a record of it.
     facts: dict[str, bool] = field(default_factory=dict)
+    #: What else it read, each as :mod:`repos._core.read_inputs` names it: a file by its place, the
+    #: build's label, a walk of the registry. For a stored result's key; :meth:`as_json` leaves them out.
+    inputs: set[str] = field(default_factory=set)
 
     def merge(self, other: Reads) -> None:
         self.repositories |= other.repositories
         self.sections |= other.sections
+        self.inputs |= other.inputs
         for name, found in other.facts.items():
             self.facts[name] = self.facts.get(name, True) and found
 
@@ -81,3 +85,10 @@ def note_fact(name: str, found: bool) -> None:
     reads = _current.get()
     if reads is not None:
         reads.facts[name] = reads.facts.get(name, True) and found
+
+
+def note_input(name: str) -> None:
+    """Record an input that is no repository, section or fact, as :mod:`repos._core.read_inputs` names it."""
+    reads = _current.get()
+    if reads is not None:
+        reads.inputs.add(name)

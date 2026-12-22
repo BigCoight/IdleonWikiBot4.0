@@ -112,7 +112,7 @@ class TimelySourceRepo(Repository[TimelySource]):
         for period in periods:
             for offer in period.offers:
                 key = (SourceKind.LimitedSpecial, "", offer.item)
-                if period is periods[-1] and self.version.version in period.builds:
+                if period is periods[-1] and self.version.own_label() in period.builds:
                     current.add(key)
                 # The shop writes 0 for one of a thing it does not stack.
                 _add(
@@ -159,8 +159,8 @@ class TimelySourceRepo(Repository[TimelySource]):
                 [EventBoxTable.from_entry(box) for box in value.get("boxes", [])],
                 list(value.get("minigame", [])),
             )
-        out[self.version.version] = (self.tables.as_list, self._live())
-        return out, {str(one["build"]) for one in records} | {self.version.version}
+        out[self.version.own_label()] = (self.tables.as_list, self._live())
+        return out, {str(one["build"]) for one in records} | {self.version.own_label()}
 
     def _live(self) -> list[dict[str, Any]]:
         """This build's live minigame tiers, as a history record holds them."""

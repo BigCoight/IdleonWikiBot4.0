@@ -27,7 +27,7 @@ class _FactReads:
             held is None
             and fact.retired_in is not None
             and self.version.has_section(FACTS_SECTION)
-            and self.version.fact_records().get(fact.name) is None
+            and self.version.fact_record(fact.name) is None
         )
         note_fact(fact.name, held is not None or retired)
         return held
@@ -48,7 +48,7 @@ class _FactReads:
             return None
         held = self.version.facts_read
         if fact.name not in held:
-            record = self.version.fact_records().get(fact.name)
+            record = self.version.fact_record(fact.name)
             if record is None:
                 if fact.retired_in is None:
                     self._fact_missing(fact.name)

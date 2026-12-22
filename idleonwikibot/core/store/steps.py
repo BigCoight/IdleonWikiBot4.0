@@ -29,13 +29,16 @@ import shutil
 import time
 import traceback
 from collections.abc import Callable, Iterable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from enum import Enum
 from pathlib import Path
-from typing import Any
+from typing import Any, TextIO
 
-from idleonwikibot.core.store.fingerprint import code_digest
+from idleonwikibot.core.store.code_reach import package_reach
+from idleonwikibot.core.store.fingerprint import code_digest, digest_text
+from idleonwikibot.overrides.constants import bot_parameter
 
 #: The run record's file in a build's export folder.
 RECORD = "_run.json"
@@ -46,9 +49,8 @@ LOGS = "_run"
 #: The suffix an output carries while its step runs.
 ASIDE = ".previous"
 
-#: A code scope covering every file of the package, the command line and the
-#: wiki code included.
-WHOLE = (".",)
+#: How many files of an output are removed at once.
+REMOVING = bot_parameter(8, why="where more unlinks at once stop being faster on one disk")
 
 
 class Outcome(Enum):
@@ -77,9 +79,14 @@ class Step:
             them has never finished, and runs again when one ran again.
         wants: Earlier steps it reads where they exist: it runs again when one
             ran again, and runs without them.
-        code: The package folders or files its code lives in (relative to the
-            package; :data:`WHOLE` for all of it). ``()`` is every file a build
-            step imports (:func:`fingerprint.code_digest`).
+        after: Steps it lets settle first without reading them: neither runs
+            the other again.
+        code: The modules its work starts from: it runs again when anything they
+            reach changed (:mod:`core.store.code_reach`). ``()`` is every file a
+            build step imports (:func:`fingerprint.code_digest`).
+        source: The text of the function that starts the work, part of its code.
+        apart: The same work as ``run`` for a process of its own, where the step
+            leaves nothing in memory for the steps after it.
         outputs: What it writes, each moved aside while it runs.
         skip: A reason it does not run this time, chosen by the caller.
         covers: Later steps whose work this one also does: they are recorded
@@ -90,13 +97,20 @@ class Step:
     run: Callable[[], str | None]
     reads: tuple[str, ...] = ()
     wants: tuple[str, ...] = ()
+    after: tuple[str, ...] = ()
     code: tuple[str, ...] = ()
+    source: str = ""
+    apart: Callable[[], str | None] | None = None
     outputs: tuple[Path, ...] = ()
     skip: str | None = None
     covers: tuple[str, ...] = ()
 
     def digest(self) -> str:
-        return code_digest(only=self.code)
+        return digest_text(package_reach().digest(*self.code) if self.code else code_digest(), self.source)
+
+    def put_back(self) -> None:
+        """Put back every output as it was before the step ran."""
+        _roll_back(self.outputs)
 
 
 @dataclass
@@ -191,19 +205,83 @@ def why_run(step: Step, record: Record, ran: set[str], redo: set[str]) -> str | 
     return None
 
 
+class Run:
+    """One run of a build's steps: which of them run, and how each ended."""
+
+    def __init__(self, steps: list[Step], folder: Path, redo: set[str]) -> None:
+        self.steps = steps
+        self.folder = folder
+        self.redo = redo
+        self.record = Record.load(folder)
+        self.done: dict[str, Done] = {}
+        self._covered = {name: one.name for one in steps for name in one.covers}
+        self._ran: set[str] = set()
+        self._unavailable: dict[str, str] = {}
+
+    def waits(self, step: Step) -> bool:
+        """Whether a step it reads, or lets go first, has yet to settle."""
+        names = {one.name for one in self.steps}
+        before = {*step.reads, *step.wants, *step.after, *([self._covered[step.name]] if step.name in self._covered else [])}
+        return bool(before & names - self.done.keys())
+
+    def why(self, step: Step) -> str | None:
+        """Why ``step`` runs now, or None where it does not and its line is written."""
+        by = self._covered.get(step.name)
+        if by in self._ran and step.name not in self.redo:
+            self.done[step.name] = Done(step.name, Outcome.DONE, f"done by {by}")
+            self._ran.add(step.name)
+            return None
+        missing = next((one for one in step.reads if one in self._unavailable), None)
+        if missing is not None:
+            self._skip(step, f"needs {missing} ({self._unavailable[missing]})", f"needs {missing}")
+            return None
+        why = why_run(step, self.record, self._ran, self.redo)
+        if why is None:
+            self.done[step.name] = Done(step.name, Outcome.KEPT, f"finished {self.record.finished(step.name)}")
+            return None
+        if step.skip is not None:
+            # Output already on disk stands for the steps after, recorded or not.
+            kept = self.record.finished(step.name)
+            on_disk = bool(step.outputs) and all(one.exists() for one in step.outputs)
+            said = step.skip + (f"; the output of {kept} stands" if kept else "; the output on disk stands" if on_disk else "")
+            self._skip(step, said, step.skip if kept is None and not on_disk else None)
+            return None
+        return why
+
+    def _skip(self, step: Step, said: str, unavailable: str | None) -> None:
+        if unavailable is not None:
+            self._unavailable[step.name] = unavailable
+        self.done[step.name] = Done(step.name, Outcome.SKIPPED, said)
+
+    def finish(self, step: Step, outcome: Outcome, said: str, why: str, seconds: float) -> None:
+        """Record how a step that ran ended."""
+        inputs = {one: self.record.finished(one) for one in (*step.reads, *step.wants)}
+        self.record.note(step, outcome, said, inputs)
+        if outcome is Outcome.DONE:
+            self._ran.add(step.name)
+            for name in step.covers:
+                self.record.cover(next(other for other in self.steps if other.name == name), step.name)
+        else:
+            self._unavailable[step.name] = outcome.value
+        self.done[step.name] = Done(step.name, outcome, f"{why}; {said}" if said else why, seconds)
+
+
 def run_steps(
     steps: Iterable[Step],
     folder: Path,
     redo: Iterable[str] = (),
     progress: Callable[[str], None] = lambda _: None,
+    side_by_side: bool = False,
 ) -> list[Done]:
-    """Run ``steps`` in order for one build, and say what each did.
+    """Run ``steps`` for one build, and say what each did, in the order they are listed.
 
     Args:
         steps: The build's steps, in the order they run.
         folder: The build's export folder, which holds the record and the logs.
         redo: Step names to run whatever their record says.
         progress: Called with each step's name as it starts.
+        side_by_side: Start each step as soon as what it reads has settled
+            (:mod:`core.store.step_lanes`); without it, one after another.
 
     Raises:
         KeyError: If ``redo`` names no step.
@@ -213,71 +291,54 @@ def run_steps(
     unknown = sorted(set(redo) - names)
     if unknown:
         raise KeyError(f"no step is named {', '.join(unknown)}; the steps are {', '.join(one.name for one in steps)}")
-    record = Record.load(folder)
-    covered = {name: one.name for one in steps for name in one.covers}
-    ran: set[str] = set()
-    unavailable: dict[str, str] = {}
-    done: list[Done] = []
+    run = Run(steps, folder, set(redo))
+    if side_by_side:
+        from idleonwikibot.core.store.step_lanes import run_side_by_side
+
+        run_side_by_side(steps, run, progress)
+        return [run.done[one.name] for one in steps]
     for step in steps:
-        if step.name in covered and covered[step.name] in ran and step.name not in redo:
-            done.append(Done(step.name, Outcome.DONE, f"done by {covered[step.name]}"))
-            ran.add(step.name)
-            continue
-        missing = next((one for one in step.reads if one in unavailable), None)
-        if missing is not None:
-            unavailable[step.name] = f"needs {missing}"
-            done.append(Done(step.name, Outcome.SKIPPED, f"needs {missing} ({unavailable[missing]})"))
-            continue
-        why = why_run(step, record, ran, set(redo))
+        why = run.why(step)
         if why is None:
-            done.append(Done(step.name, Outcome.KEPT, f"finished {record.finished(step.name)}"))
-            continue
-        if step.skip is not None:
-            # Output already on disk stands for the steps after, recorded or not.
-            kept = record.finished(step.name)
-            on_disk = bool(step.outputs) and all(one.exists() for one in step.outputs)
-            if kept is None and not on_disk:
-                unavailable[step.name] = step.skip
-            said = step.skip + (f"; the output of {kept} stands" if kept else "; the output on disk stands" if on_disk else "")
-            done.append(Done(step.name, Outcome.SKIPPED, said))
             continue
         progress(step.name)
         started = time.monotonic()
-        outcome, said = _attempt(step, folder)
-        took = time.monotonic() - started
-        inputs = {one: record.finished(one) for one in (*step.reads, *step.wants)}
-        record.note(step, outcome, said, inputs)
-        if outcome is Outcome.DONE:
-            ran.add(step.name)
-            for name in step.covers:
-                one = next(other for other in steps if other.name == name)
-                record.cover(one, step.name)
-        else:
-            unavailable[step.name] = outcome.value
-        done.append(Done(step.name, outcome, f"{why}; {said}" if said else why, took))
-    return done
+        outcome, said = attempt(step.name, step.run, step.outputs, folder)
+        run.finish(step, outcome, said, why, time.monotonic() - started)
+    return [run.done[one.name] for one in steps]
 
 
-def _attempt(step: Step, folder: Path) -> tuple[Outcome, str]:
-    """Run one step with its outputs moved aside, and put them back if it fails."""
-    for output in step.outputs:
+def attempt(
+    name: str, work: Callable[[], str | None], outputs: tuple[Path, ...], folder: Path,
+    log_to: Callable[[TextIO], None] | None = None,
+) -> tuple[Outcome, str]:
+    """Run one step's work with its outputs moved aside, and put them back if it fails.
+
+    Args:
+        log_to: Sends what this thread prints to the step's log; the whole
+            process's standard output goes there where none is given.
+    """
+    for output in outputs:
         restore(output)
         if output.exists():
             output.rename(_aside(output))
-    log = folder / LOGS / f"{step.name.replace(' ', '-')}.log"
+    log = folder / LOGS / f"{name.replace(' ', '-')}.log"
     log.parent.mkdir(parents=True, exist_ok=True)
     try:
-        with log.open("w", encoding="utf-8") as out, contextlib.redirect_stdout(out):
-            said = step.run() or ""
+        with log.open("w", encoding="utf-8") as out:
+            if log_to is not None:
+                log_to(out)
+            with contextlib.nullcontext() if log_to is not None else contextlib.redirect_stdout(out):
+                said = work() or ""
     except Hold as held:
-        _roll_back(step.outputs)
+        _roll_back(outputs)
         return Outcome.HELD, str(held)
     except Exception as error:  # noqa: BLE001 -- a step's failure is reported and the run goes on
         with log.open("a", encoding="utf-8") as out:
             out.write(traceback.format_exc())
-        _roll_back(step.outputs)
+        _roll_back(outputs)
         return Outcome.FAILED, f"{type(error).__name__}: {error} (log: {log})"
-    for output in step.outputs:
+    for output in outputs:
         _remove(_aside(output))
     return Outcome.DONE, said
 
@@ -308,7 +369,11 @@ def _remove(path: Path) -> None:
     """Remove one declared output, never following a link."""
     if path.is_symlink() or path.is_file():
         path.unlink()
-    elif path.is_dir():
+    elif path.exists():
+        # A build's pictures are thousands of files, and each unlink waits on the disk.
+        files = [Path(folder) / name for folder, _folders, names in os.walk(path) for name in names]
+        with ThreadPoolExecutor(REMOVING) as pool:
+            list(pool.map(os.unlink, files))
         shutil.rmtree(path)
 
 

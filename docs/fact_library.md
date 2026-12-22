@@ -65,6 +65,9 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Branches` (`facts.shapes.branches`): What a ``PerBranch`` read: the terms tested, each key's reading in the code's order, and the reading for any other key (None for a dispatch)
 - class `PerBranch` (`facts.shapes.branches`): A reading per branch, as one record
 - class `Keyed` (`facts.shapes.branches`): A keyed chain of values, ``{"reads", "keys", "otherwise"}``: a :class:`PerBranch` whose arms are literals
+- `required` (`facts.shapes.candidate_index`): The labels every match of ``p`` holds somewhere in it
+- class `CandidateIndex` (`facts.shapes.candidate_index`): One canonical tree in walk order, with each label's places in it
+- `index_of` (`facts.shapes.candidate_index`): ``tree``'s index, built once per facts pass
 - class `Step` (`facts.shapes.chain`): One band of a chain: the value below ``below``; None is the last band
 - class `ChainRead` (`facts.shapes.chain`): What running a chain gave
 - class `Chain` (`facts.shapes.chain`): A threshold chain, run over its input
@@ -192,6 +195,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `body_tree` (`facts.shapes.offer`): The canonical tree of a body, as its shapes will see it
 - class `Bound` (`facts.shapes.pattern`): A match's holes; :attr:`locals` the minifier's locals it bound, by the pattern's name for each, which a later pattern of the same reading holds to
 - `is_code_local` (`facts.shapes.pattern`): Whether a name the code holds is a minifier's local: one or two characters
+- `is_pattern_local` (`facts.shapes.pattern`): Whether a name a pattern writes stands for any of the minifier's locals
 - class `PatternError` (`facts.shapes.pattern`): A pattern that cannot be parsed, or is not a pattern of one thing
 - `pattern` (`facts.shapes.pattern`): ``source`` as a canonical tree with holes
 - `is_hole` (`facts.shapes.pattern`)

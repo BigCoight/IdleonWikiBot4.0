@@ -446,7 +446,7 @@ def _code(
     previous: _Previous,
     workers: int | None = 1,
 ) -> None:
-    traced = trace_facts(decipherer.tree, decipherer.source, workers=workers)
+    traced = trace_facts(decipherer.source, workers=workers, tree=decipherer.tree)
     result.refused = traced.refused
     ruled = _ruled_branches(version)
     bodies: list[tuple[str, str, Any]] = [

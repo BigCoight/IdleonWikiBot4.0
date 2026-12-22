@@ -67,6 +67,7 @@ from idleonwikibot.facts.events.event_minigames import EVENT_SCREEN
 from idleonwikibot.facts.events.event_pet_gambles import EVENT_PET_GAMBLES
 from idleonwikibot.facts.events.event_shop_rotation import EVENT_SHOP_ROTATION
 from idleonwikibot.facts.events.event_state import EVENT_NAMES, EVENT_STATUS
+from idleonwikibot.repos._core.read_inputs import note_file
 
 #: The folder under ``exported/``.
 FOLDER = "history"
@@ -103,6 +104,7 @@ def folder(exported_root: Path) -> Path:
 def read(path: Path) -> list[dict[str, Any]]:
     """Every record in one history file, oldest build first, each with its value;
     empty if there is none."""
+    note_file(path)
     if not path.is_file():
         return []
     records = list(json.loads(path.read_text(encoding="utf-8"))["builds"])

@@ -93,6 +93,7 @@ from idleonwikibot.core.extract.locate import (
     find_definitions,
     find_property_definitions,
 )
+from idleonwikibot.core.logic.string_tests import compared_with_strings
 
 #: How much of a guard's source a refusal quotes back. Long enough to name the
 #: condition, short enough that a list of refusals stays readable.
@@ -391,7 +392,7 @@ def scan(definition: Definition, source: bytes) -> Dispatch:
     if not definition.parameters:
         return Dispatch()
     best = Dispatch()
-    for candidate in definition.parameters:
+    for candidate in compared_with_strings(definition.parameters, source[definition.body.start_byte : definition.body.end_byte]):
         found = _scan_on(definition, source, candidate)
         if len(found.taken) > len(best.taken):
             best = found

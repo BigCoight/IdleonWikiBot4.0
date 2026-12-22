@@ -20,51 +20,41 @@ override for when the inference is wrong.
 
 from __future__ import annotations
 
+import inspect
 import json
 import shutil
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+from functools import partial
 from pathlib import Path
 
 from idleonwikibot.core.coverage import not_yet_read
 from idleonwikibot.core.coverage.not_yet_read import NOT_YET_READ_FILE
-from idleonwikibot.core.diff import stored_change
 from idleonwikibot.core.export.images import IMAGES_DIR
 from idleonwikibot.core.export.run import ExportSummary, export_all
 from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.extract.facts_pass import facts_pass
-from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.pak import Pak, PakError, load_pak
 from idleonwikibot.core.extract.runner import ExtractionReport, extract_bundle
 from idleonwikibot.core.extract.source import BundleSource, GameNotFound, load_bundle
-from idleonwikibot.core.logic.handler_pages import write_handler_export
-from idleonwikibot.core.logic.markdown import write_all
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
+from idleonwikibot.core.store.build_comparison import compare, compare_builds
 from idleonwikibot.core.store.capture import CaptureResult, GameInputs, capture
+from idleonwikibot.core.store.code_reach import PACKAGE
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.event_shop import Unfiled, unfiled
 from idleonwikibot.core.store.images import archived_pak
+from idleonwikibot.core.store.kept_logic import KeptLogic
 from idleonwikibot.core.store.latest import refresh, retire_replaced
 from idleonwikibot.core.store.naming import Name, derive
-from idleonwikibot.core.store.new import write_new
-from idleonwikibot.core.store.rederive import (
-    CannotRederive,
-    needs_rederiving,
-    rederive_pair,
-)
 from idleonwikibot.core.store.rederive_early import EarlyPredecessor
 from idleonwikibot.core.store.report import (
-    AT_THE_TIME,
-    REDERIVED,
     Changelog,
-    build_changelog,
-    write_markdown,
 )
 from idleonwikibot.core.store.stated_version import stated_version_of
 from idleonwikibot.core.store.steps import (
-    WHOLE,
     Done,
     Hold,
     Record,
@@ -79,14 +69,11 @@ from idleonwikibot.core.store.update_report import (
     load_report,
     write_report,
 )
-from idleonwikibot.core.wiki import changelog_store, changes
-from idleonwikibot.core.wiki.changelog_page.page import held_written, write
-from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.changelog_page.page import held_written
 from idleonwikibot.core.wiki.trees import Tree, folder_of
 from idleonwikibot.paths import SERVER_ARCHIVE_ROOT
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.views import picture_index
-from idleonwikibot.views.picture_index import MissingIndex, PictureIndex
 
 #: Called with one line of progress. The pipeline takes minutes and silence for
 #: minutes reads as a hang.
@@ -101,6 +88,9 @@ IMAGES, CHANGELOG, REPORT, PICTURES = "images", "changelog", "report", "pictures
 WIKI_DATA, WIKI_CHANGES, CHECKLIST, LATEST = "wiki data", "wiki changelog", "checklist", "latest"
 STEPS = (SERVER, EXTRACT, FACTS, EXPORT, LOGIC, ARCHIVE, IMAGES, CHANGELOG, REPORT,
          PICTURES, WIKI_DATA, WIKI_CHANGES, CHECKLIST, LATEST)
+
+#: Where the work of comparing two builds starts: both are re-derived, so every repository is read.
+COMPARES = "core.store.build_comparison repos.* facts.*"
 
 #: The stages :func:`run_update` reports through ``progress``: naming, then each step.
 STAGES = ("naming the build", *STEPS)
@@ -134,7 +124,6 @@ class UpdateResult:
     label: str | None = None
     report: ExtractionReport | None = None
     export: ExportSummary | None = None
-    rules: int = 0
     captured: CaptureResult | None = None
     changelog: Changelog | None = None
     page: Path | None = None
@@ -237,42 +226,60 @@ def command(*argv: str) -> str:
     return ""
 
 
+def _step(
+    name: str, work: Callable[[Build], str], build: Build, starts: str, *, apart: bool = False,
+    reads: tuple[str, ...] = (), wants: tuple[str, ...] = (), after: tuple[str, ...] = (),
+    outputs: tuple[Path, ...] = (), covers: tuple[str, ...] = (), skip: str | None = None,
+) -> Step:
+    """One step of ``build``: ``starts`` lists the modules of the package its work starts from.
+
+    A step run ``apart`` works on a copy of the build without what only this process holds.
+    """
+    alone = replace(build, pak=None, result=UpdateResult(source=build.source), count=None, progress=_quiet, _decipherer=None)
+    return Step(
+        name, partial(work, build), code=tuple(f"{PACKAGE}.{one}" for one in starts.split()),
+        source=inspect.getsource(work), apart=partial(work, alone) if apart else None,
+        reads=reads, wants=wants, after=after, outputs=outputs, covers=covers, skip=skip,
+    )
+
+
 def build_steps(build: Build) -> list[Step]:
     """The update of one build, in order: what each step reads, runs and writes."""
+    folder = build.folder
     return [
-        Step(SERVER, lambda: _server(build), code=("core/server",),
-             skip=None if build.installed else "the build is not the Steam install's"),
-        Step(EXTRACT, lambda: _extract(build), code=("core/extract", "paths.py"),
-             outputs=(build.sections,), covers=(FACTS,)),
-        Step(FACTS, lambda: _facts(build), reads=(EXTRACT,), code=("facts", "core/extract", "core/logic"),
-             outputs=(build.sections / f"{FACTS_SECTION}.json",)),
-        Step(EXPORT, lambda: _export(build), reads=(EXTRACT, FACTS), outputs=(build.folder / EXPORT_SUMMARY,)),
-        Step(LOGIC, lambda: _logic(build), reads=(EXTRACT, FACTS), outputs=(build.folder / "logic",)),
-        Step(ARCHIVE, lambda: _archive(build), reads=(EXTRACT,), code=("core/store/capture.py",)),
-        Step(IMAGES, lambda: _images(build), reads=(ARCHIVE,),
-             code=("core/export", "core/sprites", "core/store/images.py", "core/store/sprites.py",
-                   "core/store/npcs.py", "core/store/coins.py", "core/store/doubled.py",
-                   "core/tools/scenes", "core/cli/images.py", "core/cli/sprites.py"),
-             outputs=(build.folder / IMAGES_DIR,)),
-        Step(CHANGELOG, lambda: _changelog(build), reads=(ARCHIVE, EXPORT, FACTS, LOGIC), wants=(IMAGES,),
-             code=WHOLE, outputs=(build.folder / "changelog.md", build.folder / "changelog",
-                                  build.folder / "new", build.changes)),
-        Step(REPORT, lambda: _report(build), reads=(EXPORT, FACTS, LOGIC), wants=(CHANGELOG,),
-             outputs=(build.folder / NOT_YET_READ_FILE, build.folder / REPORT_FILE)),
-        Step(PICTURES, lambda: _pictures(build), reads=(EXPORT, IMAGES), code=WHOLE,
-             outputs=(build.folder / picture_index.INDEX,),
-             skip=None if build.wiki_reads else "reads the wiki; asked for with --wiki-reads"),
-        Step(WIKI_DATA, lambda: _wiki_data(build), reads=(EXPORT, FACTS, PICTURES), code=WHOLE,
-             outputs=(build.folder / "wiki",)),
-        Step(WIKI_CHANGES, lambda: _wiki_changes(build), reads=(CHANGELOG, PICTURES), code=WHOLE,
-             outputs=(build.changes,)),
-        Step(CHECKLIST, lambda: _checklist(build), reads=(REPORT,),
-             wants=(IMAGES, PICTURES, WIKI_DATA, WIKI_CHANGES), code=WHOLE,
-             outputs=(build.folder / CHECKLIST_FILE,)),
-        Step(LATEST, lambda: _latest(build), reads=(ARCHIVE, EXPORT, REPORT),
-             wants=(EXTRACT, FACTS, LOGIC, IMAGES, CHANGELOG, PICTURES, WIKI_DATA, WIKI_CHANGES, CHECKLIST),
-             code=("core/store/latest.py",),
-             skip=None if _newest(build) else "not the newest build"),
+        _step(SERVER, _server, build, "core.cli.server", apart=True,
+              skip=None if build.installed else "the build is not the Steam install's"),
+        _step(EXTRACT, _extract, build, "core.extract.runner facts.*", after=(SERVER,),
+              outputs=(build.sections,), covers=(FACTS,)),
+        _step(FACTS, _facts, build, "core.extract.facts_pass facts.*", reads=(EXTRACT,),
+              outputs=(build.sections / f"{FACTS_SECTION}.json",)),
+        _step(EXPORT, _export, build, "core.export.run repos.*", reads=(EXTRACT, FACTS),
+              outputs=(folder / EXPORT_SUMMARY,)),
+        _step(LOGIC, _logic, build, "core.store.kept_logic", apart=True, reads=(EXTRACT, FACTS),
+              outputs=(folder / "logic",)),
+        _step(ARCHIVE, _archive, build, "core.store.capture", reads=(EXTRACT,), after=(EXPORT, LOGIC)),
+        _step(IMAGES, _images, build, "core.cli.images core.cli.sprites repos.*", apart=True, reads=(ARCHIVE,),
+              outputs=(folder / IMAGES_DIR,)),
+        _step(CHANGELOG, _changelog, build, f"{COMPARES} core.wiki.changelog_store core.wiki.changelog_page.page",
+              reads=(ARCHIVE, EXPORT, FACTS, LOGIC), wants=(IMAGES,),
+              outputs=(folder / "changelog.md", folder / "changelog", folder / "new", build.changes)),
+        _step(REPORT, _report, build, f"{COMPARES} core.coverage.not_yet_read core.store.update_report",
+              reads=(EXPORT, FACTS, LOGIC), wants=(CHANGELOG,),
+              outputs=(folder / NOT_YET_READ_FILE, folder / REPORT_FILE)),
+        # The changelog step draws its page from the index as it finds it, so the index waits for it.
+        _step(PICTURES, _pictures, build, "core.cli.wiki_pictures repos.* subjects.*", apart=True,
+              reads=(EXPORT, IMAGES), after=(CHANGELOG,), outputs=(folder / picture_index.INDEX,),
+              skip=None if build.wiki_reads else "reads the wiki; asked for with --wiki-reads"),
+        _step(WIKI_DATA, _wiki_data, build, "core.cli.wiki_data repos.* subjects.*", apart=True,
+              reads=(EXPORT, FACTS, PICTURES), outputs=(folder / "wiki",)),
+        _step(WIKI_CHANGES, _wiki_changes, build, f"{COMPARES} core.cli.wiki_changes subjects.*", apart=True,
+              reads=(CHANGELOG, PICTURES), outputs=(build.changes,)),
+        # Reads through the whole package: its own checks walk every folder.
+        _step(CHECKLIST, _checklist, build, f"{COMPARES} core.* subjects.* views.*", apart=True, reads=(REPORT,),
+              wants=(IMAGES, PICTURES, WIKI_DATA, WIKI_CHANGES), outputs=(folder / CHECKLIST_FILE,)),
+        _step(LATEST, _latest, build, "core.store.latest", reads=(ARCHIVE, EXPORT, REPORT),
+              wants=(EXTRACT, FACTS, LOGIC, IMAGES, CHANGELOG, PICTURES, WIKI_DATA, WIKI_CHANGES, CHECKLIST),
+              skip=None if _newest(build) else "not the newest build"),
     ]
 
 
@@ -357,7 +364,7 @@ def run_update(
     if early is not None and early.label is not None:
         progress(f"rebuilding {early.label} beside this build, to compare against")
     try:
-        result.steps = run_steps(steps, build.folder, redo, progress)
+        result.steps = run_steps(steps, build.folder, redo, progress, side_by_side=workers != 1)
     finally:
         if early is not None:
             early.finish()
@@ -410,7 +417,7 @@ def _extract(build: Build) -> str:
 
 
 def _facts(build: Build) -> str:
-    results = facts_pass(parse(build.source.data), build.source.data, build.sections, indent=1,
+    results = facts_pass(None, build.source.data, build.sections, indent=1,
                          only=[], workers=build.workers or None)
     if not results or results[0].status != "extracted":
         raise RuntimeError(results[0].error if results else "the facts pass read nothing")
@@ -432,10 +439,10 @@ def _export(build: Build) -> str:
 
 
 def _logic(build: Build) -> str:
-    written = write_all(build.label, build.folder / "logic", build.decipherer())
-    build.result.rules = len(written)
-    write_handler_export(build.label, build.folder / "logic", build.decipherer(), build.workers or None)
-    return f"{len(written)} rule pages"
+    logic = KeptLogic(build.label, build.source.data, build.sections, build.decipherer)
+    rules = logic.rules(build.folder / "logic")
+    logic.handlers(build.folder / "logic", build.workers or None)
+    return f"{rules} rule pages"
 
 
 def _archive(build: Build) -> str:
@@ -458,7 +465,7 @@ def _images(build: Build) -> str:
 
 
 def _changelog(build: Build) -> str:
-    _compare(build.archive, build.label, build.sections_root, build.exported_root, build.result,
+    compare(build.archive, build.label, build.sections_root, build.exported_root, build.result,
              build.at_the_time, build.progress)
     result = build.result
     if result.changelog is None:
@@ -560,117 +567,3 @@ def _load_pak(pak_path: Path | None, progress: Progress) -> Pak | None:
     except (PakError, GameNotFound) as error:
         progress(f"no packed asset blob ({error}); assets will not be hashed")
         return None
-
-
-#: Why a pair at today's counters is re-derived anyway: the counters are assigned
-#: at merge, and the re-derivation cache is keyed on the code itself.
-BOTH_REDERIVED = (
-    "both builds are re-derived from their archived bundles with today's code, "
-    "so the changelog compares the game and not this project's reading of it"
-)
-
-
-def compare_builds(
-    archive: Archive, label: str, at_the_time: bool, progress: Progress
-) -> tuple[Changelog | None, str | None]:
-    """``label`` against the build before it: the changelog, or why there is none.
-
-    Both builds are re-derived from their archived bundles with today's code
-    unless ``at_the_time`` asks for the artefacts as recorded; see :func:`_compare`.
-    """
-    entries = archive.in_build_order()
-    position = next(i for i, entry in enumerate(entries) if entry.label == label)
-    if position == 0:
-        return None, (
-            f"{label} is the earliest build in the archive, so there is nothing "
-            f"to compare it against."
-        )
-
-    progress("comparing")
-    previous = archive.by_label(entries[position - 1].label)
-    current = archive.by_label(label)
-    mode = AT_THE_TIME
-    why = None if at_the_time else (needs_rederiving((previous, current)) or BOTH_REDERIVED)
-    if why is not None:
-        progress(why)
-        try:
-            previous, current = rederive_pair(
-                archive, (previous, current), progress=progress
-            )
-            mode = REDERIVED
-        except CannotRederive as error:
-            # Not fatal, for the reason `changelog` gives: three of the four
-            # comparisons cannot be distorted by a rendering, and refusing the
-            # patch its whole report to protect the fourth costs more than it
-            # saves. The report says which of the two questions it answered.
-            progress(str(error))
-
-    return build_changelog(previous, current, mode=mode), None
-
-
-def _compare(
-    archive: Archive,
-    label: str,
-    sections_root: Path,
-    exported_root: Path,
-    result: UpdateResult,
-    at_the_time: bool,
-    progress: Progress,
-) -> None:
-    """Compare the new capture against the build before it, re-deriving if it must.
-
-    Build order, which is neither capture order nor label order -- see
-    :meth:`store.archive.Archive.in_build_order`. Capture order stood in for it
-    until 48 builds were recovered from Steam in one afternoon and re-captured
-    newest first; it then named ``1.00`` as the last build, so the next patch
-    would have been reported against the oldest capture in the archive.
-
-    **The predecessor is re-derived where it needs to be, not warned about.**
-    This is the one comparison nobody asks for a second time: it is written on
-    patch day, published as that build's changelog and its wiki pages, and read
-    as what the patch brought. A release that moved the format or the renderer
-    otherwise puts this project's own changes into it under the game's name.
-    """
-    result.changelog, result.no_changelog = compare_builds(archive, label, at_the_time, progress)
-    if result.changelog is None:
-        return
-    result.page = write_markdown(result.changelog, exported_root)
-    write_new(result.changelog, exported_root)
-
-    progress("writing the wiki's changelog data page")
-    result.wiki_root, result.wiki_pages = _wiki_pages(
-        result.changelog, label, sections_root, exported_root
-    )
-
-
-def _wiki_pages(
-    report: Changelog, label: str, sections_root: Path, exported_root: Path
-) -> tuple[Path, list[Path]]:
-    """The build's changelog data page, written beside the rest of the build.
-
-    Written here rather than left to `wiki-changes`, so a patch's page exists as
-    soon as the patch is captured. Full values, never cut, and names from this
-    build's own repositories, which `run_update` has just extracted. Publishing
-    it is still the last step of an update, after every fix is merged.
-
-    Returns:
-        The tree written into, and the data page written (none where the
-        comparison holds no data comparison).
-    """
-    names = Source.for_version(Version(label, sections_root))
-    root = folder_of(exported_root / label, Tree.CHANGES)
-    changes.empty(root)
-    changes.write_pair(root, report.old.label, report.new.label, report.mode)
-    # A build captured moments ago has no picture index yet (`wiki-pictures` reads the
-    # images export and the wiki): its first page draws no pictures, and
-    # `wiki-changes --rebuild` draws them once the index is written.
-    try:
-        pictures: PictureIndex | None = PictureIndex.load(label, exported_root)
-    except MissingIndex:
-        pictures = None
-    try:
-        stored = changelog_store.kept(report, names, stored_change.root_of(exported_root))
-        built = changelog_store.draw(stored, pictures)
-    except ValueError:
-        return root, []
-    return root, [write(root, built)]

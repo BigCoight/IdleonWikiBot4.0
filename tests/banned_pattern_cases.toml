@@ -458,7 +458,6 @@
 "core/wiki/columns.py" = 1
 "core/wiki/cost_checks.py" = 1
 "core/wiki/curves.py" = 1
-"core/wiki/data_pages.py" = 2
 "core/wiki/draft_guess.py" = 5
 "core/wiki/draft_schema.py" = 1
 "core/wiki/effect_notes.py" = 1
@@ -466,7 +465,7 @@
 "core/wiki/max_levels.py" = 1
 "core/wiki/override_claims.py" = 3
 "core/wiki/part.py" = 3
-"core/wiki/reads_map.py" = 3
+"core/wiki/reads_map.py" = 2
 "core/wiki/subject.py" = 5
 "core/wiki/subject_declare.py" = 14
 "core/wiki/subject_draft.py" = 2
@@ -526,7 +525,7 @@
 "core/cli/wiki_history_calls.py" = 2
 "core/cli/wiki_pictures.py" = 3
 "core/coverage/column_reads.py" = 11
-"core/coverage/fact_reads.py" = 6
+"core/coverage/fact_reads.py" = 3
 "core/coverage/not_yet_read.py" = 6
 "core/diff/changelog/common.py" = 6
 "core/diff/changelog/one_sided.py" = 8
@@ -549,7 +548,6 @@
 "core/extract/behaviours.py" = 6
 "core/extract/code_literals.py" = 11
 "core/extract/fact_history.py" = 14
-"core/extract/facts_pass.py" = 4
 "core/extract/font_pass.py" = 3
 "core/extract/maps.py" = 9
 "core/extract/mbs.py" = 7

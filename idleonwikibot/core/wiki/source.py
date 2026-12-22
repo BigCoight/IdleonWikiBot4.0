@@ -13,12 +13,16 @@ reaches for a repository it has not been given.
 from __future__ import annotations
 
 from collections import Counter
+from collections.abc import Generator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 
 from idleonwikibot.models.plumbing.text.display_name import DecidedBy
 from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.read_inputs import JOIN, note_folder
+from idleonwikibot.repos._core.reads import Reads, note_input, recording
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
@@ -48,10 +52,37 @@ class Source:
     _titles: dict[str, str] | None = None
     _item_names: Counter[str] | None = None
     _talent_links: dict[int, str] | None = None
+    #: What working out each join read, by the join's name. A join is worked out once, for the first page
+    #: that uses it, so each use is noted by name and what it read is found here.
+    joins: dict[str, Reads] = field(default_factory=dict)
+    #: Whether this is another build a page reads beside its own: its joins are part of that page's reads.
+    beside: bool = False
+
+    def _uses(self, name: str) -> None:
+        """Note a use of the join ``name``."""
+        if not self.beside:
+            note_input(f"{JOIN}{name}")
+
+    @contextmanager
+    def _joining(self, name: str) -> Generator[None]:
+        """Record what the block reads as the join ``name``'s, not as the page's."""
+        if self.beside:
+            yield
+            return
+        reads = Reads()
+        with recording(reads):
+            yield
+        self.joins[name] = reads
 
     @classmethod
     def for_version(cls, version: Version) -> Source:
         return cls(version=version, loader=Loader.for_version(version))
+
+    def sibling(self, build: str) -> Source:
+        """Another build's source, for a page that shows both: the page stands while that build's sections do."""
+        version = self.version.sibling(build)
+        note_folder(version.directory)
+        return Source(version=version, loader=Loader.for_version(version), beside=True)
 
     def repo[T: AnyRepository](self, repo_class: type[T]) -> T:
         """One built repository.
@@ -65,8 +96,10 @@ class Source:
 
     def titles(self) -> dict[str, str]:
         """``namespace:id`` to the wiki's title where it is not the game's name (`ItemTitleRepo`)."""
+        self._uses("titles")
         if self._titles is None:
-            self._titles = {key: one.title for key, one in self.repo(ItemTitleRepo).items()}
+            with self._joining("titles"):
+                self._titles = {key: one.title for key, one in self.repo(ItemTitleRepo).items()}
         return self._titles
 
     def named(self, source: NameSource, internal: str) -> str:
@@ -120,10 +153,12 @@ class Source:
 
     def item_name_holders(self, name: str) -> int:
         """How many items the wiki titles ``name`` (`item_name`)."""
+        self._uses("item names")
         if self._item_names is None:
             prefix = f"{NameSource.ITEM.value}:"
-            self._item_names = Counter(self.item_name(key.removeprefix(prefix))
-                                       for key, _ in self.repo(DisplayNameRepo).items() if key.startswith(prefix))
+            with self._joining("item names"):
+                self._item_names = Counter(self.item_name(key.removeprefix(prefix))
+                                           for key, _ in self.repo(DisplayNameRepo).items() if key.startswith(prefix))
         return self._item_names[name]
 
     #: A card's name: a card's id is read as an item's.
@@ -147,10 +182,10 @@ class Source:
         Cards are keyed by the card's own id and carry what they are a card
         *of*, so the question is asked of that field rather than of the key.
         """
+        self._uses("card sources")
         if self._card_sources is None:
-            self._card_sources = frozenset(
-                str(card.monster) for _key, card in self.repo(CardRepo).items()
-            )
+            with self._joining("card sources"):
+                self._card_sources = frozenset(str(card.monster) for _key, card in self.repo(CardRepo).items())
         return internal in self._card_sources
 
     def quest(self, internal: str) -> tuple[str, str] | None:
@@ -165,13 +200,15 @@ class Source:
             offers a quest by that name. A drop gated on something that is not a
             quest reaches this too, which is why it answers rather than raises.
         """
+        self._uses("quests")
         if self._quests is None:
-            self._quests = {
-                str(quest.internal_name): (self.npc_name(str(npc.name)), str(quest.name))
-                for _key, npc in self.repo(NpcRepo).items()
-                for quest in npc.quests
-                if quest.name
-            }
+            with self._joining("quests"):
+                self._quests = {
+                    str(quest.internal_name): (self.npc_name(str(npc.name)), str(quest.name))
+                    for _key, npc in self.repo(NpcRepo).items()
+                    for quest in npc.quests
+                    if quest.name
+                }
         return self._quests.get(internal)
 
     def recipe_at(self, tab: int, position: int) -> str:
@@ -186,13 +223,14 @@ class Source:
                 A build whose anvil is shorter than a quest expects is a real
                 condition and not one to invent a name for.
         """
+        self._uses(f"recipes {tab}")
         if tab not in self._recipes:
-            recipes = self.repo(AnvilRecipeRepo)
-            self._recipes[tab] = [
-                str(one.display_name or one.internal_name)
-                for one in recipes.as_list
-                if one.tab == tab
-            ]
+            with self._joining(f"recipes {tab}"):
+                self._recipes[tab] = [
+                    str(one.display_name or one.internal_name)
+                    for one in self.repo(AnvilRecipeRepo).as_list
+                    if one.tab == tab
+                ]
         slots = self._recipes[tab]
         return slots[position] if 0 <= position < len(slots) else UNRESOLVED
 
@@ -220,6 +258,8 @@ class Source:
         Returns:
             ``<page>#<name>``, or empty where no tab shows the talent.
         """
+        self._uses("talent links")
         if self._talent_links is None:
-            self._talent_links = talent_links(self.loader)
+            with self._joining("talent links"):
+                self._talent_links = talent_links(self.loader)
         return self._talent_links.get(index, UNRESOLVED) if index is not None else UNRESOLVED

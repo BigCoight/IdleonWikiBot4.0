@@ -22,6 +22,8 @@ from idleonwikibot import repos
 from idleonwikibot.repos._core.base import AnyRepository, Repository
 from idleonwikibot.repos._core.declared_sections import declared_sections, row_sections
 from idleonwikibot.repos._core.places import PlaceError, folder_of
+from idleonwikibot.repos._core.read_inputs import REGISTRY
+from idleonwikibot.repos._core.reads import note_input
 from idleonwikibot.repos._core.view import View
 
 PACKAGE_ROOT = Path(__file__).resolve().parent
@@ -50,15 +52,21 @@ def classes_in[C](paths: Iterable[str], prefix: str, base: type[C], skipped: tup
     return found
 
 
-@cache
 def all_repositories() -> tuple[type[AnyRepository], ...]:
-    """Every concrete repository, sorted by its export folder then name.
+    """Every concrete repository, sorted by its export folder then name; the walk is recorded.
 
     Raises:
         ImportError: If a module under ``repos/`` cannot be imported. A repository
             that does not load is a repository whose data silently goes missing, so
             this is not swallowed.
     """
+    note_input(REGISTRY)
+    return walked_repositories()
+
+
+@cache
+def walked_repositories() -> tuple[type[AnyRepository], ...]:
+    """:func:`all_repositories`, walked once and not recorded as a read."""
     found: dict[str, type[AnyRepository]] = {}
     for obj in classes_in(repos.__path__, f"{repos.__name__}.", REPOSITORY, SKIPPED):
         if not inspect.isabstract(obj) and builds_rows(obj) and not issubclass(obj, View):
@@ -78,17 +86,17 @@ def _folder(repository: type[AnyRepository]) -> str:
 
 
 def by_name(name: str) -> type[AnyRepository]:
-    """Find a repository by class name.
+    """Find a repository by class name. No walk is recorded: the repository it gives is, once read.
 
     Raises:
         KeyError: If no repository has that name.
     """
-    for repo in all_repositories():
+    for repo in walked_repositories():
         if repo.__name__.lower() == name.lower():
             return repo
     raise KeyError(
         f"No repository named {name!r}. Known: "
-        + ", ".join(sorted(r.__name__ for r in all_repositories()))
+        + ", ".join(sorted(r.__name__ for r in walked_repositories()))
     )
 
 

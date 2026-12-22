@@ -82,6 +82,11 @@ def is_code_local(label: str) -> bool:
     return _is_local(label, _WORD, _WORD + _DIGITS)
 
 
+def is_pattern_local(label: str) -> bool:
+    """Whether a name a pattern writes stands for any of the minifier's locals."""
+    return _is_local(label, _LOWER, _LOWER + _DIGITS)
+
+
 class PatternError(ValueError):
     """A pattern that cannot be parsed, or is not a pattern of one thing."""
 
@@ -209,7 +214,7 @@ def _match(p: Canon, t: Canon, bound: Binding) -> Iterator[Binding]:
     if p.kind == "name" and t.kind == "attr" and p.label == t.label:
         yield bound
         return
-    if p.kind == "name" and _is_local(p.label, _LOWER, _LOWER + _DIGITS):
+    if p.kind == "name" and is_pattern_local(p.label):
         if t.kind == "name" and is_code_local(t.label):
             yield from _hole(f"${_LOCAL_KEY}{p.label}", t, bound)
         return

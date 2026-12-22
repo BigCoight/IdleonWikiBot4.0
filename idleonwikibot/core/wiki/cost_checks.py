@@ -17,9 +17,10 @@ import sys
 from types import ModuleType
 
 from idleonwikibot import subjects as subjects_package
+from idleonwikibot.core.wiki import data_pages, page_build, page_run
 from idleonwikibot.core.wiki.rule_formula import CostRead, reads
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import FactMissing, Subject, discover
+from idleonwikibot.core.wiki.subject import Subject, discover
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.plumbing.rules.cost_rule_repo import CostRuleRepo
 
@@ -68,22 +69,31 @@ def pages_reading() -> dict[str, list[type[Subject]]]:
 def refused_pages(version: Version) -> list[str]:
     """Each page priced from a cost rule that does not build on ``version``, with why;
     a cost read no page draws from is listed too."""
-    source = Source.for_version(version)
+    reading = sorted(pages_reading().items())
+    built = _why_not_built(version, {subject for _name, pages in reading for subject in pages})
     lines: list[str] = []
-    built: dict[type[Subject], str | None] = {}
-    for name, pages in sorted(pages_reading().items()):
+    for name, pages in reading:
         if not pages:
             lines.append(f"{name}: no page draws from it")
         for subject in pages:
-            if subject not in built:
-                try:
-                    subject(source, version.version).payload()
-                    built[subject] = None
-                except FactMissing as error:
-                    built[subject] = str(error)
             if built[subject] is not None:
                 lines.append(f"{subject.__name__} ({name}): {built[subject]}")
     return lines
+
+
+def _why_not_built(version: Version, subjects: set[type[Subject]]) -> dict[type[Subject], str | None]:
+    """The code fact each page lacks on ``version``, or None where it builds; a page the wiki data run built stands."""
+    source = Source.for_version(version)
+    ordered = sorted(subjects, key=lambda one: one.title())
+    found = page_run.results(source, version.version, [data_pages.subject_job(one) for one in ordered],
+                             page_build.kept_pages(version), workers=None)
+    out: dict[type[Subject], str | None] = {}
+    for subject, result in zip(ordered, found, strict=True):
+        if result.refused and not result.fact_missing:
+            # Raised as it was: the check could not be made.
+            subject(source, version.version).payload()
+        out[subject] = result.refused.removeprefix(page_build.FACT_MISSING) if result.fact_missing else None
+    return out
 
 
 def unread_rules(now: Version, then: Version | None) -> list[str]:

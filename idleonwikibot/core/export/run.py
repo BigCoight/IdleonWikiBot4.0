@@ -258,9 +258,9 @@ def _keep(
 
     def key_of(name: str) -> str:
         if name not in keys:
-            reads = results[name].reads
-            below = {one: key_of(one) for one in reads.get("repositories", []) if one in results}
-            keys[name] = store.key(name, reads, below)
+            result = results[name]
+            below = {one: key_of(one) for one in result.reads.get("repositories", []) if one in results}
+            keys[name] = store.key(name, result.reads, result.inputs, result.models, below)
         return keys[name]
 
     for name in names:

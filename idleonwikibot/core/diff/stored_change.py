@@ -20,6 +20,7 @@ from idleonwikibot.core.diff.data import (
     RowChange,
 )
 from idleonwikibot.overrides.constants import bot_parameter
+from idleonwikibot.repos._core.read_inputs import note_file, note_listing
 
 FORMAT = bot_parameter(1, why="the stored change's own layout; a file written at another is compared again")
 
@@ -102,6 +103,7 @@ def from_json(payload: Mapping[str, Any]) -> Stored:
 
 def stored_before(root: Path, new: str) -> str | None:
     """The build whose stored change ends at ``new``: none where no stored change does, or more than one."""
+    note_listing(root, file_name("*", new))
     found = sorted(root.glob(file_name("*", new)))
     return found[0].name.removesuffix(file_name("", new)) if len(found) == 1 else None
 
@@ -109,6 +111,7 @@ def stored_before(root: Path, new: str) -> str | None:
 def load(root: Path, old: str, new: str) -> Stored | None:
     """The pair's stored change, or ``None`` where none is stored."""
     path = root / file_name(old, new)
+    note_file(path)
     if not path.is_file():
         return None
     return from_json(json.loads(path.read_text(encoding="utf-8")))

@@ -47,7 +47,7 @@ from idleonwikibot.core.extract.mbs_types import read_typedefs
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.sprites.animate import framed, upscaled
 from idleonwikibot.core.sprites.grid import Grid
-from idleonwikibot.core.sprites.transparent_gif import save_transparent_gif
+from idleonwikibot.core.sprites.kept_gifs import save_transparent_gif
 from idleonwikibot.core.store.archived_version import SPRITES, ArchivedVersion
 from idleonwikibot.core.store.frame_replay import bob_offsets, bobbed, shown, squashed
 from idleonwikibot.core.store.images import Pictures, picture_source

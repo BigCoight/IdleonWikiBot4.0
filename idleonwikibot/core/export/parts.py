@@ -39,6 +39,8 @@ class RepoResult:
     outside: list[str] = field(default_factory=list)
     #: What it read: repositories, sections and facts, as :meth:`Reads.as_json`.
     reads: dict[str, Any] = field(default_factory=dict)
+    #: What else it read, by name (:mod:`repos._core.read_inputs`), sorted.
+    inputs: list[str] = field(default_factory=list)
     #: Its row models as ``(module, qualified name)``, the declared one first.
     models: list[tuple[str, str]] = field(default_factory=list)
     data: str | None = None
@@ -100,6 +102,7 @@ def build_one(
         reads.merge(own)
     reads.repositories.discard(name)
     result.reads = reads.as_json()
+    result.inputs = sorted(reads.inputs)
     result.rows, result.keyed = len(repo), len(repo.by_key)
     result.files = [one.relative_to(root).as_posix() for one in written]
     if plan is not None:

@@ -56,7 +56,7 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/store/new.py": 512,
     "idleonwikibot/core/store/release.py": 579,
     "idleonwikibot/core/store/report.py": 559,
-    "idleonwikibot/core/store/update.py": 607,
+    "idleonwikibot/core/store/update.py": 513,
     "idleonwikibot/core/tools/checks/oracle.py": 453,
     "idleonwikibot/core/tools/checks/statements.py": 417,
     "idleonwikibot/core/tools/checks/value_bundle.py": 520,

@@ -58,7 +58,7 @@ MAY_REDERIVE = {
     "core/store/rederive_early.py",
     "core/store/report.py",
     "core/store/sprites/find.py",
-    "core/store/update.py",
+    "core/store/build_comparison.py",
     "core/cli/changelog.py",
     "core/cli/wiki_changes.py",
 }
@@ -370,7 +370,7 @@ def run_compare(
     at_the_time: bool = False,
 ) -> tuple[Changelog, list[str], list[str]]:
     """`update`'s comparison step, with the pipeline and the page writers stubbed."""
-    from idleonwikibot.core.store import update as store_update
+    from idleonwikibot.core.store import build_comparison
 
     rederived: list[str] = []
 
@@ -383,15 +383,15 @@ def run_compare(
         rederived.extend(one.label for one in versions)
         return versions
 
-    monkeypatch.setattr(store_update, "rederive_pair", instead)
-    monkeypatch.setattr(store_update, "write_markdown", lambda *a: tmp_path / "page.md")
-    monkeypatch.setattr(store_update, "write_new", lambda *a: None)
-    monkeypatch.setattr(store_update, "_wiki_pages", lambda *a: (tmp_path, []))
+    monkeypatch.setattr(build_comparison, "rederive_pair", instead)
+    monkeypatch.setattr(build_comparison, "write_markdown", lambda *a: tmp_path / "page.md")
+    monkeypatch.setattr(build_comparison, "write_new", lambda *a: None)
+    monkeypatch.setattr(build_comparison, "_wiki_pages", lambda *a: (tmp_path, []))
     result = UpdateResult(
         source=mock.Mock(sha256="1.21-hash", short_hash="1.21-hash", origin="x")
     )
     said: list[str] = []
-    store_update._compare(
+    build_comparison.compare(
         archive,
         "1.21",
         tmp_path / "sections",

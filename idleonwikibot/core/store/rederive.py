@@ -47,13 +47,13 @@ from pathlib import Path
 from idleonwikibot.core.export.run import export_all
 from idleonwikibot.core.extract.runner import extract_bundle
 from idleonwikibot.core.extract.source import BundleSource
-from idleonwikibot.core.logic.markdown import write_all
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion, MissingArtefact
 from idleonwikibot.core.store.capture import collect
 from idleonwikibot.core.store.entry import UNSTAMPED, Artefact, VersionEntry
 from idleonwikibot.core.store.images import archived_pak
+from idleonwikibot.core.store.kept_logic import KeptLogic
 from idleonwikibot.core.store.rederived_build import BUILDING, beside, swap_in
 from idleonwikibot.core.store.rederived_cache import (
     REDERIVED,
@@ -297,11 +297,9 @@ def _run_pipeline(
     )
 
     progress(f"{entry.label}: deciphering logic")
-    write_all(
-        name,
-        exported_root / name / "logic",
-        Decipherer(name, source.data, sections_root),
-    )
+    KeptLogic(
+        name, source.data, sections_root / name, lambda: Decipherer(name, source.data, sections_root)
+    ).rules(exported_root / name / "logic")
 
     into.mkdir(parents=True, exist_ok=True)
     collect(

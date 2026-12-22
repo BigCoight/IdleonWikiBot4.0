@@ -31,6 +31,7 @@ from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.reading import log
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.anchors import Anchor, Screen, scopes, screens
+from idleonwikibot.facts.shapes.candidate_index import index_of, required
 from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
 from idleonwikibot.facts.shapes.inside import in_bundle, read_hole
 from idleonwikibot.facts.shapes.pattern import (
@@ -337,14 +338,17 @@ def candidates(
     found: dict[tuple[int, int, tuple[tuple[str, bytes], ...]], Found] = {}
     refused: list[str] = []
     lone = lone_term(p)
+    labels = required(p)
     for tree in trees:
+        index = index_of(tree)
+        places = list(index.holding(labels))
         # `x + $$$` matches a sum holding x, or x alone; x inside that sum is
         # the sum's match, not a second one.
         operands = (
-            {id(child) for one in tree.walk() if one.kind == p.kind and one.label == p.label for child in one.children}
+            {id(index.nodes[at]) for at in places if index.operand_of(at, p.kind, p.label)}
             if lone is not None else set()
         )
-        for node in tree.walk():
+        for node in (index.nodes[at] for at in places):
             if id(node) in operands:
                 continue
             alone = lone is not None and not (node.kind == p.kind and node.label == p.label)

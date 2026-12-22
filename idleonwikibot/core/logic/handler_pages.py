@@ -43,21 +43,32 @@ def write_handler_pages(
     version: str, destination: Path, records: dict[str, HandlerRecord]
 ) -> list[Path]:
     """The index, one page per behaviour class, and ``_handlers.json``."""
+    files, counts = write_behaviours(destination, records)
+    return [write_handler_index(version, destination, counts), *files]
+
+
+def write_handler_index(version: str, destination: Path, counts: dict[str, int]) -> Path:
+    """Write the index of the handler pages, the one file that names the build."""
+    index = destination / PAGES / "README.md"
+    index.write_text(index_page(version, counts), encoding="utf-8")
+    return index
+
+
+def write_behaviours(destination: Path, records: dict[str, HandlerRecord]) -> tuple[list[Path], dict[str, int]]:
+    """One page per behaviour class, and ``_handlers.json``: the files, and each behaviour's handlers counted."""
     folder = destination / PAGES
     folder.mkdir(parents=True, exist_ok=True)
     by_behaviour: dict[str, list[tuple[str, HandlerRecord]]] = defaultdict(list)
     for name, record in sorted(records.items()):
         behaviour, _, event = name.partition(".")
         by_behaviour[behaviour].append((event, record))
-    index = folder / "README.md"
-    written = [index]
+    written: list[Path] = []
     for behaviour, handlers in sorted(by_behaviour.items()):
         page = folder / f"{behaviour}.md"
         page.write_text(behaviour_page(behaviour, handlers), encoding="utf-8")
         written.append(page)
-    index.write_text(index_page(version, by_behaviour), encoding="utf-8")
     written.append(write_handlers(records, destination))
-    return written
+    return written, {behaviour: len(handlers) for behaviour, handlers in by_behaviour.items()}
 
 
 def behaviour_page(behaviour: str, handlers: list[tuple[str, HandlerRecord]]) -> str:
@@ -89,9 +100,9 @@ def behaviour_page(behaviour: str, handlers: list[tuple[str, HandlerRecord]]) ->
     return "\n".join(lines)
 
 
-def index_page(version: str, by_behaviour: dict[str, list[tuple[str, HandlerRecord]]]) -> str:
+def index_page(version: str, counts: dict[str, int]) -> str:
     """The README that fronts one version's handlers."""
-    total = sum(len(handlers) for handlers in by_behaviour.values())
+    total = sum(counts.values())
     lines = [
         "# Handlers that read the game's tables",
         "",
@@ -106,7 +117,7 @@ def index_page(version: str, by_behaviour: dict[str, list[tuple[str, HandlerReco
         "| Behaviour | Handlers |",
         "| --- | ---: |",
     ]
-    for behaviour, handlers in sorted(by_behaviour.items()):
-        lines.append(f"| [{behaviour}]({behaviour}.md) | {len(handlers)} |")
-    lines += ["", f"**{total} handlers across {len(by_behaviour)} behaviours.**", ""]
+    for behaviour, handlers in sorted(counts.items()):
+        lines.append(f"| [{behaviour}]({behaviour}.md) | {handlers} |")
+    lines += ["", f"**{total} handlers across {len(counts)} behaviours.**", ""]
     return "\n".join(lines)

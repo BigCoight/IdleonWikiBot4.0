@@ -265,7 +265,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `AnyRepository` (`repos._core.base`): Builds models for one kind of game data: a repository of any model, as a mixed collection holds one
 - class `Repository` (`repos._core.base`): A repository of ``T`` rows
 - `classes_in` (`repos._core.registry`): Every subclass of ``base`` defined in a module under ``paths`` (the package ``prefix`` names), but those ``skipped`` (by the module name's end), in the order of the walk and of each module's names
-- `all_repositories` (`repos._core.registry`): Every concrete repository, sorted by its export folder then name
+- `all_repositories` (`repos._core.registry`): Every concrete repository, sorted by its export folder then name; the walk is recorded
+- `walked_repositories` (`repos._core.registry`): :func:`all_repositories`, walked once and not recorded as a read
 - `by_name` (`repos._core.registry`): Find a repository by class name
 - `builds_rows` (`repos._core.registry`): Whether ``repository`` builds rows: by a build of its own, or by the default over its one declared row section
 - `section_readers` (`repos._core.registry`): Each section's reading repositories, by class name, from what each declares or lists

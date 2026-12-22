@@ -182,14 +182,10 @@ class ReadsMap:
         )
 
 
-def record_code(map_: ReadsMap, title: str, build: object, repository_classes: Mapping[str, type]) -> None:
-    """Note the code that built a page and the modules of the repositories it touched."""
-    module = getattr(build, "__module__", "")
+def record_code(map_: ReadsMap, title: str, module: str) -> None:
+    """Note the module whose code built a page."""
     map_.modules[title] = module
     map_.hashes[module] = subject_hash(module)
-    for name, cls in repository_classes.items():
-        map_.repository_modules[name] = cls.__module__
-        map_.hashes[cls.__module__] = module_hash(cls.__module__)
 
 
 def save(map_: ReadsMap, folder: Path) -> Path:
