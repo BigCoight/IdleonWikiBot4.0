@@ -1,0 +1,44 @@
+<noinclude>
+One entry an editor adds to a build's changelog, kept on the notes page of the
+build's year ([[Data:Changelog 2026 Notes]]). For what the game's data does not
+show, above all a change in how something works.
+
+This template stores nothing. [[Module:Changelog]] reads the notes page's text
+through [[Module:Notes]], so saving the notes page updates the changelog page of
+the build. On the notes page the call shows how it reads, and what is wrong with it.
+
+=== Usage ===
+<pre>{{Changelog|version=1.27a|group=Category,Sub-category|before=wikitext|after=wikitext}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Argument !! What it does
+|-
+| <code>version</code> || The build, as its changelog page names it. An early build answers to its old and its new name. Required.
+|-
+| <code>group</code> || Where the entry goes: a heading of the build's changelog page, then any headings below it, split at commas. Start at an area (World 1) or at a system (Mining). Required.
+|-
+| <code>before</code>, <code>after</code> || What it was and what it is, as wikitext. One may be left out: only <code>after</code> reads as new, only <code>before</code> as removed.
+|-
+| <code>what</code> || The entry's name. Without it, the last heading of <code>group</code> is used.
+|-
+| <code>page</code> || The article whose History also shows the entry. Needed for an item, enemy, NPC or class; a system is found from <code>group</code>.
+|}
+
+=== Where an entry goes ===
+* At the bottom of the last heading found, under an ''Editor'' tag. Entries keep the order they are written in.
+* Headings are matched from the top of the page, ignoring case. A heading that holds a comma is matched whole.
+* A heading the page does not have is made: below the last one found, or as a new category at the end of the page.
+</noinclude><includeonly>
+|-
+| {{#if:{{{version|}}}|[[Changelog/{{{version}}}|{{{version}}}]]}}
+| {{{group|}}}
+| {{#if:{{{what|}}}|'''{{{what}}}'''}}
+| {{#if:{{{before|}}}|<s>{{{before}}}</s>}}
+| {{{after|}}}
+| {{#if:{{{page|}}}|[[{{{page}}}]]}}
+| {{#switch:{{#invoke:Changelog|check|{{{version|}}}}}
+ |=
+ |unknown=<span class="error">{{#if:{{{version|}}}|No changelog page is of the build {{{version}}}.|<code>version</code> is missing.}}</span>
+ |#default=<span class="error">This call belongs on [[Data:Changelog {{#invoke:Changelog|check|{{{version|}}}}} Notes]].</span>
+}} {{#if:{{{group|}}}||<span class="error"><code>group</code> is missing.</span>}} {{#if:{{{before|}}}{{{after|}}}||<span class="error">Neither <code>before</code> nor <code>after</code> is given.</span>}}</includeonly>

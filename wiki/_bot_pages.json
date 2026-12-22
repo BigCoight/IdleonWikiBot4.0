@@ -3150,6 +3150,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Data:Changelog 2026 Notes",
+  "revid": 108764,
+  "summary": "Notes page for the changelog entries of 2026",
+  "how": "created by the bot"
+ },
+ {
   "title": "Data:Event Pets Notes",
   "revid": 103955,
   "summary": "Notes for the Event Pets tables: the pet the Giftmas 2025 wish gives",
@@ -7335,6 +7341,12 @@
   "title": "Template:Caverns/styles.css",
   "revid": 103624,
   "summary": "Styles for the Justice monument's cases: NPC picker, sections, gain and loss colours, a narrow screen's layout",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Changelog",
+  "revid": 108762,
+  "summary": "A changelog entry added by an editor",
   "how": "created by the bot"
  },
  {

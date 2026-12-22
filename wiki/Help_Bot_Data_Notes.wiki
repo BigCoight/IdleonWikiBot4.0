@@ -153,6 +153,25 @@ These are real lines.
 <pre>{{SailingNote|Captains|after|display=The Endercaptain has account-wide +25% Loot Multi and Artifact Find Chance}}
 {{TasksNote|Blunder Hills|Faceless Deathmachine|1|note=Kill 2,000 Monsters}}</pre>
 
+=== {{tl|Changelog}} ===
+A changelog entry the game's data does not show. It goes on the notes page of the year the build was published, for example [[Data:Changelog 2026 Notes]].
+
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>version</code> || Required. The build, as its changelog page names it.
+|-
+| <code>group</code> || Required. A heading of that page, then any headings below it, split at commas. A heading the page does not have is made.
+|-
+| <code>before</code>, <code>after</code> || What it was and what it is. At least one of them.
+|-
+| <code>what</code> || The entry's name. Without it, the last heading of the group.
+|-
+| <code>page</code> || The article whose History also shows the entry. Needed for an item, enemy, NPC or class.
+|}
+
+<pre>{{Changelog|version=1.27a|group=Category,Sub-category|what=Name|before=What it was|after=What it is}}</pre>
+
 == If a note does not show ==
 * A line that matches no row is shown in red under the tables that read the notes page. So is a call with no closing <code><nowiki>}}</nowiki></code>.
 * A stored note shows only after the page is saved and the article is parsed again. See [[Help:Bot Data#Why a change does not show yet|Why a change does not show yet]].
@@ -187,6 +206,10 @@ The box at the top of an article names the notes page that its tables read. Ever
 | [[Data:Caverns Notes]]
 | {{tl|CavernsNote}}
 | [[The Caverns/Shallow Caverns]], [[The Caverns/Glowshroom Tunnels]], [[The Caverns/Underground Overgrowth]]
+|-
+| [[Data:Changelog 2026 Notes]]
+| {{tl|Changelog}}
+| The changelog page of each build of [[Changelog/2026|2026]]
 |-
 | [[Data:Clamworks Notes]]
 | {{tl|TableNote}}
