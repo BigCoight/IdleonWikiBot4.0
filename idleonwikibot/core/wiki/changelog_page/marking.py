@@ -3,12 +3,17 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass
 from functools import cache
 from typing import Any
 
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.repos._core import overrides, places
+from idleonwikibot.repos._core.combined_captures import (
+    holding_repositories,
+    source_names,
+)
 from idleonwikibot.repos._core.overrides import placeholder_names
 from idleonwikibot.repos._core.registry import all_repositories
 
@@ -64,6 +69,10 @@ def marking() -> Marking:
     )
 
 
+#: Why a source repository is never published.
+JOINED = "said by the repository that joins it"
+
+
 def never_published(repository: type) -> str:
     """Why a repository is never published whatever its mark, or ``""``."""
     name = repository.__name__
@@ -73,6 +82,8 @@ def never_published(repository: type) -> str:
         return "server data"
     if "History" in name:
         return "a history"
+    if name in source_names():
+        return JOINED
     if name in changes.unpublished():
         return "excluded in changelog_pages.toml"
     return ""
@@ -82,6 +93,30 @@ def unmarked() -> list[str]:
     """Every repository the changelog cannot file: no place, or one
     ``places.toml`` does not list."""
     return places.faults(all_repositories())
+
+
+def published_in(holding: Mapping[str, int]) -> frozenset[str]:
+    """The repositories a comparison of two builds publishes, given those it holds with their row counts.
+
+    A source is left to the repository that joins it (:func:`gameplay`). A pair compared before that one
+    was written holds the source alone, and the source is then what a reader has.
+    """
+    alone = _sources_alone(frozenset(name for name, count in holding.items() if count))
+    return gameplay() | alone
+
+
+@cache
+def _sources_alone(holding: frozenset[str]) -> frozenset[str]:
+    holders: dict[str, set[str]] = {}
+    for repo in holding_repositories():
+        for source in repo.sources():
+            holders.setdefault(source.__name__, set()).add(repo.__name__)
+    excluded = overrides.unpublished_repositories()
+    return frozenset(
+        one.__name__ for one in all_repositories()
+        if (name := one.__name__) in holding and name in holders and not holders[name] & holding
+        and name not in excluded and never_published(one) == JOINED and places.place_of(one).gameplay
+    )
 
 
 @cache

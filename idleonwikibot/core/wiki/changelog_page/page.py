@@ -15,7 +15,7 @@ from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.export.run import PROBLEMS
 from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.wiki import changes
-from idleonwikibot.core.wiki.changelog_page.marking import gameplay
+from idleonwikibot.core.wiki.changelog_page.marking import published_in
 from idleonwikibot.core.wiki.changelog_page.rows import system
 from idleonwikibot.core.wiki.changelog_page.titles import (
     BUILDS_FILE,
@@ -157,6 +157,7 @@ def data_page(
     arrived: frozenset[str] = frozenset(),
     names: Names = UNRESOLVED,
     existed: frozenset[tuple[str, ...]] | None = None,
+    holding: Mapping[str, int] | None = None,
 ) -> Built:
     """The build's data page: areas -> systems -> subsystems -> tables, in ``places.toml``'s order.
 
@@ -171,9 +172,10 @@ def data_page(
         arrived: The repositories with no rows on the older build.
         existed: The places with rows on the older build (:func:`places_with_rows`),
             for marking a system the newer build brings; ``None`` marks none.
+        holding: The rows of each repository either build holds, for :func:`published_in`.
     """
     repos = {one.name: one for one in diff.repos}
-    published = gameplay()
+    published = published_in(holding or {})
     tables: list[dict[str, Any]] = []
     undecided: set[str] = set()
     for page in pages.data:

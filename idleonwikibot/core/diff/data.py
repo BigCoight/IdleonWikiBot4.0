@@ -17,6 +17,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from pathlib import Path
+from typing import TypeIs
 
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.store import generated_files
@@ -45,6 +46,11 @@ class _Missing:
 
 #: The one instance, so a caller can test for it with ``is``.
 MISSING = _Missing()
+
+
+def missing(value: Json | _Missing) -> TypeIs[_Missing]:
+    """Whether a compared side is :data:`MISSING`: it has no such field."""
+    return isinstance(value, _Missing)
 
 
 @dataclass(frozen=True, slots=True)

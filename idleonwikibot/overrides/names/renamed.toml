@@ -13,6 +13,14 @@
 #
 #   OldName = "NewName"     class names, as the export's file names spell them.
 #
+# ## [stored]
+#
+#   GoneName = "NewName"    a class now gone whose rows a stored comparison of
+#                           two builds holds, and the repository that says them
+#                           today. Read by stored comparisons only: a capture may
+#                           hold both. Where the comparison holds rows of the
+#                           new name too, those say it and the old rows go.
+#
 # ## [fields.<CurrentRepositoryName>]
 #
 #   oldKey = "newKey"       exported keys (camelCase), as the JSON spells them.
@@ -223,6 +231,16 @@ WorshipRepo = "WorshipTotemRepo"
 WorshipScreenRepo = "WorshipScreenFacts"
 ZenithMarketCostRepo = "ZenithMarketCostFacts"
 ZenithMarketRepo = "ZenithMarketUpgradeRepo"
+
+[stored]
+AlchemyLiquidShopItemRepo = "AlchemyLiquidShopCostRepo"
+ArcadeBonusCostRepo = "ArcadeBonusRepo"
+ArcadeBucketDrawRepo = "ArcadeBucketRewardRepo"
+ArcadeReward = "ArcadeBucketRewardRepo"
+BraveryLineRepo = "BraveryScriptRepo"
+CovePriceRepo = "CoveUpgradeRepo"
+FountainPriceRepo = "FountainUpgradeRepo"
+MeasurementPriceRepo = "HoleMeasurementRepo"
 
 [fields.AccountWideQuestRepo]
 x1 = "questIndex"

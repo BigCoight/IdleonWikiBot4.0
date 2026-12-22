@@ -213,7 +213,7 @@ def _drawn(
     arrived = frozenset(name for name in touched if not stored.rows_before.get(name))
     built = data_page(
         pages, stored.diff, held, export, pictures, arrived, names,
-        places_with_rows(stored.rows_before),
+        places_with_rows(stored.rows_before), {**stored.rows_before, **stored.rows_after},
     )
     built.unchecked = [
         label for label, found in ((stored.old, stored.problems_before), (stored.new, stored.problems_after))
