@@ -7,6 +7,8 @@ The History section, the last of an article: every game build that changed the p
 {{History|npc}}      on an NPC's page
 {{History|class}}    on a class's page
 {{History}}          on a system's page (Arcade, Spelunking) and on its /History page</pre>
+The newest three builds start open, and those past the fifth are behind a button.
+
 The call takes no rows: the kind and the page's title say what it is about. An item and an enemy sharing a name are two histories. It draws its own heading, and nothing where the game's files hold nothing about the page.
 
 A system's page shows the newest change of each of its tables; its <code>/History</code> page shows every build.

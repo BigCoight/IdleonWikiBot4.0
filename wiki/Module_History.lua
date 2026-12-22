@@ -23,8 +23,8 @@ local STYLES = 'Template:History/styles.css'
 local PICTURE = '[[File:%s|26px|link=]] '
 local MONTHS = { 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec' }
 
--- The newest builds drawn open, and the changes an older one may hold to be open too.
-local OPEN_BUILDS, OPEN_CHANGES = 4, 3
+-- The newest builds drawn open, and the builds shown before "Show more".
+local OPEN_BUILDS, SHOWN_BUILDS = 3, 5
 
 -- A page naming items more often than this draws them without their hover cards: a card is
 -- about 0.8 KB each time and a query of its own, and a long history passes the page's limits.
@@ -337,13 +337,31 @@ local function day(date)
 end
 
 local function draw_build(parent, at, build, tree)
-	local shut = at > OPEN_BUILDS and counts(tree).all > OPEN_CHANGES
-	local head, content = fold(parent, 'hs-build', shut)
+	local head, content = fold(parent, 'hs-build', at > OPEN_BUILDS)
 	local when = head:tag('div'):addClass('hs-when')
 	when:tag('b'):wikitext(build_link(build.build))
 	when:tag('small'):wikitext(day(build.date))
 	head:tag('div'):addClass('hs-sum'):wikitext(counted(tree))
 	draw_tree(content, p.slim(tree), 1)
+end
+
+-- The builds, those past SHOWN_BUILDS in a closed fold with its button below them. The
+-- button holds both of its names, and the styles show the one its fold is in.
+local function draw_builds(root, builds, entity)
+	-- mw.loadJsonData's lists have no length of their own.
+	local parent, held = root, 0
+	for _ in ipairs(builds) do
+		held = held + 1
+	end
+	for at, build in ipairs(builds) do
+		if at == SHOWN_BUILDS + 1 then
+			local head, content = fold(root, 'hs-rest', true)
+			head:tag('span'):addClass('hs-show'):wikitext('Show ' .. held - SHOWN_BUILDS .. ' more')
+			head:tag('span'):addClass('hs-hide'):wikitext('Show fewer')
+			parent = content
+		end
+		draw_build(parent, at, build, p.tree(build, entity))
+	end
 end
 
 local function draw_top(root, introduced, last)
@@ -466,9 +484,7 @@ function p.drawn(kind, title)
 		for _, name in ipairs({ 'What', 'Before', 'After' }) do
 			columns:tag('div'):wikitext(name)
 		end
-		for at, build in ipairs(builds) do
-			draw_build(root, at, build, p.tree(build, entity))
-		end
+		draw_builds(root, builds, entity)
 	end
 	if history.limited then
 		draw_limited(root, history.limited)

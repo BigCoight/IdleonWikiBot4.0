@@ -161,6 +161,29 @@
 	cursor: pointer;
 }
 
+/* The older builds: their button stands below them, in line with the rows. */
+.hs-rest {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+}
+
+.hs-rest > .mw-collapsible-toggle {
+	order: 1;
+	align-self: flex-start;
+	margin: 4px 0 0 156px;
+	padding: 4px 14px;
+	border: 1px solid var(--contrast-3);
+	border-radius: 4px;
+	color: var(--link);
+	cursor: pointer;
+}
+
+.hs-rest.mw-collapsed > .mw-collapsible-toggle > .hs-hide,
+.hs-rest:not(.mw-collapsed) > .mw-collapsible-toggle > .hs-show {
+	display: none;
+}
+
 /* Fold all: the gadget's own button, so it is never drawn where it cannot work. */
 .hs-all button {
 	padding: 3px 0;
@@ -206,5 +229,12 @@
 
 	.hs-row > div {
 		padding: 3px 4px;
+	}
+
+	.hs-rest > .mw-collapsible-toggle {
+		align-self: stretch;
+		margin-left: 0;
+		padding: 8px;
+		text-align: center;
 	}
 }

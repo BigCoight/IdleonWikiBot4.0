@@ -51,7 +51,7 @@
 		}
 	}
 
-	/** Fold every build of a History section, or open every one where none is open. */
+	/** Fold every build of a History section, or open every one, those behind "Show more" too, where none is open. */
 	function foldAll( section, holder ) {
 		var button = document.createElement( 'button' );
 		button.type = 'button';
@@ -66,7 +66,9 @@
 		button.addEventListener( 'click', function () {
 			var asked = open();
 			if ( !asked.length ) {
-				asked = section.querySelectorAll( '.hs-build > .mw-collapsible-toggle' );
+				asked = section.querySelectorAll(
+					'.hs-build > .mw-collapsible-toggle, .hs-rest.mw-collapsed > .mw-collapsible-toggle'
+				);
 			}
 			asked.forEach( function ( toggle ) {
 				toggle.click();

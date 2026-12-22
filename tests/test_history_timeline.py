@@ -185,11 +185,19 @@ def test_a_systems_article_draws_each_tables_newest_change_and_its_history_page_
     assert "Every build" not in whole
 
 
-def test_the_newest_builds_and_the_short_ones_are_open() -> None:
-    sizes = {"1.23": 9, "1.22": 9, "1.21": 9, "1.20": 9, "1.19": 4, "1.18": 3}
-    drawn = _drawn("", "Spelunking/History", _system([_build(name, held) for name, held in sizes.items()]))
+def test_the_newest_three_builds_are_open_and_those_past_the_fifth_behind_a_button() -> None:
+    drawn = _drawn("", "Spelunking/History", _system([_build(f"1.{number}", 1) for number in range(23, 16, -1)]))
     shut = [one.startswith(" mw-collapsed") for one in drawn.split("hs-build mw-collapsible")[1:]]
-    assert shut == [False, False, False, False, True, False]
+    assert shut == [False, False, False, True, True, True, True]
+    shown, behind = drawn.split('<div class="hs-rest mw-collapsible mw-collapsed">')
+    assert _builds(shown) == ["1.23", "1.22", "1.21", "1.20", "1.19"]
+    assert _builds(behind) == ["1.18", "1.17"]
+    assert '<span class="hs-show">Show 2 more</span>' in behind
+
+
+def test_five_builds_have_no_button() -> None:
+    drawn = _drawn("", "Spelunking/History", _system([_build(f"1.{number}", 4) for number in range(23, 18, -1)]))
+    assert "hs-rest" not in drawn
     assert '<div class="hs-sum">4 changed</div>' in drawn
 
 
