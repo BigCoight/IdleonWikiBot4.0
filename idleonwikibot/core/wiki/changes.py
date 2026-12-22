@@ -310,13 +310,13 @@ def _shown(value: str, subject: Subject | None, repository: str, label: str) -> 
     its drawing and a monster's health gets its template.
     """
     said = _side(value)
-    drawn = _drawn(said, subject)
+    drawn = drawn_said(said, subject)
     if drawn != said:
         return drawn
     return numbers.wrapped(repository, label, said)
 
 
-def _drawn(said: str, subject: Subject | None) -> str:
+def drawn_said(said: str, subject: Subject | None) -> str:
     """One side of a sentence, with the thing it is about drawn as itself and
     its odds as a chance.
 

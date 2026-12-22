@@ -7,7 +7,7 @@ from collections.abc import Callable, Iterable, Mapping
 
 from idleonwikibot.core.export.parts import UNBUILT
 from idleonwikibot.core.logic.run_rule import REFUSED
-from idleonwikibot.core.wiki.changelog_page.marking import gameplay
+from idleonwikibot.core.wiki.changelog_page.marking import published_in
 from idleonwikibot.repos._core.combined_captures import holding_repositories
 
 #: A problem that means the repository's rows are not the game's: a code fact
@@ -58,7 +58,7 @@ def held(
     """
     joined = {repo.__name__: [one.__name__ for one in repo.sources()] for repo in holding_repositories()}
     found: dict[str, str] = {}
-    for name in sorted(set(names) & gameplay()):
+    for name in sorted(set(names) & published_in({**old_rows, **new_rows})):
         if not new_rows.get(name):
             found[name] = f"builds no rows on {new_label}"
             continue

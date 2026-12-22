@@ -5,15 +5,17 @@ from __future__ import annotations
 import re
 from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
-from typing import Any
 
 from idleonwikibot.core.diff.changelog.common import ABSENT, PATH
 from idleonwikibot.core.diff.changelog.pages import FieldLine
 from idleonwikibot.core.diff.presentation.words import words
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.extract.game_values import Json
-from idleonwikibot.core.wiki import changes, curves, numbers
+from idleonwikibot.core.wiki import changes, numbers
+from idleonwikibot.core.wiki.changelog_page.curve_levels import level_line
+from idleonwikibot.core.wiki.changelog_page.fills import entry_of, filled
 from idleonwikibot.core.wiki.changelog_page.marking import marking
+from idleonwikibot.core.wiki.history.shapes import text
 from idleonwikibot.core.wiki.part import said, with_breaks
 from idleonwikibot.core.wiki.readouts import without_phrases
 from idleonwikibot.core.wiki.subject_drawings import is_drawn
@@ -47,63 +49,13 @@ def _number(text: str) -> float | None:
     return float(mantissa) * 10.0 ** int(exponent or 0)
 
 
-#: Fields a row holds its bonus a level in, where it holds no curve.
-PER_LEVEL = ("bonusPerLevel", "perLevel")
-
-
-def _curve(row: Json) -> curves.PerLevel | None:
-    """The row's one bonus curve, or ``None`` where it has none or several.
-
-    A row with no curve but a bonus a level (``bonusPerLevel``) has the curve that adds it.
-    """
-    if not isinstance(row, dict):
-        return None
-    found = [
-        value
-        for value in row.values()
-        if isinstance(value, dict) and value.get("kind") in curves.CURVES
-    ]
-    found += [
-        inner
-        for value in row.values()
-        if isinstance(value, dict)
-        for inner in value.values()
-        if isinstance(inner, dict) and inner.get("kind") in curves.CURVES and inner not in found
-    ]
-    if not found:
-        per = next((value for one in PER_LEVEL if isinstance(value := row.get(one), int | float)), None)
-        return None if not isinstance(per, int | float) or isinstance(per, bool) else curves.curve("add", per=per)
-    return curves.PerLevel.from_entry(found[0]) if len(found) == 1 else None
-
-
-def filled(text: str, row: Any) -> str:
-    """A game text with its marks filled from the row's bonus curve, or as it is.
-
-    ``{`` is the value and ``}`` the multiplier the value makes; both are written
-    in the per-level notation (``{2 per level}``, ``{1 + 0.02 per level}``).
-    """
-    if "{" not in text and "}" not in text:
-        return text
-    one = _curve(row)
-    if one is None:
-        return text
-    try:
-        value, multi = curves.curve_text(one), curves.curve_text(one, "multi")
-    except (KeyError, ValueError):
-        return text
-    out = []
-    for char in text:
-        out.append(value if char == "{" else multi if char == "}" else char)
-    return "".join(out)
-
-
 def _qty_filled(text: str, qty: str) -> str:
     if text in ("", ABSENT) or qty in ("", ABSENT):
         return text
     return text.replace("{", qty).replace("}", qty)
 
 
-def _merged(lines: list[FieldLine], old: Any, new: Any) -> list[FieldLine]:
+def _merged(lines: list[FieldLine], old: Json, new: Json) -> list[FieldLine]:
     """``<X> qty`` into ``<X>``, ``<X> mantissa`` with ``<X> exponent``."""
     by = {one.label: one for one in lines}
     out: list[FieldLine] = []
@@ -124,14 +76,14 @@ def _merged(lines: list[FieldLine], old: Any, new: Any) -> list[FieldLine]:
             one = replace(
                 one,
                 label=head,
-                before=_power(head, old),
-                after=_power(head, new),
+                before=ABSENT if one.before == ABSENT else _power(head, old),
+                after=ABSENT if one.after == ABSENT else _power(head, new),
             )
         out.append(one)
     return out
 
 
-def _power(head: str, row: Any) -> str:
+def _power(head: str, row: Json) -> str:
     """``<head> mantissa`` times ten to ``<head> exponent``, read from a whole row."""
     if not isinstance(row, dict):
         return ABSENT
@@ -150,7 +102,7 @@ class Cells:
     undecided: set[str] = field(default_factory=set)
     #: The newer build's data artefact, for a name rule naming another
     #: repository's row and for a row's place in its repository.
-    export: Mapping[str, Any] = field(default_factory=dict)
+    export: Mapping[str, Json] = field(default_factory=dict)
     #: The build's picture index; ``None`` draws no pictures.
     pictures: PictureIndex | None = None
     #: The newer build's names, for an item a value names by its id.
@@ -158,14 +110,16 @@ class Cells:
     #: True while drawing a row whose text carries its curve's fill, so the
     #: curve's own fields would only repeat it.
     curve_shown: bool = False
+    #: True while drawing a row both builds hold, whose fields drawn alike on both sides did not change.
+    changed: bool = False
 
-    def picture(self, key: str, row: Any, name: str) -> RowPicture:
+    def picture(self, key: str, row: Json, name: str) -> RowPicture:
         """The row's picture on the wiki, or none: a name already drawn keeps its drawing."""
         if self.pictures is None or is_drawn(name):
             return RowPicture()
         return self.pictures.of(self.repository, key) or self.pictures.named(self.repository, name)
 
-    def side(self, value: str, line: FieldLine, which: int, row: Any) -> str:
+    def side(self, value: str, line: FieldLine, which: int, row: Json) -> str:
         """One side of a line as wikitext, or ``""`` for a side that does not exist."""
         if value == ABSENT or value == "":
             return ""
@@ -193,19 +147,26 @@ class Cells:
             return value
 
 
-def _field(line: FieldLine, cells: Cells, rule: Mapping[str, Any], old: Any, new: Any) -> dict[str, Any] | None:
+def _field(line: FieldLine, cells: Cells, rule: Mapping[str, Json], old: Json, new: Json) -> dict[str, Json] | None:
     label = line.label.rpartition(PATH)[2] if PATH in line.label else line.label
     if marking().hides(cells.repository, label) or (cells.curve_shown and label.lower().endswith("curve")):
         return None
-    label = rule.get("rename", {}).get(label, label)
+    renames = rule.get("rename")
+    label = text(renames, label) or label if isinstance(renames, dict) else label
     if line.note:
         return {"label": label, "note": True}
     if line.inside:
-        inside = _fields(list(line.inside), cells, rule, old, new)
-        return {"label": label, "inside": inside} if inside else None
-    out: dict[str, Any] = {"label": label}
+        was, now = entry_of(old, label), entry_of(new, label)
+        inside = _fields(list(line.inside), cells, rule, was, now)
+        if inside and cells.changed and now is not new and (levels := level_line(was, now)) is not None:
+            inside.append(levels)
+        return {"label": label, "inside": list(inside)} if inside else None
+    out: dict[str, Json] = {"label": label}
     old_value = "" if marking().sentinel(line.before) else line.before
-    before, after = cells.side(old_value, line, 0, old), cells.side(line.after, line, 1, new)
+    new_value = "" if marking().empty(line.after) else line.after
+    before, after = cells.side(old_value, line, 0, old), cells.side(new_value, line, 1, new)
+    if cells.changed and before and before == after:
+        return None
     if before:
         out["before"] = before
     if after:
@@ -213,7 +174,7 @@ def _field(line: FieldLine, cells: Cells, rule: Mapping[str, Any], old: Any, new
     return out if before or after else None
 
 
-def _fields(lines: list[FieldLine], cells: Cells, rule: Mapping[str, Any], old: Any, new: Any) -> list[dict[str, Any]]:
+def _fields(lines: list[FieldLine], cells: Cells, rule: Mapping[str, Json], old: Json, new: Json) -> list[dict[str, Json]]:
     return [
         one
         for line in _merged(lines, old, new)

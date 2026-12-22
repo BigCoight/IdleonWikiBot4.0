@@ -1,0 +1,1584 @@
+{
+ "_generated": {
+  "from": "1.27a"
+ },
+ "entities": {
+  "item:Santa Hat": {
+   "introduced": {
+    "build": "0.1.13",
+    "date": "2021-04-02",
+    "before": true
+   },
+   "builds": [
+    {
+     "build": "1.19",
+     "tables": [
+      {
+       "name": "Hat",
+       "table": "Hat Rack Hat",
+       "place": [
+        "World 3",
+        "Hat Rack"
+       ],
+       "repository": "HatRackHatRepo",
+       "arrived": true,
+       "new": [
+        {
+         "name": "{{ItemDisplay|Santa Hat}}",
+         "key": "EquipmentHats42",
+         "fields": [
+          {
+           "label": "Bonuses 1",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% XP FROM MONSTERS"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|5}}"
+            },
+            {
+             "label": "Words",
+             "after": "% XP From Monsters"
+            }
+           ]
+          },
+          {
+           "label": "Auto deposit",
+           "after": "True"
+          },
+          {
+           "label": "Strength",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Agility",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Wisdom",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Bonus1 value",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "Bonus1 words",
+           "after": "% XP From Monsters"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2026-06-21"
+    },
+    {
+     "build": "1.04",
+     "tables": [],
+     "date": "2025-12-08",
+     "sources": [
+      {
+       "kind": "Event box",
+       "name": "Giftmas Gift",
+       "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0010101010101010244}})"
+      },
+      {
+       "kind": "Drop",
+       "name": "Big Ol Giftmas Box",
+       "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+      }
+     ]
+    },
+    {
+     "build": "1.03",
+     "tables": [
+      {
+       "name": "Item",
+       "table": "Item",
+       "place": [
+        "Items",
+        "Items"
+       ],
+       "repository": "ItemRepo",
+       "changed": [
+        {
+         "name": "{{ItemDisplay|Santa Hat}}",
+         "key": "EquipmentHats42",
+         "fields": [
+          {
+           "label": "Type",
+           "before": "Helmet",
+           "after": "Premium Helmet"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2025-11-29"
+    },
+    {
+     "build": "0.1.22",
+     "tables": [],
+     "date": "2021-06-27",
+     "sources": [
+      {
+       "kind": "Item use",
+       "name": "Giftmas Box",
+       "before": "{{Numdisplay|1}}x"
+      }
+     ]
+    }
+   ]
+  },
+  "enemy:Frog": {
+   "introduced": {
+    "build": "0.1.13",
+    "date": "2021-04-02",
+    "before": true
+   },
+   "builds": [
+    {
+     "build": "1.13",
+     "tables": [
+      {
+       "name": "Enemy",
+       "table": "Enemy",
+       "place": [
+        "Enemies",
+        "Enemies"
+       ],
+       "repository": "EnemyRepo",
+       "changed": [
+        {
+         "name": "{{MonsterDisplay|Frog}}",
+         "key": "frogG",
+         "fields": [
+          {
+           "label": "Monster hp total",
+           "before": "{{Numdisplay|100}}",
+           "after": "{{Numdisplay|120}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2026-04-17"
+    },
+    {
+     "build": "1.12",
+     "tables": [
+      {
+       "name": "Enemy",
+       "table": "Enemy",
+       "place": [
+        "Enemies",
+        "Enemies"
+       ],
+       "repository": "EnemyRepo",
+       "changed": [
+        {
+         "name": "{{MonsterDisplay|Frog}}",
+         "key": "frogG",
+         "fields": [
+          {
+           "label": "Drops",
+           "inside": [
+            {
+             "label": "Drops 3",
+             "before": "{{ItemDisplay|Frog Card}} ({{Chancedisplay|0.05}})",
+             "after": "{{ItemDisplay|Frog Card}} ({{Chancedisplay|0.003}})"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2026-04-10"
+    },
+    {
+     "build": "1.10",
+     "tables": [
+      {
+       "name": "Enemy",
+       "table": "Enemy",
+       "place": [
+        "Enemies",
+        "Enemies"
+       ],
+       "repository": "EnemyRepo",
+       "changed": [
+        {
+         "name": "{{MonsterDisplay|Frog}}",
+         "key": "frogG",
+         "fields": [
+          {
+           "label": "Respawn time",
+           "before": "{{Numdisplay|30}}",
+           "after": "{{Numdisplay|16}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2026-03-29"
+    },
+    {
+     "build": "1.08",
+     "tables": [
+      {
+       "name": "Enemy",
+       "table": "Enemy",
+       "place": [
+        "Enemies",
+        "Enemies"
+       ],
+       "repository": "EnemyRepo",
+       "changed": [
+        {
+         "name": "{{MonsterDisplay|Frog}}",
+         "key": "frogG",
+         "fields": [
+          {
+           "label": "Drops",
+           "inside": [
+            {
+             "label": "Drops 3",
+             "before": "{{ItemDisplay|Frog Card}} ({{Chancedisplay|0.001}})",
+             "after": "{{ItemDisplay|Frog Card}} ({{Chancedisplay|0.05}})"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2026-03-13"
+    },
+    {
+     "build": "1.00d",
+     "tables": [
+      {
+       "name": "Enemy",
+       "table": "Enemy",
+       "place": [
+        "Enemies",
+        "Enemies"
+       ],
+       "repository": "EnemyRepo",
+       "changed": [
+        {
+         "name": "{{MonsterDisplay|Frog}}",
+         "key": "frogG",
+         "fields": [
+          {
+           "label": "Map data",
+           "inside": [
+            {
+             "label": "Portal requirements 1",
+             "before": "{{Numdisplay|30}}",
+             "after": "{{Numdisplay|25}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2025-11-07"
+    },
+    {
+     "build": "1.00",
+     "tables": [
+      {
+       "name": "Enemy",
+       "table": "Enemy",
+       "place": [
+        "Enemies",
+        "Enemies"
+       ],
+       "repository": "EnemyRepo",
+       "changed": [
+        {
+         "name": "{{MonsterDisplay|Frog}}",
+         "key": "frogG",
+         "fields": [
+          {
+           "label": "Monster hp total",
+           "before": "{{Numdisplay|40}}",
+           "after": "{{Numdisplay|100}}"
+          },
+          {
+           "label": "Respawn time",
+           "before": "{{Numdisplay|40}}",
+           "after": "{{Numdisplay|30}}"
+          },
+          {
+           "label": "Drops",
+           "inside": [
+            {
+             "label": "Drops 7",
+             "before": "{{ItemDisplay|Small Mana Potion}} ({{Chancedisplay|0.002}})",
+             "after": "{{ItemDisplay|Small Strength Potion}} ({{Chancedisplay|0.002}})"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2025-11-06"
+    },
+    {
+     "build": "0.2.28",
+     "tables": [
+      {
+       "name": "Enemy",
+       "table": "Enemy",
+       "place": [
+        "Enemies",
+        "Enemies"
+       ],
+       "repository": "EnemyRepo",
+       "changed": [
+        {
+         "name": "{{MonsterDisplay|Frog}}",
+         "key": "frogG",
+         "fields": [
+          {
+           "label": "Drops",
+           "inside": [
+            {
+             "label": "Drops 3",
+             "before": "{{ItemDisplay|Frog Card}} ({{Chancedisplay|0.0001}})",
+             "after": "{{ItemDisplay|Frog Card}} ({{Chancedisplay|0.001}})"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2025-02-08"
+    },
+    {
+     "build": "0.2.27",
+     "tables": [
+      {
+       "name": "Enemy",
+       "table": "Enemy",
+       "place": [
+        "Enemies",
+        "Enemies"
+       ],
+       "repository": "EnemyRepo",
+       "changed": [
+        {
+         "name": "{{MonsterDisplay|Frog}}",
+         "key": "frogG",
+         "fields": [
+          {
+           "label": "Damages 1",
+           "before": "{{Numdisplay|5}}",
+           "after": "{{Numdisplay|0}}"
+          },
+          {
+           "label": "Monster hp total",
+           "before": "{{Numdisplay|25}}",
+           "after": "{{Numdisplay|40}}"
+          },
+          {
+           "label": "Drops",
+           "inside": [
+            {
+             "label": "Drops 1",
+             "before": "{{Coindisplay|6}} ({{Chancedisplay|0.48}})",
+             "after": "{{Coindisplay|35}} ({{Chancedisplay|0.48}})"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2025-02-03"
+    },
+    {
+     "build": "0.2.24",
+     "tables": [
+      {
+       "name": "Enemy",
+       "table": "Enemy",
+       "place": [
+        "Enemies",
+        "Enemies"
+       ],
+       "repository": "EnemyRepo",
+       "changed": [
+        {
+         "name": "{{MonsterDisplay|Frog}}",
+         "key": "frogG",
+         "fields": [
+          {
+           "label": "Drops",
+           "inside": [
+            {
+             "label": "Drops 1",
+             "before": "{{Coindisplay|3}} ({{Chancedisplay|0.48}})",
+             "after": "{{Coindisplay|6}} ({{Chancedisplay|0.48}})"
+            },
+            {
+             "label": "Drops 6",
+             "after": "Bored To Death ({{Chancedisplay|0.002}})"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2024-12-05"
+    },
+    {
+     "build": "0.2.09",
+     "tables": [
+      {
+       "name": "Enemy",
+       "table": "Enemy",
+       "place": [
+        "Enemies",
+        "Enemies"
+       ],
+       "repository": "EnemyRepo",
+       "changed": [
+        {
+         "name": "{{MonsterDisplay|Frog}}",
+         "key": "frogG",
+         "fields": [
+          {
+           "label": "Damages 1",
+           "before": "{{Numdisplay|3}}",
+           "after": "{{Numdisplay|5}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2024-05-25"
+    },
+    {
+     "build": "0.1.89",
+     "tables": [
+      {
+       "name": "Enemy",
+       "table": "Enemy",
+       "place": [
+        "Enemies",
+        "Enemies"
+       ],
+       "repository": "EnemyRepo",
+       "changed": [
+        {
+         "name": "{{MonsterDisplay|Frog}}",
+         "key": "frogG",
+         "fields": [
+          {
+           "label": "Map data",
+           "inside": [
+            {
+             "label": "Portal requirements 1",
+             "before": "{{Numdisplay|15}}",
+             "after": "{{Numdisplay|30}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2023-08-21"
+    },
+    {
+     "build": "0.1.73",
+     "tables": [
+      {
+       "name": "Enemy",
+       "table": "Enemy",
+       "place": [
+        "Enemies",
+        "Enemies"
+       ],
+       "repository": "EnemyRepo",
+       "changed": [
+        {
+         "name": "{{MonsterDisplay|Frog}}",
+         "key": "frogG",
+         "fields": [
+          {
+           "label": "Damages 1",
+           "before": "{{Numdisplay|5}}",
+           "after": "{{Numdisplay|3}}"
+          },
+          {
+           "label": "Defence",
+           "before": "{{Numdisplay|2}}",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Exp given",
+           "before": "{{Numdisplay|7}}",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Monster hp total",
+           "before": "{{Numdisplay|50}}",
+           "after": "{{Numdisplay|25}}"
+          },
+          {
+           "label": "Map data",
+           "inside": [
+            {
+             "label": "Portal requirements 1",
+             "before": "{{Numdisplay|20}}",
+             "after": "{{Numdisplay|15}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2023-01-19"
+    },
+    {
+     "build": "0.1.72",
+     "tables": [
+      {
+       "name": "Enemy",
+       "table": "Enemy",
+       "place": [
+        "Enemies",
+        "Enemies"
+       ],
+       "repository": "EnemyRepo",
+       "changed": [
+        {
+         "name": "{{MonsterDisplay|Frog}}",
+         "key": "frogG",
+         "fields": [
+          {
+           "label": "Drops",
+           "inside": [
+            {
+             "label": "Drops 4",
+             "before": "{{ItemDisplay|Ketchup Bottle}} ({{Chancedisplay|0.15}})",
+             "after": "{{ItemDisplay|Ketchup Bottle}} ({{Chancedisplay|0.5}})"
+            },
+            {
+             "label": "Drops 5",
+             "before": "{{ItemDisplay|Mustard Bottle}} ({{Chancedisplay|0.15}})",
+             "after": "{{ItemDisplay|Mustard Bottle}} ({{Chancedisplay|0.3}})"
+            },
+            {
+             "label": "Drops 7",
+             "after": "{{ItemDisplay|Dank Paypay Chest}} ({{Chancedisplay|0.0001}})"
+            },
+            {
+             "label": "Drops 8",
+             "before": "{{ItemDisplay|Dank Paypay Chest}} ({{Chancedisplay|0.0001}})"
+            }
+           ]
+          },
+          {
+           "label": "Map data",
+           "inside": [
+            {
+             "label": "Portal requirements 1",
+             "before": "{{Numdisplay|30}}",
+             "after": "{{Numdisplay|20}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2023-01-10"
+    },
+    {
+     "build": "0.1.56",
+     "tables": [
+      {
+       "name": "Enemy",
+       "table": "Enemy",
+       "place": [
+        "Enemies",
+        "Enemies"
+       ],
+       "repository": "EnemyRepo",
+       "changed": [
+        {
+         "name": "{{MonsterDisplay|Frog}}",
+         "key": "frogG",
+         "fields": [
+          {
+           "label": "Boss hp bar",
+           "after": "False"
+          },
+          {
+           "label": "Map data",
+           "inside": [
+            {
+             "label": "Portal requirements 1",
+             "before": "{{Numdisplay|70}}",
+             "after": "{{Numdisplay|30}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2022-05-07"
+    },
+    {
+     "build": "0.1.40b",
+     "tables": [
+      {
+       "name": "Enemy",
+       "table": "Enemy",
+       "place": [
+        "Enemies",
+        "Enemies"
+       ],
+       "repository": "EnemyRepo",
+       "changed": [
+        {
+         "name": "{{MonsterDisplay|Frog}}",
+         "key": "frogG",
+         "fields": [
+          {
+           "label": "Map data",
+           "inside": [
+            {
+             "label": "Portal requirements 1",
+             "before": "{{Numdisplay|100}}",
+             "after": "{{Numdisplay|70}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2021-12-12"
+    }
+   ]
+  },
+  "class:Royal Guardian": {
+   "introduced": {
+    "build": "1.20",
+    "date": "2026-08-25"
+   },
+   "builds": [
+    {
+     "build": "1.20",
+     "tables": [
+      {
+       "name": "Tree",
+       "table": "Talent Tree",
+       "place": [
+        "Talents",
+        "Talents"
+       ],
+       "repository": "TalentTreeRepo",
+       "new": [
+        {
+         "name": "ROYAL GUARDIAN",
+         "key": "ROYAL GUARDIAN",
+         "picture": "Royal Guardian.png",
+         "fields": [
+          {
+           "label": "Talents",
+           "inside": [
+            {
+             "label": "Castle Convene",
+             "inside": [
+              {
+               "label": "Bonus curve",
+               "after": "{120 × level ÷ (50 + level)}"
+              },
+              {
+               "label": "Description",
+               "after": "Teleports you to the Royal Castle. Also, +{% Resource Collection Rate for all outposts!"
+              },
+              {
+               "label": "Bonus",
+               "after": "+{% Resource Collection"
+              },
+              {
+               "label": "Real",
+               "after": "True"
+              },
+              {
+               "label": "First",
+               "after": "approaches 120, half of it at level 50 (decay)"
+              },
+              {
+               "label": "Active",
+               "inside": [
+                {
+                 "label": "K",
+                 "after": "{{Numdisplay|1}}"
+                },
+                {
+                 "label": "D",
+                 "after": "{{Numdisplay|1}}"
+                },
+                {
+                 "label": "S",
+                 "after": "{{Numdisplay|1}}"
+                },
+                {
+                 "label": "Cooldown",
+                 "after": "{{Numdisplay|3}}"
+                },
+                {
+                 "label": "Cast time",
+                 "after": "{{Numdisplay|1}}"
+                },
+                {
+                 "label": "Mana cost",
+                 "after": "{{Numdisplay|1}}"
+                },
+                {
+                 "label": "Afk range",
+                 "after": "{{Numdisplay|230}}"
+                },
+                {
+                 "label": "Afk type",
+                 "after": "buff"
+                },
+                {
+                 "label": "Afk activity",
+                 "after": "{{Numdisplay|-2}}"
+                }
+               ]
+              },
+              {
+               "label": "Library book",
+               "after": "True"
+              }
+             ]
+            },
+            {
+             "label": "Royal Armory",
+             "inside": [
+              {
+               "label": "Bonus curve",
+               "after": "{150 × level ÷ (300 + level)}"
+              },
+              {
+               "label": "Description",
+               "after": "Opens the Royal Armory, letting you spend Royal Resources to expand your Kingdom. Also, +{% Resource Collection!"
+              },
+              {
+               "label": "Bonus",
+               "after": "+{% Resource Collection"
+              },
+              {
+               "label": "Real",
+               "after": "True"
+              },
+              {
+               "label": "First",
+               "after": "approaches 150, half of it at level 300 (decay)"
+              },
+              {
+               "label": "Active",
+               "inside": [
+                {
+                 "label": "K",
+                 "after": "{{Numdisplay|1}}"
+                },
+                {
+                 "label": "D",
+                 "after": "{{Numdisplay|1}}"
+                },
+                {
+                 "label": "S",
+                 "after": "{{Numdisplay|1}}"
+                },
+                {
+                 "label": "Cooldown",
+                 "after": "{{Numdisplay|3}}"
+                },
+                {
+                 "label": "Cast time",
+                 "after": "{{Numdisplay|1}}"
+                },
+                {
+                 "label": "Mana cost",
+                 "after": "{{Numdisplay|1}}"
+                },
+                {
+                 "label": "Afk range",
+                 "after": "{{Numdisplay|230}}"
+                },
+                {
+                 "label": "Afk type",
+                 "after": "buff"
+                },
+                {
+                 "label": "Afk activity",
+                 "after": "{{Numdisplay|-2}}"
+                }
+               ]
+              },
+              {
+               "label": "Library book",
+               "after": "True"
+              }
+             ]
+            },
+            {
+             "label": "Guardian Disciple",
+             "inside": [
+              {
+               "label": "Bonus curve",
+               "after": "{15 + 0.1 per level}"
+              },
+              {
+               "label": "Description",
+               "after": "Spawn a Guardian Disciple for { sec, who throw daggerangs and make mobs who respawn nearby Regal Mobs."
+              },
+              {
+               "label": "Bonus",
+               "after": "+0.1 sec duration"
+              },
+              {
+               "label": "Real",
+               "after": "True"
+              },
+              {
+               "label": "First",
+               "after": "15 base, plus 0.1 per level (bigBase)"
+              },
+              {
+               "label": "Active",
+               "inside": [
+                {
+                 "label": "K",
+                 "after": "{{Numdisplay|1.2}}"
+                },
+                {
+                 "label": "D",
+                 "after": "{{Numdisplay|1.4}}"
+                },
+                {
+                 "label": "S",
+                 "after": "{{Numdisplay|1.2}}"
+                },
+                {
+                 "label": "Cooldown",
+                 "after": "{{Numdisplay|40}}"
+                },
+                {
+                 "label": "Cast time",
+                 "after": "{{Numdisplay|1}}"
+                },
+                {
+                 "label": "Mana cost",
+                 "after": "{{Numdisplay|60}}"
+                },
+                {
+                 "label": "Afk range",
+                 "after": "{{Numdisplay|230}}"
+                },
+                {
+                 "label": "Afk type",
+                 "after": "line"
+                }
+               ]
+              },
+              {
+               "label": "Library book",
+               "after": "True"
+              }
+             ]
+            },
+            {
+             "label": "Regal Intervention",
+             "inside": [
+              {
+               "label": "Bonus curve",
+               "after": "{5 × level ÷ (150 + level)}"
+              },
+              {
+               "label": "Description",
+               "after": "When D.I. respawns all monsters, there's a {% chance that } Regal mobs are spawned too!"
+              },
+              {
+               "label": "Bonus",
+               "after": "+{% chance & +} mobs"
+              },
+              {
+               "label": "Real",
+               "after": "True"
+              },
+              {
+               "label": "First",
+               "after": "approaches 5, half of it at level 150 (decay)"
+              },
+              {
+               "label": "Second",
+               "after": "5, plus 1 every 20 levels (intervalAdd)"
+              },
+              {
+               "label": "Second curve",
+               "after": "{5 + 1 per 20 levels}"
+              },
+              {
+               "label": "Library book",
+               "after": "True"
+              }
+             ]
+            },
+            {
+             "label": "Orb Of Verisimilitude",
+             "inside": [
+              {
+               "label": "Bonus curve",
+               "after": "{60 × level ÷ (200 + level)}"
+              },
+              {
+               "label": "Description",
+               "after": "The Orb lasts +{ seconds longer, and now gets +2 kills from Regal Mobs."
+              },
+              {
+               "label": "Bonus",
+               "after": "+{s Orb Duration"
+              },
+              {
+               "label": "Real",
+               "after": "True"
+              },
+              {
+               "label": "First",
+               "after": "approaches 60, half of it at level 200 (decay)"
+              },
+              {
+               "label": "Library book",
+               "after": "True"
+              }
+             ]
+            },
+            {
+             "label": "Industrial Politics",
+             "inside": [
+              {
+               "label": "Bonus curve",
+               "after": "{1 + 6 × level ÷ (300 + level)}"
+              },
+              {
+               "label": "Description",
+               "after": "All outposts get a {x boost to their Resource Collection Rate"
+              },
+              {
+               "label": "Bonus",
+               "after": "+{x Resource Collection"
+              },
+              {
+               "label": "Real",
+               "after": "True"
+              },
+              {
+               "label": "First",
+               "after": "multiplier approaching 7x, half of it at level 300 (decayMulti)"
+              },
+              {
+               "label": "Library book",
+               "after": "True"
+              }
+             ]
+            },
+            {
+             "label": "Warbound Politics",
+             "inside": [
+              {
+               "label": "Bonus curve",
+               "after": "{1 + 5 × level ÷ (400 + level)}"
+              },
+              {
+               "label": "Description",
+               "after": "All forms of clearing mobs to build outposts, via Militia or Yourself, is {x more effective"
+              },
+              {
+               "label": "Bonus",
+               "after": "+{x Mob Clearing"
+              },
+              {
+               "label": "Real",
+               "after": "True"
+              },
+              {
+               "label": "First",
+               "after": "multiplier approaching 6x, half of it at level 400 (decayMulti)"
+              },
+              {
+               "label": "Library book",
+               "after": "True"
+              }
+             ]
+            },
+            {
+             "label": "Aesthetic Politics",
+             "inside": [
+              {
+               "label": "Bonus curve",
+               "after": "{1 + 1.6 × level ÷ (400 + level)}"
+              },
+              {
+               "label": "Description",
+               "after": "Monsters in outposts drop Marble {x more often"
+              },
+              {
+               "label": "Bonus",
+               "after": "+{x Marble Drop Rate"
+              },
+              {
+               "label": "Real",
+               "after": "True"
+              },
+              {
+               "label": "First",
+               "after": "multiplier approaching 2.6x, half of it at level 400 (decayMulti)"
+              },
+              {
+               "label": "Library book",
+               "after": "True"
+              }
+             ]
+            },
+            {
+             "label": "Built Different",
+             "inside": [
+              {
+               "label": "Bonus curve",
+               "after": "{5 per level}"
+              },
+              {
+               "label": "Description",
+               "after": "+{ base STR"
+              },
+              {
+               "label": "Bonus",
+               "after": "+{ STR"
+              },
+              {
+               "label": "Real",
+               "after": "True"
+              },
+              {
+               "label": "First",
+               "after": "5 per level (add)"
+              },
+              {
+               "label": "Library book",
+               "after": "True"
+              }
+             ]
+            },
+            {
+             "label": "Lil' Orblets",
+             "inside": [
+              {
+               "label": "Bonus curve",
+               "after": "{110 × level ÷ (300 + level)}"
+              },
+              {
+               "label": "Description",
+               "after": "The Orb drops 1 orblet every 1000 kills, with a {% chance to drop two. Use this talent to open the Orblet shop!"
+              },
+              {
+               "label": "Bonus",
+               "after": "+{% chance for 2x Orblets"
+              },
+              {
+               "label": "Real",
+               "after": "True"
+              },
+              {
+               "label": "First",
+               "after": "approaches 110, half of it at level 300 (decay)"
+              },
+              {
+               "label": "Active",
+               "inside": [
+                {
+                 "label": "K",
+                 "after": "{{Numdisplay|1}}"
+                },
+                {
+                 "label": "D",
+                 "after": "{{Numdisplay|1}}"
+                },
+                {
+                 "label": "S",
+                 "after": "{{Numdisplay|1}}"
+                },
+                {
+                 "label": "Cooldown",
+                 "after": "{{Numdisplay|5}}"
+                },
+                {
+                 "label": "Cast time",
+                 "after": "{{Numdisplay|0.5}}"
+                },
+                {
+                 "label": "Mana cost",
+                 "after": "{{Numdisplay|1}}"
+                },
+                {
+                 "label": "Afk range",
+                 "after": "{{Numdisplay|230}}"
+                },
+                {
+                 "label": "Afk type",
+                 "after": "buff"
+                },
+                {
+                 "label": "Afk activity",
+                 "after": "{{Numdisplay|-2}}"
+                }
+               ]
+              },
+              {
+               "label": "Library book",
+               "after": "True"
+              }
+             ]
+            },
+            {
+             "label": "Amber Hoard",
+             "inside": [
+              {
+               "label": "Bonus curve",
+               "after": "{50 × level ÷ (200 + level)}"
+              },
+              {
+               "label": "Description",
+               "after": "All Spelunking Shop upgrades are {% cheaper for every total Royal Statue LV you have."
+              },
+              {
+               "label": "Bonus",
+               "after": "{% Cheaper Upg"
+              },
+              {
+               "label": "Real",
+               "after": "True"
+              },
+              {
+               "label": "First",
+               "after": "approaches 50, half of it at level 200 (decay)"
+              },
+              {
+               "label": "Library book",
+               "after": "True"
+              }
+             ]
+            },
+            {
+             "label": "Spelunking Specialty",
+             "inside": [
+              {
+               "label": "Bonus curve",
+               "after": "{200 × level ÷ (250 + level)}"
+              },
+              {
+               "label": "Description",
+               "after": "+{% Max Stamina and }x Spelunking EXP gain. This works on all characters!"
+              },
+              {
+               "label": "Bonus",
+               "after": "+{% Max & }x EXP"
+              },
+              {
+               "label": "Real",
+               "after": "True"
+              },
+              {
+               "label": "First",
+               "after": "approaches 200, half of it at level 250 (decay)"
+              },
+              {
+               "label": "Second",
+               "after": "multiplier approaching 16x, half of it at level 250 (decayMulti)"
+              },
+              {
+               "label": "Second curve",
+               "after": "{1 + 15 × level ÷ (250 + level)}"
+              },
+              {
+               "label": "Library book",
+               "after": "True"
+              }
+             ]
+            },
+            {
+             "label": "Pit O' Pages",
+             "inside": [
+              {
+               "label": "Bonus curve",
+               "after": "{1 + 5 × level ÷ (300 + level)}"
+              },
+              {
+               "label": "Description",
+               "after": "{x Spelunking Efficiency and +}% Spelunking Speed for finding Spelunky Pages! Works on all chars."
+              },
+              {
+               "label": "Bonus",
+               "after": "{x Eff & }% Speed"
+              },
+              {
+               "label": "Real",
+               "after": "True"
+              },
+              {
+               "label": "First",
+               "after": "multiplier approaching 6x, half of it at level 300 (decayMulti)"
+              },
+              {
+               "label": "Second",
+               "after": "30 base, plus 2 per level (bigBase)"
+              },
+              {
+               "label": "Second curve",
+               "after": "{30 + 2 per level}"
+              },
+              {
+               "label": "Library book",
+               "after": "True"
+              }
+             ]
+            },
+            {
+             "label": "Grand Vein",
+             "inside": [
+              {
+               "label": "Bonus curve",
+               "after": "{1 + 20 × level ÷ (400 + level)}"
+              },
+              {
+               "label": "Description",
+               "after": "{x higher Grand Discovery Chance in Spelunking. Works on all characters!"
+              },
+              {
+               "label": "Bonus",
+               "after": "{x G.D. chance"
+              },
+              {
+               "label": "Real",
+               "after": "True"
+              },
+              {
+               "label": "First",
+               "after": "multiplier approaching 21x, half of it at level 400 (decayMulti)"
+              },
+              {
+               "label": "Library book",
+               "after": "True"
+              }
+             ]
+            },
+            {
+             "label": "Graded Rate",
+             "inside": [
+              {
+               "label": "Bonus curve",
+               "after": "{3 × level ÷ (500 + level)}"
+              },
+              {
+               "label": "Description",
+               "after": "+{% Drop Rate per Resource Grade across all worlds."
+              },
+              {
+               "label": "Bonus",
+               "after": "+{% DR per Grade"
+              },
+              {
+               "label": "Real",
+               "after": "True"
+              },
+              {
+               "label": "First",
+               "after": "approaches 3, half of it at level 500 (decay)"
+              },
+              {
+               "label": "Library book",
+               "after": "True"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2026-08-25"
+    }
+   ]
+  },
+  "item:Wealth Ring": {
+   "introduced": {
+    "build": "0.1.13",
+    "date": "2021-04-02",
+    "before": true
+   },
+   "builds": [
+    {
+     "build": "1.00",
+     "tables": [],
+     "date": "2025-11-06",
+     "sources": [
+      {
+       "kind": "Gem shop",
+       "name": "MONEY TALKS CHAT RING",
+       "before": "for {{Numdisplay|2500}}x {{ItemDisplay|Gem}}"
+      },
+      {
+       "kind": "Gem shop",
+       "name": "MONEY TALKS CHAT RING",
+       "after": "for {{Numdisplay|2500}}x {{ItemDisplay|Gem}}"
+      }
+     ]
+    },
+    {
+     "build": "0.2.38",
+     "tables": [],
+     "date": "2025-06-07",
+     "sources": [
+      {
+       "kind": "Event box",
+       "name": "Golden Oyster",
+       "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.010101010101010102}})"
+      }
+     ]
+    },
+    {
+     "build": "0.2.12b",
+     "tables": [],
+     "date": "2024-08-10",
+     "sources": [
+      {
+       "kind": "Event box",
+       "name": "Golden Oyster",
+       "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.010101010101010102}})"
+      }
+     ]
+    }
+   ],
+   "limited": [
+    [
+     "0.2.41",
+     "0.2.41"
+    ],
+    [
+     "0.2.02",
+     "0.2.03"
+    ],
+    [
+     "0.1.81",
+     "0.1.85a"
+    ]
+   ]
+  },
+  "npc:Clown": {
+   "introduced": {
+    "build": "0.1.13",
+    "date": "2021-04-02",
+    "before": true
+   },
+   "builds": [
+    {
+     "build": "0.2.09",
+     "tables": [
+      {
+       "name": "Npc",
+       "table": "Npc",
+       "place": [
+        "NPCs",
+        "NPCs"
+       ],
+       "repository": "NpcRepo",
+       "changed": [
+        {
+         "name": "Clown",
+         "key": "Clown",
+         "picture": "Clown.gif",
+         "fields": [
+          {
+           "label": "Dialogue 3",
+           "inside": [
+            {
+             "label": "Text",
+             "before": "I run the Arcade, the greatest game in town! Search around, there isn't a more thrilling game to be found! Just gimme a tap, and that will be that!",
+             "after": "Oh, you ARE over Lv. 8, nice! I run the Arcade, the greatest game in town! Search around, there isn't a more thrilling game to be found!"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2024-05-25"
+    },
+    {
+     "build": "0.1.72",
+     "tables": [
+      {
+       "name": "Npc",
+       "table": "Npc",
+       "place": [
+        "NPCs",
+        "NPCs"
+       ],
+       "repository": "NpcRepo",
+       "changed": [
+        {
+         "name": "Clown",
+         "key": "Clown",
+         "picture": "Clown.gif",
+         "fields": [
+          {
+           "label": "Dialogue",
+           "inside": [
+            {
+             "label": "Dialogue 2",
+             "inside": [
+              {
+               "label": "Text",
+               "before": "I run the Arcade, the greatest game in town! Search around, there isn't a more thrilling game to be found! Just gimme a tap, and that will be that!",
+               "after": "Hehehe, sorry! Noobs cant play!<br>Return at Lv. 8"
+              }
+             ]
+            },
+            {
+             "label": "Dialogue 3",
+             "inside": [
+              {
+               "label": "Text",
+               "after": "I run the Arcade, the greatest game in town! Search around, there isn't a more thrilling game to be found! Just gimme a tap, and that will be that!"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2023-01-10"
+    },
+    {
+     "build": "0.1.30",
+     "tables": [
+      {
+       "name": "Npc",
+       "table": "Npc",
+       "place": [
+        "NPCs",
+        "NPCs"
+       ],
+       "repository": "NpcRepo",
+       "changed": [
+        {
+         "name": "Clown",
+         "key": "Clown",
+         "picture": "Clown.gif",
+         "fields": [
+          {
+           "label": "Dialogue 2",
+           "inside": [
+            {
+             "label": "Text",
+             "before": "Well, not yet actually. I'll be coded up before launch though!",
+             "after": "I run the Arcade, the greatest game in town! Search around, there isn't a more thrilling game to be found! Just gimme a tap, and that will be that!"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2021-10-13"
+    },
+    {
+     "build": "0.1.22",
+     "tables": [
+      {
+       "name": "Npc",
+       "table": "Npc",
+       "place": [
+        "NPCs",
+        "NPCs"
+       ],
+       "repository": "NpcRepo",
+       "changed": [
+        {
+         "name": "Clown",
+         "key": "Clown",
+         "picture": "Clown.gif",
+         "fields": [
+          {
+           "label": "Head",
+           "inside": [
+            {
+             "label": "World",
+             "after": "Yum-Yum Desert"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "date": "2021-06-27"
+    }
+   ]
+  },
+  "enemy:Alien Logs": {
+   "introduced": {
+    "build": "0.1.13",
+    "date": "2021-04-02",
+    "before": true
+   },
+   "builds": []
+  }
+ }
+}

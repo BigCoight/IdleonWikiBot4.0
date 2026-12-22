@@ -89,6 +89,10 @@ class BonusListingRow(BonusEntry):
     multiplies: str | None = Field(default=None, exclude=True)
     last_only: LastOnly | None = Field(default=None, exclude=True)
 
+    class Meta(BonusEntry.Meta):
+        # What the code reads, not what the bonus gives.
+        hide = ("reads_save",)
+
     def derived(self) -> dict[str, object]:
         """Beside the curve's growth: ``wording``, ``bot`` where its words are the wiki's; ``item``, the name
         the bonus had before it was told apart, where telling apart changed it; ``icon``, ``item`` where its item's hover card draws it. A worn item is

@@ -21,6 +21,7 @@ The one current spec for History on the wiki's item, enemy, NPC, class and syste
 | Special talent tabs | Special Talents |
 | Anvil recipes | the anvil tab's article |
 | Events and the Event Shop | nowhere: no History |
+| What The Slab holds | The Slab, as items that came and left; not on the item, whose own arrival says it |
 
 ## 2. The layout: timeline, before and after
 
@@ -47,6 +48,7 @@ One layout for every page kind.
 
 - A second wording of the same change: a curve's `Bonus per level`, its dollar form, and every `At level` line after the first.
 - Fields holding what the code reads (`reads`, `*_reads`), internal keys and index tables.
+- An item's place in The Slab, and its new name there: one inserted item renumbers every later one, and the item's own row says the name.
 - The Upgrade Vault's page is 1.45 MB with its code-read fields and 0.82 MB without.
 
 ### Faults in the present data
@@ -63,19 +65,17 @@ The build corrects these before any page is sent:
 
 | Page | How many | Holds |
 |---|---|---|
-| `Module:History/<area>/<system>/data.json` | 82 | one system's builds |
+| `Module:History/<area>/<system>/data.json` | 94 | one system's builds; a page of its own for each anvil tab and for the Limited Specials |
 | `Module:History/pages/<00–ff>/data.json` | 256 | the entities whose title hashes there |
+| `Module:History/systems/data.json` | 1 | each system article's title, and the system pages it draws (3.4 KB) |
 
-- **No shared index.** An index is loaded by every article, so each update would re-render about 2,600 of them. Each page carries the builds, dates and `introduced` its own rows need.
-- **An entity's page number** is the first two hex digits of the MD5 of `<kind>:<title>`, computed alike in Lua (`mw.hash`) and Python. An article loads one such page: 10 KB on average, 33 KB at most.
-- An entity's rows are written out in full, item sources included. All 2,578 entities take 2.77 MB.
+- **The `systems` page is loaded by system articles alone**, since `{{History}}` on one names no area. A change to it re-renders those 94 or so articles and no item, enemy, NPC or class. It changes only when a system gains or loses a page.
+- **No shared index of entities.** An index is loaded by every article, so each update would re-render about 2,600 of them. Each page carries the builds, dates and `introduced` its own rows need.
+- **An entity's page number** is the first two hex digits of the MD5 of `<kind>:<title>`, computed alike in Lua (`mw.hash`) and Python. An article loads one such page: 18 KB on average, 49 KB at most.
+- An entity's rows are written out in full, item sources included. All 2,707 entities take 4.61 MB on 1.27a, 1.3 KB at the median and 36 KB at most.
+  - The first estimate was 2.77 MB, 10 KB on average and 33 KB at most; no page built since has reached it.
+  - What repeats is already gone: a recipe's breakdown into raw materials (it is the sum of other items' recipes), and a source's terms that both builds share. What is left are changes.
 - **What an update rewrites:** a build touches 2 entities at the median, 25 to 110 in a usual major update, and 446 at most. A usual update therefore rewrites at most 110 of these pages, under 6 minutes; all 256 take 13 minutes. One page per entity would take about 2 hours for a full rewrite.
-
-| Pages for all entities | Average | Largest |
-|---|---|---|
-| 64 | 42 KB | 78 KB |
-| 128 | 21 KB | 42 KB |
-| **256** | **10 KB** | **33 KB** |
 
 ## 4. Entries added by hand
 
@@ -127,7 +127,7 @@ An editor adds what the game's data does not show, above all a change in how som
 - **A new build** adds one comparison and draws one build. Drawing a stored pair takes 0.07 to 0.56 seconds after a 12-second start; reading all 227 takes 6.6 seconds with six workers.
 - **Row keys are kept per build**, so `introduced` does not re-read the archive: the History step falls from 112 to 21 seconds.
 - **Renames are applied when drawing**, not only when comparing. 8 of the 641 stored repository names are out of date (324 of 336,000 rows).
-- **A fingerprint per repository** decides what is compared again. A changed model re-compares its own repositories only. Without it, any change to the comparing code calls for the full run, 3 to 4 hours.
+- **A fingerprint per repository** decides what is compared again: the digest of the code its rows are read with, and of its rows on both builds. `wiki-changes --backfill` never compares a stored pair; `--recompare [REPOSITORY ...]` compares again the repositories whose code moved, in the pairs that hold one. A changed model re-compares its own repositories only. The 227 pairs stored before the fingerprints stand until a repository is named. Without it, any change to the comparing code calls for the full run, 3 to 4 hours.
 
 ## 6. How it lands
 

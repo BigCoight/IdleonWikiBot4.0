@@ -23,17 +23,21 @@ apart:
 **A stored change stands until it is compared again on purpose.** The code
 digest it records is shown, never used to discard it: every drawn-layer edit
 changes the digest, and a restructure must not cost a re-comparison of every
-pair. A change to what is compared (a model, a fact, the comparison itself) is
-re-compared with ``wiki-changes --backfill --recompare``.
+pair. A change to what is compared (a model, the comparison itself) is
+re-compared with ``wiki-changes --backfill --recompare``: only the pairs a
+repository's code moved for are read again (:mod:`core.diff.fingerprints`),
+and only the repositories that moved are compared (:func:`compared_again`).
 """
 
 from __future__ import annotations
 
 import json
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Collection, Iterable, Mapping
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.core.diff import fingerprints
 from idleonwikibot.core.diff.changelog.patch import build
 from idleonwikibot.core.diff.data import (
     MISSING,
@@ -45,11 +49,13 @@ from idleonwikibot.core.diff.stored_change import (
     FORMAT,
     Stored,
     file_name,
+    load,
 )
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
+from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.fingerprint import code_digest
-from idleonwikibot.core.store.report import Changelog
+from idleonwikibot.core.store.report import Changelog, Comparison
 from idleonwikibot.core.wiki.changelog_page.held import UNREAD_FACT
 from idleonwikibot.core.wiki.changelog_page.held import held as changelog_page_held
 from idleonwikibot.core.wiki.changelog_page.page import (
@@ -61,6 +67,7 @@ from idleonwikibot.core.wiki.changelog_page.page import (
 )
 from idleonwikibot.facts._core.registry import absent_from
 from idleonwikibot.repos._core.overrides import wiki_names
+from idleonwikibot.repos._core.renamed import current_keyed
 from idleonwikibot.views.picture_index import PictureIndex
 
 
@@ -107,11 +114,13 @@ class _Replayed:
     without comparing a single pair again.
     """
 
-    def __init__(self, said: Mapping[str, str]) -> None:
+    def __init__(self, said: Mapping[str, str], later: Mapping[str, str]) -> None:
         self.said = said
+        self.later = later
 
     def item_name(self, internal: str) -> str:
-        return wiki_names().get(f"item:{internal}") or self.said.get(f"item:{internal}", UNRESOLVED.item_name(internal))
+        said = wiki_names().get(f"item:{internal}") or self.said.get(f"item:{internal}", UNRESOLVED.item_name(internal))
+        return self.later.get(internal, said) if said == internal else said
 
     def card_name(self, internal: str) -> str:
         return wiki_names().get(f"item:{internal}") or self.said.get(f"card:{internal}", UNRESOLVED.card_name(internal))
@@ -179,6 +188,7 @@ def store(report: Changelog, names: Names) -> Stored:
         for line in lines
         if (found := UNREAD_FACT.search(line))
     }
+    rows = fingerprints.rows_of(current_keyed(report.old.data().values), current_keyed(report.new.data().values))
     stored = Stored(
         old=report.old.label,
         new=report.new.label,
@@ -190,6 +200,8 @@ def store(report: Changelog, names: Names) -> Stored:
         problems_before=old,
         problems_after=new,
         absent_before=sorted(fact for fact in unread if bundle and absent_from(fact, bundle)),
+        rows_digests=rows,
+        code_digests=fingerprints.code_of(rows),
     )
     recorded = _Recorded(names)
     export = {key: _ReadRows(rows) for key, rows in report.new.data().values.items()}
@@ -213,7 +225,7 @@ def _drawn(
     arrived = frozenset(name for name in touched if not stored.rows_before.get(name))
     built = data_page(
         pages, stored.diff, held, export, pictures, arrived, names,
-        places_with_rows(stored.rows_before),
+        places_with_rows(stored.rows_before), {**stored.rows_before, **stored.rows_after},
     )
     built.unchecked = [
         label for label, found in ((stored.old, stored.problems_before), (stored.new, stored.problems_after))
@@ -222,9 +234,12 @@ def _drawn(
     return built
 
 
-def draw(stored: Stored, pictures: PictureIndex | None = None) -> Built:
-    """The build's data page from its stored change alone: no capture read, nothing compared."""
-    return _drawn(stored, pictures, _Replayed(stored.names), stored.rows)
+def draw(stored: Stored, pictures: PictureIndex | None = None, later: Mapping[str, str] | None = None) -> Built:
+    """The build's data page from its stored change alone: no capture read, nothing compared.
+
+    ``later`` is the name a later build gives an item, by its id, for one this build could not name.
+    """
+    return _drawn(stored, pictures, _Replayed(stored.names, later or {}), stored.rows)
 
 
 # ----------------------------------------------------------------------
@@ -249,6 +264,8 @@ def to_json(stored: Stored) -> dict[str, Any]:
         "absent_before": stored.absent_before,
         "names": stored.names,
         "rows": stored.rows,
+        "rows_digests": stored.rows_digests,
+        "code_digests": stored.code_digests,
         "repos": {
             one.name: {
                 "category": one.category,
@@ -281,6 +298,66 @@ def kept(report: Changelog, names: Names, root: Path) -> Stored:
     stored = store(report, names)
     save(root, stored)
     return stored
+
+
+def compared_again(
+    old: ArchivedVersion, new: ArchivedVersion, previous: Stored, moved: Collection[str], names: Names, root: Path,
+    others: bool = True,
+) -> tuple[Stored, frozenset[str]]:
+    """A stored pair with the repositories that moved compared afresh, saved under ``root``; and which those were.
+
+    Args:
+        moved: The repositories whose code moved (:func:`fingerprints.moved`).
+        others: Compare each other repository whose rows moved too, as one that reads a moved one's rows does.
+            Without it every other repository keeps all the pair recorded of it.
+    """
+    before, after = current_keyed(old.data().values), current_keyed(new.data().values)
+    rows = fingerprints.rows_of(before, after)
+    again = frozenset(moved)
+    if others:
+        again |= {name for name in {*rows, *previous.rows_digests} if rows.get(name) != previous.rows_digests.get(name)}
+    diff = fingerprints.compared(before, after, previous.diff, again)
+    made = Comparison(artefact=Artefact.DATA, title="DATA", body="", needs_attention=diff.needs_attention, result=diff)
+    stored = store(Changelog(old=old, new=new, comparisons=[made], mode=previous.mode), names)
+    if not others:
+        def merged[T](was: Mapping[str, T], now: Mapping[str, T]) -> dict[str, T]:
+            return {**{name: one for name, one in was.items() if name not in again},
+                    **{name: one for name, one in now.items() if name in again}}
+
+        stored = replace(
+            stored,
+            rows_before=merged(previous.rows_before, stored.rows_before),
+            rows_after=merged(previous.rows_after, stored.rows_after),
+            problems_before=merged(previous.problems_before or {}, stored.problems_before or {}),
+            problems_after=merged(previous.problems_after or {}, stored.problems_after or {}),
+            absent_before=sorted({*previous.absent_before, *stored.absent_before}),
+            rows_digests=merged(previous.rows_digests, stored.rows_digests),
+            code_digests=merged(previous.code_digests, stored.code_digests),
+        )
+    save(root, stored)
+    return stored, again
+
+
+#: A pair to compare: both builds, why, and the repositories of it to compare (none for every one).
+type Pending = tuple[ArchivedVersion, ArchivedVersion, str, frozenset[str]]
+
+
+def pending(
+    pairs: Iterable[tuple[ArchivedVersion, ArchivedVersion]], root: Path, recompare: Collection[str] | None = None,
+) -> list[Pending]:
+    """The pairs no stored change answers, and with ``recompare`` those holding a repository whose code moved.
+
+    No capture is read to say so. ``recompare`` is the names or patterns to look at, every repository where it is
+    empty; ``None`` compares no stored pair again.
+    """
+    found: list[Pending] = []
+    for old, new in pairs:
+        stored = load(root, old.label, new.label)
+        if (why := stale(stored)) is not None:
+            found.append((old, new, why, frozenset()))
+        elif stored is not None and recompare is not None and (moved := fingerprints.moved(stored.code_digests, recompare)):
+            found.append((old, new, f"{len(moved)} repositories to compare again", moved))
+    return found
 
 
 def stale(stored: Stored | None) -> str | None:

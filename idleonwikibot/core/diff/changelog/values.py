@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-import json
 from dataclasses import replace
-from difflib import SequenceMatcher
 from typing import Any
 
 from idleonwikibot.core.diff.changelog.common import (
@@ -15,6 +13,7 @@ from idleonwikibot.core.diff.changelog.common import (
 )
 from idleonwikibot.core.diff.changelog.one_sided import _one_sided
 from idleonwikibot.core.diff.changelog.pages import FieldLine
+from idleonwikibot.core.diff.changelog.pairing import paired
 from idleonwikibot.core.diff.changelog.within import (
     _drawn_as,
     _element_named,
@@ -166,29 +165,14 @@ def _elements(
 ) -> list[FieldLine]:
     """A list, as the elements that moved.
 
-    Matched with :class:`SequenceMatcher` rather than position for position.
-    The game inserts rows mid-array, and that holds one level down: a value
-    inserted at the front would otherwise report every element after it as
-    changed.
+    Paired by what each element is (:func:`pairing.paired`).
 
     **Every index that moved is written.** A bulk append is long, and long is
     what it is; replacing its tail with a count leaves a reader knowing that
     something arrived and not what.
     """
-    was = [json.dumps(one, ensure_ascii=False, sort_keys=True) for one in before]
-    now = [json.dumps(one, ensure_ascii=False, sort_keys=True) for one in after]
-    moved: list[tuple[int, Any, Any]] = []
-    for tag, i1, i2, j1, j2 in SequenceMatcher(None, was, now, autojunk=False).get_opcodes():
-        if tag == "equal":
-            continue
-        for step in range(max(i2 - i1, j2 - j1)):
-            here = j1 + step if j1 + step < j2 else i1 + step
-            moved.append((
-                here,
-                before[i1 + step] if i1 + step < i2 else None,
-                after[j1 + step] if j1 + step < j2 else None,
-            ))
     holds = within or _Within()
+    moved = paired(before, after, lambda one: _element_named(one, holds))
     found: list[FieldLine] = []
     for index, old, new in moved:
         # The side that has the element names it: a removal has only the old

@@ -186,7 +186,10 @@ archive pair with no stored change and draws every build's page and the History;
 after a restructure (places, joins, labels, hidden fields, holds)
 `wiki-changes --redraw` redraws them all from the stored changes in seconds,
 comparing nothing. A stored change stands until it is compared again on purpose
-(`--backfill --recompare`, after a change to a model, a fact or the comparison). A changelog row shows only what a player reads: a field
+(`--backfill --recompare`, after a change to a model or the comparison): only the pairs
+holding a repository whose code moved are read again, and only what moved is compared;
+`--recompare <Repository>` compares that one alone, as after a change to a fact it reads,
+which its code does not show. A changelog row shows only what a player reads: a field
 named as bookkeeping (index, position, id, slot, source, …) is hidden unless
 its model shows it (`Meta.show`), and every model holding one confirms it.
 
