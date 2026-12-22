@@ -32,10 +32,11 @@ from idleonwikibot.core.export.images import (
     from_store,
 )
 from idleonwikibot.core.extract.images import unpack
-from idleonwikibot.core.extract.manifest import Asset, read_manifest
+from idleonwikibot.core.extract.manifest import Asset
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.blobs import ImageCache
+from idleonwikibot.core.store.bundle_reading import layout
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.models.plumbing.assets.asset_records import AssetRecord
 
@@ -119,7 +120,7 @@ def picture_source(
 
     archived = archived_pak(archive, entry)
     if archived is not None:
-        packed = read_manifest(archive.read_bundle(entry.sha256))
+        packed = layout(archive.read_bundle(entry.sha256))
         return PictureSource(_warming(archived, packed, hashes, cache), archived.origin)
 
     if not hashes:

@@ -25,32 +25,25 @@ from __future__ import annotations
 import contextlib
 import json
 import os
-import shutil
 import time
 import traceback
 from collections.abc import Callable, Iterable
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from enum import Enum
 from pathlib import Path
-from typing import Any, TextIO
+from typing import TextIO
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.store.code_reach import package_reach
 from idleonwikibot.core.store.fingerprint import code_digest, digest_text
-from idleonwikibot.overrides.constants import bot_parameter
+from idleonwikibot.core.store.step_outputs import aside, remove, restore, roll_back
 
 #: The run record's file in a build's export folder.
 RECORD = "_run.json"
 
 #: Each step's printed output, one log per step, beside the record.
 LOGS = "_run"
-
-#: The suffix an output carries while its step runs.
-ASIDE = ".previous"
-
-#: How many files of an output are removed at once.
-REMOVING = bot_parameter(8, why="where more unlinks at once stop being faster on one disk")
 
 
 class Outcome(Enum):
@@ -110,7 +103,7 @@ class Step:
 
     def put_back(self) -> None:
         """Put back every output as it was before the step ran."""
-        _roll_back(self.outputs)
+        roll_back(self.outputs)
 
 
 @dataclass
@@ -132,29 +125,32 @@ class Record:
     """The run record: each step's last finish, code digest and inputs."""
 
     path: Path
-    steps: dict[str, dict[str, Any]] = field(default_factory=dict)
+    steps: dict[str, dict[str, Json]] = field(default_factory=dict)
 
     @classmethod
     def load(cls, folder: Path) -> Record:
         path = folder / RECORD
         try:
-            found = json.loads(path.read_text(encoding="utf-8"))
+            found: Json = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
-            found = {}
-        return cls(path, dict(found.get("steps", {})))
+            found = None
+        held = found.get("steps") if isinstance(found, dict) else None
+        steps = held.items() if isinstance(held, dict) else ()
+        return cls(path, {name: entry for name, entry in steps if isinstance(entry, dict)})
 
     def finished(self, name: str) -> str | None:
         """When ``name`` last finished, or None if it never did."""
         one = self.steps.get(name, {})
-        return one.get("finished") if one.get("outcome") == Outcome.DONE.value else None
+        finished = one.get("finished")
+        return finished if isinstance(finished, str) and one.get("outcome") == Outcome.DONE.value else None
 
     def note(self, step: Step, outcome: Outcome, said: str, inputs: dict[str, str | None]) -> None:
         if outcome is Outcome.DONE:
-            entry: dict[str, Any] = {
+            entry: dict[str, Json] = {
                 "outcome": outcome.value,
                 "finished": _now(),
                 "code": step.digest(),
-                "inputs": inputs,
+                "inputs": {**inputs},
                 "said": said,
             }
         else:
@@ -199,8 +195,10 @@ def why_run(step: Step, record: Record, ran: set[str], redo: set[str]) -> str | 
         return "not finished before" if entry else "first run"
     if entry.get("code") != step.digest():
         return "its code changed"
+    held = entry.get("inputs")
+    inputs = held if isinstance(held, dict) else {}
     for one in (*step.reads, *step.wants):
-        if one in ran or entry.get("inputs", {}).get(one) != record.finished(one):
+        if one in ran or inputs.get(one) != record.finished(one):
             return f"{one} ran again"
     return None
 
@@ -321,7 +319,7 @@ def attempt(
     for output in outputs:
         restore(output)
         if output.exists():
-            output.rename(_aside(output))
+            output.rename(aside(output))
     log = folder / LOGS / f"{name.replace(' ', '-')}.log"
     log.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -331,50 +329,16 @@ def attempt(
             with contextlib.nullcontext() if log_to is not None else contextlib.redirect_stdout(out):
                 said = work() or ""
     except Hold as held:
-        _roll_back(outputs)
+        roll_back(outputs)
         return Outcome.HELD, str(held)
     except Exception as error:  # noqa: BLE001 -- a step's failure is reported and the run goes on
         with log.open("a", encoding="utf-8") as out:
             out.write(traceback.format_exc())
-        _roll_back(outputs)
+        roll_back(outputs)
         return Outcome.FAILED, f"{type(error).__name__}: {error} (log: {log})"
     for output in outputs:
-        _remove(_aside(output))
+        remove(aside(output))
     return Outcome.DONE, said
-
-
-def restore(output: Path) -> bool:
-    """Put back the copy a step that died left aside; True if there was one."""
-    aside = _aside(output)
-    if not aside.exists():
-        return False
-    _remove(output)
-    aside.rename(output)
-    return True
-
-
-def _roll_back(outputs: tuple[Path, ...]) -> None:
-    for output in outputs:
-        _remove(output)
-        aside = _aside(output)
-        if aside.exists():
-            aside.rename(output)
-
-
-def _aside(output: Path) -> Path:
-    return output.with_name(output.name + ASIDE)
-
-
-def _remove(path: Path) -> None:
-    """Remove one declared output, never following a link."""
-    if path.is_symlink() or path.is_file():
-        path.unlink()
-    elif path.exists():
-        # A build's pictures are thousands of files, and each unlink waits on the disk.
-        files = [Path(folder) / name for folder, _folders, names in os.walk(path) for name in names]
-        with ThreadPoolExecutor(REMOVING) as pool:
-            list(pool.map(os.unlink, files))
-        shutil.rmtree(path)
 
 
 def seed(steps: Iterable[Step], folder: Path, names: Iterable[str], said: str) -> None:

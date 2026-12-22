@@ -36,7 +36,7 @@ from idleonwikibot.core.store.rederived_cache import (
     superseded,
 )
 from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED, Changelog
-from idleonwikibot.core.store.update import UpdateResult
+from idleonwikibot.core.store.update_state import UpdateResult
 from idleonwikibot.paths import PACKAGE_ROOT
 
 #: Every module allowed to start a re-derivation, and what asked for it.

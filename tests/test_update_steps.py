@@ -19,13 +19,12 @@ from idleonwikibot.core.store import event_shop, steps
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.fingerprint import code_digest
 from idleonwikibot.core.store.latest import LATEST
+from idleonwikibot.core.store.step_outputs import restore
 from idleonwikibot.core.store.steps import Hold, Outcome, Record, Step, run_steps
 from idleonwikibot.core.store.update import (
     CLEAN_FOR_LATEST,
     STAGES,
     STEPS,
-    Build,
-    UpdateResult,
     _latest,
     build_steps,
 )
@@ -33,6 +32,7 @@ from idleonwikibot.core.store.update import (
     LATEST as LATEST_STEP,
 )
 from idleonwikibot.core.store.update_report import UpdateReport, write_report
+from idleonwikibot.core.store.update_state import Build, UpdateResult
 from idleonwikibot.core.store.versions import VERSIONS_FILE
 
 
@@ -122,7 +122,7 @@ class TestResuming:
         (tmp_path / "b").rename(tmp_path / "b.previous")
         (tmp_path / "b").mkdir()
         (tmp_path / "b" / "out.txt").write_text("half", encoding="utf-8")
-        assert steps.restore(tmp_path / "b")
+        assert restore(tmp_path / "b")
         assert (tmp_path / "b" / "out.txt").read_text(encoding="utf-8") == "new"
 
     def test_redo_runs_the_step_and_every_step_reading_it(self, tmp_path: Path) -> None:

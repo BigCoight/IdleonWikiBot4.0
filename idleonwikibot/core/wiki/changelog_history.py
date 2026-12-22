@@ -36,7 +36,7 @@ import json
 import re
 import zlib
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -53,6 +53,7 @@ from idleonwikibot.core.wiki.client import INCLUDE_CAP, Wiki
 from idleonwikibot.core.wiki.read_client import BATCH
 from idleonwikibot.core.wiki.subject_drawings import DISPLAY, DRAWN, heading_kind
 from idleonwikibot.core.wiki.trees import Tree, folder_of
+from idleonwikibot.core.wiki.update_checks import WORKERS as RENDERING
 from idleonwikibot.repos._core.names import NameSource
 
 #: Where the History footer's pages live.
@@ -487,12 +488,11 @@ def rooms(wiki: Wiki, titles: Iterable[str]) -> dict[str, int]:
     stops expanding.
     An article that does not exist is left out, and its footer draws everything.
     """
-    found = {}
-    for title, text in _texts(wiki, titles).items():
-        if text:
-            used = wiki.include_size(title, CALL.sub("", text))
-            found[title] = max(0, INCLUDE_CAP - used - MARGIN)
-    return found
+    drawn = {title: CALL.sub("", text) for title, text in _texts(wiki, titles).items() if text}
+    # Each is a render, paced as every render is; side by side, the server's answer is not waited for alone.
+    with ThreadPoolExecutor(RENDERING) as pool:
+        used = list(pool.map(wiki.include_size, drawn, drawn.values()))
+    return {title: max(0, INCLUDE_CAP - size - MARGIN) for title, size in zip(drawn, used, strict=True)}
 
 
 def written(root: Path) -> list[tuple[str, str]]:

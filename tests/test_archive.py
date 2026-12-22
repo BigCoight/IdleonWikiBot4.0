@@ -449,12 +449,12 @@ def _every_step_stands(tmp_path: Path, bundle: Path, label: str) -> None:
     from types import SimpleNamespace
 
     from idleonwikibot.core.store.steps import seed
-    from idleonwikibot.core.store.update import STEPS, Build, UpdateResult, build_steps
+    from idleonwikibot.core.store.update import STEPS, build_steps
+    from idleonwikibot.core.store.update_state import Build, UpdateResult
 
     source = SimpleNamespace(sha256=hashlib.sha256(bundle.read_bytes()).hexdigest(), data=b"")
     build = Build(
         label=label, archive=Archive(tmp_path / "archive"), sections_root=tmp_path / "sections",
-        exported_root=tmp_path / "exported", source=source, pak=None,  # type: ignore[arg-type]
-        result=UpdateResult(source=source),  # type: ignore[arg-type]
+        exported_root=tmp_path / "exported", source=source, pak=None, result=UpdateResult(source=source),  # type: ignore[arg-type]
     )
     seed(build_steps(build), build.folder, STEPS, "by the test")

@@ -28,7 +28,7 @@ from typing import Any
 from idleonwikibot.core.export.input_digests import InputDigests
 from idleonwikibot.core.export.parts import RepoResult
 from idleonwikibot.core.store.code_reach import package_reach
-from idleonwikibot.core.store.fingerprint import code_digest, digest_text
+from idleonwikibot.core.store.fingerprint import code_digest, digest_text, newest_first
 from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.version import Version
 
@@ -68,13 +68,11 @@ class ExportCache:
         """The stored exports of ``name``, newest first, each with the folder it is in."""
         if name not in self._entries:
             found: list[tuple[Path, dict[str, Any]]] = []
-            folders = [
-                one for one in (self.root / name).glob("*")
-                if (one / ENTRY).is_file() and not one.name.endswith(".new")
-            ]
-            for folder in sorted(folders, key=lambda one: (one / ENTRY).stat().st_mtime_ns, reverse=True):
+            entries = [one for one in (self.root / name).glob(f"*/{ENTRY}") if not one.parent.name.endswith(".new")]
+            for entry in newest_first(entries):
+                folder = entry.parent
                 try:
-                    held = json.loads((folder / ENTRY).read_text(encoding="utf-8"))
+                    held = json.loads(entry.read_text(encoding="utf-8"))
                 except (OSError, ValueError):
                     continue
                 if held.get("format") == FORMAT:

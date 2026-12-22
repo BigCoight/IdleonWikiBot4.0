@@ -69,11 +69,10 @@ from idleonwikibot.core.store.update import (
     ARCHIVE,
     EXTRACT,
     FACTS,
-    Build,
-    UpdateResult,
     build_steps,
     run_update,
 )
+from idleonwikibot.core.store.update_state import Build, UpdateResult
 from idleonwikibot.core.store.versions import VersionLabel, VersionTable
 from idleonwikibot.paths import OLD_ARCHIVE_ROOT, REPO_ROOT, main_checkout
 from idleonwikibot.repos._core.version import Version

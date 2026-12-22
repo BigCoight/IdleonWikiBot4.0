@@ -56,7 +56,11 @@ def newest_first(paths: Iterable[Path]) -> list[Path]:
 
 
 def _written(path: Path) -> int:
-    return path.stat().st_mtime_ns
+    try:
+        return path.stat().st_mtime_ns
+    except FileNotFoundError:
+        # Another process dropped it between the listing and here: there is nothing to keep.
+        return 0
 
 
 def short_key(*parts: str) -> str:

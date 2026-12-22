@@ -40,11 +40,12 @@ pipeline; that one never does, which is what lets a web request ask it.
 
 from __future__ import annotations
 
+import shutil
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
-from idleonwikibot.core.export.run import export_all
+from idleonwikibot.core.export.run import PROBLEMS, export_all
 from idleonwikibot.core.extract.runner import extract_bundle
 from idleonwikibot.core.extract.source import BundleSource
 from idleonwikibot.core.logic.report import Decipherer
@@ -60,6 +61,7 @@ from idleonwikibot.core.store.rederived_cache import (
     Progress,
     complete,
     quiet,
+    served,
     stale,
     stamp,
     stamped_as,
@@ -254,6 +256,32 @@ def rederive(
     replaced = f", {gone.render()} of the entry it replaced" if gone.files else ""
     progress(f"{entry.label}: moved into place{replaced}")
     return Rederived(ArchivedVersion(rebuilt, work, archive), rebuilt=True)
+
+
+def take_live(archive: Archive, entry: VersionEntry, sections_root: Path, exported_root: Path, root: Path = REDERIVED) -> bool:
+    """Make a build's own live folders its re-derivation, where nothing served is cached; whether it did.
+
+    An update has just run every step a re-derivation runs, over the same archived bundle with this code: its
+    folders hold what deriving the build again would write. Only the caller can say so, so only an update's
+    comparison asks this, once the steps it reads are finished.
+    """
+    work = root / entry.short_hash
+    if served(work) or not archive.has_bundle(entry.sha256):
+        return False
+    building = beside(work, BUILDING)
+    with Heartbeat(building):
+        shutil.copytree(sections_root / entry.label, building / "sections" / entry.short_hash)
+        collect(
+            entry.label, {"sections": sections_root / entry.label, "exported": exported_root / entry.label},
+            exported_root, building,
+        )
+        # The one file of the export a comparison reads as it stands (what no repository could read).
+        problems = building / "exported" / entry.short_hash / PROBLEMS
+        problems.parent.mkdir(parents=True)
+        shutil.copyfile(exported_root / entry.label / PROBLEMS, problems)
+    stamp(building, stamped_as(entry, work))
+    swap_in(building, work)
+    return True
 
 
 def _run_pipeline(

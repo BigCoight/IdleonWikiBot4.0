@@ -21,6 +21,7 @@ nobody notices until they are waiting for it.
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from idleonwikibot.core.cli.common import (
@@ -121,62 +122,65 @@ def run(args: argparse.Namespace) -> int:
             return fail(error)
         manifest = read_manifest(source.data)
 
-    try:
-        bar = counter("sheets")
-        result = export_version_sprites(
-            Pictures(archive, ImageCache(), pak, manifest),
-            version,
-            destination,
-            include_suspect=args.include_suspect,
-            progress=bar,
-            archive=archive,
-        )
-    except (MissingArtefact, NoPictures, ValueError) as error:
-        return fail(error)
-    print(result.render())
-    if args.report:
-        print(f"report -> {write_report(args.version, result)}")
+    # The scene cuts read the whole bundle for their maps, as long a wait as every other sheet together.
+    with ProcessPoolExecutor(1) as beside:
+        cutting = beside.submit(export_version_cuts, archive, version.entry, destination, args.sections_root)
+        try:
+            bar = counter("sheets")
+            result = export_version_sprites(
+                Pictures(archive, ImageCache(), pak, manifest),
+                version,
+                destination,
+                include_suspect=args.include_suspect,
+                progress=bar,
+                archive=archive,
+            )
+        except (MissingArtefact, NoPictures, ValueError) as error:
+            return fail(error)
+        print(result.render())
+        if args.report:
+            print(f"report -> {write_report(args.version, result)}")
 
-    try:
-        bar = counter("npcs")
-        npcs = export_version_npcs(
-            Pictures(archive, ImageCache(), pak, manifest),
-            version,
-            destination,
-            progress=bar,
-        )
-    except (MissingArtefact, NoPictures, NoNpcs, ValueError) as error:
-        return fail(error)
-    print(npcs.render())
-    try:
-        bar = counter("scenery")
-        scenery = export_version_scenery(
-            Pictures(archive, ImageCache(), pak, manifest),
-            version,
-            destination,
-            progress=bar,
-        )
-    except (MissingArtefact, NoPictures, NoNpcs, ValueError) as error:
-        return fail(error)
-    for one in scenery:
-        print(one.render().replace("NPC animations", "scenery animations"))
-    try:
-        player = export_version_player(
-            Pictures(archive, ImageCache(), pak, manifest), version, destination,
-            progress=counter("player"),
-        )
-    except (MissingArtefact, NoPictures, NoNpcs, ValueError) as error:
-        return fail(error)
-    print(player.render())
-    try:
-        coins = export_version_coins(
-            Pictures(archive, ImageCache(), pak, manifest), version, destination
-        )
-    except (MissingArtefact, NoPictures, NoNpcs, ValueError) as error:
-        return fail(error)
-    print(f"coins -> {coins}")
-    cuts = export_version_cuts(archive, version.entry, destination, args.sections_root)
-    print(cuts.render())
+        try:
+            bar = counter("npcs")
+            npcs = export_version_npcs(
+                Pictures(archive, ImageCache(), pak, manifest),
+                version,
+                destination,
+                progress=bar,
+            )
+        except (MissingArtefact, NoPictures, NoNpcs, ValueError) as error:
+            return fail(error)
+        print(npcs.render())
+        try:
+            bar = counter("scenery")
+            scenery = export_version_scenery(
+                Pictures(archive, ImageCache(), pak, manifest),
+                version,
+                destination,
+                progress=bar,
+            )
+        except (MissingArtefact, NoPictures, NoNpcs, ValueError) as error:
+            return fail(error)
+        for one in scenery:
+            print(one.render().replace("NPC animations", "scenery animations"))
+        try:
+            player = export_version_player(
+                Pictures(archive, ImageCache(), pak, manifest), version, destination,
+                progress=counter("player"),
+            )
+        except (MissingArtefact, NoPictures, NoNpcs, ValueError) as error:
+            return fail(error)
+        print(player.render())
+        try:
+            coins = export_version_coins(
+                Pictures(archive, ImageCache(), pak, manifest), version, destination
+            )
+        except (MissingArtefact, NoPictures, NoNpcs, ValueError) as error:
+            return fail(error)
+        print(f"coins -> {coins}")
+        cuts = cutting.result()
+        print(cuts.render())
     doubled = export_doubled(destination, args.version, args.sections_root)
     print(f"{len(doubled)} pictures written at twice their size")
     return 0

@@ -70,8 +70,7 @@ COMMANDS = (
     "commands",
     "naming",
     "app",
-    "update",
-    "update-report",
+    "update", "promote-overlay", "update-report",
     "not-yet-read",
     "facts-history",
     "archive",
@@ -380,6 +379,7 @@ def _minimal_invocations() -> dict[str, list[str]]:
         "changelog": ["changelog"],
         "images": ["images", *version],
         "release": ["release"],
+        "promote-overlay": ["promote-overlay", "claude/merged"],
     }
 
 

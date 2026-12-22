@@ -16,6 +16,7 @@ from idleonwikibot.core.store.rederive import (
     CannotRederive,
     needs_rederiving,
     rederive_pair,
+    take_live,
 )
 from idleonwikibot.core.store.report import (
     AT_THE_TIME,
@@ -32,7 +33,7 @@ from idleonwikibot.repos._core.version import Version
 from idleonwikibot.views.picture_index import MissingIndex, PictureIndex
 
 if TYPE_CHECKING:
-    from idleonwikibot.core.store.update import UpdateResult
+    from idleonwikibot.core.store.update_state import UpdateResult
 
 #: Called with one line of progress.
 Progress = Callable[[str], None]
@@ -106,6 +107,8 @@ def compare(
     as what the patch brought. A release that moved the format or the renderer
     otherwise puts this project's own changes into it under the game's name.
     """
+    if not at_the_time:
+        take_live(archive, archive.by_label(label).entry, sections_root, exported_root)
     result.changelog, result.no_changelog = compare_builds(archive, label, at_the_time, progress)
     if result.changelog is None:
         return

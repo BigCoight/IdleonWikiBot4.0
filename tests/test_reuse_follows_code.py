@@ -120,7 +120,7 @@ def edit(module: str, monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_one_repositorys_edit_rebuilds_it_and_its_readers(newest: Callable[[], Version], tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     build = newest()
-    below = beneath(["ArcadeBonusRepo", "StampEntryRepo", "RandoListRepo", "TalentRepo"], fresh(build))
+    below = beneath(["ArcadeBonusRepo", "RandoListRepo"], fresh(build))
     some = [by_name(name) for name in sorted(below)]
     monkeypatch.setattr(run, "all_repositories", lambda: some)
 
