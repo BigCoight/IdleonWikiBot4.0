@@ -17,6 +17,8 @@ In the design's order, each a green commit: renames applied when drawing; finger
 - Task W29 (entries by hand) edits `Module_Changelog.lua`, `Template_Changelog.wiki` and a new `core/wiki/changelog_notes.py` meanwhile. Leave those alone.
 - Publish the page shape early: once the data of one entity and one system builds, commit it with a cut, so the drawing (W28) can start on it.
 
+**Added by the maintainer, 2026-12-22:** the changelog shows **The Slab**, items added to it and removed from it only. A change of order is never shown or counted.
+
 ## Rules
 
 - Nothing is written to the wiki, sandbox included, without the maintainer's go in the session: a dry run, the ask, then the write.
