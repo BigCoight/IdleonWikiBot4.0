@@ -68,6 +68,9 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `required` (`facts.shapes.candidate_index`): The labels every match of ``p`` holds somewhere in it
 - class `CandidateIndex` (`facts.shapes.candidate_index`): One canonical tree in walk order, with each label's places in it
 - `index_of` (`facts.shapes.candidate_index`): ``tree``'s index, built once per facts pass
+- `reads_bonus` (`facts.shapes.capped`): Whether ``node`` reads a value by a key the code writes out: a block called with a number or a text (``Companions(45)``), an entry of the totals table (``DNSM.h.AlchBubbles.h.Y4``) or of a save list (``Tasks[2][3][6]``)
+- class `Reading` (`facts.shapes.capped`): Code that reads a value by a key it writes out (:func:`reads_bonus`), read as a rule as the bundle writes it (:class:`~facts.shapes.holes.Raw` with ``inputs``)
+- class `Raised` (`facts.shapes.capped`): A cap other bonuses raise, read as :class:`Reading` is: a number with what adds to it (``90 + 5 * MainframeBonus(108)``), or the least of several
 - class `Step` (`facts.shapes.chain`): One band of a chain: the value below ``below``; None is the last band
 - class `ChainRead` (`facts.shapes.chain`): What running a chain gave
 - class `Chain` (`facts.shapes.chain`): A threshold chain, run over its input
@@ -319,4 +322,5 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `parsed_statements` (`core.logic.run_rule`): A rule's statements as one block node, with the tree that owns it; parsed once
 - `exact_levels` (`core.logic.run_rule`): Every whole number ``expression`` tests the term ``level`` equal to
 - `run_rule` (`core.logic.run_rule`): What ``expression`` returns, with its inputs and terms bound
+- `run_supposing` (`core.logic.run_rule`): What ``expression`` gives with every value it reads supposed; refused where one is not, or it gives no number
 - `geometric` (`core.logic.series`): ``first * ratio**level`` summed over levels 0 to ``count - 1``

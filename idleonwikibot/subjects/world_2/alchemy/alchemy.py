@@ -32,23 +32,23 @@ from typing import Any
 
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.data_page import NOTICE
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.upgrade_caps import FIGURES
 from idleonwikibot.models._core.common.level_curve import LevelCurve
-from idleonwikibot.models._core.types import spaced
+from idleonwikibot.models._core.types import spaced, whole_or_float
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.general.skills.skill_repo import SkillRepo
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
+from idleonwikibot.repos.plumbing.bonus_index.bonus_cap_repo import BonusCapRepo
 from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_fill_facts import (
     AlchemyBubbleFillFacts,
 )
 from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo import (
     VIALS,
     AlchemyBubbleRepo,
-)
-from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.bubble_cap_facts import (
-    BubbleCapFacts,
 )
 from idleonwikibot.repos.world_2.alchemy.alchemy_level_up_gift_facts import (
     AlchemyLevelUpGiftFacts,
@@ -90,11 +90,12 @@ def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
     """
     items = source.repo(ItemRepo)
     fills = {(one.cauldron, one.position): one for one in source.repo(AlchemyBubbleFillFacts).as_list}
-    caps = source.repo(BubbleCapFacts).by_key
+    caps = source.repo(BonusCapRepo).of_rows(AlchemyBubbleRepo.__name__)
     bubbles = source.repo(AlchemyBubbleRepo)
+    vials = [key for key, one in bubbles.items() if one.cauldron == bubbles.groups()[VIALS]]
     cauldrons = bubbles.groups()[:VIALS]
     found: dict[str, list[dict[str, Any]]] = {name: [] for name in cauldrons}
-    for one in bubbles.as_list:
+    for key, one in bubbles.items():
         if one.cauldron not in found:
             continue
         scaling = one.scaling
@@ -128,12 +129,12 @@ def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
         fill = fills.get((cauldrons.index(one.cauldron), int(one.index)))
         if fill is not None:
             row.update({"dollar": fill.text} if fill.text is not None else {"dollarReadsSave": True})
-        # The most its bonus counts for where the game uses it (`BubbleCapFacts`); a vial sharing it named.
-        cap = caps.get(one.bonus_key)
-        if cap is not None:
-            row["cap"] = cap.most
-            if cap.shared_with:
-                row["capSharedWithVial"] = any(other.startswith("AlchVials.") for other in cap.shared_with)
+        # The most its bonus counts for where the game uses it; a vial sharing it named.
+        cap = caps.get(key)
+        if cap is not None and all(other.key in vials for other in cap.sharing):
+            row["cap"] = whole_or_float(figure(cap.counted, FIGURES))
+            if cap.sharing:
+                row["capSharedWithVial"] = True
     return found
 
 

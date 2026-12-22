@@ -1,4 +1,4 @@
-"""The caps the game puts on upgrade amounts, read from its code, and the note a table writes."""
+"""The caps the game puts on its bonuses, read from its code, how much of each bonus counts, and the note a table writes."""
 
 from __future__ import annotations
 
@@ -6,13 +6,13 @@ import math
 
 import pytest
 
+from idleonwikibot.core.bonuses.caps import CappedExpression, amount_at
 from idleonwikibot.core.extract.facts import Record
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.upgrade_caps import cap_fields, cap_lines
-from idleonwikibot.facts.plumbing.rules.upgrade_caps import UPGRADE_CAPS
+from idleonwikibot.facts.plumbing.rules.bonus_caps import BONUS_CAPS
 from idleonwikibot.facts.shapes.values import rows, table
-from idleonwikibot.models.plumbing.rules.upgrade_caps import CapRule, UpgradeCap
-from idleonwikibot.views.upgrade_cap_parts import Part, shaped, solved
+from idleonwikibot.views.upgrade_cap_parts import Part, shaped
 from idleonwikibot.views.upgrade_caps import Cap
 
 G = "a.engine.getGameAttribute"
@@ -42,21 +42,45 @@ def code() -> bytes:
         'function k(){return Math.max(.1,1-m._customBlock_FarmingStuffs("ExoticBonusQTY",34,0)/100)}',
         'function n(){return Math.min(.75,(m._customBlock_GamingStatType("ImportItemBonus",5,0)+'
         'm._customBlock_GamingStatType("PaletteBonus",9,0))/100)}',
+        'function p(){return 2e9<m._customBlock_Holes("CosmoBonusQTY",2,1)*20?2e9:m._customBlock_Holes("CosmoBonusQTY",2,1)*20}',
+        'function u(){return Math.min(90+5*q._customBlock_MainframeBonus(108),k._customBlock_GetTalentNumber(1,458))}',
     )).encode()
 
 
 def read(raw: bytes) -> Record:
-    return UPGRADE_CAPS.read(parse(raw).root_node, raw)
+    return BONUS_CAPS.read(parse(raw).root_node, raw)
 
 
-def test_each_cap_is_read_with_the_upgrades_and_other_bonuses_it_reads() -> None:
+def test_each_cap_is_read_whichever_way_the_code_writes_it() -> None:
     record = read(code())
-    caps = {(str(one["bound"]), one["cap"]): one for one in rows(record, "caps")}
-    assert set(caps) == {("min", 0.1), ("max", 0.1), ("min", 0.75)}
-    assert caps[("min", 0.1)]["calls"] == [{"block": "Minehead", "key": "UpgradeQTY", "number": 15}]
-    assert caps[("max", 0.1)]["others"] == []
-    assert caps[("min", 0.75)]["others"] == [{"block": "GamingStatType", "key": "ImportItemBonus", "number": 5}]
+    caps = {(str(one["bound"]), one.get("cap")): table(one["rule"])["expression"] for one in rows(record, "caps")}
+    assert set(caps) == {("min", 0.1), ("max", 0.1), ("min", 0.75), ("min", 2e9), ("min", None), ("max", 1)}
+    assert caps[("min", 2e9)] == 'm._customBlock_Holes("CosmoBonusQTY",2,1)*20'
+    raised = next(one for one in rows(record, "caps") if "raised" in one)
+    assert table(raised["raised"])["expression"] == "90+5*q._customBlock_MainframeBonus(108)"
     assert rows(record, "own") == [{"block": "FarmingStuffs", "key": "ExoticBonusQTY", "number": 39, "cap": 50.0}]
+
+
+def _counted(bound: str, cap: float, expression: str) -> dict[str, float | None]:
+    held = CappedExpression(expression, (), bound, cap)
+    return {str(one.term): held.counted(one) for one in held.reads}
+
+
+def test_how_much_of_each_bonus_counts() -> None:
+    bubbles = f'c.asNumber({G}("DNSM").h.AlchBubbles.h.'
+    assert _counted("min", .35, f"{bubbles}Y4)/100") == {"DNSM.AlchBubbles['Y4']": pytest.approx(35)}
+    shared = f'1-(c.asNumber({G}("DNSM").h.AlchVials.h.AlchBubbleCost)+{bubbles}BubbleCost))/100'
+    assert list(_counted("max", .05, shared).values()) == [pytest.approx(95), pytest.approx(95)]
+    kept_off_a_floor = "1+m._customBlock_Companions(45)"
+    assert _counted("max", 1, kept_off_a_floor) == {"Companions(45)": None}
+
+
+def test_a_bonus_that_only_multiplies_is_no_part_of_a_sum() -> None:
+    held = CappedExpression("m._customBlock_Companions(1)*m._customBlock_Companions(2)", (), "min", 100)
+    first, second = held.reads
+    assert held.counted(first) is None
+    assert held.counted(first, others=1) == pytest.approx(100)
+    assert not held.adds(first, second)
 
 
 def test_each_doubler_is_read_and_two_black_stars_give_four_times() -> None:
@@ -93,15 +117,11 @@ def test_a_capped_place_is_fitted_to_a_line_or_a_growth_toward_a_top_and_a_step_
     assert (step.per, step.most) == (None, None)
 
 
-def _cap(cap: float, expression: str = "x") -> UpgradeCap:
-    return UpgradeCap(bound="min", cap=cap, rule=CapRule(inputs=[], expression=expression), calls=[], others=[])
-
-
 def test_a_step_is_no_cap() -> None:
-    assert solved(lambda amount: float(math.floor(amount / 9)), _cap(1)) is None
-    drawn = _cap(3, "Math.floor(c.randomFloat()+x)")
-    assert solved(lambda amount: float(math.floor(amount / 100)), drawn) == pytest.approx(300)
-    assert solved(lambda amount: amount / 150, _cap(12)) == pytest.approx(1800)
+    assert amount_at(lambda amount: float(math.floor(amount / 9)), "min", 1) is None
+    assert amount_at(lambda amount: float(math.floor(amount / 100)), "min", 1, drawn=True) == pytest.approx(100)
+    assert amount_at(lambda amount: float(math.floor(amount / 100)), "min", 3) == pytest.approx(300)
+    assert amount_at(lambda amount: amount / 150, "min", 12) == pytest.approx(1800)
 
 
 def test_each_capped_place_is_a_line_in_the_wiki_words_with_its_per_level_formula() -> None:

@@ -1686,10 +1686,6 @@
 ["idleonwikibot/facts/world_2/alchemy/alchemy_bubbles/alchemy_bubble_fills.py"]
 "explicit-any" = 1
 
-["idleonwikibot/facts/world_2/alchemy/alchemy_bubbles/bubble_caps.py"]
-"explicit-any" = 1
-"misc" = 2
-
 ["idleonwikibot/facts/world_2/alchemy/alchemy_shop_rewards.py"]
 "explicit-any" = 3
 
@@ -2505,9 +2501,6 @@
 "explicit-any" = 2
 
 ["idleonwikibot/models/world_2/alchemy/alchemy_bubbles/alchemy_bubble_fill.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_2/alchemy/alchemy_bubbles/bubble_cap.py"]
 "explicit-any" = 1
 
 ["idleonwikibot/models/world_2/alchemy/alchemy_liquid_shop_cost.py"]
@@ -4128,10 +4121,6 @@
 ["tests/test_breeding_gaming_dungeons.py"]
 "explicit-any" = 1
 "misc" = 140
-
-["tests/test_bubble_caps.py"]
-"explicit-any" = 1
-"misc" = 12
 
 ["tests/test_build_1_23_rules.py"]
 "misc" = 59

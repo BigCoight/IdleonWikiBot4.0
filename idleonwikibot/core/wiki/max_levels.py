@@ -24,6 +24,7 @@ from collections.abc import Mapping
 from typing import Any, NamedTuple, Protocol, TypedDict, runtime_checkable
 
 from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.logic.term_names import called_row
 from idleonwikibot.core.wiki.row import published
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import needs
@@ -46,7 +47,7 @@ from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_max_levels_facts i
 )
 from idleonwikibot.subjects._core.bonus_shown import FeedShown
 from idleonwikibot.views.plumbing.bonus_index import index as bonus_views
-from idleonwikibot.views.upgrade_caps import TERM, doubled_most, doubling
+from idleonwikibot.views.upgrade_caps import doubled_most, doubling
 
 #: The fields a row holds its most levels in, as the export writes them.
 MOST_FIELDS = ("maxLevel", "max_level", "bonus.most", "most")
@@ -143,9 +144,9 @@ def drawn_calls(source: Source, rule: str, calls: list[Any]) -> tuple[list[dict[
     # A rule with one owned-or-not source is no stat the bonus flow keeps; its source is named below.
     by_call: dict[tuple[str, str, int], dict[str, Any]] = {}
     for feed in source.repo(bonus_views.StatFeeds).of_stat(rule):
-        found = TERM.match(feed.term)
+        found = called_row(feed.term)
         if found:
-            by_call[(found.group(1), found.group(2), int(found.group(3)))] = drawn_feed(source, feed)
+            by_call[found] = drawn_feed(source, feed)
     sources, unread = [], []
     for one in calls:
         block, bonus, number = _get(one, "block"), _get(one, "bonus"), _get(one, "number")
