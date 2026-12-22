@@ -106,6 +106,7 @@ class Changelog:
     comparisons: list[Comparison] = field(default_factory=list)
     #: Which of the two questions this report answers. See :data:`AT_THE_TIME`.
     mode: str = AT_THE_TIME
+    _pages: dict[int | None, PatchPages] = field(default_factory=dict, repr=False, compare=False)
 
     @property
     def needs_attention(self) -> bool:
@@ -215,21 +216,19 @@ class Changelog:
         value_limit: int | None = VALUE_LIMIT,
         names: Names = UNRESOLVED,
     ) -> PatchPages:
-        """This patch split into a page per repository and per logic function.
+        """This patch split into a page per repository and per logic function, split once per asking.
 
-        Built from the comparisons that were actually made, so a capture that
-        could not answer for its data contributes no data pages rather than an
-        empty index -- a page that exists says something changed.
+        Built from the comparisons that were made: a capture that could not answer for its data has no data pages.
 
         Args:
             value_limit: How much of one value the pages carry, or ``None`` for
-                all of it. The default is what a person reads on a screen; a
-                caller writing a page somebody else publishes passes ``None``,
-                because a value cut on a page is not the value.
+                all of it: a page somebody publishes holds the whole value.
         """
+        if names is UNRESOLVED and value_limit in self._pages:
+            return self._pages[value_limit]
         data = self.result(Artefact.DATA)
         logic = self.result(Artefact.RULES)
-        return build(
+        pages = build(
             data if isinstance(data, ExportDiff) else None,
             logic if isinstance(logic, LogicDiff) else None,
             self.old.label,
@@ -237,6 +236,9 @@ class Changelog:
             value_limit=value_limit,
             names=names,
         )
+        if names is UNRESOLVED:
+            self._pages[value_limit] = pages
+        return pages
 
     def result(
         self, artefact: Artefact
@@ -260,9 +262,7 @@ class Changelog:
         sections is a short inventory that belongs at the top of a patch, and
         the asset list is one list of art with no natural per-thing page.
 
-        What does stay goes in a fenced block rather than being re-rendered as
-        a table. Those bodies are already laid out in columns, and a second
-        rendering of the same facts is a second thing to keep true.
+        What does stay goes in a fenced block: those bodies are already laid out in columns.
         """
         pages = self.pages()
         lines = [f"# {self.heading()}", ""]

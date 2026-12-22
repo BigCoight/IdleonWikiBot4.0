@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Generator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -50,6 +51,28 @@ NO_WORLD = _NO_WORLD
 
 class MissingArtefact(FileNotFoundError):
     """A capture does not hold the file a comparison needs."""
+
+
+#: Each build's data export read inside :func:`holding_data`, by its file; None outside one.
+_held: dict[Path, ExportedData] | None = None
+
+
+@contextmanager
+def holding_data() -> Generator[None]:
+    """Read each build's data export once while this is open, and let every read go when it closes.
+
+    A comparison reads both builds' exports several times over. Nobody in it may change what it reads, and
+    nothing in it may write an export it has read.
+    """
+    global _held  # noqa: PLW0603 -- one run's reads, shared by every version object of a build
+    if _held is not None:
+        yield
+        return
+    _held = {}
+    try:
+        yield
+    finally:
+        _held = None
 
 
 @dataclass(frozen=True)
@@ -141,9 +164,14 @@ class ArchivedVersion:
         Raises:
             MissingArtefact: If this capture holds no data export.
         """
-        what = f"{self.label} data"
-        stored = ExportedData.of(self._content(Artefact.DATA), what)
-        return ExportedData(values=current_keyed(stored.values))
+        path = self.path(Artefact.DATA)
+        if _held is not None and path in _held:
+            return _held[path]
+        stored = ExportedData.of(self._content(Artefact.DATA), f"{self.label} data")
+        found = ExportedData(values=current_keyed(stored.values))
+        if _held is not None:
+            _held[path] = found
+        return found
 
     def asset_categories(self) -> dict[str, Category]:
         """Which repository's subject each asset is a picture of, where one is.

@@ -33,6 +33,8 @@ from typing import TYPE_CHECKING
 
 from idleonwikibot.models.overrides.layout.places import PlacesFile
 from idleonwikibot.repos._core.overrides.files import override_file
+from idleonwikibot.repos._core.read_inputs import REGISTRY
+from idleonwikibot.repos._core.reads import note_input
 
 if TYPE_CHECKING:
     from idleonwikibot.repos._core.base import AnyRepository
@@ -212,6 +214,7 @@ def folder_of(repository: type[AnyRepository]) -> str:
 
 def folder_by_name(name: str) -> str | None:
     """The folder today's repository of that class name is filed under, if it exists."""
+    note_input(REGISTRY)
     return _folders().get(name)
 
 

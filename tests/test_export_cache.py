@@ -9,6 +9,8 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.core.export import run
+from idleonwikibot.core.export.cache import ENTRY, FORMAT, Entry, ExportCache
+from idleonwikibot.core.export.kept_work import Asked
 from idleonwikibot.core.export.run import export_all
 from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos._core.version import Version
@@ -88,3 +90,26 @@ class TestWorkers:
         pooled = export_all(Version(version.version, version.sections_root), tmp_path / "pooled", workers=3)
         assert serial.rows == pooled.rows > 0
         assert written(tmp_path / "serial") == written(tmp_path / "pooled")
+
+
+def test_a_reader_stands_on_any_standing_copy_of_what_it_read(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Two copies of one repository can stand at once; which was used last decides nothing for its readers."""
+
+    def key(_self: ExportCache, name: str, asked: Asked, _models: list[tuple[str, str]], _deps: dict[str, str]) -> str:
+        return f"{name}-{asked.sections[0]}"
+
+    def entry(name: str, held: str, deps: dict[str, str]) -> None:
+        folder = tmp_path / name / held
+        folder.mkdir(parents=True)
+        kept = Entry(format=FORMAT, key=f"{name}-{held}", asked=Asked(sections=[held], repositories=list(deps)), deps=deps, models=[])
+        (folder / ENTRY).write_text(kept.model_dump_json(), encoding="utf-8")
+
+    monkeypatch.setattr(ExportCache, "key", key)
+    entry("Below", "one", {})
+    entry("Reader", "x", {"Below": "Below-one"})
+    entry("Below", "two", {})
+    entry("Gone", "x", {"Below": "Below-three"})
+    store = ExportCache(tmp_path, widgets(tmp_path / "build", []), False, {})
+    assert set(store.standing("Below")) == {"Below-one", "Below-two"}
+    assert store.resolve("Reader") is not None
+    assert store.resolve("Gone") is None

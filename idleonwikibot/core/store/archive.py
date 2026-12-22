@@ -50,6 +50,7 @@ from idleonwikibot.core.store.versions import (
     VERSIONS_FILE,
     VersionTable,
 )
+from idleonwikibot.repos._core.read_inputs import note_file
 
 ARCHIVE_ROOT = paths.ARCHIVE_ROOT
 
@@ -165,6 +166,8 @@ class Archive(_Edits, _Store):
             ValueError: If the index exists but holds no list of versions. The
                 one directory with no second copy does not get to be guessed at.
         """
+        note_file(self.index_path)
+        note_file(self.versions.path)
         if not self.index_path.is_file():
             return []
         payload = json.loads(self.index_path.read_text(encoding="utf-8"))

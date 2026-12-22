@@ -83,8 +83,10 @@ class AnyCombined(AnyRepository):
         super().__init__(version)
         #: The built primary and joined sources, kept with the rows they joined.
         self._sources: dict[type[AnyRepository], AnyRepository] = {}
-        #: Each row's key in each source, by the row's identity.
-        self._parts: dict[int, dict[type[AnyRepository], str]] = {}
+        #: Each row's key in each source, in the rows' order.
+        self._parts: list[dict[type[AnyRepository], str]] = []
+        #: The place of a row object among the rows, noted as rows are asked for.
+        self._places: dict[int, int] = {}
 
     @classmethod
     def dependencies(cls) -> dict[str, type[AnyRepository]]:
@@ -207,10 +209,10 @@ class Combined[R: Model](Repository[R], AnyCombined):
             if key is not None:
                 self._by_key[key] = combined
             self._items.append(combined)
-            self._parts[id(combined)] = {
+            self._parts.append({
                 **({self.primary: key} if key is not None else {}),
                 **{one.repo: rows[key] for one, rows in zip(self.joins, joined, strict=True) if key is not None and key in rows},
-            }
+            })
         if self.overrides:
             self._override()
 
@@ -219,7 +221,6 @@ class Combined[R: Model](Repository[R], AnyCombined):
         problem = self.version.problem
         for key, row, made in with_overrides(list(self._by_key.items()), self.overrides, self.row(),
                                              lambda broken: problem(f"{type(self).__name__}: {broken}")):
-            self._parts[id(made)] = self._parts.pop(id(row))
             self._items[self._items.index(row)] = made
             self._by_key[key] = made
 
@@ -230,10 +231,23 @@ class Combined[R: Model](Repository[R], AnyCombined):
         return typing.cast("type[R]", cls.model_class())
 
     def part[S: Model](self, row: R, source: type[Repository[S]]) -> S | None:
-        """``row``'s row in ``source`` (the primary or a joined one), typed as that source's model; ``None`` where it has none."""
-        key = self._parts.get(id(row), {}).get(source)
+        """``row``'s row in ``source`` (the primary or a joined one), typed as that source's model; ``None`` where it has none.
+
+        Raises:
+            KeyError: If ``row`` is none of this repository's own rows.
+        """
+        key = self._parts[self._place_of(row)].get(source)
         built = self.built_sources().get(source)
         return built.get(key) if key is not None and isinstance(built, source) else None
+
+    def _place_of(self, row: R) -> int:
+        """Where ``row`` is among the rows. A repository loaded from where it is kept holds new row objects, so a
+        place noted before is used only where that very row still stands."""
+        at = self._places.get(id(row))
+        if at is None or self._items[at] is not row:
+            self._places = {id(one): place for place, one in enumerate(self._items)}
+            at = self._places[id(row)]
+        return at
 
     def only[S: Model](self, source: type[Repository[S]]) -> S | None:
         """For a system's one-row repository: its row in ``source``; ``None`` on a build without it."""

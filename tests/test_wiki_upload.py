@@ -14,6 +14,7 @@ from typing import Any
 
 import pytest
 
+from idleonwikibot.core import credentials_file
 from idleonwikibot.core.cli import main
 from idleonwikibot.core.cli.common import api_for
 from idleonwikibot.core.diff.changelog.pages import (
@@ -531,7 +532,7 @@ class TestACredentialInAFile:
     """Read at the moment of use, from a file that is checked before it is opened."""
 
     def _file(self, tmp_path: Path, body: str) -> Path:
-        path = tmp_path / upload.CREDENTIALS
+        path = tmp_path / credentials_file.CREDENTIALS
         path.write_text(body, encoding="utf-8")
         path.chmod(0o600)
         return path
@@ -551,7 +552,7 @@ class TestACredentialInAFile:
         # `Set-Content -Encoding utf8`. Read as plain UTF-8 the mark survives as
         # an invisible character on the front of `username`, and a file correct
         # in every visible way is refused as unparseable.
-        path = tmp_path / upload.CREDENTIALS
+        path = tmp_path / credentials_file.CREDENTIALS
         body = '\n'.join(['username = "Bot@upload"', 'password = "s"', ''])
         path.write_bytes(codecs.BOM_UTF8 + body.encode("utf-8"))
         path.chmod(0o600)
@@ -561,20 +562,20 @@ class TestACredentialInAFile:
         # One `git add -A` from being public, and a published password cannot be
         # unpublished.
         (tmp_path / "clone" / ".git").mkdir(parents=True)
-        path = tmp_path / "clone" / upload.CREDENTIALS
+        path = tmp_path / "clone" / credentials_file.CREDENTIALS
         path.write_text('username = "a"\npassword = "b"\n', encoding="utf-8")
-        with pytest.raises(upload.CredentialsProblem, match="git working tree"):
+        with pytest.raises(credentials_file.CredentialsProblem, match="git working tree"):
             upload.read_credentials(path)
 
     def test_a_file_that_is_not_there_is_named_rather_than_ignored(
         self, tmp_path: Path
     ) -> None:
-        with pytest.raises(upload.CredentialsProblem):
+        with pytest.raises(credentials_file.CredentialsProblem):
             upload.read_credentials(tmp_path / "absent.toml")
 
     def test_nothing_it_holds_reaches_the_message(self, tmp_path: Path) -> None:
         path = self._file(tmp_path, 'password = "hunter2\n')
-        with pytest.raises(upload.CredentialsProblem) as raised:
+        with pytest.raises(credentials_file.CredentialsProblem) as raised:
             upload.read_credentials(path)
         assert "hunter2" not in str(raised.value)
 
@@ -614,8 +615,8 @@ class TestACredentialInAFile:
         # refusal does not fire. A worktree, even one inside the main checkout,
         # finds the same file beside the main checkout.
         main = main_checkout(Path(upload.__file__).parents[3])
-        home = upload.credentials_home()
-        assert home.name == upload.CREDENTIALS
+        home = credentials_file.credentials_home()
+        assert home.name == credentials_file.CREDENTIALS
         assert main not in home.parents and home.parent == main.parent
 
 

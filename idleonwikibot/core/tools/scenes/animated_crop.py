@@ -32,7 +32,7 @@ from PIL import Image
 
 from idleonwikibot.core.extract.maps import Map
 from idleonwikibot.core.sprites.animate import framed
-from idleonwikibot.core.sprites.transparent_gif import save_transparent_gif
+from idleonwikibot.core.sprites.kept_gifs import save_transparent_gif
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.frame_replay import shown

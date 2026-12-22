@@ -36,11 +36,11 @@ this checkout cannot build. ``--include`` sends one anyway.
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 import time
 from pathlib import Path
 
+from idleonwikibot.core import credentials_file
 from idleonwikibot.core.cli.common import (
     add_api,
     add_archive_root,
@@ -156,7 +156,7 @@ def log_in(wiki: Wiki, args: argparse.Namespace, required: bool) -> str | None:
 
     try:
         username, password = upload.credentials(args.username, args.credentials)
-    except upload.CredentialsProblem as error:
+    except credentials_file.CredentialsProblem as error:
         return str(error)
     if not (username and password):
         if required:
@@ -307,7 +307,7 @@ def run_wiki_update(args: argparse.Namespace) -> int:
 
 
 def _readers_to_check(
-    wiki: Wiki, entry: Entry, readers: list[str], system: set[str], scan_all: bool
+    lookups: reader_pages.Lookups, entry: Entry, readers: list[str], system: set[str], scan_all: bool
 ) -> list[str]:
     """The readers of a page to render: those its changed rows reach and no others, or all of them with ``--scan-all``.
 
@@ -316,17 +316,8 @@ def _readers_to_check(
     """
     if scan_all or entry.live is None:
         return update_checks.chosen(readers, system & set(readers), scan_all)
-    return update_checks.affected(readers, entry.live.text, entry.page.text, _item_names(wiki),
-                                  lambda pages: update_checks.read_in_batches(wiki, pages))
-
-
-def _item_names(wiki: Wiki) -> dict[str, str]:
-    """Item ids to the names of their pages, from the Item data page as it stands."""
-    try:
-        items = json.loads(wiki.read("Module:Item/data.json") or "{}").get("items", [])
-    except ValueError:
-        return {}
-    return {str(one["internalName"]): str(one["name"]) for one in items if "internalName" in one and "name" in one}
+    return update_checks.affected(readers, entry.live.text, entry.page.text, lookups.item_names(),
+                                  lambda pages: update_checks.read_in_batches(lookups.wiki, pages))
 
 
 def send_pages(wiki: Wiki, sending: list[Entry], label: str, scan_all: bool) -> int:
@@ -346,7 +337,7 @@ def send_pages(wiki: Wiki, sending: list[Entry], label: str, scan_all: bool) -> 
         started = time.monotonic()
         readers[title] = reader_pages.readers_of(wiki, title, filled.get(title, set()), lookups)
         listed = time.monotonic()
-        reached[title] = _readers_to_check(wiki, one, readers[title], system, scan_all)
+        reached[title] = _readers_to_check(lookups, one, readers[title], system, scan_all)
         chosen = time.monotonic()
         would = update_checks.would_break(wiki, one.page, reached[title])
         broken |= {f"{page} (with the new {title})": problems for page, problems in would.items()}

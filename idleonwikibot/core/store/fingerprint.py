@@ -15,10 +15,13 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+from collections.abc import Iterable
+from contextlib import suppress
 from pathlib import Path
 from typing import Any
 
 from idleonwikibot import paths
+from idleonwikibot.overrides.constants import bot_parameter
 
 #: Folders of the package that no build step imports: the wiki client, the app,
 #: the command line and the subject modules. Editing them leaves the data alone.
@@ -27,6 +30,9 @@ NOT_AN_INPUT = ("core/cli", "core/app", "core/wiki", "core/server", "subjects")
 #: Files that order the build steps and build nothing: the update's step list
 #: and the engine running it. Editing them leaves every step's output alone.
 NOT_AN_INPUT_FILES = ("core/store/update.py", "core/store/steps.py")
+
+#: How much of a digest names a kept file.
+SHORT = bot_parameter(20, why="short enough for a deep path, long enough that no two inputs share one")
 
 _files: dict[tuple[str, int, int], str] = {}
 _code: dict[tuple[Path, tuple[str, ...]], str] = {}
@@ -43,6 +49,44 @@ def digest_text(*parts: str) -> str:
         whole.update(part.encode("utf-8"))
         whole.update(b"\0")
     return whole.hexdigest()
+
+
+def newest_first(paths: Iterable[Path]) -> list[Path]:
+    """Files or folders by when they were last written or used, the latest first."""
+    return sorted(paths, key=_written, reverse=True)
+
+
+def place_kept(partial: Path, path: Path) -> None:
+    """Move a finished copy to where it is kept.
+
+    A file another process has open cannot be replaced on Windows. A kept file is named by the key of what it
+    holds, so the one there is as good: the copy is dropped, and the work that made it goes on.
+    """
+    try:
+        os.replace(partial, path)
+    except PermissionError:
+        with suppress(PermissionError):
+            partial.unlink(missing_ok=True)
+
+
+def drop_past(paths: Iterable[Path], keep: int) -> None:
+    """Remove all but the ``keep`` files last used; one another process has open is left for the next time."""
+    for old in newest_first(paths)[keep:]:
+        with suppress(PermissionError):
+            old.unlink(missing_ok=True)
+
+
+def _written(path: Path) -> int:
+    try:
+        return path.stat().st_mtime_ns
+    except FileNotFoundError:
+        # Another process dropped it between the listing and here: there is nothing to keep.
+        return 0
+
+
+def short_key(*parts: str) -> str:
+    """:func:`digest_text`, cut to a file name's length."""
+    return digest_text(*parts)[:SHORT]
 
 
 def digest_json(value: Any) -> str:

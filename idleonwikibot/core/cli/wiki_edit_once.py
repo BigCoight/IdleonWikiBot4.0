@@ -27,6 +27,7 @@ import argparse
 import difflib
 from pathlib import Path
 
+from idleonwikibot.core import credentials_file
 from idleonwikibot.core.cli.common import add_api, api_for, fail
 from idleonwikibot.core.wiki import upload
 from idleonwikibot.core.wiki.client import Wiki, WikiError
@@ -116,13 +117,13 @@ def run_wiki_edit_once(args: argparse.Namespace) -> int:
 
     try:
         username, password = upload.credentials(args.username, args.credentials)
-    except upload.CredentialsProblem as error:
+    except credentials_file.CredentialsProblem as error:
         return fail(error)
     if not username or not password:
         return fail(
             f"no wiki account: pass --username, set ${upload.USER_VAR} and "
             f"${upload.PASSWORD_VAR}, or put both in "
-            f"{args.credentials or upload.credentials_home()}"
+            f"{args.credentials or credentials_file.credentials_home()}"
         )
 
     try:

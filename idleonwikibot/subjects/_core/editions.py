@@ -89,7 +89,7 @@ def payload(source: Source) -> dict[str, Any]:
     not_drawn: list[str] = []
     rows: list[dict[str, Any]] = []
     for entry in editions():
-        edition = Source.for_version(source.version.sibling(entry["build"]))
+        edition = source.sibling(entry["build"])
         rows.append(_edition(entry, edition, source, shown, not_drawn))
     return {
         "builds": {row["key"]: row["build"] for row in rows},

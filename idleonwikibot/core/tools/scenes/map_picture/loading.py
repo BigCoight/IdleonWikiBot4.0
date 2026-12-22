@@ -11,11 +11,12 @@ from tree_sitter import Tree
 from idleonwikibot import paths
 from idleonwikibot.core.export.images import Source, from_pak
 from idleonwikibot.core.extract.errors import SectionNotFound
+from idleonwikibot.core.extract.facts import remembering
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.manifest import Asset, read_manifest
+from idleonwikibot.core.extract.manifest import Asset
 from idleonwikibot.core.extract.maps import Map, read_map
-from idleonwikibot.core.extract.mbs_resources import Catalogue, read_catalogue
-from idleonwikibot.core.extract.mbs_types import Typedefs, read_typedefs
+from idleonwikibot.core.extract.mbs_resources import Catalogue
+from idleonwikibot.core.extract.mbs_types import Typedefs
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.runner import load_section
 from idleonwikibot.core.extract.scene_code.animations import (
@@ -34,6 +35,7 @@ from idleonwikibot.core.extract.scene_code.portals import find_portal_pictures
 from idleonwikibot.core.extract.scene_code.questions import EVENT
 from idleonwikibot.core.save.state import load_save
 from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.bundle_reading import catalogue_of, layout, types_of
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.tools.scenes.map_picture.common import Drawn, Reader
 from idleonwikibot.core.tools.scenes.map_picture.render import render
@@ -77,15 +79,17 @@ class Loaded:
 def load_maps(archive: Archive, entry: VersionEntry, wanted: list[str], save: Path | None = None) -> Loaded:
     """Decode the named maps of one capture, with its resource table and pictures."""
     source = archive.read_bundle(entry.sha256)
-    assets = read_manifest(source)
+    assets = layout(source)
     pak = Pak(data=archive.pak_path(entry.sha256).read_bytes(), origin=entry.label)
     tree = parse(source)
-    typedefs = read_typedefs(tree)
-    catalogue = read_catalogue(_packed(assets, pak, "resources.mbs"), typedefs)
-    player, _ = _reader(save, entry.label, find_event(tree))
-    maps = _maps_named(assets, pak, typedefs, catalogue, tree, wanted, entry.label)
-    return Loaded(maps, catalogue, from_pak(pak, assets), find_actor_growth(tree), find_portal_pictures(tree),
-                  player, source)
+    typedefs = types_of(source)
+    catalogue = catalogue_of(source, _packed(assets, pak, "resources.mbs"))
+    # Each reader walks the whole bundle, and several ask it the same questions.
+    with remembering():
+        player, _ = _reader(save, entry.label, find_event(tree))
+        maps = _maps_named(assets, pak, typedefs, catalogue, tree, wanted, entry.label)
+        return Loaded(maps, catalogue, from_pak(pak, assets), find_actor_growth(tree), find_portal_pictures(tree),
+                      player, source)
 
 
 def _entry(archive: Archive, label: str) -> VersionEntry:

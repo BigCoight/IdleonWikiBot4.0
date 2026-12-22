@@ -9,9 +9,8 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot import paths
-from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
+from idleonwikibot.core.diff.data import FieldChange, RepoDiff, RowChange
 from idleonwikibot.core.diff.stored_change import (
-    Stored,
     file_name,
     root_of,
     stored_before,
@@ -45,24 +44,24 @@ def _bonuses(source: Source) -> list[dict[str, Json]]:
     assert isinstance(table, dict) and isinstance(table["rows"], list)
     return [one for one in table["rows"] if isinstance(one, dict)]
 
-def _reworded_trapping(old: str, new: str) -> Stored:
+def _reworded_trapping() -> RepoDiff:
     change = RowChange("Bonus 23", (FieldChange("effect", "+{% Trapping Critters", "}x Trapping Critters"),))
-    return Stored(old=old, new=new, mode="", code="", rows_before={},
-                  diff=ExportDiff(old, new, [RepoDiff("ArcadeBonusRepo", changed=[change])]))
+    return RepoDiff("ArcadeBonusRepo", changed=[change])
 
 
 def _one_build_before(_root: Path, label: str) -> str | None:
     return None if label == "earlier" else "earlier"
 
 
-def _stored_trapping(_root: Path, old: str, new: str) -> Stored:
-    return _reworded_trapping(old, new)
+def _stored_trapping(_root: Path, _old: str, _new: str, name: str) -> RepoDiff:
+    assert name == "ArcadeBonusRepo"
+    return _reworded_trapping()
 
 
 def test_an_earlier_wording_comes_from_the_stored_change(
         cut: Callable[..., Version], monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setattr(field_history, "stored_before", _one_build_before)
-    monkeypatch.setattr(field_history, "load", _stored_trapping)
+    monkeypatch.setattr(field_history, "load_repository", _stored_trapping)
     version: Version = cut(1)
     rows = _bonuses(Source.for_version(version))
     # The six rows the game fills with `who knows` have no name or picture yet.
@@ -94,13 +93,13 @@ def _continues_the_history_the_build_before_exported(
     held.write_text(json.dumps(exported), encoding="utf-8")
     read: list[tuple[str, str]] = []
 
-    def stored(_root: Path, old: str, new: str) -> Stored:
+    def stored(_root: Path, old: str, new: str, _name: str) -> RepoDiff:
         read.append((old, new))
-        return _reworded_trapping(old, new)
+        return _reworded_trapping()
 
     monkeypatch.setattr(paths, "EXPORTED_ROOT", tmp_path)
     monkeypatch.setattr(field_history, "stored_before", _before_earlier)
-    monkeypatch.setattr(field_history, "load", stored)
+    monkeypatch.setattr(field_history, "load_repository", stored)
     history = ArcadeEffectHistory(version)
     history.build()
     assert read == [("earlier", version.version)]

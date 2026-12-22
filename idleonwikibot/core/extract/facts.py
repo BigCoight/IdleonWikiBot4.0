@@ -27,7 +27,7 @@ from __future__ import annotations
 import json
 import time
 from collections.abc import Callable, Collection, Iterator
-from contextlib import contextmanager
+from contextlib import AbstractContextManager, contextmanager, nullcontext
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Protocol
 
@@ -37,7 +37,9 @@ from tree_sitter import Node, Tree
 from idleonwikibot.core.extract.errors import ExtractionError, FactNotFound
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import Definition, find_definitions
+from idleonwikibot.core.extract.watched_source import Span, WatchedSource
 from idleonwikibot.overrides.constants import bot_parameter
+from idleonwikibot.repos._core.reads import Reads, recording
 
 #: How a refusal shows what it matched: characters of each match, and how many matches.
 SHOWN_CHARS = bot_parameter(60, why="a refusal line stays short")
@@ -236,11 +238,15 @@ def read_facts[M: BaseModel](
     source: bytes,
     facts: tuple[Fact[M], ...],
     seconds: dict[str, float] | None = None,
+    asked: set[str] | None = None,
+    spans: dict[str, set[Span]] | None = None,
 ) -> tuple[dict[str, Record], dict[str, str]]:
     """Read every fact, keeping what failed apart from what did not.
 
     Args:
         seconds: Filled with the time each fact took to read, by name.
+        asked: Filled with the facts that asked more than their own code (a walk of every fact).
+        spans: Filled with the bytes each fact took, where ``source`` is a :class:`WatchedSource`.
 
     Returns:
         The records by name, and the refusals by name. **A fact that could not
@@ -253,10 +259,12 @@ def read_facts[M: BaseModel](
     with remembering():
         for fact in facts:
             started = time.monotonic()
+            reads = Reads()
             try:
                 if not isinstance(fact.at, WholeFile) and definitions is None:
                     definitions = find_definitions(tree)
-                record = fact.read(pointed(tree, source, fact.at, definitions), source)
+                with recording(reads), _watching(source, fact.name, spans):
+                    record = fact.read(pointed(tree, source, fact.at, definitions), source)
                 # Validated as it is written: JSON makes a key a string and a
                 # tuple a list, and a repository reads the written form.
                 written: Json = json.loads(json.dumps(record, ensure_ascii=False))
@@ -266,9 +274,17 @@ def read_facts[M: BaseModel](
                 # A fact that cannot read its build (an asset manifest of an older form) is that
                 # fact's refusal; the facts beside it still read.
                 refused[fact.name] = retired(fact, str(error))
+            if asked is not None and reads.inputs:
+                asked.add(fact.name)
             if seconds is not None:
                 seconds[fact.name] = time.monotonic() - started
     return records, refused
+
+
+def _watching(source: bytes, name: str, spans: dict[str, set[Span]] | None) -> AbstractContextManager[None]:
+    if spans is None or not isinstance(source, WatchedSource):
+        return nullcontext()
+    return source.watched(spans.setdefault(name, set()))
 
 
 #: How a retired fact's refusal opens, so a report tells a removal from a break.

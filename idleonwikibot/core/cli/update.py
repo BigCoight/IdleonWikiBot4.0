@@ -44,7 +44,8 @@ from idleonwikibot.core.store.archive_edits import LabelConflict
 from idleonwikibot.core.store.capture import CaptureError
 from idleonwikibot.core.store.naming import CannotName
 from idleonwikibot.core.store.steps import Outcome, render
-from idleonwikibot.core.store.update import STAGES, STEPS, UpdateResult, run_update
+from idleonwikibot.core.store.update import STAGES, STEPS, run_update
+from idleonwikibot.core.store.update_state import UpdateResult
 
 #: Exit code for a run whose work is on disk and whose report failed. Distinct
 #: from `common.fail`'s 2, which means what the arguments named is not there,

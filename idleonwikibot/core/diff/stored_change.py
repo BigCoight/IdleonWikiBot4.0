@@ -20,6 +20,8 @@ from idleonwikibot.core.diff.data import (
     RowChange,
 )
 from idleonwikibot.overrides.constants import bot_parameter
+from idleonwikibot.repos._core.read_inputs import note_file, note_listing, note_part
+from idleonwikibot.repos._core.reads import recording
 
 FORMAT = bot_parameter(1, why="the stored change's own layout; a file written at another is compared again")
 
@@ -100,8 +102,22 @@ def from_json(payload: Mapping[str, Any]) -> Stored:
     )
 
 
+def load_repository(root: Path, old: str, new: str, name: str) -> RepoDiff | None:
+    """One repository's part of the pair's stored change, empty where it has none; ``None`` where no change is stored.
+
+    Only that part counts as read: the file also says which code compared the pair, and what else changed.
+    """
+    note_part(root / file_name(old, new), "repos", name)
+    with recording(None):
+        stored = load(root, old, new)
+    if stored is None:
+        return None
+    return next((one for one in stored.diff.repos if one.name == name), RepoDiff(name, ""))
+
+
 def stored_before(root: Path, new: str) -> str | None:
     """The build whose stored change ends at ``new``: none where no stored change does, or more than one."""
+    note_listing(root, file_name("*", new))
     found = sorted(root.glob(file_name("*", new)))
     return found[0].name.removesuffix(file_name("", new)) if len(found) == 1 else None
 
@@ -109,6 +125,7 @@ def stored_before(root: Path, new: str) -> str | None:
 def load(root: Path, old: str, new: str) -> Stored | None:
     """The pair's stored change, or ``None`` where none is stored."""
     path = root / file_name(old, new)
+    note_file(path)
     if not path.is_file():
         return None
     return from_json(json.loads(path.read_text(encoding="utf-8")))

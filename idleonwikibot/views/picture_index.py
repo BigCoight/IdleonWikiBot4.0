@@ -42,6 +42,7 @@ from idleonwikibot.models.overrides.wiki.row_pictures import RowPicturesFile
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.read_inputs import note_file
 from idleonwikibot.repos._core.row_paths import blanks, cased, filled
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos._core.view import View
@@ -213,7 +214,10 @@ class PictureIndex:
         Raises:
             MissingIndex: If the build has none.
         """
-        return _loaded(version.version, version.sections_root.parent / "exported")
+        exported = version.sections_root.parent / "exported"
+        # Read once per process, and by every page that asks.
+        note_file(exported / version.version / INDEX)
+        return _loaded(version.version, exported)
 
     def of(self, repository: str, key: str) -> RowPicture:
         """One row's picture; an empty one where it has none.

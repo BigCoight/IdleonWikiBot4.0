@@ -37,6 +37,7 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import data_pages, glyphs, reads_map
 from idleonwikibot.core.wiki.data_page import DataPage
+from idleonwikibot.core.wiki.page_build import kept_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
 
@@ -171,7 +172,7 @@ def build_run(args: argparse.Namespace) -> Run:
             why = reads_map.must_build(recorded, every, changed)
             titles = set(why)
             left = {t: "nothing it reads changed" for t in every if t not in why}
-    built = data_pages.build_each(source, label, args.only, titles)
+    built = data_pages.build_each(source, label, args.only, titles, kept_pages(source.version), workers=None)
     if args.only and not built.pages and not built.refused:
         raise LookupError(f"no data page's title mentions {args.only!r}")
     if recorded is not None and (titles is not None or args.only):

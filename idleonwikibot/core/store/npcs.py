@@ -38,17 +38,14 @@ from pathlib import Path
 from PIL import Image
 
 from idleonwikibot.core.export.images import IMAGES_DIR, Progress, Source
-from idleonwikibot.core.extract.facts import read_facts
 from idleonwikibot.core.extract.images import NotAnImage
-from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.manifest import read_manifest
-from idleonwikibot.core.extract.mbs_resources import Animation, Sprite, read_catalogue
-from idleonwikibot.core.extract.mbs_types import read_typedefs
+from idleonwikibot.core.extract.mbs_resources import Animation, Sprite
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.sprites.animate import framed, upscaled
 from idleonwikibot.core.sprites.grid import Grid
-from idleonwikibot.core.sprites.transparent_gif import save_transparent_gif
+from idleonwikibot.core.sprites.kept_gifs import save_transparent_gif
 from idleonwikibot.core.store.archived_version import SPRITES, ArchivedVersion
+from idleonwikibot.core.store.bundle_reading import catalogue_of, fact_of, layout
 from idleonwikibot.core.store.frame_replay import bob_offsets, bobbed, shown, squashed
 from idleonwikibot.core.store.images import Pictures, picture_source
 from idleonwikibot.facts._core.registry import fact_named
@@ -134,11 +131,10 @@ def actor_sprite(source: bytes, pak: Pak, actor: str) -> Sprite:
             should stop this rather than have it export whatever sprite 84 has
             become.
     """
-    assets = read_manifest(source)
-    for asset in assets:
+    for asset in layout(source):
         if asset.id != "assets/data/resources.mbs":
             continue
-        catalogue = read_catalogue(pak.read(asset), read_typedefs(parse(source)))
+        catalogue = catalogue_of(source, pak.read(asset))
         for one in catalogue.actor_types.values():
             if one.name == actor:
                 sprite = catalogue.sprites.get(one.sprite_id)
@@ -224,10 +220,8 @@ def actor_inputs(pictures: Pictures, version: ArchivedVersion) -> tuple[bytes, P
 
 def frame_rules(source: bytes) -> tuple[FrameRules | None, str]:
     """The build's frame rules, or None and why the code refused them."""
-    records, refused = read_facts(parse(source), source, (fact_named(FRAME_RULES.name),))
-    if FRAME_RULES.name not in records:
-        return None, refused.get(FRAME_RULES.name, "not read")
-    return FRAME_RULES.validate(records[FRAME_RULES.name]), ""
+    record, refused = fact_of(source, fact_named(FRAME_RULES.name))
+    return (None, refused) if record is None else (FRAME_RULES.validate(record), "")
 
 
 def _write_one(

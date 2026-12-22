@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.export.json_export import export_repository
+from idleonwikibot.core.export.kept_repositories import keeping
 from idleonwikibot.core.export.references import check_references
 from idleonwikibot.core.export.ts_export import TsPlan, ts_plan
 from idleonwikibot.models._core.base import Model
@@ -39,6 +40,8 @@ class RepoResult:
     outside: list[str] = field(default_factory=list)
     #: What it read: repositories, sections and facts, as :meth:`Reads.as_json`.
     reads: dict[str, Any] = field(default_factory=dict)
+    #: What else it read, by name (:mod:`repos._core.read_inputs`), sorted.
+    inputs: list[str] = field(default_factory=list)
     #: Its row models as ``(module, qualified name)``, the declared one first.
     models: list[tuple[str, str]] = field(default_factory=list)
     data: str | None = None
@@ -100,6 +103,7 @@ def build_one(
         reads.merge(own)
     reads.repositories.discard(name)
     result.reads = reads.as_json()
+    result.inputs = sorted(reads.inputs)
     result.rows, result.keyed = len(repo), len(repo.by_key)
     result.files = [one.relative_to(root).as_posix() for one in written]
     if plan is not None:
@@ -112,9 +116,10 @@ def build_one(
 _worker: dict[str, Any] = {}
 
 
-def start_worker(label: str, sections_root: str, strict: bool) -> None:
-    """Pool initialiser: one ``Version`` per worker, so its dependencies build once there."""
-    _worker["version"] = Version(label, Path(sections_root), strict)
+def start_worker(label: str, sections_root: str, strict: bool, keep: bool) -> None:
+    """Pool initialiser: one ``Version`` per worker, so its dependencies build once there; with ``keep``, once in all."""
+    version = Version(label, Path(sections_root), strict)
+    _worker["version"] = keeping(version) if keep else version
 
 
 def work(name: str, root: str, typescript: bool, tolerant: bool) -> RepoResult:

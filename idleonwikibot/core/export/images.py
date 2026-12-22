@@ -88,6 +88,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.export.image_groups import group_families
+from idleonwikibot.core.export.writes import Writes
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.images import NotAnImage, png_dimensions, unpack
 from idleonwikibot.core.extract.manifest import Asset
@@ -114,9 +115,8 @@ OTHER = "_other"
 #: image went, or why it did not go anywhere.
 INDEX = "_index.json"
 
-#: How many members a family needs before it gets its own directory. Two: a
-#: family of one is not a family. See the module docstring for why this is not
-#: the family tool's 8.
+#: How many members a family needs before it gets its own directory: one is not a
+#: family. See the module docstring for why this is not the family tool's 8.
 MIN_FOR_DIRECTORY = 2
 
 #: The one kind exported. Sounds and music are 51 MB between them and nothing
@@ -408,6 +408,7 @@ def export_images(
     folders = _folders(images, categories or {})
     made: set[Path] = set()
     total = len(images)
+    writes = Writes()
     for written_so_far, row in enumerate(images, start=1):
         identifier = row.id
         if progress is not None:
@@ -423,15 +424,15 @@ def export_images(
             result.loose += 1
         if folder.parts and folder.parts[0] == OTHER:
             result.other += 1
-        # Created here rather than up front, so a family whose every picture is
-        # unreadable leaves no empty directory claiming it was exported.
+        # Not made up front: a family of unreadable pictures leaves no empty directory.
         if folder not in made:
             (root / folder).mkdir(parents=True, exist_ok=True)
             made.add(folder)
         target = folder / f"{filename}{Path(identifier).suffix}"
-        (root / target).write_bytes(picture)
+        writes.write(root / target, picture)
         result.placed[identifier] = target.as_posix()
         result.written += 1
+    writes.finish()
     result.directories = len(made - {Path(OTHER) / LOOSE})
     result.groups = len({f.parent for f in made if f.parent != Path()})
     result.reconcile([row.id for row in every_image])

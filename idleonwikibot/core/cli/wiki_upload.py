@@ -13,6 +13,7 @@ import argparse
 from difflib import unified_diff
 from pathlib import Path
 
+from idleonwikibot.core import credentials_file
 from idleonwikibot.core.cli.common import (
     add_api,
     add_archive_root,
@@ -110,7 +111,7 @@ def _add_account(send: argparse.ArgumentParser) -> None:
         # is what `commands --write` puts in the committed docs, and this one
         # is a path under whoever's checkout ran it.
         help=f"A TOML file holding `username` and `password`. Defaults to "
-        f"${upload.CREDENTIALS_VAR}, then to `{upload.CREDENTIALS}` in the "
+        f"${upload.CREDENTIALS_VAR}, then to `{credentials_file.CREDENTIALS}` in the "
         f"directory holding the checkout. Refused if it sits inside a git "
         f"working tree. A bot password from the wiki's Special:BotPasswords "
         f"belongs here, not a real one.",
@@ -361,17 +362,17 @@ def _sent(
     """Log in and write each page the plan creates or edits; the manifest records the run."""
     try:
         username, password = upload.credentials(args.username, args.credentials)
-    except upload.CredentialsProblem as error:
+    except credentials_file.CredentialsProblem as error:
         return fail(error)
     if not username:
         return fail(
             f"no wiki account: pass --username, set ${upload.USER_VAR}, or put "
-            f"`username` in {args.credentials or upload.credentials_home()}"
+            f"`username` in {args.credentials or credentials_file.credentials_home()}"
         )
     if not password:
         return fail(
             f"no wiki password: set ${upload.PASSWORD_VAR}, or put `password` "
-            f"in {args.credentials or upload.credentials_home()}"
+            f"in {args.credentials or credentials_file.credentials_home()}"
         )
 
     try:

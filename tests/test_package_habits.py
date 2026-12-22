@@ -119,7 +119,7 @@ BROAD_EXCEPTS: dict[str, int] = {
     "core/tools/checks/oracle.py": 1,
     "core/wiki/card_check.py": 1,
     "core/wiki/changelog_store.py": 1,
-    "core/wiki/data_pages.py": 1,
+    "core/wiki/page_build.py": 1,
 }
 RAW_WIKI_CALLS: dict[str, int] = {
     "core/cli/update_checklist.py": 1,

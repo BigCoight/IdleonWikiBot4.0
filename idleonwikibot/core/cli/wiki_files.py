@@ -26,6 +26,7 @@ import argparse
 import json
 from pathlib import Path
 
+from idleonwikibot.core import credentials_file
 from idleonwikibot.core.cli.common import (
     add_api,
     add_archive_root,
@@ -168,7 +169,7 @@ def run(args: argparse.Namespace) -> int:
         if not username or not password:
             return fail("the credentials name no wiki account or password")
         wiki.log_in(username, password)
-    except (upload.CredentialsProblem, WikiError) as error:
+    except (credentials_file.CredentialsProblem, WikiError) as error:
         return fail(error)
     for one in sending:
         candidate = one.candidate

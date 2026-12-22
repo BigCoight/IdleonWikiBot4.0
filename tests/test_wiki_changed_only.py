@@ -226,7 +226,7 @@ def two_subjects(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_one_subject_that_cannot_be_built_does_not_stop_another(two_subjects: None, version: Version) -> None:
-    source = SimpleNamespace(loader=Loader(version))
+    source = SimpleNamespace(loader=Loader(version), joins={})
     built = data_pages.build_each(source, "1.00")  # type: ignore[arg-type]
     assert [one.title for one in built.pages] == ["Module:Good/data.json"]
     assert list(built.refused) == ["Module:Bad/data.json"]
@@ -236,14 +236,14 @@ def test_one_subject_that_cannot_be_built_does_not_stop_another(two_subjects: No
 
 
 def test_only_builds_just_the_pages_it_names(two_subjects: None, version: Version) -> None:
-    source = SimpleNamespace(loader=Loader(version))
+    source = SimpleNamespace(loader=Loader(version), joins={})
     built = data_pages.build_each(source, "1.00", only="good")  # type: ignore[arg-type]
     assert [one.title for one in built.pages] == ["Module:Good/data.json"]
     assert built.refused == {}, "a subject --only does not name is not built, so it cannot refuse"
 
 
 def test_titles_name_the_pages_to_build(two_subjects: None, version: Version) -> None:
-    source = SimpleNamespace(loader=Loader(version))
+    source = SimpleNamespace(loader=Loader(version), joins={})
     built = data_pages.build_each(source, "1.00", titles={"Module:Bad/data.json"})  # type: ignore[arg-type]
     assert built.pages == [] and list(built.refused) == ["Module:Bad/data.json"]
 
@@ -256,7 +256,7 @@ def test_a_page_reading_a_fact_the_build_lacks_is_listed(version: Version, monke
 
     monkeypatch.setattr(data_pages, "BUILDERS", ())
     monkeypatch.setattr(data_pages, "declared", lambda: [Reader])
-    built = data_pages.build_each(SimpleNamespace(loader=Loader(version)), "1.00")  # type: ignore[arg-type]
+    built = data_pages.build_each(SimpleNamespace(loader=Loader(version), joins={}), "1.00")  # type: ignore[arg-type]
     assert built.broken == {"Module:Good/data.json": ["lost_rule"]}
 
 
@@ -428,6 +428,6 @@ def test_a_page_whose_fact_is_missing_is_refused_by_name_and_another_still_build
 
     monkeypatch.setattr(data_pages, "BUILDERS", ())
     monkeypatch.setattr(data_pages, "declared", lambda: [Lacking, _Good])
-    built = data_pages.build_each(SimpleNamespace(loader=Loader(version)), "1.00")  # type: ignore[arg-type]
+    built = data_pages.build_each(SimpleNamespace(loader=Loader(version), joins={}), "1.00")  # type: ignore[arg-type]
     assert [one.title for one in built.pages] == ["Module:Good/data.json"]
     assert built.refused["Module:Bad/data.json"].startswith("fact missing: the tiny_cog_roll code fact")

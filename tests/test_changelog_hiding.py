@@ -8,6 +8,7 @@ exported, and it is still counted on the page it does not appear on.
 from __future__ import annotations
 
 import ast
+import inspect
 import json
 from dataclasses import replace
 from typing import Any
@@ -720,14 +721,12 @@ def test_a_row_that_arrived_keeps_its_heading_whatever_else_it_has() -> None:
 
 
 def test_capturing_a_build_writes_its_wiki_changelog_pages() -> None:
-    # A page somebody has to remember to generate is a page that goes missing on
-    # the patch nobody was watching. `run_update` is the one run certain to have
-    # happened, so the comparison step writes them. Read off the code rather
-    # than restated, because the failure this guards is the call being dropped.
-    from idleonwikibot.core.store import update
+    # A page somebody has to remember to generate is a page that goes missing. The comparison step of
+    # `run_update` writes them; read off the code, because the failure this guards is the call being dropped.
+    from idleonwikibot.core.store import build_comparison, update_state
 
-    assert "_wiki_pages" in update._compare.__code__.co_names
-    assert "wiki_pages" in update.UpdateResult.__dataclass_fields__
+    assert "_wiki_pages(" in inspect.getsource(build_comparison.compare)
+    assert "wiki_pages" in update_state.UpdateResult.__dataclass_fields__
 
 
 def test_the_pages_a_capture_wrote_are_reported_by_name() -> None:
@@ -744,10 +743,10 @@ def test_the_root_those_pages_are_named_under_comes_from_the_writer() -> None:
     # first page's parent is that page's category, and 1.21's other seven
     # categories all raised against it -- after every one of its 24 pages had
     # been written correctly.
-    from idleonwikibot.core.store import update
+    from idleonwikibot.core.store import build_comparison, update_state
 
-    assert "wiki_root" in update.UpdateResult.__dataclass_fields__
-    assert "folder_of" in update._wiki_pages.__code__.co_names
+    assert "wiki_root" in update_state.UpdateResult.__dataclass_fields__
+    assert "folder_of" in build_comparison._wiki_pages.__code__.co_names
 
 
 def test_a_curve_is_one_sentence_and_not_three_columns() -> None:

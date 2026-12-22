@@ -458,7 +458,6 @@
 "core/wiki/columns.py" = 1
 "core/wiki/cost_checks.py" = 1
 "core/wiki/curves.py" = 1
-"core/wiki/data_pages.py" = 2
 "core/wiki/draft_guess.py" = 5
 "core/wiki/draft_schema.py" = 1
 "core/wiki/effect_notes.py" = 1
@@ -466,7 +465,7 @@
 "core/wiki/max_levels.py" = 1
 "core/wiki/override_claims.py" = 3
 "core/wiki/part.py" = 3
-"core/wiki/reads_map.py" = 3
+"core/wiki/reads_map.py" = 2
 "core/wiki/subject.py" = 5
 "core/wiki/subject_declare.py" = 14
 "core/wiki/subject_draft.py" = 2
@@ -526,8 +525,8 @@
 "core/cli/wiki_history_calls.py" = 2
 "core/cli/wiki_pictures.py" = 3
 "core/coverage/column_reads.py" = 11
-"core/coverage/fact_reads.py" = 6
-"core/coverage/not_yet_read.py" = 6
+"core/coverage/fact_reads.py" = 3
+"core/coverage/not_yet_read.py" = 5
 "core/diff/changelog/common.py" = 6
 "core/diff/changelog/one_sided.py" = 8
 "core/diff/changelog/rows.py" = 2
@@ -537,8 +536,7 @@
 "core/diff/presentation/row_style.py" = 4
 "core/diff/stored_change.py" = 4
 "core/diff/subjects.py" = 3
-"core/export/cache.py" = 8
-"core/export/find_index.py" = 4
+"core/export/find_index.py" = 3
 "core/export/images.py" = 2
 "core/export/json_export.py" = 4
 "core/export/parts.py" = 4
@@ -549,7 +547,6 @@
 "core/extract/behaviours.py" = 6
 "core/extract/code_literals.py" = 11
 "core/extract/fact_history.py" = 14
-"core/extract/facts_pass.py" = 4
 "core/extract/font_pass.py" = 3
 "core/extract/maps.py" = 9
 "core/extract/mbs.py" = 7
@@ -593,7 +590,6 @@
 "core/store/new.py" = 3
 "core/store/sprites/find.py" = 2
 "core/store/stated_version.py" = 4
-"core/store/steps.py" = 3
 "core/store/update_report.py" = 5
 "core/tools/assets/asset_families.py" = 2
 "core/tools/assets/grid_check.py" = 2

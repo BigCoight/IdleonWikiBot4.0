@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.core.coverage.not_data import NOT_DATA, listed
-from idleonwikibot.core.coverage.not_yet_read import NotYetRead
+from idleonwikibot.core.coverage.not_yet_read import NotYetRead, load, write
 
 
 def test_a_section_is_set_aside_by_name_or_pattern() -> None:
@@ -40,8 +40,8 @@ def test_an_entry_without_a_reason_is_refused(tmp_path: Path) -> None:
     assert NOT_DATA.is_file()
 
 
-def test_the_count_survives_the_saved_file() -> None:
-    saved = NotYetRead(label="1.22", previous=None, not_data=24).to_json()
-    assert NotYetRead.from_json(saved).not_data == 24
-    del saved["not_data"]
-    assert NotYetRead.from_json(saved).not_data == 0
+def test_the_count_survives_the_saved_file(tmp_path: Path) -> None:
+    path = write(NotYetRead(label="1.22", previous=None, not_data=24), tmp_path)
+    assert load("1.22", tmp_path).not_data == 24
+    path.write_text(path.read_text(encoding="utf-8").replace('"not_data": 24', '"positions": 0'), encoding="utf-8")
+    assert load("1.22", tmp_path).not_data == 0
