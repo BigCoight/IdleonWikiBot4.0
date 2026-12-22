@@ -369,7 +369,7 @@ def _images(build: Build) -> str:
 
 def _changelog(build: Build) -> str:
     compare(build.archive, build.label, build.sections_root, build.exported_root, build.result,
-             build.at_the_time, build.progress)
+             build.at_the_time, build.progress, build.server_root)
     result = build.result
     if result.changelog is None:
         return result.no_changelog or ""

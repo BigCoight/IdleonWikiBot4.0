@@ -3,14 +3,20 @@
 from __future__ import annotations
 
 import gzip
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
 
+from idleonwikibot.core.extract.source import BundleSource
+from idleonwikibot.core.store import build_comparison
 from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 from idleonwikibot.core.store.rederive import rederive, take_live
 from idleonwikibot.core.store.rederived_cache import served
+from idleonwikibot.core.store.update_state import UpdateResult, quiet
+from idleonwikibot.paths import SERVER_ARCHIVE_ROOT
 
 _LABEL = "9.9"
 _ENTRY = VersionEntry(sha256="ab" * 32, captured="2026-01-01T00:00:00", directory="abababababab", label=_LABEL)
@@ -65,3 +71,28 @@ def test_an_entry_that_stands_is_kept_and_a_build_without_its_bundle_is_not_take
     archive.bundle_path(_ENTRY.sha256).unlink()
     assert not take_live(archive, _ENTRY, *live, tmp_path / "other")
     assert not served(tmp_path / "other" / _ENTRY.short_hash)
+
+
+@pytest.mark.parametrize("own", [True, False])
+def test_only_a_build_extracted_with_this_checkouts_snapshots_is_taken(
+    archive: Archive, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, own: bool,
+) -> None:
+    taken: list[str] = []
+
+    def take(_archive: Archive, entry: VersionEntry, _sections: Path, _exported: Path) -> bool:
+        taken.append(entry.label)
+        return True
+
+    def compare_builds(_archive: Archive, _label: str, _at_the_time: bool, _progress: Callable[[str], None]) -> tuple[None, str]:
+        return None, "nothing before it"
+
+    def by_label(_self: Archive, _label: str) -> ArchivedVersion:
+        return ArchivedVersion(_ENTRY, tmp_path, archive)
+
+    monkeypatch.setattr(build_comparison, "take_live", take)
+    monkeypatch.setattr(build_comparison, "compare_builds", compare_builds)
+    monkeypatch.setattr(Archive, "by_label", by_label)
+    source = BundleSource(data=b"", origin="", sha256=_ENTRY.sha256)
+    build_comparison.compare(archive, _LABEL, tmp_path, tmp_path, UpdateResult(source=source), False, quiet,
+                             SERVER_ARCHIVE_ROOT if own else tmp_path)
+    assert taken == ([_LABEL] if own else [])

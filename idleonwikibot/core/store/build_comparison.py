@@ -29,6 +29,7 @@ from idleonwikibot.core.wiki import changelog_store, changes
 from idleonwikibot.core.wiki.changelog_page.page import write
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.trees import Tree, folder_of
+from idleonwikibot.paths import SERVER_ARCHIVE_ROOT
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.views.picture_index import MissingIndex, PictureIndex
 
@@ -92,6 +93,7 @@ def compare(
     result: UpdateResult,
     at_the_time: bool,
     progress: Progress,
+    server_root: Path = SERVER_ARCHIVE_ROOT,
 ) -> None:
     """Compare the new capture against the build before it, re-deriving if it must.
 
@@ -107,7 +109,8 @@ def compare(
     as what the patch brought. A release that moved the format or the renderer
     otherwise puts this project's own changes into it under the game's name.
     """
-    if not at_the_time:
+    # A re-derivation reads this checkout's server snapshots: a build extracted with others' is not one.
+    if not at_the_time and server_root.resolve() == SERVER_ARCHIVE_ROOT.resolve():
         take_live(archive, archive.by_label(label).entry, sections_root, exported_root)
     result.changelog, result.no_changelog = compare_builds(archive, label, at_the_time, progress)
     if result.changelog is None:
