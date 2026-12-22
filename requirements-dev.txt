@@ -13,3 +13,6 @@ basedpyright>=1.40
 # order to be quick. `pytest.ini` turns it on by default; `-n0` turns it off for
 # a single file, where the worker startup costs more than it saves.
 pytest-xdist>=3.6
+
+# Runs a wiki module mirror (wiki/Module_*.lua) in the Lua the wiki runs, 5.1 (tests/lua_modules.py).
+lupa>=2.4

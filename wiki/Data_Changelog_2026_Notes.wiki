@@ -1,0 +1,22 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Changelog entries for the builds published in 2026 that the game's data does not show. [[Module:Changelog]] reads this page's text: saving it updates the changelog page of each build named here.
+}}
+
+One <code>{{tl|Changelog}}</code> per line, inside the table below. See [[Template:Changelog]] for the parameters.
+
+<pre>{{Changelog|version=1.27a|group=Category,Sub-category|what=Name|before=What it was|after=What it is}}</pre>
+
+* <code>group</code> names headings of the build's changelog page, from the top: an area or a system, then what is below it. A heading the page does not have is made.
+* An entry about an item, enemy, NPC or class also names its article in <code>page</code>.
+* An entry shows on the changelog page once this page is saved, and in the article's History after the bot's next update.
+* A build published in another year goes on that year's page: <code>Data:Changelog &lt;year&gt; Notes</code>.
+
+{{#if:{{#invoke:Changelog|unread}}|<div class="error">Calls that could not be read:
+{{#invoke:Changelog|unread}}</div>}}
+
+{| class="wikitable"
+! Build !! Group !! What !! Before !! After !! Article !! Problem
+|}
