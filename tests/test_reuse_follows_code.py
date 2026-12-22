@@ -21,6 +21,7 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.core.extract.facts_pass import answers_for
 from idleonwikibot.core.store import code_reach, generated_files, kept_outputs
 from idleonwikibot.core.store.code_reach import CodeReach, named, package_reach
+from idleonwikibot.core.wiki import page_build
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.read_inputs import digest_of, note_file, note_part
 from idleonwikibot.repos._core.reads import Reads, recording
@@ -98,6 +99,10 @@ def _asked_only(module: str) -> list[str]:
         id(one) for node in ast.walk(tree)
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in {"repo", "get"}
         for one in node.args
+    } | {
+        # The loader builds what a repository's class declares, and gives a function what its parameters are.
+        id(one) for node in ast.walk(tree) if isinstance(node, (ast.AnnAssign, ast.arg)) and node.annotation is not None
+        for one in ast.walk(node.annotation)
     }
     assert imported
     return [one.id for one in ast.walk(tree) if isinstance(one, ast.Name) and one.id in imported and id(one) not in asked]
@@ -109,8 +114,8 @@ def test_a_module_left_out_of_recorded_work_only_asks_for_the_repositories_it_im
 
 
 def test_a_repository_no_other_reads_is_reached_by_no_other_recorded_work() -> None:
-    """The machinery of an export reaches no repository, so an edit to one rebuilds it and its readers only."""
-    reached = package_reach().modules(MACHINERY, recorded=True)
+    """The machinery of an export and of a page reaches no repository, so an edit to one rebuilds it and its readers only."""
+    reached = package_reach().modules([*MACHINERY, page_build.__name__], recorded=True)
     assert [one for one in reached if one.startswith(code_reach.REPOSITORIES) and not one.startswith(code_reach.MACHINERY)] == []
 
 

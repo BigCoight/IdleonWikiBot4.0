@@ -42,7 +42,10 @@ PLACES = ".?"
 #: The modules that import repositories only to ask a loader for them, by the start of a repository's module. Work
 #: that records each repository it asked for, and takes that repository's own code into its key, is not also
 #: reached by one it never asked for.
-ASKS_ONLY = (f"{PACKAGE}.repos._core.repository_rows", f"{PACKAGE}.core.wiki.source")
+ASKS_ONLY = tuple(f"{PACKAGE}.{one}" for one in (
+    "repos._core.repository_rows", "core.wiki.source", "core.wiki.rule_formula",
+    "views.enemies.enemy_articles", "views.item_titles", "views.talent_links",
+))
 
 #: What the place of a repository's own module starts with, and what it does not: the machinery is reached.
 REPOSITORIES, MACHINERY = f"{PACKAGE}.repos.", f"{PACKAGE}.repos._core"
