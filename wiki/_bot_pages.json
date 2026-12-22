@@ -498,6 +498,114 @@
   "how": "created by the bot"
  },
  {
+  "title": "Changelog/1.26",
+  "revid": 108553,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/Account",
+  "revid": 108569,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/Cards",
+  "revid": 108567,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/Enemies",
+  "revid": 108568,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/General",
+  "revid": 108570,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/Items",
+  "revid": 108566,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1",
+  "revid": 108557,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Anvil",
+  "revid": 108558,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Forge",
+  "revid": 108559,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Ore Muncher",
+  "revid": 108575,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Resource Fund",
+  "revid": 108560,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 2",
+  "revid": 108561,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 3",
+  "revid": 108562,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 4",
+  "revid": 108563,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 6",
+  "revid": 108564,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 7",
+  "revid": 108565,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.27",
+  "revid": 108692,
+  "summary": "Generated from 1.27",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.27a",
+  "revid": 108738,
+  "summary": "Generated from 1.27a",
+  "how": "created by the bot"
+ },
+ {
   "title": "Changelog/All Builds",
   "revid": 106743,
   "summary": "Changelog: every build's page, newest first, with its date and what it changed",
@@ -3078,6 +3186,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Events/Giftmas/2026",
+  "revid": 108715,
+  "summary": "Giftmas 2026 event page, drawn from the game's version 1.27",
+  "how": "created by the bot"
+ },
+ {
   "title": "Events/Halloween",
   "revid": 105551,
   "summary": "The Halloween event and its editions",
@@ -3093,6 +3207,12 @@
   "title": "File:Halloween Pumpkin (Premium Helmet).png",
   "revid": 106913,
   "summary": "The Halloween Pumpkin hat's picture under its page's name",
+  "how": "created by the bot"
+ },
+ {
+  "title": "File:Motherlode Vein.png",
+  "revid": 108724,
+  "summary": "Same picture as the Node file; mining nodes use the Vein name",
   "how": "created by the bot"
  },
  {
@@ -3813,6 +3933,24 @@
   "title": "Module:Changelog/1.25/data.json",
   "revid": 107039,
   "summary": "Generated from 1.25",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.26/data.json",
+  "revid": 108552,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.27/data.json",
+  "revid": 108691,
+  "summary": "Generated from 1.27",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.27a/data.json",
+  "revid": 108737,
+  "summary": "Generated from 1.27a",
   "how": "created by the bot"
  },
  {
@@ -5037,6 +5175,18 @@
   "title": "Module:Events/sandbox",
   "revid": 107390,
   "summary": "Card slots: draft for review (cards placed by slot, a default view per table)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Events/test",
+  "revid": 108712,
+  "summary": "Sandbox draft: Module:Events reading the test data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Events/test/data.json",
+  "revid": 108711,
+  "summary": "Sandbox draft: Giftmas 2026 event data",
   "how": "created by the bot"
  },
  {
@@ -8091,6 +8241,12 @@
   "title": "User:BigCoight/sandbox/Event Pets",
   "revid": 103963,
   "summary": "Sandbox: module calls to check",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Events/Giftmas/2026",
+  "revid": 108713,
+  "summary": "Sandbox draft: Giftmas 2026",
   "how": "created by the bot"
  },
  {
