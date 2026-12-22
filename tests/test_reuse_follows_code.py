@@ -20,7 +20,7 @@ from idleonwikibot.core.extract.facts_pass import answers_for
 from idleonwikibot.core.store import code_reach, generated_files, kept_outputs
 from idleonwikibot.core.store.code_reach import CodeReach, named, package_reach
 from idleonwikibot.repos._core.loader import Loader
-from idleonwikibot.repos._core.read_inputs import digest_of, note_file
+from idleonwikibot.repos._core.read_inputs import digest_of, note_file, note_part
 from idleonwikibot.repos._core.reads import Reads, recording
 from idleonwikibot.repos._core.registry import all_repositories, by_name
 from idleonwikibot.repos._core.version import Version
@@ -240,6 +240,23 @@ def test_a_recorded_file_is_digested_by_its_content(tmp_path: Path) -> None:
 
 
 # ---------------------------------------------------------------- facts and stages
+
+
+def test_a_part_of_a_file_is_an_input_without_the_rest(tmp_path: Path) -> None:
+    path = tmp_path / "change.json"
+    reads = Reads()
+
+    def now(code: str, held: dict[str, int]) -> str:
+        change: dict[str, str | dict[str, int]] = {"code": code, "repos": held}
+        path.write_text(json.dumps(change), encoding="utf-8")
+        return digest_of(next(iter(reads.inputs)))
+
+    with recording(reads):
+        note_part(path, "repos", "One")
+    first = now("a", {"One": 1, "Two": 1})
+    assert now("b", {"One": 1, "Two": 2}) == first
+    assert now("b", {"One": 2, "Two": 2}) != first
+    assert now("b", {"Two": 2}) != first
 
 
 def test_a_fact_is_read_once_per_bundle_and_code(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

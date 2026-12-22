@@ -20,7 +20,8 @@ from idleonwikibot.core.diff.data import (
     RowChange,
 )
 from idleonwikibot.overrides.constants import bot_parameter
-from idleonwikibot.repos._core.read_inputs import note_file, note_listing
+from idleonwikibot.repos._core.read_inputs import note_file, note_listing, note_part
+from idleonwikibot.repos._core.reads import recording
 
 FORMAT = bot_parameter(1, why="the stored change's own layout; a file written at another is compared again")
 
@@ -99,6 +100,19 @@ def from_json(payload: Mapping[str, Any]) -> Stored:
         rows={key: dict(rows) for key, rows in payload["rows"].items()},
         format=payload["format"],
     )
+
+
+def load_repository(root: Path, old: str, new: str, name: str) -> RepoDiff | None:
+    """One repository's part of the pair's stored change, empty where it has none; ``None`` where no change is stored.
+
+    Only that part counts as read: the file also says which code compared the pair, and what else changed.
+    """
+    note_part(root / file_name(old, new), "repos", name)
+    with recording(None):
+        stored = load(root, old, new)
+    if stored is None:
+        return None
+    return next((one for one in stored.diff.repos if one.name == name), RepoDiff(name, ""))
 
 
 def stored_before(root: Path, new: str) -> str | None:

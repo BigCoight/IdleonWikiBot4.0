@@ -5,6 +5,7 @@ is noted as it happens and digested again before the next reuse:
 
 - a file (a history file, the archive's register), by its place in the generated folder or the checkout, so
   the same name means the same file in a branch's overlay and in the main checkout;
+- one part of a JSON file, where the rest says nothing the reader takes;
 - the files of a folder that fit a pattern, by their names;
 - another build's sections, all of them;
 - whether the build holds a section;
@@ -15,14 +16,17 @@ is noted as it happens and digested again before the next reuse:
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from idleonwikibot import paths
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.fingerprint import (
     code_digest,
     digest_bytes,
     digest_file,
+    digest_json,
     digest_text,
 )
 from idleonwikibot.repos._core.reads import note_input
@@ -37,7 +41,7 @@ REGISTRY = "registry"
 #: A join worked out once for many readers, by its name: what it read is told beside the reader's own reads.
 JOIN = "join "
 
-_SECTION, _FILE, _LISTING, _FOLDER = "section ", "file ", "listing ", "folder "
+_SECTION, _FILE, _PART, _LISTING, _FOLDER = "section ", "file ", "part ", "listing ", "folder "
 _GENERATED, _CHECKOUT = "generated:", "checkout:"
 
 
@@ -49,6 +53,11 @@ def note_section_asked(name: str) -> None:
 def note_file(path: Path) -> None:
     """Record that ``path`` was read, or looked for."""
     note_input(f"{_FILE}{_named(path)}")
+
+
+def note_part(path: Path, *keys: str) -> None:
+    """Record that only what ``keys`` lead to in the JSON file ``path`` was read, or looked for."""
+    note_input(f"{_PART}{_named(path)}|{'|'.join(keys)}")
 
 
 def note_listing(folder: Path, pattern: str) -> None:
@@ -74,6 +83,9 @@ def digest_of(name: str) -> str:
     """
     if name.startswith(_FILE):
         return _file_digest(_place(name.removeprefix(_FILE)))
+    if name.startswith(_PART):
+        place, *keys = name.removeprefix(_PART).split("|")
+        return _part_digest(_place(place), keys)
     if name.startswith(_LISTING):
         folder, _, pattern = name.removeprefix(_LISTING).rpartition("|")
         return digest_text(*sorted(one.name for one in generated_files.place(_place(folder)).glob(pattern)))
@@ -89,6 +101,17 @@ def _file_digest(path: Path) -> str:
     if path.is_relative_to(paths.GENERATED_ROOT):
         return digest_bytes(generated_files.read_bytes(path)) if generated_files.exists(path) else "absent"
     return digest_file(path)
+
+
+def _part_digest(path: Path, keys: list[str]) -> str:
+    if not generated_files.exists(path):
+        return "absent"
+    found: Json = json.loads(generated_files.read_bytes(path))
+    for key in keys:
+        if not isinstance(found, dict) or key not in found:
+            return "absent part"
+        found = found[key]
+    return digest_json(found)
 
 
 def _named(path: Path) -> str:
