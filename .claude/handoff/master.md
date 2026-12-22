@@ -1,4 +1,14 @@
-# Master handoff (2026-12-20)
+# Master handoff (2026-12-22)
+
+## Now
+- **T6** (`local_7fd6bf3a-6720-4467-9181-3998726c94c5`) is running; review and merge its parts when READY. The cleanup (C4) waits for it.
+- **C4** is the maintainer's next priority (2026-12-22): agents allowed, run by the master, plan in `tasks/C4-clean-the-whole-codebase.md`.
+- **W26** filed: every hidden cap in the bonus groups, plus the Menagerie cost question (#14's last two boxes).
+- **W25** (`local_b5cde263-c427-4af6-8ea2-5d45b1008660`): History design, waiting on the maintainer's pick (Timeline for every page kind, systems included?).
+- **W24** merged and live; the Gift Codes box on #14 stays open until its dates show (SteamDB rows for 1.25 to 1.27a needed in `docs/steam-manifests.md`; 1.27a's manifest is 7035348944154185679).
+- **L3** merged; its write-ups are posted on #2.
+- **C1** has 4 unmerged commits and an uncommitted change; `handoff/C1.md` in its worktree lists what is left.
+- **Disk**: Chrome's leftovers cleared (150 GB). Offered, not answered: compressing `generated`'s big folders after T6 (about 82 GB), removing merged worktrees, moving the old Bot 3.0 copies.
 
 ## Live on the wiki for 1.27 (event update, Giftmas 2026)
 - 36 data pages, Changelog/1.27 (pets link to Pets), builds.json with 1.27 added by hand, 7 new icons, the ItemData Cargo rebuild (Slab current).
@@ -19,7 +29,7 @@
 - **Older changelogs (1.09–1.26):** companions drawn as monsters on about 290 rows. The maintainer said "just this one for now".
 
 ## Filed and held (start only on the maintainer's word)
-T5 (code reads survive renames), T6 (update in minutes), C3 (data page diffs). Plus C1 items.
+T5 (code reads survive renames), C3 (data page diffs). Plus C1 items.
 
 ## Merged today
 T4 (player sprites), D4 (1.27 read), the changelog pet links, the event pet gamble.
