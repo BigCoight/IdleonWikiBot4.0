@@ -4,7 +4,7 @@
 - **T6** (`local_7fd6bf3a-6720-4467-9181-3998726c94c5`) is running; review and merge its parts when READY. The cleanup (C4) waits for it.
 - **C4** is the maintainer's next priority (2026-12-22): agents allowed, run by the master, plan in `tasks/C4-clean-the-whole-codebase.md`.
 - **W26** filed: every hidden cap in the bonus groups, plus the Menagerie cost question (#14's last two boxes).
-- **History**: the design (W25) is signed off and merged. **W27** (data, from T6's branch) and **W29** (entries by hand) are started; then W28 (drawing), then W30 (release, four gos). L5 (logic drafts) waits for L2's formula parts. C4 needs nobody else writing code, so it now also waits for these or for a pause in them.
+- **History**: the design (W25) is signed off and merged. Merge order: T6, **W27** (data, ready), **W28** (drawing, ready, sandbox go open), then W29's History half, then W30 (release, four gos). L5 (logic drafts) waits for L2's formula parts. C4 needs nobody else writing code, so it now also waits for these or for a pause in them.
 - **W24** merged and live; the Gift Codes box on #14 stays open until its dates show (SteamDB rows for 1.25 to 1.27a needed in `docs/steam-manifests.md`; 1.27a's manifest is 7035348944154185679).
 - **L3** merged; its write-ups are posted on #2.
 - **Archived 2026-12-22:** the L3, T4, D4, W24 and W121 sessions. W121's 225 unmerged commits are also on `keep/w121-cool-solomon`.
@@ -34,6 +34,9 @@ T5 (code reads survive renames), C3 (data page diffs). Plus C1 items.
 
 ## Merged today
 T4 (player sprites), D4 (1.27 read), the changelog pet links, the event pet gamble.
+
+## Failing on main, not fixed
+- `test_rederive_is_asked_for` (`core/store/player_items.py` not on its list), `test_a_published_page_is_whole[PetMart]` (`offer.discount`), `test_every_bookkeeping_field_is_confirmed_by_its_model` (`DailyGiftCodeRun.code`).
 
 ## Generated-data notes
 - `generated/sections/1.27.broken` and `generated/exported/1.27.broken` are the first broken capture. They can be deleted by name once nothing needs them.
