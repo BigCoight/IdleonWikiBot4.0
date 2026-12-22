@@ -50,7 +50,7 @@ local function data()
             rewards = values.rewards,
             boxes = values.boxes,
             levels = values.plushieLevels,
-            codes = values.codes,
+            codes = values.codes or T.rows(SUBJECT, 'codes'),
             plushies = T.rows(SUBJECT, 'plushies'),
         }
     end
