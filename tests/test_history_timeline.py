@@ -17,12 +17,18 @@ SAMPLES = Path(__file__).parent / "fixtures" / "history"
 #: Prints a tree after ``p.slim``, a line a change or a heading, indented under its heading.
 PROBE = """
 local function lines(tree, depth, out)
+	local function said(one)
+		return (one.by_hand and 'editor ' or '') .. one.kind .. ' ' .. (one.row and one.row .. ' | ' or '') .. (one.label or '')
+	end
 	for _, one in ipairs(tree.items) do
-		table.insert(out, ('  '):rep(depth) .. one.kind .. ' ' .. (one.row and one.row .. ' | ' or '') .. (one.label or ''))
+		table.insert(out, ('  '):rep(depth) .. said(one))
 	end
 	for _, kid in ipairs(tree.kids) do
 		table.insert(out, ('  '):rep(depth) .. '# ' .. kid.name)
 		lines(kid, depth + 1, out)
+	end
+	for _, one in ipairs(tree.entries) do
+		table.insert(out, ('  '):rep(depth) .. said(one))
 	end
 	return out
 end
@@ -76,8 +82,10 @@ def _changed(name: str, *labels: str) -> Json:
     return {"name": name, "key": name, "fields": [{"label": label, "before": "1", "after": "2"} for label in labels]}
 
 
-def _slim(tables: list[Json], *, entity: str = "", sources: list[Json] | None = None) -> list[str]:
-    build: Json = {"build": "1.23", "tables": tables, "sources": sources or []}
+def _slim(
+    tables: list[Json], *, entity: str = "", sources: list[Json] | None = None, entries: list[Json] | None = None,
+) -> list[str]:
+    build: Json = {"build": "1.23", "tables": tables, "sources": sources or [], "entries": entries or []}
     return lua_modules.invoke("Probe", "slim", {}, first=entity, data={"build": build}).splitlines()
 
 
@@ -216,3 +224,58 @@ def test_a_long_history_draws_its_items_without_hover_cards() -> None:
 
     assert "{{ItemDisplay|Gem}}" in page(200) and "notext" not in page(200)
     assert "{{ItemDisplay|Gem}}" not in page(201) and "{{ItemDisplay|Gem|notext=1}}[[Gem]]" in page(201)
+
+
+def _entry(what: str, *path: str, **values: str) -> Json:
+    return {"path": list(path), "what": what, **(values or {"before": "old", "after": "new"})}
+
+
+UPGRADES: Json = [_changed("Pick", "Cost"), _changed("Lamp", "Cost")]
+
+
+def test_an_entry_is_last_under_the_heading_it_names_whatever_its_case() -> None:
+    tables = [_table("Upgrade", "Shop", changed=UPGRADES), _table("Amber", "Shop", changed=UPGRADES)]
+    lines = _slim(tables, entries=[_entry("Prices", "shop"), _entry("Limit", "SHOP", "upgrade")])
+    assert lines == [
+        "# Shop", "  # Upgrade", "    changed Pick | Cost", "    changed Lamp | Cost", "    editor changed Limit",
+        "  # Amber", "    changed Pick | Cost", "    changed Lamp | Cost", "  editor changed Prices"]
+
+
+def test_entries_under_no_heading_end_the_build_in_the_order_written() -> None:
+    lines = _slim([_table("Upgrade", changed=UPGRADES)], entries=[_entry("First"), _entry("Second", after="new")])
+    assert lines[-2:] == ["editor changed First", "editor new Second"]
+
+
+def test_an_entrys_missing_headings_are_made_and_a_lone_entry_is_one_row_named_by_them() -> None:
+    assert _slim([], entries=[_entry("Speed", "Shop", "Queue")]) == ["editor changed Shop: Queue: Speed"]
+    assert _slim([], entries=[_entry("Queue", "Shop", "Queue", after="new")]) == ["editor new Shop: Queue"]
+    assert _slim([], entries=[_entry("Speed", "Queue"), _entry("Length", "Queue", before="old")]) == [
+        "# Queue", "  editor changed Speed", "  editor removed Length"]
+
+
+def test_one_change_and_an_entry_share_their_heading() -> None:
+    assert _slim([_table("Upgrade", changed=[_changed("Pick", "Cost")])], entries=[_entry("Limit", "Upgrade")]) == [
+        "# Upgrade", "  changed Pick | Cost", "  editor changed Limit"]
+
+
+def test_an_entry_is_tagged_counted_and_drawn_on_its_side() -> None:
+    build: Json = {"build": "1.23", "tables": [_table("Upgrade", changed=UPGRADES)], "entries": [_entry("Limit", "Upgrade", after="{{Numdisplay|5}}")]}
+    drawn = _drawn("", "Spelunking", _system([build]))
+    assert '<div>Limit <span class="hs-tag">Editor</span></div><div></div><div class="hs-new">{{Numdisplay|5}}</div>' in drawn
+    assert "<small>1 new, 2 changed</small>" in drawn
+
+
+def test_a_systems_article_draws_an_entry_until_a_newer_build_changes_its_table() -> None:
+    def article(newer: str) -> str:
+        older: Json = {"build": "1.22", "tables": [], "entries": [_entry("Limit", "Upgrade")]}
+        return _drawn("", "Spelunking", _system([_build("1.23", 2, newer), older]))
+
+    assert _builds(article("Lore")) == ["1.23", "1.22"]
+    assert _builds(article("Upgrade")) == ["1.23"] and "Every build" in article("Upgrade")
+
+
+def test_an_entry_on_an_article_of_several_data_pages_is_drawn() -> None:
+    data = _system([_build("1.23", 1)])
+    data["Module:History/systems/data.json"] = {"articles": {"Spelunking": ["World 7/Spelunking", "World 7/Caves"]}}
+    data["Module:History/World 7/Caves/data.json"] = {"history": {"builds": [{"build": "1.23", "tables": [], "entries": [_entry("Limit")]}]}}
+    assert _drawn("", "Spelunking", data).count("hs-tag") == 1

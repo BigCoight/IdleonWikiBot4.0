@@ -83,6 +83,14 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
             "inputs themselves are in doubt."
         ),
     )
+    patch.add_argument(
+        "--notes",
+        action="store_true",
+        help=(
+            "Read the entries editors added (Data:Changelog <year> Notes) and write "
+            "the newest build's History with them, comparing and drawing nothing else."
+        ),
+    )
     _add_backfill(patch)
     add_api(patch)
     add_exported_root(patch)
@@ -140,7 +148,7 @@ def _add_backfill(patch: argparse.ArgumentParser) -> None:
         action="store_true",
         help=(
             "Draw without measuring any page's render, so a page past the "
-            "include cap is not split."
+            "include cap is not split, and take editors' entries as last read."
         ),
     )
 
@@ -328,7 +336,7 @@ def _history(archive: Archive, new: ArchivedVersion, root: Path, args: argparse.
     names = _names_for(new.label, args.sections_root)
     if not isinstance(names, Source):
         return fail(f"the History names its articles from {new.label}'s repositories: extract it")
-    return write_history(build_order(archive), new, names, root, args.exported_root)
+    return write_history(build_order(archive), new, names, root, args.exported_root, None if args.offline else Wiki(api_for(args.api)))
 
 
 @holding_data()
@@ -339,6 +347,8 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
     exported_root: Path = args.exported_root
     try:
         old, new = archive.resolve_pair(args.old, args.new)
+        if args.notes:
+            return _history(archive, new, folder_of(exported_root / new.label, Tree.CHANGES), args)
         stored = (_stored(old, new, exported_root) if args.stored else None) or _compare(archive, old, new, args)
     except (KeyError, ValueError, CannotRederive) as error:
         return fail(error)
