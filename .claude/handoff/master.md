@@ -4,7 +4,7 @@
 - **T6** (`local_7fd6bf3a-6720-4467-9181-3998726c94c5`) is running; review and merge its parts when READY. The cleanup (C4) waits for it.
 - **C4** is the maintainer's next priority (2026-12-22): agents allowed, run by the master, plan in `tasks/C4-clean-the-whole-codebase.md`.
 - **W26** filed: every hidden cap in the bonus groups, plus the Menagerie cost question (#14's last two boxes).
-- **W25** (`local_b5cde263-c427-4af6-8ea2-5d45b1008660`): History design, waiting on the maintainer's pick (Timeline for every page kind, systems included?).
+- **History**: the design (W25) is signed off and merged. **W27** (data, from T6's branch) and **W29** (entries by hand) are started; then W28 (drawing), then W30 (release, four gos). L5 (logic drafts) waits for L2's formula parts. C4 needs nobody else writing code, so it now also waits for these or for a pause in them.
 - **W24** merged and live; the Gift Codes box on #14 stays open until its dates show (SteamDB rows for 1.25 to 1.27a needed in `docs/steam-manifests.md`; 1.27a's manifest is 7035348944154185679).
 - **L3** merged; its write-ups are posted on #2.
 - **Archived 2026-12-22:** the L3, T4, D4, W24 and W121 sessions. W121's 225 unmerged commits are also on `keep/w121-cool-solomon`.
