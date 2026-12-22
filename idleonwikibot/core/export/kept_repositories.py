@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import override
 
 from idleonwikibot.core.export.kept_work import Asked, Beneath, KeptWork, Work
-from idleonwikibot.core.store.fingerprint import newest_first
+from idleonwikibot.core.store.fingerprint import drop_past
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.paths import CACHE_ROOT
 from idleonwikibot.repos._core.base import AnyRepository
@@ -134,8 +134,7 @@ class KeptRepositories:
                 models=sorted({module for one in there for module in self.beneath.models(one)}),
                 file=file, problems=self.loader.version.problems_by_repository().get(name, []),
             ))
-            for old in newest_first(path.parent.glob("*.pickle"))[FILES:]:
-                old.unlink(missing_ok=True)
+            drop_past(path.parent.glob("*.pickle"), FILES)
 
     def _file(self, name: str, file: str) -> Path:
         return self.records.folder / name / file

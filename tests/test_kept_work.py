@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -64,6 +65,19 @@ def test_work_over_a_repository_of_no_known_module_is_not_kept(tmp_path: Path) -
     _section(tmp_path, "Read", "[1]")
     _kept(tmp_path).keep("Page", MODULE, Answer(asked=Asked(repositories=["NoSuchRepository"]), value=7))
     assert not (tmp_path / "kept").exists()
+
+
+def test_a_copy_another_process_has_open_is_left_and_the_work_goes_on(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def held_open(*_args: object) -> None:
+        raise PermissionError("in use")
+
+    _section(tmp_path, "Read", "[1]")
+    answer = Answer(asked=Asked(sections=["Read"]), value=7)
+    _kept(tmp_path).keep("Page", MODULE, answer)
+    monkeypatch.setattr(os, "replace", held_open)
+    _kept(tmp_path).keep("Page", MODULE, answer)
+    assert _kept(tmp_path).find("Page", MODULE) == answer
+    assert not list(tmp_path.rglob("*.part"))
 
 
 def test_a_search_index_is_kept_until_what_it_indexes_changes(tmp_path: Path) -> None:

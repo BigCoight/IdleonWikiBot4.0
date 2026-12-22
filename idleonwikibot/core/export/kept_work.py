@@ -11,13 +11,19 @@ from __future__ import annotations
 import os
 import re
 from collections.abc import Iterable
+from contextlib import suppress
 from pathlib import Path
 
 from pydantic import BaseModel, ValidationError
 
 from idleonwikibot.core.export.input_digests import InputDigests
 from idleonwikibot.core.store.code_reach import package_reach
-from idleonwikibot.core.store.fingerprint import newest_first, short_key
+from idleonwikibot.core.store.fingerprint import (
+    drop_past,
+    newest_first,
+    place_kept,
+    short_key,
+)
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.loader import Loader
@@ -128,7 +134,8 @@ class KeptWork[M: Work]:
             except (OSError, ValidationError):
                 continue
             if self._key(result, owner) == path.stem:
-                os.utime(path)
+                with suppress(OSError):
+                    os.utime(path)
                 return result
         return None
 
@@ -142,9 +149,8 @@ class KeptWork[M: Work]:
         path = place / f"{key}.json"
         partial = place / f"{key}.{os.getpid()}.part"
         partial.write_text(result.model_dump_json(), encoding="utf-8")
-        os.replace(partial, path)
-        for old in newest_first(place.glob("*.json"))[ENTRIES:]:
-            old.unlink(missing_ok=True)
+        place_kept(partial, path)
+        drop_past(place.glob("*.json"), ENTRIES)
 
     def _place(self, name: str) -> Path:
         return self.folder / re.sub(r"[^A-Za-z0-9]+", "-", name).strip("-")
