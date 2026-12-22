@@ -1,7 +1,7 @@
 # Master handoff (2026-12-22)
 
 ## Now
-- **T6** (`local_7fd6bf3a-6720-4467-9181-3998726c94c5`) is running; review and merge its parts when READY. The cleanup (C4) waits for it.
+- **T6** (`local_7fd6bf3a-6720-4467-9181-3998726c94c5`): part 1 merged; part 2 (a one-repository edit under 3 minutes, a full run under 10) continues on its branch. **Due on main: `facts-history`**, 36 minutes, waiting for the maintainer's go; the stored fact histories are out of date.
 - **C4** is the maintainer's next priority (2026-12-22): agents allowed, run by the master, plan in `tasks/C4-clean-the-whole-codebase.md`.
 - **W26** filed: every hidden cap in the bonus groups, plus the Menagerie cost question (#14's last two boxes).
 - **History**: the design (W25) is signed off and merged. Merge order: T6, **W27** (data, ready), **W28** (drawing, ready, sandbox go open), then W29's History half, then W30 (release, four gos). L5 (logic drafts) waits for L2's formula parts. C4 needs nobody else writing code, so it now also waits for these or for a pause in them.
