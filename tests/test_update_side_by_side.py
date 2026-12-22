@@ -13,14 +13,20 @@ from idleonwikibot.core.store.steps import LOGS, Done, Outcome, Step, run_steps
 
 #: Long enough that a step which did not wait would start before the one it reads ends.
 _WORK = 0.3
+#: Seconds a step waits for the one that must be running beside it.
+_MEET = 60
 
 
-def _write(path: Path, needs: list[Path], fail: bool = False) -> str:
+def _write(path: Path, needs: list[Path], fail: bool = False, beside: tuple[Path, ...] = ()) -> str:
     """A step's work: says who it is, checks what it reads is whole, and writes when it ran."""
     print(f"said by {path.name}")
     assert [one for one in needs if not (one / "ended").is_file()] == [], f"{path.name} started early"
     path.mkdir(parents=True)
     (path / "began").write_text(str(time.time()), encoding="utf-8")
+    until = time.monotonic() + _MEET
+    while waiting := [one.name for one in beside if not (one / "began").is_file()]:
+        assert time.monotonic() < until, f"{waiting} did not run beside {path.name}"
+        time.sleep(0.01)
     time.sleep(_WORK)
     if fail:
         raise ValueError("no")
@@ -29,9 +35,10 @@ def _write(path: Path, needs: list[Path], fail: bool = False) -> str:
 
 
 def _step(folder: Path, name: str, reads: tuple[str, ...] = (), apart: bool = True, fail: bool = False,
-          after: tuple[str, ...] = ()) -> Step:
+          after: tuple[str, ...] = (), beside: tuple[str, ...] = ()) -> Step:
     needs: list[Path] = [folder / one for one in (*reads, *after)]
-    work = partial(_write, folder / name, needs, fail)
+    others: tuple[Path, ...] = tuple([folder / one for one in beside])
+    work = partial(_write, folder / name, needs, fail, others)
     return Step(name, work, reads=reads, after=after, outputs=(folder / name,), apart=work if apart else None)
 
 
@@ -44,13 +51,11 @@ def _moment(folder: Path, name: str, which: str) -> float:
 
 
 def test_steps_that_read_nothing_of_each_other_run_at_once_and_the_rest_wait(tmp_path: Path) -> None:
-    steps = [_step(tmp_path, "a", apart=False), _step(tmp_path, "b", ("a",)), _step(tmp_path, "c", ("a",)),
-             _step(tmp_path, "d", ("b", "c"), apart=False)]
+    steps = [_step(tmp_path, "a", apart=False), _step(tmp_path, "b", ("a",), beside=("c",)),
+             _step(tmp_path, "c", ("a",), beside=("b",)), _step(tmp_path, "d", ("b", "c"), apart=False)]
     done = run_steps(steps, tmp_path, side_by_side=True)
     assert [one.name for one in done] == ["a", "b", "c", "d"]
     assert set(_outcomes(done).values()) == {Outcome.DONE}, done
-    assert _moment(tmp_path, "b", "began") < _moment(tmp_path, "c", "ended")
-    assert _moment(tmp_path, "c", "began") < _moment(tmp_path, "b", "ended")
 
 
 def test_a_step_let_go_first_is_waited_for_and_not_read(tmp_path: Path) -> None:

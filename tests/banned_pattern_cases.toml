@@ -526,7 +526,7 @@
 "core/cli/wiki_pictures.py" = 3
 "core/coverage/column_reads.py" = 11
 "core/coverage/fact_reads.py" = 3
-"core/coverage/not_yet_read.py" = 6
+"core/coverage/not_yet_read.py" = 5
 "core/diff/changelog/common.py" = 6
 "core/diff/changelog/one_sided.py" = 8
 "core/diff/changelog/rows.py" = 2

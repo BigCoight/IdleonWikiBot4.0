@@ -18,7 +18,7 @@ from idleonwikibot.core.wiki.update_day import Findings
 from idleonwikibot.overrides.constants import bot_parameter
 
 #: What one part peaks at: a build's repositories and the rules they run.
-PER_PART = bot_parameter(2_500 * 2**20, why="measured on the largest build, rounded up")
+PER_PART = bot_parameter(2_500 * 2**20, why="the peak of the largest part of the checks, measured on the largest build")
 
 #: One part of the checklist: it reads the build the arguments name, and writes what it finds.
 Part = Callable[[argparse.Namespace, Findings], None]
