@@ -39,14 +39,27 @@ class SourceChange(TypedDict):
     after: NotRequired[str]
 
 
+class EntryByHand(TypedDict):
+    """An entry an editor added: the headings it is under, what it is about, and its old and its new value.
+
+    One of the values may be left out: ``after`` alone is new, ``before`` alone removed.
+    """
+
+    path: list[str]
+    what: str
+    before: NotRequired[str]
+    after: NotRequired[str]
+
+
 class Build(TypedDict):
-    """What one build changed: tables as its changelog page holds them, and an item's sources."""
+    """What one build changed: tables as its changelog page holds them, an item's sources, and editors' entries."""
 
     build: str
     date: NotRequired[str]
     arrived: NotRequired[bool]
     tables: list[Entry]
     sources: NotRequired[list[SourceChange]]
+    entries: NotRequired[list[EntryByHand]]
 
 
 class History(TypedDict):

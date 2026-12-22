@@ -120,6 +120,19 @@
 	background-color: rgba(40, 165, 85, 0.2);
 }
 
+/* The tag of an entry an editor added. */
+.hs-tag {
+	display: inline-block;
+	padding: 0 7px;
+	border-radius: 10px;
+	background-color: var(--note, #1f9fb0);
+	color: var(--base-1);
+	font-size: 75%;
+	font-weight: bold;
+	letter-spacing: 0.05em;
+	vertical-align: middle;
+}
+
 /* A table's heading: the deeper, the further in and the paler. */
 .hs-table > .mw-collapsible-toggle {
 	float: none;

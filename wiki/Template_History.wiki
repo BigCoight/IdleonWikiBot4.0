@@ -13,6 +13,8 @@ The call takes no rows: the kind and the page's title say what it is about. An i
 
 A system's page shows the newest change of each of its tables; its <code>/History</code> page shows every build.
 
+An entry added by hand carries an ''Editor'' tag. It is written on the notes page of its build's year with {{tl|Changelog}}, and shows here after the bot's next update.
+
 === Parameters ===
 {| class="wikitable"
 ! Parameter !! Notes

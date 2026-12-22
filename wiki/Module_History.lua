@@ -13,6 +13,11 @@
 -- A build's changes are a tree: tables, subtables, and an entity's nested fields.
 -- p.slim keeps a heading only where it holds more than one thing. A cell is wikitext
 -- (a drawn item, a number through Numdisplay), each distinct template call run once.
+--
+-- An entry an editor added is in its build's ``entries``: the headings it is under, its
+-- name and its values. It is drawn last under the deepest of those headings the build
+-- has, any other made for it, with an Editor tag; it counts, and keeps to the one-row
+-- rule, as the game's own changes do.
 -- Template:History/styles.css draws the timeline; the folds are MediaWiki's own, and
 -- Gadget-GameTableFolds runs "Fold all".
 
@@ -47,16 +52,16 @@ end
 -- ---------------------------------------------------------------- the one-row rule
 
 local function node(name)
-	return { name = name, items = {}, kids = {} }
+	return { name = name, items = {}, kids = {}, entries = {} }
 end
 
--- The node a path of names leads to, made where it is not there yet.
+-- The node a path of names leads to, whatever their case, made where it is not there yet.
 local function at_path(root, path)
 	local at = root
 	for _, name in ipairs(path) do
 		local found
 		for _, kid in ipairs(at.kids) do
-			found = found or kid.name == name and kid
+			found = found or mw.ustring.lower(kid.name) == mw.ustring.lower(name) and kid
 		end
 		if not found then
 			found = node(name)
@@ -70,7 +75,7 @@ end
 -- Whether every change of a node is to one value of one row.
 local function one_value(items)
 	for _, one in ipairs(items) do
-		if one.kind ~= 'changed' or one.row ~= items[1].row or one.label ~= items[1].label then
+		if one.by_hand or one.kind ~= 'changed' or one.row ~= items[1].row or one.label ~= items[1].label then
 			return false
 		end
 	end
@@ -84,18 +89,25 @@ function p.slim(tree)
 	for _, one in ipairs(tree.items) do
 		table.insert(out.items, one)
 	end
+	for _, one in ipairs(tree.entries) do
+		table.insert(out.entries, one)
+	end
 	for _, kid in ipairs(tree.kids) do
 		kid = p.slim(kid)
-		if #kid.items == 0 and #kid.kids == 1 then
+		if #kid.items + #kid.entries == 0 and #kid.kids == 1 then
 			local only = kid.kids[1]
-			kid = { name = joined(kid.name, only.name), items = only.items, kids = only.kids }
+			kid = { name = joined(kid.name, only.name), items = only.items, kids = only.kids, entries = only.entries }
 		end
-		if #kid.kids == 0 and one_value(kid.items) then
-			for _, one in ipairs(kid.items) do
-				table.insert(out.items, { kind = 'changed', label = joined(joined(kid.name, one.row), one.label),
-					before = one.before, after = one.after })
+		local one = kid.entries[1] or kid.items[1]
+		if #kid.kids == 0 and #kid.items + #kid.entries == 1 and one.by_hand then
+			table.insert(out.items, { kind = one.kind, by_hand = true, label = joined(kid.name, one.label),
+				before = one.before, after = one.after })
+		elseif #kid.kids + #kid.entries == 0 and one_value(kid.items) then
+			for _, change in ipairs(kid.items) do
+				table.insert(out.items, { kind = 'changed', label = joined(joined(kid.name, change.row), change.label),
+					before = change.before, after = change.after })
 			end
-		elseif #kid.items + #kid.kids > 0 then
+		elseif #kid.items + #kid.kids + #kid.entries > 0 then
 			table.insert(out.kids, kid)
 		end
 	end
@@ -190,6 +202,11 @@ function p.tree(build, entity)
 		table.insert(at_path(root, { one.kind }).items,
 			{ kind = 'changed', label = one.name, before = one.before, after = one.after })
 	end
+	for _, one in ipairs(build.entries or {}) do
+		local kind = one.before and one.after and 'changed' or one.after and 'new' or 'removed'
+		table.insert(at_path(root, one.path).entries,
+			{ kind = kind, by_hand = true, label = one.what, before = one.before, after = one.after })
+	end
 	return root
 end
 
@@ -197,9 +214,11 @@ end
 
 local function counts(tree, into)
 	into = into or { new = 0, changed = 0, removed = 0, all = 0 }
-	for _, one in ipairs(tree.items) do
-		local kind = one.kind == 'arrived' and 'new' or one.kind
-		into[kind], into.all = into[kind] + 1, into.all + 1
+	for _, list in ipairs({ tree.items, tree.entries }) do
+		for _, one in ipairs(list) do
+			local kind = one.kind == 'arrived' and 'new' or one.kind
+			into[kind], into.all = into[kind] + 1, into.all + 1
+		end
 	end
 	for _, kid in ipairs(tree.kids) do
 		counts(kid, into)
@@ -222,10 +241,14 @@ local function cell(text)
 end
 
 -- One row: what changed, its old value and its new one, either of them ``nil``.
--- Returns the cell holding the new value.
-local function draw_row(parent, what, before, after)
+-- Returns the cell holding the new value. ``by_hand`` tags an entry an editor added, so a
+-- reader tells it from the game's data.
+local function draw_row(parent, what, before, after, by_hand)
 	local line = parent:tag('div'):addClass('hs-row')
-	line:tag('div'):wikitext(what)
+	local name = line:tag('div'):wikitext(what)
+	if by_hand then
+		name:wikitext(' '):tag('span'):addClass('hs-tag'):wikitext('Editor')
+	end
 	local old, new = line:tag('div'), line:tag('div')
 	if before then
 		old:addClass('hs-old'):wikitext(cell(before))
@@ -283,7 +306,9 @@ end
 local function draw_items(parent, items, above)
 	local by = { arrived = {}, new = {}, removed = {} }
 	for _, one in ipairs(items) do
-		if one.kind == 'changed' then
+		if one.by_hand then
+			draw_row(parent, one.label, one.before, one.after, true)
+		elseif one.kind == 'changed' then
 			local what = joined(above, one.label) or ''
 			draw_row(parent, one.row and "'''" .. one.row .. "'''<br>" .. what or what, one.before, one.after)
 		else
@@ -307,11 +332,11 @@ end
 -- Whether a node is one line without a heading: its rows are all new, or all removed.
 local function one_line(tree)
 	for _, one in ipairs(tree.items) do
-		if one.kind == 'changed' or one.kind ~= tree.items[1].kind then
+		if one.by_hand or one.kind == 'changed' or one.kind ~= tree.items[1].kind then
 			return false
 		end
 	end
-	return #tree.kids == 0
+	return #tree.kids + #tree.entries == 0
 end
 
 local function draw_tree(parent, tree, depth)
@@ -324,6 +349,9 @@ local function draw_tree(parent, tree, depth)
 			head:wikitext(kid.name .. ' '):tag('small'):wikitext(counted(kid))
 			draw_tree(content, kid, depth + 1)
 		end
+	end
+	for _, one in ipairs(tree.entries) do
+		draw_row(parent, one.label, one.before, one.after, true)
 	end
 end
 
@@ -395,6 +423,15 @@ local function order(build)
 	end))
 end
 
+-- A list of the data's own, which has no length, as one that has.
+local function copied(list)
+	local out = {}
+	for _, one in ipairs(list) do
+		table.insert(out, one)
+	end
+	return out
+end
+
 -- A system's History from its data pages, the builds of several put in one order.
 local function system_history(title)
 	local pages = mw.loadJsonData(DATA:format('systems')).articles[title]
@@ -414,12 +451,15 @@ local function system_history(title)
 		for _, build in ipairs(held.builds) do
 			local one = by[build.build]
 			if not one then
-				one = { build = build.build, date = build.date, tables = {} }
+				one = { build = build.build, date = build.date, tables = {}, entries = {} }
 				by[build.build] = one
 				table.insert(out.builds, one)
 			end
 			for _, drawn in ipairs(build.tables) do
 				table.insert(one.tables, drawn)
+			end
+			for _, entry in ipairs(build.entries or {}) do
+				table.insert(one.entries, entry)
 			end
 		end
 	end
@@ -429,13 +469,25 @@ local function system_history(title)
 	return out
 end
 
--- The builds with each table's newest change only, and whether any was left out.
+-- The builds with each table's newest change only, and whether any was left out. An entry
+-- is drawn until a newer build changes the table it is under, or adds an entry there.
 local function newest(builds)
-	local seen, out, held = {}, {}, false
+	local seen, headed, out, held = {}, {}, {}, false
 	for _, build in ipairs(builds) do
-		local kept = {}
+		local kept, entries, under = {}, {}, {}
+		for _, one in ipairs(build.entries or {}) do
+			local heading = mw.ustring.lower(table.concat(copied(one.path), '|'))
+			under[heading] = true
+			if headed[heading] then
+				held = true
+			else
+				table.insert(entries, one)
+			end
+		end
 		for _, one in ipairs(build.tables) do
-			local key = table.concat(table_path(one), '|') .. '|' .. one.table
+			local heading = table.concat(table_path(one), '|')
+			local key = heading .. '|' .. one.table
+			under[mw.ustring.lower(heading)] = true
 			if seen[key] then
 				held = true
 			else
@@ -443,8 +495,11 @@ local function newest(builds)
 				table.insert(kept, one)
 			end
 		end
-		if #kept > 0 then
-			table.insert(out, { build = build.build, date = build.date, tables = kept })
+		for heading in pairs(under) do
+			headed[heading] = true
+		end
+		if #kept + #entries > 0 then
+			table.insert(out, { build = build.build, date = build.date, tables = kept, entries = entries })
 		end
 	end
 	return out, held
