@@ -17,10 +17,12 @@ import contextlib
 import io
 import json
 import sys
+from functools import partial
 from pathlib import Path
 
 from idleonwikibot import paths
 from idleonwikibot.core.bonuses import text_effect, unread_rows
+from idleonwikibot.core.cli.checklist_parts import Part, run_parts
 from idleonwikibot.core.cli.common import (
     add_api,
     add_archive_root,
@@ -50,7 +52,7 @@ from idleonwikibot.core.wiki import (
     update_plan,
 )
 from idleonwikibot.core.wiki.changelog_page.page import held_written
-from idleonwikibot.core.wiki.client import Wiki, WikiError
+from idleonwikibot.core.wiki.client import Wiki
 from idleonwikibot.core.wiki.trees import Tree, folder_of
 from idleonwikibot.models._core.plain_values import Shipped
 from idleonwikibot.repos._core.declared_sections import value_of
@@ -308,6 +310,17 @@ def _notes(subject: object, wiki: Wiki, old_text: str) -> list[str]:
     return update_day.orphaned_notes(problems, _table_keys(new_text), _table_keys(old_text))
 
 
+#: The parts that read only the build, in the report's order.
+PARTS: tuple[tuple[str, Part], ...] = (
+    ("2b-2c. cost rules", _costs),
+    ("2d. claims about the game", _claims),
+    ("2e. ported rules", _ported),
+    ("3b. unread bonus rows", _unread),
+    ("6c. rows with no picture", _unpictured),
+    ("3d. bonus text against effect", _text_effect),
+)
+
+
 def run(args: argparse.Namespace) -> int:
     try:
         report = load_report(args.version or "", args.exported_root) if args.version else None
@@ -318,20 +331,8 @@ def run(args: argparse.Namespace) -> int:
     found = update_day.Findings(report.label, report.previous, update_day.last_review(UPDATES_DIR, report.label))
     args.version = report.label
     args.changed_only = False
-    steps: list[tuple[str, object]] = [("1-3. build files", lambda: _gathered(args, report, found)),
-                                       ("2b-2c. cost rules", lambda: _costs(args, found)),
-                                       ("2d. claims about the game", lambda: _claims(args, found)),
-                                       ("2e. ported rules", lambda: _ported(args, found)),
-                                       ("3b. unread bonus rows", lambda: _unread(args, found)),
-                                       ("6c. rows with no picture", lambda: _unpictured(args, found)),
-                                       ("3d. bonus text against effect", lambda: _text_effect(args, found))]
-    if not args.offline:
-        steps.append(("4-7. wiki parts", lambda: _wiki_parts(args, found)))
-    for name, step in steps:
-        try:
-            step()  # type: ignore[operator]
-        except (WikiError, OSError, KeyError, LookupError, ValueError, AssertionError, TypeError, AttributeError) as error:
-            found.skipped[name] = f"{type(error).__name__}: {error}"
+    parts = PARTS if args.offline else (*PARTS, ("4-7. wiki parts", _wiki_parts))
+    run_parts(partial(_gathered, args, report), "1-3. build files", parts, args, found)
     if args.offline:
         found.skipped["4-7. wiki parts"] = "--offline"
     if args.patch_notes:

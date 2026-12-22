@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 from idleonwikibot.core.diff import stored_change
 from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.archived_version import holding_data
 from idleonwikibot.core.store.new import write_new
 from idleonwikibot.core.store.rederive import (
     CannotRederive,
@@ -85,6 +86,7 @@ def compare_builds(
     return build_changelog(previous, current, mode=mode), None
 
 
+@holding_data()
 def compare(
     archive: Archive,
     label: str,

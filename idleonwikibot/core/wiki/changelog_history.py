@@ -35,8 +35,8 @@ from __future__ import annotations
 import json
 import re
 import zlib
-from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from collections.abc import Iterable, Iterator, Mapping, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -46,11 +46,11 @@ from idleonwikibot.core.diff.subjects import Names
 from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion
-from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay
 from idleonwikibot.core.wiki.changelog_page.titles import DATA_FILE
 from idleonwikibot.core.wiki.client import INCLUDE_CAP, Wiki
 from idleonwikibot.core.wiki.read_client import BATCH
+from idleonwikibot.core.wiki.row_arrivals import Introduced, introduced
 from idleonwikibot.core.wiki.subject_drawings import DISPLAY, DRAWN, heading_kind
 from idleonwikibot.core.wiki.trees import Tree, folder_of
 from idleonwikibot.core.wiki.update_checks import WORKERS as RENDERING
@@ -60,8 +60,6 @@ from idleonwikibot.repos._core.names import NameSource
 HISTORY = "Module:History"
 #: The page index the footer reads first.
 INDEX_TITLE = f"{HISTORY}/data.json"
-#: What a row already in the earliest archived build is said to be introduced in.
-BEFORE_FIRST = "before 1.00"
 #: The kinds of page the index holds: a system's, and an entity's by the
 #: namespace its key is in. **An entity is its kind and its key**, never its
 #: name: the item Copper Ore and the ore node of the same name are two pages.
@@ -75,8 +73,6 @@ NAMED = re.compile(r"\{\{(" + "|".join(sorted(DRAWS)) + r")\|([^|}]+)")
 KINDS = ("changed", "new", "removed")
 #: Where a written history tree keeps its pages, under the newest build's changelog tree.
 FOLDER = "history"
-#: Builds read at once by :func:`introduced`: each worker holds one build's whole data.
-WORKERS = 4
 #: Rendered bytes per byte of a build's slice data: the footer's estimate of
 #: what a build adds to a page. Measured on the 1.23 sandbox: Spelunking 4.8
 #: (17,110 rendered for 3,551 of data), Alchemy 4.3 (47,970 for 11,049).
@@ -196,22 +192,6 @@ class History:
         return {repo for rows in self.own.values() for repo, _key in rows}
 
 
-@dataclass
-class Introduced:
-    """Each row's first archived build, by repository and key, and the builds oldest first."""
-
-    rows: dict[str, dict[str, str]]
-    order: list[str]
-
-    def first(self, rows: Sequence[tuple[str, str]]) -> str:
-        """The oldest introducing build among an entity's own rows, or ``""`` where none is known."""
-        found = [self.rows[repo][key] for repo, key in rows if key in self.rows.get(repo, {})]
-        if not found:
-            return ""
-        at = {build: index for index, build in enumerate(self.order)}
-        return min(found, key=lambda build: -1 if build == BEFORE_FIRST else at.get(build, len(at)))
-
-
 def build(pages: Sequence[Mapping[str, Any]]) -> History:
     """The slices and the index from the build pages, given newest build first.
 
@@ -279,41 +259,6 @@ def entities(data: Mapping[str, Any], names: Names) -> dict[tuple[str, str], lis
             if name:
                 found.setdefault((kind, name), []).append((repo, str(key)))
     return found
-
-
-def _keys(job: tuple[Path, str, frozenset[str]]) -> tuple[str, dict[str, list[str]]]:
-    """One archived build's row keys of the named repositories (run in a worker)."""
-    root, label, wanted = job
-    data = Archive(root).by_label(label).data().values
-    return label, {
-        path.rpartition("/")[2]: list(rows)
-        for path, rows in data.items()
-        if path.rpartition("/")[2] in wanted
-    }
-
-
-def introduced(
-    archive: Archive, repositories: Iterable[str], workers: int = WORKERS,
-    progress: Callable[[str], None] | None = None,
-) -> Introduced:
-    """Each row's first archived build, by repository and key.
-
-    Every archived build's data is read, oldest first, in worker processes. A
-    key in the oldest build is :data:`BEFORE_FIRST`.
-    """
-    wanted = frozenset(repositories)
-    labels = [entry.label for entry in archive.in_build_order() if archive.open(entry).holds(Artefact.DATA)]
-    found: dict[str, dict[str, str]] = {}
-    with ProcessPoolExecutor(max_workers=workers) as pool:
-        read = dict(pool.map(_keys, [(archive.root, label, wanted) for label in labels]))
-    for at, label in enumerate(labels):
-        if progress:
-            progress(label)
-        for repo, keys in read[label].items():
-            seen = found.setdefault(repo, {})
-            for key in keys:
-                seen.setdefault(key, BEFORE_FIRST if at == 0 else label)
-    return Introduced(found, labels)
 
 
 #: The most bytes one History page holds: under the wiki's 2,097,152-byte page

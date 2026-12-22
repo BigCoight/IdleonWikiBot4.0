@@ -134,8 +134,8 @@ def build_steps(build: Build) -> list[Step]:
               outputs=(folder / EXPORT_SUMMARY,)),
         _step(LOGIC, _logic, build, "core.store.kept_logic", apart=True, reads=(EXTRACT, FACTS),
               outputs=(folder / "logic",)),
-        _step(ARCHIVE, _archive, build, "core.store.capture", reads=(EXTRACT,),
-              # A new capture files what they wrote; a build already filed is left as it is.
+        _step(ARCHIVE, _archive, build, "core.store.capture", apart=filed, reads=(EXTRACT,),
+              # A new capture files what they wrote. A build already filed is left as it is, so its pictures need not wait.
               after=() if filed else (EXPORT, LOGIC)),
         _step(IMAGES, _images, build, "core.cli.images core.cli.sprites repos.*", apart=True, reads=(ARCHIVE,),
               outputs=(folder / IMAGES_DIR,)),

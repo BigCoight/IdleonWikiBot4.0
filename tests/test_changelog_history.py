@@ -13,6 +13,7 @@ from idleonwikibot.core.diff.subjects import UNRESOLVED, drop_said
 from idleonwikibot.core.wiki import changelog_history as H
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.core.wiki.client import INCLUDE_CAP, Wiki
+from idleonwikibot.core.wiki.row_arrivals import BEFORE_FIRST, Introduced
 from idleonwikibot.models._core.drop_kind import DropKind
 from idleonwikibot.models.enemies.drop import Drop
 
@@ -122,12 +123,12 @@ def test_introduced_is_the_oldest_build_holding_an_entitys_own_row() -> None:
     order = ["1.00", "1.05", "1.21", "1.22", "1.23"]
     # Two own rows of one entity: the older build, by the archive's order, wins.
     history.own["enemy", "Pufferfin"].append(("CompanionRepo", "w7b10"))
-    index = history.index(H.Introduced({"EnemyRepo": {"w7b10": "1.21"}, "CompanionRepo": {"w7b10": "1.05"}}, order))
+    index = history.index(Introduced({"EnemyRepo": {"w7b10": "1.21"}, "CompanionRepo": {"w7b10": "1.05"}}, order))
     assert index["enemy"]["Pufferfin"]["introduced"] == "1.05"
     assert index["builds"] == ["1.23", "1.22"]
     assert "introduced" not in index["system"]["Arcade"]
-    first = history.index(H.Introduced({"EnemyRepo": {"w7b10": H.BEFORE_FIRST}}, order))
-    assert first["enemy"]["Pufferfin"]["introduced"] == H.BEFORE_FIRST
+    first = history.index(Introduced({"EnemyRepo": {"w7b10": BEFORE_FIRST}}, order))
+    assert first["enemy"]["Pufferfin"]["introduced"] == BEFORE_FIRST
 
 
 def test_the_written_tree_holds_every_slice_and_the_index(tmp_path: Path) -> None:
@@ -165,8 +166,8 @@ def test_a_rewrite_leaves_no_slice_of_an_earlier_run(tmp_path: Path) -> None:
 
 def test_an_entity_with_no_change_is_on_the_index_with_its_introducing_build() -> None:
     history = H.build(PAGES).with_entities({("item", "Copper"): [("ItemRepo", "Copper")]})
-    entry = history.index(H.Introduced({"ItemRepo": {"Copper": H.BEFORE_FIRST}}, ["1.00"]))["item"]["Copper"]
-    assert entry == {"slices": {}, "introduced": H.BEFORE_FIRST}
+    entry = history.index(Introduced({"ItemRepo": {"Copper": BEFORE_FIRST}}, ["1.00"]))["item"]["Copper"]
+    assert entry == {"slices": {}, "introduced": BEFORE_FIRST}
 
 
 
@@ -231,7 +232,7 @@ def test_a_slice_past_the_page_limit_is_split_by_row_key(monkeypatch: pytest.Mon
     pages, split = ch._split_slices({"Items/Items": page})
     assert split["Items/Items"] > 1 and "Items/Items" not in pages
     assert all(len(ch._text(one).encode()) <= 2_000 for one in pages.values())
-    assert sorted(r["key"] for one in pages.values() for b in one["builds"] for t in b["tables"] for r in t["new"]) == sorted(r["key"] for r in rows)
+    assert sorted(str(r["key"]) for one in pages.values() for b in one["builds"] for t in b["tables"] for r in t["new"]) == sorted(str(r["key"]) for r in rows)
     index = ch._index_parts({"item": {"Row 3": {"slices": {"Items/Items": [["ItemRepo", "k3"]]}}},
                              "system": {"Items": {"slices": {"Items/Items": True}}}}, split)
     (only,) = index["item"]["Row 3"]["slices"]

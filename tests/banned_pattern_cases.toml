@@ -537,7 +537,7 @@
 "core/diff/stored_change.py" = 4
 "core/diff/subjects.py" = 3
 "core/export/cache.py" = 8
-"core/export/find_index.py" = 4
+"core/export/find_index.py" = 3
 "core/export/images.py" = 2
 "core/export/json_export.py" = 4
 "core/export/parts.py" = 4
@@ -591,7 +591,6 @@
 "core/store/new.py" = 3
 "core/store/sprites/find.py" = 2
 "core/store/stated_version.py" = 4
-"core/store/steps.py" = 3
 "core/store/update_report.py" = 5
 "core/tools/assets/asset_families.py" = 2
 "core/tools/assets/grid_check.py" = 2

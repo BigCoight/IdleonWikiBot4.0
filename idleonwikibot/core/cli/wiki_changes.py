@@ -19,7 +19,7 @@ from idleonwikibot.core.cli.common import (
 from idleonwikibot.core.diff import stored_change
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.store.archive import Archive
-from idleonwikibot.core.store.archived_version import ArchivedVersion
+from idleonwikibot.core.store.archived_version import ArchivedVersion, holding_data
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.published import pacific_day, published
 from idleonwikibot.core.store.rederive import (
@@ -333,6 +333,7 @@ def _history(archive: Archive, new: ArchivedVersion, root: Path, args: argparse.
     return 0
 
 
+@holding_data()
 def run_wiki_changes(args: argparse.Namespace) -> int:
     archive = Archive(args.archive_root)
     if args.backfill or args.redraw:
