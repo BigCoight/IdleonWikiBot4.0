@@ -155,6 +155,10 @@ class ReadCalls(WikiCalls):
             asked["einamespace"] = namespace
         return [str(one["title"]) for one in self._listed(asked)]
 
+    def titles_from(self, prefix: str) -> list[str]:
+        """Every main-namespace page whose title starts with ``prefix``."""
+        return [str(one["title"]) for one in self._listed({"list": "allpages", "apprefix": prefix, "aplimit": "max"})]
+
     def search_text(self, word: str, namespaces: str) -> list[str]:
         """Titles whose text holds a word, in the given namespaces (``10|828``)."""
         found: list[str] = []

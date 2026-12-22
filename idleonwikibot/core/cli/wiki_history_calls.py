@@ -10,26 +10,26 @@ and creates the History subpage (``Spelunking/History``) of each system whose
 whole History does not fit its article.
 
 **Which pages, and which kind, are read, never listed by hand.** The pages are
-the ones the History index names (``Module:History/data.json``, written by
-``wiki-changes``, which files a system under the article its title redirects
-to). An entity's kind is the index's, and its article must carry one of that
-kind's infoboxes (:data:`INFOBOXES`); a system's article that is also an
-entity's takes the entity's call, which draws both. An item and a monster
-sharing a name are two entities: a monster whose title is an item's page has no
-page of its own and is left out. A redirect gets no call.
+the ones the History index names (written by ``wiki-changes``). An entity's kind
+is the index's, and its article carries that kind's infobox (:data:`INFOBOXES`;
+a class's article has none). An article that is both a system's and an entity's
+takes the entity's call where it carries that infobox. An item and a monster
+sharing a name are two entities and one article: the one whose infobox it
+carries. A redirect gets no call. Every page left is listed with why.
 
 **One-off edits to the editors' articles**: the call is appended and nothing else
 changes; no marker is stamped. Each save is built on the live text and guarded by
 its revision: a page that moved since the plan was read is left and listed.
-Nothing is sent without ``--upload``, and the run goes in batches by ``--kind``,
-each with the maintainer's go. The next build's new entities are added by
-running it again.
+Nothing is sent without ``--upload``; ``--kind`` sends one batch. A run resumes
+where the last stopped (a page that calls the footer is left), so the next
+build's new entities are added by running it again.
 """
 
 from __future__ import annotations
 
 import argparse
 import re
+from collections import Counter
 from collections.abc import Collection, Mapping
 from dataclasses import dataclass, field
 
@@ -48,15 +48,17 @@ from idleonwikibot.core.wiki.trees import Tree, folder_of
 INFOBOXES = {
     "item": ("ItemInfobox",),
     "enemy": ("EnemyInfobox", "NodeInfobox", "BossInfobox", "InfoDungeonEnemy"),
+    "npc": ("NPCInfobox",),
 }
+#: The kind whose articles carry no infobox of their own.
+CLASS = "class"
+KINDS = (SYSTEM, CLASS, *INFOBOXES)
 #: An article that calls the footer already, in any form.
-CALLED = re.compile(r"\{\{\s*History\s*[|}]")
+CALLED = re.compile(r"\{\{\s*[Hh]istory\s*[|}]")
 #: A redirect.
-REDIRECT = re.compile(r"^\s*#redirect", re.IGNORECASE)
+REDIRECT = re.compile(r"^\s*#redirect\s*:?\s*\[\[([^\]|]*)", re.IGNORECASE)
 #: The edit summary, in the wiki's terms.
 SUMMARY = "History section from game data"
-#: How many planned edits a dry run prints in full.
-SHOWN = 5
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -66,8 +68,8 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     )
     calls.add_argument("version", help="The build whose written History index names the pages, e.g. 1.23.")
     calls.add_argument(
-        "--kind", choices=(SYSTEM, *INFOBOXES), required=True,
-        help="Which pages this batch edits: system, item or enemy pages.",
+        "--kind", choices=KINDS,
+        help="Edit only the pages taking this kind's call. Without it, every page.",
     )
     calls.add_argument("--upload", action="store_true", help="Save the edits. Without it, print the plan only.")
     add_api(calls)
@@ -98,14 +100,14 @@ def entity_kind(text: str) -> str:
     return ""
 
 
-def with_call(text: str, kind: str) -> str:
-    """``text`` with ``kind``'s call as its last line."""
-    return text.rstrip() + "\n" + call(kind) + "\n"
+def with_call(text: str, wanted: str) -> str:
+    """``text`` with the call ``wanted`` as its last line."""
+    return text.rstrip() + "\n" + wanted + "\n"
 
 
 @dataclass
 class Plan:
-    """What one batch does: each page's call, and every page left with why."""
+    """What one run does: each page's call, and every page left with why."""
 
     edits: dict[str, str] = field(default_factory=dict)
     left: dict[str, list[str]] = field(default_factory=dict)
@@ -114,27 +116,37 @@ class Plan:
         self.left.setdefault(why, []).append(title)
 
 
-def plan(index: Mapping[str, Collection[str]], kind: str, live: Mapping[str, Revision | None]) -> Plan:
-    """The batch for one kind, from the pages' live text."""
+def decided(index: Mapping[str, Collection[str]], title: str, text: str) -> tuple[str, str]:
+    """The kind of call an article takes, or ``""`` and why it takes none."""
+    if found := REDIRECT.match(text):
+        return "", f"redirects to {found[1].strip()}"
+    if CALLED.search(text):
+        return "", "called already"
+    entity = entity_kind(text)
+    if title in index.get(entity, ()):
+        return entity, ""
+    if title in index.get(SYSTEM, ()):
+        return SYSTEM, ""
+    if title in index.get(CLASS, ()) and not entity:
+        return CLASS, ""
+    return "", f"the article is another kind's ({entity})" if entity else "no infobox"
+
+
+def plan(index: Mapping[str, Collection[str]], live: Mapping[str, Revision | None], only: str | None = None) -> Plan:
+    """One call for each article the index names, from the pages' live text.
+
+    ``only`` keeps the calls of one kind, and the pages left of those filed under it.
+    """
     found = Plan()
-    for title in sorted(index.get(kind, ())):
+    for title in sorted({title for titles in index.values() for title in titles}):
         revision = live.get(title)
-        if revision is None:
-            found.leave("missing", title)
-        elif REDIRECT.match(revision.text):
-            found.leave("redirect", title)
-        elif CALLED.search(revision.text):
-            found.leave("called already", title)
+        kind, why = decided(index, title, revision.text) if revision else ("", "no article")
+        if only and only != kind and (kind or title not in index.get(only, ())):
+            continue
+        if kind:
+            found.edits[title] = call(kind)
         else:
-            entity = entity_kind(revision.text)
-            if kind == SYSTEM:
-                # A system's article that is also an entity's takes the entity's
-                # call, which draws both: one History per page.
-                found.edits[title] = call(entity if title in index.get(entity, ()) else kind)
-            elif entity == kind:
-                found.edits[title] = call(kind)
-            else:
-                found.leave("other infobox", title)
+            found.leave(why, title)
     return found
 
 
@@ -145,46 +157,49 @@ def run_wiki_history_calls(args: argparse.Namespace) -> int:
         return fail(f"no History at {root}: run wiki-changes <old> {args.version} first")
     wiki = Wiki(api_for(args.api))
     try:
-        live = wiki.revisions(sorted(index.get(args.kind, ())))
-        batch = plan(index, args.kind, live)
-        subpages = [subpage_title(title) for title in sorted(index.get(SYSTEM, ()))] if args.kind == SYSTEM else []
+        live = wiki.revisions(sorted({title for titles in index.values() for title in titles}))
+        batch = plan(index, live, args.kind)
+        subpages = [subpage_title(title) for title, wanted in batch.edits.items() if wanted == call(SYSTEM)]
         missing_subpages = [title for title, one in wiki.revisions(subpages).items() if one is None] if subpages else []
     except WikiError as error:
         return fail(error)
-    print(f"edit: {len(batch.edits)} page(s)")
-    for why, titles in batch.left.items():
-        print(f"{why}: {len(titles)}")
-    for title, wanted in list(batch.edits.items())[:SHOWN]:
-        revision = live[title]
-        last = (revision.text.rstrip().splitlines() or [""])[-1] if revision else ""
-        print(f"  {title}: + {wanted}  (last line now: {last[:80]!r})")
+    for title, wanted in batch.edits.items():
+        print(f"  {title}: {wanted}")
     for title in missing_subpages:
         print(f"  create {title}: {subpage_text(title.rpartition('/')[0]).strip()}")
+    for why, titles in sorted(batch.left.items()):
+        print(f"left, {why}: {len(titles)}")
+        for title in titles:
+            print(f"  {title}")
+    for wanted, count in sorted(Counter(batch.edits.values()).items()):
+        print(f"{wanted}: {count}")
     if not args.upload:
         print(f"Dry run: {len(batch.edits)} edit(s), {len(missing_subpages)} subpage(s); nothing was sent.")
         return 0
     username, password = upload.credentials(None, None)
     if not (username and password):
         return fail(f"no wiki account: set ${upload.USER_VAR} and ${upload.PASSWORD_VAR}")
-    wiki.log_in(username, password)
-    return _send(wiki, batch, live, missing_subpages)
+    try:
+        wiki.log_in(username, password)
+        return _send(wiki, batch, live, missing_subpages)
+    except WikiError as error:
+        return fail(f"stopped; run again to go on: {error}")
 
 
 def _send(wiki: Wiki, batch: Plan, live: Mapping[str, Revision | None], subpages: list[str]) -> int:
     saved, moved = 0, []
+    for title in subpages:
+        wiki.edit(title, subpage_text(title.rpartition("/")[0]), SUMMARY)
+        saved += 1
     for title, wanted in batch.edits.items():
         base = live[title]
         assert base is not None
         now = wiki.revisions([title]).get(title)
-        if now is None or now.revid != base.revid or CALLED.search(now.text):
+        if now is None or now.revid != base.revid:
             moved.append(title)
             continue
-        wiki.edit(title, now.text.rstrip() + "\n" + wanted + "\n", SUMMARY)
+        wiki.edit(title, with_call(now.text, wanted), SUMMARY, base_revid=now.revid)
         saved += 1
-    for title in subpages:
-        if wiki.revisions([title]).get(title) is None:
-            wiki.edit(title, subpage_text(title.rpartition("/")[0]), SUMMARY)
-            saved += 1
     print(f"saved {saved}; moved since read, left: {len(moved)}")
     for title in moved:
         print(f"  moved: {title}")

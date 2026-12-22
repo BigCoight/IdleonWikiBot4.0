@@ -660,10 +660,22 @@ subject read a row's picture from this index.
 python -m idleonwikibot wiki-pictures --version 1.24
 ```
 
+### `wiki-build-names`
+
+Moves each early build's changelog page, with its subpages, from the name it was
+captured under (`Changelog/EA2.35`) to the build's `0.x` name, leaving a
+redirect. A new name already held by a page is left and listed. Prints the plan
+unless `--upload` is given.
+
+```bash
+python -m idleonwikibot wiki-build-names
+```
+
 ### `wiki-history-calls`
 
 Adds the History footer's call to the foot of each article the History index
-names, for one kind of page. Prints the plan unless `--upload` is given.
+names, one call per article. Prints every call and every page left with why;
+saves only with `--upload`. `--kind` keeps one kind's calls.
 
 ```bash
 python -m idleonwikibot wiki-history-calls 1.24 --kind item
