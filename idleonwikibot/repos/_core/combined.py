@@ -128,7 +128,7 @@ class AnyCombined(AnyRepository):
             at = position_of(value) if one.to == "position" else None
             named = (keys[at] if at is not None and 0 <= at < len(keys) else None) if one.to == "position" else str(value)
             named = held.get(str(value)) if held is not None and one.to != "position" else named
-            if named is not None and named in source.by_key:
+            if named is not None and source.contains(named):
                 found[key] = named
         return found
 

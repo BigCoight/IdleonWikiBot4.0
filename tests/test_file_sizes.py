@@ -47,7 +47,6 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/logic/highlight.py": 439,
     "idleonwikibot/core/logic/layout.py": 629,
     "idleonwikibot/core/logic/rewrite_effects.py": 466,
-    "idleonwikibot/core/logic/run_rule.py": 481,
     "idleonwikibot/core/logic/simplify_hoists.py": 455,
     "idleonwikibot/core/logic/values.py": 652,
     "idleonwikibot/core/naming/subjects/save_slots.py": 428,

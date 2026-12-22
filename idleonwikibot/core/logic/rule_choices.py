@@ -9,7 +9,8 @@ from __future__ import annotations
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.evaluate_values import unescape
 from idleonwikibot.core.extract.evaluated import Evaluated
-from idleonwikibot.core.logic.run_rule import parsed_expression, term_name
+from idleonwikibot.core.logic.run_rule import parsed_expression
+from idleonwikibot.core.logic.term_names import term_name
 
 
 def named_calls(expression: str, method: str) -> dict[str, Evaluated]:

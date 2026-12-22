@@ -6,8 +6,9 @@ import pytest
 
 from idleonwikibot.core.extract.arithmetic import whole
 from idleonwikibot.core.extract.evaluated import Evaluated
-from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule, term_name
+from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.core.logic.run_rule import parsed_expression as parsed
+from idleonwikibot.core.logic.term_names import term_name
 
 
 def name_of(expression: str) -> str | None:
