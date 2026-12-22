@@ -27,6 +27,7 @@ from idleonwikibot.core.wiki.changelog_page.titles import (
     area_text,
     area_title,
     data_title,
+    former_name,
     page_text,
     page_title,
     split_text,
@@ -192,11 +193,13 @@ def data_page(
         if page.slug in arrived:
             drawn["arrived"] = True
         tables.append(drawn)
+    was = former_name(pages.new_version)
     return Built(
         page={
             "_generated": {"from": pages.new_version},
             "old": changes.wiki_label(pages.old_version),
             "new": changes.wiki_label(pages.new_version),
+            **({"was": was} if was else {}),
             "areas": _nested(tables, existed),
         },
         held=dict(held_back),
@@ -221,8 +224,10 @@ def row_counts(version: ArchivedVersion) -> dict[str, int]:
     }
 
 
-def write(root: Path, built: Built) -> Path:
+def write(root: Path, built: Built, year: str = "") -> Path:
     """The data page and the held repositories, into a changelog tree.
+
+    The page says the ``year`` its build was published, whose notes page holds the entries added by hand.
 
     A split an earlier run recorded is removed: whether this page splits is
     measured again.
@@ -232,7 +237,7 @@ def write(root: Path, built: Built) -> Path:
     (root / BUILDS_FILE).unlink(missing_ok=True)
     (root / HELD_FILE).write_text(json.dumps(built.held, indent=1) + "\n", encoding="utf-8", newline="\n")
     path = root / DATA_FILE
-    path.write_text(json.dumps(built.page, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    path.write_text(json.dumps({"year": year, **built.page} if year else built.page, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     return path
 
 

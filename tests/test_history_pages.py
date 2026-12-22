@@ -116,6 +116,25 @@ def test_a_source_moves_only_with_its_terms_and_a_table_first_read_is_no_news() 
         "{{Numdisplay|1}}x ({{Chancedisplay|0.1}})", "{{Numdisplay|1}}x ({{Chancedisplay|0.2}})")
 
 
+def test_a_source_that_changed_says_only_the_terms_that_differ() -> None:
+    table = [_source("Frog", 0.1, "DropTable13"), _source("Bug", 0.2, "DropTable13")]
+    (change,) = source_changes(_stored(table, [*table, _source("Bee", 0.3, "DropTable13")]), str)["Hat"]
+    assert (change.get("before"), change.get("after")) == ("", "{{Numdisplay|1}}x ({{Chancedisplay|0.3}})")
+    assert source_changes(_stored(table, table[::-1]), str) == {}
+
+
+def test_what_a_recipe_works_out_from_its_components_recipes_is_left_out() -> None:
+    price: Json = {"label": "Sell price", "before": "2", "after": "3"}
+    components: Json = {"label": "Components 1", "before": "2x Bean", "after": "3x Bean"}
+    opened: Json = {"label": "Detailed recipe", "inside": [{"label": "Totals 1", "before": "2x Bean", "after": "3x Bean"}]}
+    whole: Entry = {"label": "Recipe", "inside": [components, opened, price]}
+    unmoved: Entry = {"label": "Recipe", "inside": [opened, price]}
+    assert kept_fields([{"label": "Sell price", "after": "9"}, whole, unmoved]) == [
+        {"label": "Sell price", "after": "9"}, {"label": "Recipe", "inside": [components]}]
+    row: Json = {"name": "Hat", "key": "Hat", "fields": [opened, price]}
+    assert kept_table({"name": "Recipe", "repository": "AnvilRecipeRepo", "changed": [row]}) is None
+
+
 def test_a_second_wording_what_code_reads_and_printed_objects_are_left_out() -> None:
     labels = ("Scaling", "Bonus per level", "Dollar curve", "At level 100", "At level 1,000", "Reads", "Bonus reads")
     fields: list[Entry] = [{"label": label, "after": "2"} for label in labels]

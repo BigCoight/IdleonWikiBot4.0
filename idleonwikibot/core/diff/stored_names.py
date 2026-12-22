@@ -45,6 +45,8 @@ def under_current_names(stored: Stored) -> Stored:
         rows_after=renamed(stored.rows_after),
         problems_before=None if stored.problems_before is None else renamed(stored.problems_before),
         problems_after=None if stored.problems_after is None else renamed(stored.problems_after),
+        rows_digests=renamed(stored.rows_digests),
+        code_digests=renamed(stored.code_digests),
         rows={current_key(name): {key: current_values(row, row, name) for key, row in held.items()}
               for name, held in rows.items()},
     )

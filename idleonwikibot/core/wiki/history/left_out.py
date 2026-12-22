@@ -11,6 +11,11 @@ from idleonwikibot.core.wiki.history.shapes import SIDES, Entry, objects, text
 AT_LEVEL = "At level"
 #: Labels saying a curve the row draws already, when one of :data:`CURVES` is beside them.
 SECOND_WORDINGS = frozenset({"Bonus per level", "Per level", "Dollar curve"})
+#: What a recipe says that is worked out from its components' own recipes: every component opened into raw
+#: materials, and what those sell for. It moves when another item's recipe does, which that item's rows say.
+WORKED_OUT = frozenset({"Detailed recipe", "Sell price"})
+#: The field of an item holding its recipe, and the repository whose rows are recipes.
+RECIPE, RECIPES = "Recipe", "AnvilRecipeRepo"
 #: A field drawing a row's curve.
 CURVES = ("curve", "Scaling")
 #: A field holding what the code reads.
@@ -44,21 +49,25 @@ def _in_words(field: Entry, within: str) -> Entry:
     return out
 
 
-def kept_fields(fields: list[Entry], within: str = "") -> list[Entry]:
-    """The fields a History draws, at every depth; ``within`` is the list they are entries of."""
+def kept_fields(fields: list[Entry], within: str = "", recipe: bool = False) -> list[Entry]:
+    """The fields a History draws, at every depth; ``within`` is the list they are entries of.
+
+    Args:
+        recipe: Whether the fields are a recipe's.
+    """
     labels = [text(one, "label") for one in fields]
     curved = any(label.endswith(CURVES) and label not in SECOND_WORDINGS for label in labels)
     out: list[Entry] = []
     levelled = False
     for one, label in zip(fields, labels, strict=True):
-        if READ.search(label) or (curved and label in SECOND_WORDINGS) or any(_raw(text(one, side)) for side in ("before", "after")):
+        if (recipe and label in WORKED_OUT) or READ.search(label) or (curved and label in SECOND_WORDINGS) or any(_raw(text(one, side)) for side in ("before", "after")):
             continue
         if label.startswith(AT_LEVEL):
             if levelled:
                 continue
             levelled = True
         if "inside" in one:
-            inside = kept_fields(objects(one["inside"]), label)
+            inside = kept_fields(objects(one["inside"]), label, recipe=label == RECIPE)
             if not inside:
                 continue
             held: Entry = {**one}
@@ -75,7 +84,7 @@ def kept_table(table: Entry) -> Entry | None:
         rows: list[Entry] = []
         said: set[str] = set()
         for row in objects(table.get(side)):
-            fields = kept_fields(objects(row.get("fields")))
+            fields = kept_fields(objects(row.get("fields")), recipe=text(table, "repository") == RECIPES)
             name = text(row, "name")
             if PLACE.fullmatch(name):
                 name = f"{text(table, 'name')} {name}"

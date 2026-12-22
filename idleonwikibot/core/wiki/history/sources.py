@@ -2,7 +2,8 @@
 
 A source is one line: its kind, its name, and its terms before and after. **A shared drop table is one
 source**, named by the monsters that roll it and never by the game's name for it. Sources alike in name and
-terms are one line. A repository first read in a build is new to the bot, not news about its items.
+terms are one line. **A source on both sides says only the terms that differ**, so a side is ``""`` where the
+other only gained some. A repository first read in a build is new to the bot, not news about its items.
 """
 
 from __future__ import annotations
@@ -64,7 +65,7 @@ def _currency(held: Json, item: Callable[[str], str]) -> str:
     return template.inline("ItemDisplay", item(key)) if key else text(held, "name")
 
 
-def _grouped(listing: Json, item: Callable[[str], str]) -> dict[Which, tuple[str, str]]:
+def _grouped(listing: Json, item: Callable[[str], str]) -> dict[Which, tuple[str, list[str]]]:
     """Each source of one side, as its name and terms."""
     names: dict[Which, list[str]] = {}
     terms: dict[Which, list[str]] = {}
@@ -76,12 +77,17 @@ def _grouped(listing: Json, item: Callable[[str], str]) -> dict[Which, tuple[str
             mine = held.setdefault(which, [])
             if value and value not in mine:
                 mine.append(value)
-    return {which: (_shown(names[which]), ", ".join(terms[which])) for which in names}
+    return {which: (_shown(names[which]), terms[which]) for which in names}
 
 
 def _shown(names: list[str]) -> str:
     more = len(names) - NAMED
     return listed(names) if more <= 1 else listed([*names[:NAMED], f"{more} more"])
+
+
+def _apart(terms: list[str], other: list[str]) -> str:
+    """One side's terms the other side does not have."""
+    return ", ".join(one for one in terms if one not in other)
 
 
 def _changes(before: Json, after: Json, unread: frozenset[str], item: Callable[[str], str]) -> list[SourceChange]:
@@ -90,14 +96,14 @@ def _changes(before: Json, after: Json, unread: frozenset[str], item: Callable[[
     found: list[SourceChange] = []
     for which in {**old, **new}:
         was, now = old.get(which), new.get(which)
-        if was is not None and now is not None and was[1] == now[1] or (was is None and which in fresh):
+        if was is not None and now is not None and sorted(was[1]) == sorted(now[1]) or (was is None and which in fresh):
             continue
         named = now or was
         change: SourceChange = {"kind": words(which[0]), "name": named[0] if named else ""}
         if was is not None:
-            change["before"] = was[1]
+            change["before"] = _apart(was[1], now[1] if now is not None else [])
         if now is not None:
-            change["after"] = now[1]
+            change["after"] = _apart(now[1], was[1] if was is not None else [])
         if change not in found:
             found.append(change)
     return found

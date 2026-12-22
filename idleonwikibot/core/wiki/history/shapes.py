@@ -28,7 +28,10 @@ class Introduced(TypedDict):
 
 
 class SourceChange(TypedDict):
-    """One way of getting an item that came (``after`` alone), left (``before`` alone) or changed its terms."""
+    """One way of getting an item that came (``after`` alone), left (``before`` alone) or changed its terms.
+
+    One that changed has both, each holding the terms the other has not: ``""`` where it has no others.
+    """
 
     kind: str
     name: str

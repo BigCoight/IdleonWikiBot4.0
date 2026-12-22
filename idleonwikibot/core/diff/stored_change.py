@@ -62,6 +62,10 @@ class Stored:
     names: dict[str, str] = field(default_factory=dict)
     #: The newer build's rows a ``name`` rule read: ``Folder/Repo -> key -> row``.
     rows: dict[str, dict[str, ExportedRow]] = field(default_factory=dict)
+    #: By repository, the digest of its rows on both builds and of the code it was compared with
+    #: (:mod:`core.diff.fingerprints`); empty where the pair recorded none.
+    rows_digests: dict[str, str] = field(default_factory=dict[str, str])
+    code_digests: dict[str, str] = field(default_factory=dict[str, str])
     format: int = FORMAT
 
 
@@ -100,6 +104,8 @@ def from_json(payload: Mapping[str, Any]) -> Stored:
         absent_before=list(payload["absent_before"]),
         names=dict(payload["names"]),
         rows={key: dict(rows) for key, rows in payload["rows"].items()},
+        rows_digests=dict(payload.get("rows_digests", {})),
+        code_digests=dict(payload.get("code_digests", {})),
         format=payload["format"],
     )
 
