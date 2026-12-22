@@ -8,6 +8,9 @@ import io
 from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
+from pathlib import Path
+
+from pydantic import BaseModel
 
 from idleonwikibot.core.extract.workers import worker_count
 from idleonwikibot.core.wiki.client import WikiError
@@ -21,22 +24,44 @@ PER_PART = bot_parameter(2_500 * 2**20, why="measured on the largest build, roun
 Part = Callable[[argparse.Namespace, Findings], None]
 
 
+#: What each part printed and found.
+Beside = list[tuple[str, Findings]]
+
+
 def run_parts(
-    first: Callable[[Findings], None], first_name: str, parts: tuple[tuple[str, Part], ...],
-    args: argparse.Namespace, found: Findings,
-) -> None:
-    """Run ``first`` here and each of ``parts`` beside it, and add what they find to ``found`` in their order.
+    parts: tuple[tuple[str, Part], ...], args: argparse.Namespace, found: Findings,
+    first: tuple[str, Callable[[Findings], None]] | None = None,
+) -> Beside:
+    """Each of ``parts`` run in a process of its own, in their order; ``first`` runs here meanwhile, into ``found``.
 
     A part is given only the build's labels: it shares none of its work with another.
     """
     with ProcessPoolExecutor(worker_count(PER_PART, len(parts))) as pool:
         beside = [pool.submit(_apart, name, part, args, Findings(found.label, found.previous, found.last_review))
                   for name, part in parts]
-        _attempt(first_name, first, found)
-        for one in beside:
-            said, part_found = one.result()
-            print(said, end="")
-            absorb(found, part_found)
+        if first is not None:
+            _attempt(*first, found)
+        return [one.result() for one in beside]
+
+
+class _Part(BaseModel):
+    said: str
+    found: Findings
+
+
+class _Parts(BaseModel):
+    """The file of what the checks of the build alone found."""
+
+    parts: list[_Part]
+
+
+def save_parts(path: Path, beside: Beside) -> None:
+    held = _Parts(parts=[_Part(said=said, found=found) for said, found in beside])
+    path.write_text(held.model_dump_json(indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def load_parts(path: Path) -> Beside:
+    return [(one.said, one.found) for one in _Parts.model_validate_json(path.read_text(encoding="utf-8")).parts]
 
 
 def _attempt(name: str, step: Callable[[Findings], None], found: Findings) -> None:

@@ -28,6 +28,8 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
+from pydantic import TypeAdapter
+
 from idleonwikibot.core.coverage.changed_unread import between
 from idleonwikibot.core.coverage.column_reads import ColumnReads, record_reads
 from idleonwikibot.core.coverage.fact_reads import trace_facts
@@ -125,8 +127,7 @@ class NotYetRead:
     label: str
     #: The build compared against for "new", or None for the earliest capture.
     previous: str | None
-    #: Which comparisons were made: ``sections``, ``columns``, ``rules``,
-    #: ``handlers``. One absent means its entries are never marked new.
+    #: Which of ``sections``, ``columns``, ``rules``, ``handlers`` were compared; one absent marks nothing new.
     compared: list[str] = field(default_factory=list)
     sections: list[UnreadSection] = field(default_factory=list)
     columns: list[UnreadColumn] = field(default_factory=list)
@@ -142,28 +143,14 @@ class NotYetRead:
     #: Repositories that raised while their reads were recorded.
     failed: dict[str, str] = field(default_factory=dict)
     #: Entries of the sections repositories read whose raw value differs from the previous build's,
-    #: each to its readers: what the update report sorts into read and unread. Not read back.
+    #: each to its readers: what the update report sorts into read and unread.
     changed: dict[str, list[str]] = field(default_factory=dict)
 
     def to_json(self) -> dict[str, Any]:
         return asdict(self)
 
-    @classmethod
-    def from_json(cls, payload: dict[str, Any]) -> NotYetRead:
-        return cls(
-            label=payload["label"],
-            previous=payload.get("previous"),
-            compared=list(payload.get("compared", [])),
-            sections=[UnreadSection(**one) for one in payload.get("sections", [])],
-            columns=[UnreadColumn(**one) for one in payload.get("columns", [])],
-            unnamed=[UnnamedColumn(**one) for one in payload.get("unnamed", [])],
-            code=[CodeEntry(**one) for one in payload.get("code", [])],
-            read_by_facts=int(payload.get("read_by_facts", 0)),
-            positions=int(payload.get("positions", 0)),
-            not_data=int(payload.get("not_data", 0)),
-            refused=dict(payload.get("refused", {})),
-            failed=dict(payload.get("failed", {})),
-        )
+
+_LISTS: TypeAdapter[NotYetRead] = TypeAdapter(NotYetRead)
 
 
 @dataclass(frozen=True, slots=True)
@@ -242,7 +229,7 @@ def load(label: str, exported_root: Path) -> NotYetRead:
             f"No {NOT_YET_READ_FILE} for {label}. It is written by `update`, or by:\n"
             f"    python -m idleonwikibot not-yet-read --version {label}"
         )
-    return NotYetRead.from_json(json.loads(generated_files.read_bytes(path)))
+    return _LISTS.validate_json(generated_files.read_bytes(path))
 
 
 # ----------------------------------------------------------------------

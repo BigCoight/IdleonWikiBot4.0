@@ -76,9 +76,10 @@ from idleonwikibot.views import picture_index
 
 #: The steps of a build's update, in the order they run. ``--redo`` takes these.
 SERVER, EXTRACT, FACTS, EXPORT, LOGIC, ARCHIVE = "server", "extract", "facts", "export", "logic", "archive"
+UNREAD, CHECKS = "not yet read", "checks"
 IMAGES, CHANGELOG, REPORT, PICTURES = "images", "changelog", "report", "pictures"
 WIKI_DATA, WIKI_CHANGES, CHECKLIST, LATEST = "wiki data", "wiki changelog", "checklist", "latest"
-STEPS = (SERVER, EXTRACT, FACTS, EXPORT, LOGIC, ARCHIVE, IMAGES, CHANGELOG, REPORT,
+STEPS = (SERVER, EXTRACT, FACTS, EXPORT, LOGIC, ARCHIVE, CHECKS, IMAGES, UNREAD, CHANGELOG, REPORT,
          PICTURES, WIKI_DATA, WIKI_CHANGES, CHECKLIST, LATEST)
 
 #: Where the work of comparing two builds starts: both are re-derived, so every repository is read.
@@ -137,14 +138,19 @@ def build_steps(build: Build) -> list[Step]:
         _step(ARCHIVE, _archive, build, "core.store.capture", apart=filed, reads=(EXTRACT,),
               # A new capture files what they wrote. A build already filed is left as it is, so its pictures need not wait.
               after=() if filed else (EXPORT, LOGIC)),
-        _step(IMAGES, _images, build, "core.cli.images core.cli.sprites repos.*", apart=True, reads=(ARCHIVE,),
+        # Reads through the whole package: its own checks walk every folder.
+        _step(CHECKS, _checks, build, "core.* repos.* facts.* subjects.*", apart=True, reads=(EXTRACT, FACTS),
+              outputs=(build.checks,)),
+        # Reads the capture's own export: of the repositories, only where each is filed.
+        _step(IMAGES, _images, build, "core.cli.images core.cli.sprites repos.?", apart=True, reads=(ARCHIVE,),
               outputs=(folder / IMAGES_DIR,)),
+        _step(UNREAD, _not_yet_read, build, "core.coverage.not_yet_read repos.* facts.*", apart=True,
+              reads=(EXPORT, FACTS, LOGIC), outputs=(folder / NOT_YET_READ_FILE,)),
         _step(CHANGELOG, _changelog, build, f"{COMPARES} core.wiki.changelog_store core.wiki.changelog_page.page",
               reads=(ARCHIVE, EXPORT, FACTS, LOGIC), wants=(IMAGES,),
               outputs=(folder / "changelog.md", folder / "changelog", folder / "new", build.changes)),
         _step(REPORT, _report, build, f"{COMPARES} core.coverage.not_yet_read core.store.update_report",
-              reads=(EXPORT, FACTS, LOGIC), wants=(CHANGELOG,),
-              outputs=(folder / NOT_YET_READ_FILE, folder / REPORT_FILE)),
+              reads=(EXPORT, FACTS, LOGIC, UNREAD), wants=(CHANGELOG,), outputs=(folder / REPORT_FILE,)),
         # The changelog step draws its page from the index as it finds it, so the index waits for it.
         _step(PICTURES, _pictures, build, "core.cli.wiki_pictures repos.* subjects.*", apart=True,
               reads=(EXPORT, IMAGES), after=(CHANGELOG,), outputs=(folder / picture_index.INDEX,),
@@ -154,10 +160,10 @@ def build_steps(build: Build) -> list[Step]:
         _step(WIKI_CHANGES, _wiki_changes, build, f"{COMPARES} core.cli.wiki_changes subjects.*", apart=True,
               reads=(CHANGELOG, PICTURES), outputs=(build.changes,)),
         # Reads through the whole package: its own checks walk every folder.
-        _step(CHECKLIST, _checklist, build, f"{COMPARES} core.* subjects.* views.*", apart=True, reads=(REPORT,),
+        _step(CHECKLIST, _checklist, build, f"{COMPARES} core.* subjects.* views.*", apart=True, reads=(REPORT, CHECKS),
               wants=(IMAGES, PICTURES, WIKI_DATA, WIKI_CHANGES), outputs=(folder / CHECKLIST_FILE,)),
         _step(LATEST, _latest, build, "core.store.latest", reads=(ARCHIVE, EXPORT, REPORT),
-              wants=(EXTRACT, FACTS, LOGIC, IMAGES, CHANGELOG, PICTURES, WIKI_DATA, WIKI_CHANGES, CHECKLIST),
+              wants=(EXTRACT, FACTS, LOGIC, CHECKS, IMAGES, UNREAD, CHANGELOG, PICTURES, WIKI_DATA, WIKI_CHANGES, CHECKLIST),
               skip=None if _newest(build) else "not the newest build"),
     ]
 
@@ -367,6 +373,22 @@ def _images(build: Build) -> str:
     return ""
 
 
+def _checks(build: Build) -> str:
+    previous = build.previous()
+    if previous is None:
+        return "no earlier build"
+    build.checks.parent.mkdir(parents=True, exist_ok=True)
+    return command("update-checklist", "--version", build.label, "--build-parts", str(build.checks), "--previous", previous,
+                   *build.roots())
+
+
+def _not_yet_read(build: Build) -> str:
+    lists = not_yet_read.gather(build.label, build.archive, build.sections_root, build.exported_root,
+                                build.decipherer(), build.workers or None)
+    not_yet_read.write(lists, build.exported_root)
+    return f"{len(lists.sections)} section(s), {len(lists.columns)} column(s), {len(lists.code)} code entr(ies)"
+
+
 def _changelog(build: Build) -> str:
     compare(build.archive, build.label, build.sections_root, build.exported_root, build.result,
              build.at_the_time, build.progress, build.server_root)
@@ -383,9 +405,7 @@ def _report(build: Build) -> str:
         # again (both builds' re-derivations are cached by then).
         result.changelog, result.no_changelog = compare_builds(build.archive, build.label, build.at_the_time, build.progress)
     exported = json.loads((build.folder / EXPORT_SUMMARY).read_text(encoding="utf-8"))
-    lists = not_yet_read.gather(build.label, build.archive, build.sections_root, build.exported_root,
-                                build.decipherer(), build.workers or None)
-    not_yet_read.write(lists, build.exported_root)
+    lists = not_yet_read.load(build.label, build.exported_root)
     result.report_page = build_report(
         build.label, build.sections_root, build.exported_root, lists,
         failed_repositories=exported["failed"], reused_repositories=exported["reused"],
@@ -408,14 +428,14 @@ def _wiki_changes(build: Build) -> str:
     if previous is None:
         return "no earlier build"
     offline = () if build.wiki_reads else ("--offline",)
-    return command("wiki-changes", previous, build.label, *offline, *build.roots())
+    return command("wiki-changes", previous, build.label, "--stored", *offline, *build.roots())
 
 
 def _checklist(build: Build) -> str:
     notes = build.archive.root / build.source.sha256[:12] / PATCH_NOTES.format(label=build.label)
     extra = ["--patch-notes", str(notes)] if notes.is_file() else []
     offline = [] if build.wiki_reads else ["--offline"]
-    command("update-checklist", "--version", build.label, *offline, *extra, *build.roots())
+    command("update-checklist", "--version", build.label, *offline, *extra, "--checks", str(build.checks), *build.roots())
     from idleonwikibot.core.cli.update_checklist import UPDATES_DIR
 
     shutil.copyfile(UPDATES_DIR / f"{build.label}-checklist.md", build.folder / CHECKLIST_FILE)

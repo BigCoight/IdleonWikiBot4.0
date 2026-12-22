@@ -129,6 +129,11 @@ def _add_backfill(patch: argparse.ArgumentParser) -> None:
         ),
     )
     patch.add_argument(
+        "--stored",
+        action="store_true",
+        help="Draw from the pair's stored change where this code made it, as the update's changelog step just has.",
+    )
+    patch.add_argument(
         "--offline",
         action="store_true",
         help=(
@@ -190,6 +195,14 @@ def _compare(
     # the other four (sections, logic, assets, maps) cost most of a pair's time.
     report = Changelog(old=old, new=new, comparisons=[report_data(old, new, DATA_LIMIT)], mode=mode)
     return changelog_store.kept(report, _names_of(new, args.sections_root), stored_change.root_of(args.exported_root))
+
+
+def _stored(old: ArchivedVersion, new: ArchivedVersion, exported_root: Path) -> stored_change.Stored | None:
+    """The pair's stored change, where this code compared both builds re-derived; None where it must be compared."""
+    held = stored_change.load(stored_change.root_of(exported_root), old.label, new.label)
+    if held is None or changelog_store.stale(held) is not None or changelog_store.compared_by_other_code(held):
+        return None
+    return held if held.mode == REDERIVED else None
 
 
 def _names_of(version: ArchivedVersion, sections_root: Path) -> Names:
@@ -338,13 +351,14 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
     archive = Archive(args.archive_root)
     if args.backfill or args.redraw:
         return _run_backfill(archive, args)
+    exported_root: Path = args.exported_root
     try:
         old, new = archive.resolve_pair(args.old, args.new)
-        stored = _compare(archive, old, new, args)
+        stored = (_stored(old, new, exported_root) if args.stored else None) or _compare(archive, old, new, args)
     except (KeyError, ValueError, CannotRederive) as error:
         return fail(error)
     order = [one.label for one in _build_order(archive)]
-    root = _draw(stored, order, args.exported_root, None if args.offline else Wiki(api_for(args.api)))
+    root = _draw(stored, order, exported_root, None if args.offline else Wiki(api_for(args.api)))
     if (code := _history(archive, new, root, args)) != 0:
         return code
     print(f"  {data_title(new.label)} and {page_title(new.label)}")
@@ -380,8 +394,10 @@ def _run_backfill(archive: Archive, args: argparse.Namespace) -> int:
     """
     builds = _build_order(archive)
     order = [one.label for one in builds]
-    start = order.index(args.old) if args.old in order else 0
-    end = order.index(args.new) + 1 if args.new in order else len(order)
+    first: str | None = args.old
+    last: str | None = args.new
+    start = order.index(first) if first in order else 0
+    end = order.index(last) + 1 if last in order else len(order)
     pairs = list(zip(builds[start:end - 1], builds[start + 1:end], strict=True))
     store_root = stored_change.root_of(args.exported_root)
     todo: list[tuple[ArchivedVersion, ArchivedVersion]] = []

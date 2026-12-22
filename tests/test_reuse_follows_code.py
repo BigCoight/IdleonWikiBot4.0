@@ -73,6 +73,17 @@ def test_a_name_that_never_runs_is_not_reached() -> None:
     assert named(source, "idleonwikibot.wall") == code_reach.Named((), ())
 
 
+def test_a_package_named_by_its_places_changes_only_when_a_module_comes_or_goes(package: Path) -> None:
+    def places() -> str:
+        return CodeReach(package, kept=package.parent / "reach.json").digest("idleonwikibot.?")
+
+    before = places()
+    (package / "stone.py").write_text("NAME = 1\n", encoding="utf-8")
+    assert places() == before
+    (package / "stone.py").rename(package / "rock.py")
+    assert places() != before
+
+
 def test_an_unknown_module_is_refused(package: Path) -> None:
     with pytest.raises(KeyError):
         CodeReach(package, kept=None).digest("idleonwikibot.gone")
@@ -163,6 +174,7 @@ def opened() -> Generator[list[str]]:
         _opened = None
 
 
+@pytest.mark.slow
 def test_no_repository_opens_a_file_its_key_does_not_hold(newest: Callable[[], Version]) -> None:
     """The newest build's repositories, each on what it says it read: a file it opened and did not record
     would leave its stored export standing after that file changed."""

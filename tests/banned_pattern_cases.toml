@@ -536,7 +536,6 @@
 "core/diff/presentation/row_style.py" = 4
 "core/diff/stored_change.py" = 4
 "core/diff/subjects.py" = 3
-"core/export/cache.py" = 8
 "core/export/find_index.py" = 3
 "core/export/images.py" = 2
 "core/export/json_export.py" = 4

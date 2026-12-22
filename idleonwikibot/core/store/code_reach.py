@@ -35,6 +35,10 @@ COMMAND_LIST = f"{PACKAGE}.core.cli"
 #: The end of an entry naming every module under a package, where a walk of the folder finds them.
 EVERY = ".*"
 
+#: The end of an entry naming a package's modules by their places alone, for what reads where they are and not
+#: what they do.
+PLACES = ".?"
+
 #: Where what each source file names is kept, by the file's content: parsing the package takes
 #: seconds, which every command that asks for one key would pay.
 KEPT = paths.CACHE_ROOT / "code-reach.json"
@@ -188,7 +192,9 @@ class CodeReach:
         """The digest of everything ``entries`` reach, by each file's place and content."""
         key = tuple(sorted(set(entries)))
         if key not in self._digests:
-            self._digests[key] = digest_text(*sorted(self._line(one) for one in self.reached(key)))
+            placed = [name for one in key if one.endswith(PLACES) for name in self._entry(one.removesuffix(PLACES) + EVERY)]
+            reached = self.reached(one for one in key if not one.endswith(PLACES))
+            self._digests[key] = digest_text(*sorted(self._line(one) for one in reached), *sorted(placed))
         return self._digests[key]
 
     def _line(self, file: Path) -> str:

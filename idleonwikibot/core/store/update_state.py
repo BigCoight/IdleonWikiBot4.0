@@ -20,6 +20,7 @@ from idleonwikibot.core.store.report import (
     Changelog,
 )
 from idleonwikibot.core.store.steps import (
+    LOGS,
     Done,
 )
 from idleonwikibot.core.store.update_report import (
@@ -120,6 +121,11 @@ class Build:
     @property
     def changes(self) -> Path:
         return folder_of(self.folder, Tree.CHANGES)
+
+    @property
+    def checks(self) -> Path:
+        """What the checklist's checks of the build alone found, for the checklist to put with the rest."""
+        return self.folder / LOGS / "checks.json"
 
     def decipherer(self) -> Decipherer:
         if self._decipherer is None:

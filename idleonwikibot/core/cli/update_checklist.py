@@ -22,7 +22,13 @@ from pathlib import Path
 
 from idleonwikibot import paths
 from idleonwikibot.core.bonuses import text_effect, unread_rows
-from idleonwikibot.core.cli.checklist_parts import Part, run_parts
+from idleonwikibot.core.cli.checklist_parts import (
+    Part,
+    absorb,
+    load_parts,
+    run_parts,
+    save_parts,
+)
 from idleonwikibot.core.cli.common import (
     add_api,
     add_archive_root,
@@ -71,6 +77,9 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     )
     add_build_arguments(command)
     command.add_argument("--patch-notes", type=Path, help="The pasted patch notes, one note per line, to check against the build.")
+    command.add_argument("--build-parts", type=Path, metavar="FILE", help="Only run the checks of the build alone, against --previous, and write what they found to FILE.")
+    command.add_argument("--previous", help="With --build-parts: the build before it.")
+    command.add_argument("--checks", type=Path, metavar="FILE", help="Take the checks of the build alone from FILE instead of running them.")
     command.add_argument("--offline", action="store_true", help="Leave out the parts that read the wiki.")
     command.add_argument("--json", action="store_true", help="Print the findings as JSON instead of markdown.")
     command.add_argument("--no-file", action="store_true", help="Do not write the checklist file.")
@@ -79,6 +88,10 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     add_exported_root(command)
     add_archive_root(command)
     command.set_defaults(handler=run)
+
+
+def _build(args: argparse.Namespace, label: str) -> Version:
+    return Version(label, args.sections_root)
 
 
 def _widths(version: Version) -> dict[str, int]:
@@ -111,7 +124,7 @@ def _gathered(args: argparse.Namespace, report: UpdateReport, found: update_day.
     from idleonwikibot.repos._core.registry import all_repositories
 
     assert report.previous
-    now, then = Version(found.label, args.sections_root), Version(report.previous, args.sections_root)
+    now, then = _build(args, found.label), _build(args, report.previous)
     found.gained = {
         "section": report.new_sections,
         "column": report.new_columns,
@@ -158,8 +171,8 @@ def _costs(args: argparse.Namespace, found: update_day.Findings) -> None:
     """The pages priced from a cost rule that no longer build, and the cost rules no page reads."""
     from idleonwikibot.core.wiki import cost_checks
 
-    now = Version(found.label, args.sections_root)
-    then = Version(found.previous, args.sections_root) if found.previous else None
+    now = _build(args, found.label)
+    then = _build(args, found.previous) if found.previous else None
     found.cost_pages = cost_checks.refused_pages(now)
     found.cost_rules = cost_checks.unread_rules(now, then)
 
@@ -168,7 +181,7 @@ def _claims(args: argparse.Namespace, found: update_day.Findings) -> None:
     """The recorded claims about the game that this build contradicts."""
     from idleonwikibot.core.wiki import override_claims
 
-    found.claims = override_claims.claims(Version(found.label, args.sections_root))
+    found.claims = override_claims.claims(_build(args, found.label))
 
 
 def _ported(args: argparse.Namespace, found: update_day.Findings) -> None:
@@ -270,7 +283,7 @@ def _text_effect(args: argparse.Namespace, found: update_day.Findings) -> None:
         SailingArtifactRepo,
     )
 
-    loader = Loader.for_version(Version(found.label, args.sections_root))
+    loader = Loader.for_version(_build(args, found.label))
     others = (text_effect.capped(loader.get(SailingArtifactRepo).as_list)
               + text_effect.scaled(loader.get(DivinityGodRepo).as_list))
     found_now = text_effect.review(loader.get(StatBonusRepo).as_list, others)
@@ -310,18 +323,22 @@ def _notes(subject: object, wiki: Wiki, old_text: str) -> list[str]:
     return update_day.orphaned_notes(problems, _table_keys(new_text), _table_keys(old_text))
 
 
-#: The parts that read only the build, in the report's order.
-PARTS: tuple[tuple[str, Part], ...] = (
-    ("2b-2c. cost rules", _costs),
+#: The parts that read the build's sections and bundle alone, which an update runs beside its other steps.
+BUILD_PARTS: tuple[tuple[str, Part], ...] = (
     ("2d. claims about the game", _claims),
     ("2e. ported rules", _ported),
     ("3b. unread bonus rows", _unread),
-    ("6c. rows with no picture", _unpictured),
     ("3d. bonus text against effect", _text_effect),
 )
 
+#: The parts that read what the update's other steps write.
+PARTS: tuple[tuple[str, Part], ...] = (("2b-2c. cost rules", _costs), ("6c. rows with no picture", _unpictured))
+
 
 def run(args: argparse.Namespace) -> int:
+    if args.build_parts:
+        save_parts(args.build_parts, run_parts(BUILD_PARTS, args, update_day.Findings(args.version, args.previous)))
+        return 0
     try:
         report = load_report(args.version or "", args.exported_root) if args.version else None
     except FileNotFoundError:
@@ -331,8 +348,14 @@ def run(args: argparse.Namespace) -> int:
     found = update_day.Findings(report.label, report.previous, update_day.last_review(UPDATES_DIR, report.label))
     args.version = report.label
     args.changed_only = False
-    parts = PARTS if args.offline else (*PARTS, ("4-7. wiki parts", _wiki_parts))
-    run_parts(partial(_gathered, args, report), "1-3. build files", parts, args, found)
+    checks: Path | None = args.checks
+    parts = PARTS if checks else (*PARTS, *BUILD_PARTS)
+    if not args.offline:
+        parts = (*parts, ("4-7. wiki parts", _wiki_parts))
+    beside = run_parts(parts, args, found, first=("1-3. build files", partial(_gathered, args, report)))
+    for said, part in [*beside, *(load_parts(checks) if checks else [])]:
+        print(said, end="")
+        absorb(found, part)
     if args.offline:
         found.skipped["4-7. wiki parts"] = "--offline"
     if args.patch_notes:

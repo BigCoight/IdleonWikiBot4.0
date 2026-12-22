@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.core.export.cache import ExportCache
+from idleonwikibot.core.export.cache import ExportCache, asked_of
 from idleonwikibot.core.export.find_index import build_index
 from idleonwikibot.core.export.parts import (
     RepoResult,
@@ -254,18 +254,20 @@ def _keep(
     reused: list[str],
 ) -> None:
     """Store every export built this run under the key of what it read."""
-    keys: dict[str, str] = {}
+    keys = dict(store.restored)
+
+    def below(name: str) -> dict[str, str]:
+        return {one: key_of(one) for one in results[name].reads.get("repositories", []) if one in results}
 
     def key_of(name: str) -> str:
         if name not in keys:
             result = results[name]
-            below = {one: key_of(one) for one in result.reads.get("repositories", []) if one in results}
-            keys[name] = store.key(name, result.reads, result.inputs, result.models, below)
+            keys[name] = store.key(name, asked_of(result), result.models, below(name))
         return keys[name]
 
     for name in names:
         if name not in reused and results[name].failed is None:
-            store.store(results[name], key_of(name), root)
+            store.store(results[name], key_of(name), below(name), root)
 
 
 def _write_problems(root: Path, version: Version) -> None:

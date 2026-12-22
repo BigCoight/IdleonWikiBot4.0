@@ -29,10 +29,10 @@ from idleonwikibot.core.store.steps import Outcome, Run, Step, attempt
 from idleonwikibot.overrides.constants import bot_parameter
 
 #: How many steps run in processes of their own at once.
-LANES = bot_parameter(3, why="the steps an update has ready at once at its widest")
+LANES = bot_parameter(4, why="the steps an update has ready at once at its widest")
 
 #: The parts the machine is split into while steps run side by side.
-PARTS = bot_parameter(3, why="the steps running at once, each given an equal part")
+PARTS = bot_parameter(4, why="the steps running at once, each given an equal part")
 
 
 class _Own(threading.local):

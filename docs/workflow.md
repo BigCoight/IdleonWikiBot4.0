@@ -32,9 +32,11 @@ and sends nothing to the wiki:
 | `export` | every repository as JSON and TypeScript under `generated/exported/<label>/` ([export.md](export.md)) |
 | `logic` | the game's rules as readable formulas |
 | `archive` | the capture, with the bundle and the pack file |
+| `checks` | what the checklist's checks of the build alone found (`exported/<label>/_run/checks.json`) |
 | `images` | the images, sprites, NPC and scenery animations |
+| `not yet read` | the not-yet-read lists |
 | `changelog` | `changelog.md`, `new/` and the changelog data page, both builds re-derived with today's code |
-| `report` | the not-yet-read lists and `update_report.json` |
+| `report` | `update_report.json` |
 | `pictures` | the picture index (reads the wiki: only with `--wiki-reads`) |
 | `wiki data` | the data pages under `exported/<label>/wiki/` |
 | `wiki changelog` | the wiki changelog and History (`wiki-changes`, offline unless `--wiki-reads`) |
