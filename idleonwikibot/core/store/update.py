@@ -151,9 +151,9 @@ def build_steps(build: Build) -> list[Step]:
               outputs=(folder / "changelog.md", folder / "changelog", folder / "new", build.changes)),
         _step(REPORT, _report, build, f"{COMPARES} core.coverage.not_yet_read core.store.update_report",
               reads=(EXPORT, FACTS, LOGIC, UNREAD), wants=(CHANGELOG,), outputs=(folder / REPORT_FILE,)),
-        # The changelog step draws its page from the index as it finds it, so the index waits for it.
+        # The changelog step draws its page from the index as it finds it, so remaking the index waits for it.
         _step(PICTURES, _pictures, build, "core.cli.wiki_pictures repos.* subjects.*", apart=True,
-              reads=(EXPORT, IMAGES), after=(CHANGELOG,), outputs=(folder / picture_index.INDEX,),
+              reads=(EXPORT, IMAGES), after=(CHANGELOG,) if build.wiki_reads else (), outputs=(folder / picture_index.INDEX,),
               skip=None if build.wiki_reads else "reads the wiki; asked for with --wiki-reads"),
         _step(WIKI_DATA, _wiki_data, build, "core.cli.wiki_data repos.* subjects.*", apart=True,
               reads=(EXPORT, FACTS, PICTURES), outputs=(folder / "wiki",)),
