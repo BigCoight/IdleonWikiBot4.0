@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import json
 import sys
 from collections.abc import Callable, Generator, Iterable
@@ -13,6 +14,7 @@ from pydantic import BaseModel
 
 from idleonwikibot import paths
 from idleonwikibot.core.export import run
+from idleonwikibot.core.export.cache import MACHINERY
 from idleonwikibot.core.export.run import export_all
 from idleonwikibot.core.extract import kept_facts
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
@@ -84,6 +86,34 @@ def test_a_package_named_by_its_places_changes_only_when_a_module_comes_or_goes(
     assert places() != before
 
 
+def _asked_only(module: str) -> list[str]:
+    """The uses of a repository ``module`` imports that are not an ask of a loader, a source or an annotation."""
+    tree = ast.parse(package_reach().files[module].read_text(encoding="utf-8"))
+    imported = {
+        one.name for node in ast.walk(tree) if isinstance(node, ast.ImportFrom) and node.module is not None
+        and node.module.startswith(code_reach.REPOSITORIES) and not node.module.startswith(code_reach.MACHINERY)
+        for one in node.names
+    }
+    asked = {
+        id(one) for node in ast.walk(tree)
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in {"repo", "get"}
+        for one in node.args
+    }
+    assert imported
+    return [one.id for one in ast.walk(tree) if isinstance(one, ast.Name) and one.id in imported and id(one) not in asked]
+
+
+@pytest.mark.parametrize("module", code_reach.ASKS_ONLY)
+def test_a_module_left_out_of_recorded_work_only_asks_for_the_repositories_it_imports(module: str) -> None:
+    assert _asked_only(module) == []
+
+
+def test_a_repository_no_other_reads_is_reached_by_no_other_recorded_work() -> None:
+    """The machinery of an export reaches no repository, so an edit to one rebuilds it and its readers only."""
+    reached = package_reach().modules(MACHINERY, recorded=True)
+    assert [one for one in reached if one.startswith(code_reach.REPOSITORIES) and not one.startswith(code_reach.MACHINERY)] == []
+
+
 def test_an_unknown_module_is_refused(package: Path) -> None:
     with pytest.raises(KeyError):
         CodeReach(package, kept=None).digest("idleonwikibot.gone")
@@ -123,8 +153,8 @@ def edit(module: str, monkeypatch: pytest.MonkeyPatch) -> None:
     reach = package_reach()
     held = reach.digest
 
-    def digest(*entries: str) -> str:
-        return held(*entries) + ("edited" if module in reach.modules(entries) else "")
+    def digest(*entries: str, recorded: bool = False) -> str:
+        return held(*entries, recorded=recorded) + ("edited" if module in reach.modules(entries, recorded=recorded) else "")
 
     monkeypatch.setattr(reach, "digest", digest)
 
@@ -141,7 +171,7 @@ def test_one_repositorys_edit_rebuilds_it_and_its_readers(newest: Callable[[], V
     assert reused("first") == set()
     assert reused("second") == set(below)
     module = by_name("RandoListRepo").__module__
-    importing = {one.__name__ for one in some if module in package_reach().modules([one.__module__])}
+    importing = {one.__name__ for one in some if module in package_reach().modules([one.__module__], recorded=True)}
     edit(module, monkeypatch)
     expected: set[str] = set[str]().union(*(readers_of(one, below) for one in importing))
     assert "RandoListRepo" in expected

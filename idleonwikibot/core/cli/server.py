@@ -19,11 +19,11 @@ import argparse
 from pathlib import Path
 
 from idleonwikibot.core.cli.common import fail
+from idleonwikibot.core.credentials_file import CredentialsProblem
 from idleonwikibot.core.extract.source import GameNotFound
 from idleonwikibot.core.server import auth, fetch, record
 from idleonwikibot.core.server.bridge import TOURNAMENT, VARS
 from idleonwikibot.core.server.snapshot import NoSnapshot, Snapshot, load, newest
-from idleonwikibot.core.wiki.upload import CredentialsProblem
 from idleonwikibot.paths import SERVER_ARCHIVE_ROOT
 
 

@@ -40,6 +40,7 @@ import sys
 import time
 from pathlib import Path
 
+from idleonwikibot.core import credentials_file
 from idleonwikibot.core.cli.common import (
     add_api,
     add_archive_root,
@@ -155,7 +156,7 @@ def log_in(wiki: Wiki, args: argparse.Namespace, required: bool) -> str | None:
 
     try:
         username, password = upload.credentials(args.username, args.credentials)
-    except upload.CredentialsProblem as error:
+    except credentials_file.CredentialsProblem as error:
         return str(error)
     if not (username and password):
         if required:

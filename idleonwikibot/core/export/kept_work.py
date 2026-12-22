@@ -158,7 +158,7 @@ class KeptWork[M: Work]:
             return None
         asks = result.asks()
         return short_key(
-            FORMAT, self.version.version, str(self.version.strict), reach.digest(*entries),
+            FORMAT, self.version.version, str(self.version.strict), reach.digest(*entries, recorded=True),
             *self.digests.lines(
                 {name for one in asks for name in one.sections},
                 {name: True for one in asks for name in one.facts},

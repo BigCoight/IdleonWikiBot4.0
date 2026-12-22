@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from idleonwikibot.core import credentials_file
 from idleonwikibot.core.cli.common import add_api, api_for, fail
 from idleonwikibot.core.wiki import maintenance
 from idleonwikibot.core.wiki.client import Wiki, WikiError
@@ -71,5 +72,5 @@ def run(args: argparse.Namespace) -> int:
         done, count = maintenance.purge(wiki, pages)
         print(f"done: {done} purged, {count} failed")
         return 1 if count else 0
-    except (upload.CredentialsProblem, WikiError) as error:
+    except (credentials_file.CredentialsProblem, WikiError) as error:
         return fail(error)

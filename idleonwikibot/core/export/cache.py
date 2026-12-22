@@ -119,7 +119,7 @@ class ExportCache:
         reach = package_reach()
         owner = self.classes.get(name)
         entries = {*MACHINERY, *(module for module, _qualified in models), *([owner.__module__] if owner else [])}
-        return reach.digest(*entries) if entries <= reach.files.keys() else code_digest()
+        return reach.digest(*entries, recorded=True) if entries <= reach.files.keys() else code_digest()
 
     def key(
         self,

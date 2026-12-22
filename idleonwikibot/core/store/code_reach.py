@@ -39,6 +39,14 @@ EVERY = ".*"
 #: what they do.
 PLACES = ".?"
 
+#: The modules that import repositories only to ask a loader for them, by the start of a repository's module. Work
+#: that records each repository it asked for, and takes that repository's own code into its key, is not also
+#: reached by one it never asked for.
+ASKS_ONLY = (f"{PACKAGE}.repos._core.repository_rows", f"{PACKAGE}.core.wiki.source")
+
+#: What the place of a repository's own module starts with, and what it does not: the machinery is reached.
+REPOSITORIES, MACHINERY = f"{PACKAGE}.repos.", f"{PACKAGE}.repos._core"
+
 #: Where what each source file names is kept, by the file's content: parsing the package takes
 #: seconds, which every command that asks for one key would pay.
 KEPT = paths.CACHE_ROOT / "code-reach.json"
@@ -106,7 +114,7 @@ class CodeReach:
     overrides: dict[str, tuple[Path, ...]] = field(default_factory=dict)
     _named: dict[str, Named] = field(default_factory=dict)
     _direct: dict[str, frozenset[str]] = field(default_factory=dict)
-    _digests: dict[tuple[str, ...], str] = field(default_factory=dict)
+    _digests: dict[tuple[bool | str, ...], str] = field(default_factory=dict)
     #: Each file's line in a digest: its place in the package and its content's.
     _lines: dict[Path, str] = field(default_factory=dict)
 
@@ -157,8 +165,12 @@ class CodeReach:
             self._direct[module] = frozenset(found - {module, COMMAND_LIST})
         return self._direct[module]
 
-    def modules(self, entries: Iterable[str]) -> frozenset[str]:
+    def modules(self, entries: Iterable[str], *, recorded: bool = False) -> frozenset[str]:
         """Every module reached from ``entries``, themselves included.
+
+        Args:
+            entries: Modules, or packages with :data:`EVERY`.
+            recorded: The work records the repositories it asks for: those :data:`ASKS_ONLY` imports are left out.
 
         Raises:
             KeyError: If an entry is no module of the package.
@@ -168,8 +180,10 @@ class CodeReach:
             raise KeyError(f"no module {', '.join(unknown)} in {self.root}")
         seen = set(queue)
         while queue:
-            for one in self.direct(queue.pop()):
-                if one not in seen:
+            module = queue.pop()
+            asks = recorded and module in ASKS_ONLY
+            for one in self.direct(module):
+                if one not in seen and not (asks and one.startswith(REPOSITORIES) and not one.startswith(MACHINERY)):
                     seen.add(one)
                     queue.append(one)
         return frozenset(seen)
@@ -181,19 +195,19 @@ class CodeReach:
         under = entry.removesuffix(EVERY)
         return [one for one in self.files if one == under or one.startswith(f"{under}.")] or [entry]
 
-    def reached(self, entries: Iterable[str]) -> frozenset[Path]:
+    def reached(self, entries: Iterable[str], *, recorded: bool = False) -> frozenset[Path]:
         """Every file reached from ``entries``: the modules, and the override files they name."""
-        modules = self.modules(entries)
+        modules = self.modules(entries, recorded=recorded)
         words = {word for one in modules for word in self._named[one].words}
         data = {path for stem in words & self.overrides.keys() for path in self.overrides[stem]}
         return frozenset({self.files[one] for one in modules} | data)
 
-    def digest(self, *entries: str) -> str:
-        """The digest of everything ``entries`` reach, by each file's place and content."""
-        key = tuple(sorted(set(entries)))
+    def digest(self, *entries: str, recorded: bool = False) -> str:
+        """The digest of everything ``entries`` reach (:meth:`modules`), by each file's place and content."""
+        key: tuple[bool | str, ...] = (recorded, *sorted(set(entries)))
         if key not in self._digests:
-            placed = [name for one in key if one.endswith(PLACES) for name in self._entry(one.removesuffix(PLACES) + EVERY)]
-            reached = self.reached(one for one in key if not one.endswith(PLACES))
+            placed = [name for one in set(entries) if one.endswith(PLACES) for name in self._entry(one.removesuffix(PLACES) + EVERY)]
+            reached = self.reached((one for one in entries if not one.endswith(PLACES)), recorded=recorded)
             self._digests[key] = digest_text(*sorted(self._line(one) for one in reached), *sorted(placed))
         return self._digests[key]
 
