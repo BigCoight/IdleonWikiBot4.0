@@ -14,8 +14,10 @@ from idleonwikibot.core.diff.subject import UNRESOLVED, Subject, SubjectKind
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.changelog_page.curve_levels import level_line
 from idleonwikibot.core.wiki.changelog_page.fills import entry_of, filled
+from idleonwikibot.core.wiki.changelog_page.marking import gameplay
 from idleonwikibot.core.wiki.changelog_page.rows import system
-from idleonwikibot.core.wiki.history.pairs import pair_of
+from idleonwikibot.core.wiki.history.entities import kind_of
+from idleonwikibot.core.wiki.history.pairs import DrawnTable, pair_of
 from idleonwikibot.core.wiki.history.shapes import objects, text
 from idleonwikibot.core.wiki.subject_drawings import drawing
 from idleonwikibot.models._core.common.component import Component
@@ -97,3 +99,46 @@ def test_an_item_its_build_could_not_name_takes_a_later_builds_name() -> None:
     stored = Stored("a", "b", "", "", ExportDiff("a", "b", [repo]), {"BeanstalkFoodRepo": 1}, {"BeanstalkFoodRepo": 1})
     names = [text(objects(pair_of(stored, None, later).tables[0].entry["new"])[0], "name") for later in ({"FoodG14": "Golden Cake"}, {})]
     assert names == ["{{ItemDisplay|Golden Cake}}", "FoodG14"]
+
+
+def _slab(before: list[str], after: list[str], renamed: tuple[RowChange, ...] = ()) -> RepoDiff:
+    """The Slab's comparison, from its items in order on either build."""
+    rows: dict[str, dict[str, Json]] = {
+        one: {"order": at, "internalName": one, "displayName": f"{one} hat"} for held in (before, after) for at, one in enumerate(held)
+    }
+    moved = tuple(
+        RowChange(one, (FieldChange("order", before.index(one), at),)) for at, one in enumerate(after)
+        if one in before and before.index(one) != at
+    )
+    return RepoDiff(
+        "SlabItemOrderRepo", added=[one for one in after if one not in before],
+        removed=[one for one in before if one not in after], changed=[*moved, *renamed], rows=rows, order=list(rows),
+    )
+
+
+def _slab_tables(repo: RepoDiff) -> list[DrawnTable]:
+    held = {repo.name: len(repo.rows)}
+    return pair_of(Stored("a", "b", "", "", ExportDiff("a", "b", [repo]), held, held)).tables
+
+
+def test_the_slab_says_which_items_came_and_left_and_never_where_they_moved() -> None:
+    came, = _slab_tables(_slab(["Red", "Blue"], ["Green", "Red", "Blue"]))
+    assert (came.area, came.system, came.entry["name"], came.entry["table"]) == ("World 5", "The Slab", "The Slab", "The Slab")
+    assert ([text(one, "key") for one in objects(came.entry["new"])], "changed" in came.entry, "removed" in came.entry) == (["Green"], False, False)
+    assert objects(came.entry["new"])[0]["fields"] == []
+    left, = _slab_tables(_slab(["Red", "Blue"], ["Blue"]))
+    assert ([text(one, "key") for one in objects(left.entry["removed"])], "changed" in left.entry, "new" in left.entry) == (["Red"], False, False)
+
+
+def test_a_reordered_slab_draws_nothing() -> None:
+    assert _slab_tables(_slab(["Red", "Blue", "Green"], ["Green", "Red", "Blue"])) == []
+
+
+def test_an_item_the_game_renamed_is_not_a_change_of_the_slab() -> None:
+    renamed = RowChange("Red", (FieldChange("displayName", "Red cap", "Red hat"),))
+    assert _slab_tables(_slab(["Red"], ["Red"], (renamed,))) == []
+
+
+def test_the_slab_is_on_its_own_article_and_no_items() -> None:
+    assert "SlabItemOrderRepo" in gameplay()
+    assert kind_of("SlabItemOrderRepo") is None and kind_of("ItemRepo") == "item"

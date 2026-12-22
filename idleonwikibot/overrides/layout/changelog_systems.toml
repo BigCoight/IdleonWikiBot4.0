@@ -40,6 +40,8 @@ empty = ["blank420q"]
 #           format = "<format over that row>" }. A list is tried in order; a
 #           format naming an empty field gives way to the next. Without one, a
 #           row headed by its key takes its own `name` or `displayName`.
+#   title   What the table is called, where its repository's name is not what a
+#           reader calls it.
 #   fill    What a `{` in the row's name stands for where no curve fills it: a
 #           format over the row's fields.
 #   rename  A field's label, as the wiki says it.
@@ -97,6 +99,12 @@ fill = "{base} (+{step} each time)"
 
 [readable.MenagerieRankRepo]
 name = "Rank {rank}"
+
+# Which items it holds: an item's new name is said on the item, and its place is
+# hidden by the model.
+[readable.SlabItemOrderRepo]
+title = "The Slab"
+hide = ["Display name"]
 
 [readable.SneakingUpgradeRepo]
 hide = ["Width", "Height", "Position"]

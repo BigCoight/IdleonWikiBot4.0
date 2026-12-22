@@ -56,6 +56,11 @@ class Marking:
         """What a system's rows are called (its ``name`` rule), or ``None``."""
         return self.readable.get(repository, {}).get("name")
 
+    def title_of(self, repository: str) -> str:
+        """What a system's table is called (its ``title`` rule), or ``""``."""
+        rules = override_file(ChangelogSystemsFile).readable.get(repository)
+        return rules.title if rules else ""
+
     def hides(self, repository: str, label: str) -> bool:
         """Whether a field is left off every row of a system."""
         return (

@@ -15,7 +15,7 @@ from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.export.run import PROBLEMS
 from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.wiki import changes
-from idleonwikibot.core.wiki.changelog_page.marking import published_in
+from idleonwikibot.core.wiki.changelog_page.marking import marking, published_in
 from idleonwikibot.core.wiki.changelog_page.rows import system
 from idleonwikibot.core.wiki.changelog_page.titles import (
     BUILDS_FILE,
@@ -186,8 +186,9 @@ def data_page(
         if drawn is None:
             continue
         at = place(page.slug, page.category)
+        title = marking().title_of(page.slug)
         drawn = {
-            **drawn, "name": short_name(page.title, at), "table": page.title, "place": list(at),
+            **drawn, "name": title or short_name(page.title, at), "table": title or page.title, "place": list(at),
             "repository": page.slug,
         }
         if page.slug in arrived:

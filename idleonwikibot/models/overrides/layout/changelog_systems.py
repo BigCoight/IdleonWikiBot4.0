@@ -26,6 +26,7 @@ class ChangelogSystemsReadableEntry(OverrideRow):
     """``readable.<key>``."""
 
     hide: list[str] = []
+    title: str = ""
     name: str | dict[str, str] | list[str | dict[str, str]] | None = None
     rename: dict[str, str] = {}
     fill: str | None = None
