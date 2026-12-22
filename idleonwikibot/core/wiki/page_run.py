@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from functools import partial
 from pathlib import Path
 
+from idleonwikibot.core.export.kept_repositories import keeping
 from idleonwikibot.core.export.kept_work import KeptWork
 from idleonwikibot.core.extract.workers import worker_count
 from idleonwikibot.core.wiki.data_page import DataPage
@@ -52,7 +53,7 @@ def results(source: Source, version: str, jobs: Sequence[PageJob], kept: KeptWor
             if held is not None:
                 found[at] = held
     missing = [at for at in range(len(jobs)) if at not in found]
-    for at, result in zip(missing, _built(source, version, [jobs[at] for at in missing], workers), strict=True):
+    for at, result in zip(missing, _built(source, version, [jobs[at] for at in missing], workers, kept is not None), strict=True):
         found[at] = result
         title = jobs[at].title
         if kept is not None and title is not None and result.stands:
@@ -60,13 +61,16 @@ def results(source: Source, version: str, jobs: Sequence[PageJob], kept: KeptWor
     return [found[at] for at in range(len(jobs))]
 
 
-def _built(source: Source, version: str, jobs: Sequence[PageJob], workers: int | None) -> list[PageResult]:
+def _built(source: Source, version: str, jobs: Sequence[PageJob], workers: int | None, keep: bool) -> list[PageResult]:
+    """The pages built, their repositories loaded where they are kept and kept where they are built with ``keep``."""
     count = worker_count(PER_WORKER, len(jobs), workers) if len(jobs) >= FEW else 1
     if count == 1:
+        if keep and jobs:
+            keeping(source.version)
         builder = PageBuilder(source)
         return [builder.build(partial(job.run, source, version)) for job in jobs]
     build = source.version
-    with ProcessPoolExecutor(count, initializer=_start, initargs=(build.version, build.sections_root, build.strict)) as pool:
+    with ProcessPoolExecutor(count, initializer=_start, initargs=(build.version, build.sections_root, build.strict, keep)) as pool:
         labels: list[str] = [version for _ in jobs]
         return [*pool.map(_build, labels, jobs)]
 
@@ -74,9 +78,10 @@ def _built(source: Source, version: str, jobs: Sequence[PageJob], workers: int |
 _builder: PageBuilder | None = None
 
 
-def _start(label: str, sections_root: Path, strict: bool) -> None:
+def _start(label: str, sections_root: Path, strict: bool, keep: bool) -> None:
     global _builder  # noqa: PLW0603 -- a worker's one source, shared by the pages it builds
-    _builder = PageBuilder(Source.for_version(Version(label, sections_root, strict)))
+    version = Version(label, sections_root, strict)
+    _builder = PageBuilder(Source.for_version(keeping(version) if keep else version))
 
 
 def _build(version: str, job: PageJob) -> PageResult:

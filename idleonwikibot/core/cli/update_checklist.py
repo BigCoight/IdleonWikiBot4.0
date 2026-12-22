@@ -43,6 +43,7 @@ from idleonwikibot.core.cli.wiki_data import (
     build_run,
     recorded_reads,
 )
+from idleonwikibot.core.export.kept_repositories import keeping
 from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.update_report import UpdateReport, load_report, problems_at
@@ -91,7 +92,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
 
 
 def _build(args: argparse.Namespace, label: str) -> Version:
-    return Version(label, args.sections_root)
+    return keeping(Version(label, args.sections_root))
 
 
 def _widths(version: Version) -> dict[str, int]:
@@ -263,7 +264,7 @@ def _unread(args: argparse.Namespace, found: update_day.Findings) -> None:
     def unread(label: str) -> unread_rows.Finding:
         resolved = bundle_for(archive, label)
         assert resolved.source is not None
-        return unread_rows.unread_rows(resolved.source.data, Version(resolved.label))
+        return unread_rows.unread_rows(resolved.source.data, keeping(Version(resolved.label)))
 
     now = unread(found.label)
     before = {(one.repository, one.key) for one in unread(found.previous).unread} if found.previous else set()
