@@ -28,6 +28,8 @@ KNOWN = {
     "Data:Talent notes": "the class pages, such as [[Warrior]]",
     "Data:Tome notes": "[[The Tome]]",
 }
+#: A year's changelog entries, drawn on the pages of the builds published in it.
+YEAR = re.compile(r"Data:Changelog (\d{4}) Notes")
 #: Not a notes page a table reads.
 SKIP = {"Data:NPCNotes"}
 
@@ -46,7 +48,7 @@ def paged(wiki: Wiki, query: dict[str, str], key: str, cont: str) -> list[dict[s
 
 def build(wiki: Wiki) -> tuple[str, int]:
     """The index rows as wikitext, and how many there are."""
-    pages = [
+    pages: list[str] = [
         p["title"]
         for p in paged(
             wiki,
@@ -78,9 +80,11 @@ def build(wiki: Wiki) -> tuple[str, int]:
         bodies |= wiki.read_many(pages[at : at + 20])
     rows = []
     for page in sorted(pages, key=str.lower):
-        used = collections.Counter(re.findall(r"\{\{(\w+Note)\|", bodies[page] or ""))
+        used = collections.Counter(re.findall(r"\{\{(\w+Note|Changelog)\|", bodies[page] or ""))
         template = used.most_common(1)[0][0] if used else "?"
         where = KNOWN.get(page) or ", ".join(f"[[{t}]]" for t in drawn[page][:3])
+        if year := YEAR.fullmatch(page):
+            where = year.expand(r"The changelog page of each build of [[Changelog/\1|\1]]")
         extra = len(drawn[page]) - 3
         if page not in KNOWN and extra > 0:
             where += f" and {extra} more"
