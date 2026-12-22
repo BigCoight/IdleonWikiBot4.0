@@ -14,7 +14,6 @@ from idleonwikibot.core.bonuses.listed_places import listed_place, place_order
 from idleonwikibot.core.bonuses.places import (
     RulePlaces,
     cavern_names,
-    rule_places,
 )
 from idleonwikibot.core.bonuses.resolve import (
     POSITION,
@@ -22,8 +21,8 @@ from idleonwikibot.core.bonuses.resolve import (
     Source,
     bonus_terms,
 )
-from idleonwikibot.core.bonuses.scales import term_scales
-from idleonwikibot.core.bonuses.stacking import Stacking, field_stacking, term_stacking
+from idleonwikibot.core.bonuses.rule_readings import RuleReading, rule_readings
+from idleonwikibot.core.bonuses.stacking import Stacking, field_stacking
 from idleonwikibot.core.bonuses.terms import Term
 from idleonwikibot.core.bonuses.vocabulary import GUARD_CALLS, Working
 from idleonwikibot.facts.plumbing.bonus_index.screen_formulas import SCREEN_FORMULAS
@@ -128,6 +127,8 @@ class StatBonusRepo(Repository[StatBonus]):
             return
         screens = self.fact(SCREEN_FORMULAS)
         self.formulas = formulas = Formulas.read(record, screens)
+        readings = rule_readings(formulas.code(rule) for rule in formulas.rules)
+        formulas.told(readings)
         sources, working = bonus_terms()
         sources, unkeyed = keyed_from_code(sources, record, list_readers())
         for problem in unkeyed:
@@ -152,7 +153,7 @@ class StatBonusRepo(Repository[StatBonus]):
 
         def own(rule: str, bound: Bound = ()) -> OwnReads:
             if (rule, bound) not in bound_reads:
-                bound_reads[rule, bound] = self._direct(rule, formulas, resolver, bound)
+                bound_reads[rule, bound] = self._direct(rule, formulas, resolver, readings[formulas.code(rule)], bound)
             return bound_reads[rule, bound] if bound else direct.setdefault(rule, bound_reads[rule, bound])
 
         place_names = self._place_names()
@@ -282,18 +283,17 @@ class StatBonusRepo(Repository[StatBonus]):
                 names[("map", one.id)] = one.name
         return names
 
-    def _direct(self, rule: str, formulas: Formulas, resolver: Resolver, bound: Bound = ()) -> OwnReads:
+    def _direct(self, rule: str, formulas: Formulas, resolver: Resolver, reading: RuleReading,
+                bound: Bound = ()) -> OwnReads:
         """The rule's own grants, the rules it reads, and its unresolved terms, in the branches ``bound`` runs.
         A term read in two places is a grant in each (:mod:`core.bonuses.places`)."""
         grants: list[StatBonusGrant] = []
         includes: list[tuple[str, bool, str, str, str, frozenset[Stacking], Bound]] = []
         unresolved: list[StatBonusTerm] = []
         stored: list[StatBonusGrant] = []
-        percent = formulas.percent(rule)
-        code = formulas.code(rule)
-        found = rule_places(code)
-        stacking = {str(term): ways for term, ways in term_stacking(code).items()}
-        scales = {str(term): next(iter(read)) for term, read in term_scales(code).items() if len(read) == 1}
+        percent, found = reading.percent, reading.places
+        stacking = {str(term): ways for term, ways in reading.stacking.items()}
+        scales = {str(term): next(iter(read)) for term, read in reading.scales.items() if len(read) == 1}
 
         def stacking_of(term: str) -> set[Stacking]:
             return stacking.get(term, set())

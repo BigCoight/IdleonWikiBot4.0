@@ -145,7 +145,7 @@ def build_steps(build: Build) -> list[Step]:
         _step(IMAGES, _images, build, "core.cli.images core.cli.sprites repos.?", apart=True, reads=(ARCHIVE,),
               outputs=(folder / IMAGES_DIR,)),
         _step(UNREAD, _not_yet_read, build, "core.coverage.not_yet_read repos.* facts.*", apart=True,
-              reads=(EXPORT, FACTS, LOGIC), outputs=(folder / NOT_YET_READ_FILE,)),
+              reads=(FACTS, LOGIC), outputs=(folder / NOT_YET_READ_FILE,)),
         _step(CHANGELOG, _changelog, build, f"{COMPARES} core.wiki.changelog_store core.wiki.changelog_page.page",
               reads=(ARCHIVE, EXPORT, FACTS, LOGIC), wants=(IMAGES,),
               outputs=(folder / "changelog.md", folder / "changelog", folder / "new", build.changes)),
