@@ -34,18 +34,21 @@ from idleonwikibot.core.extract.evaluate_values import js_truthy
 from idleonwikibot.core.extract.evaluated import Evaluated, HostValue
 from idleonwikibot.core.logic import new_account, page_inputs
 from idleonwikibot.core.logic.run_rule import (
-    ATTRIBUTE_CALLS,
-    BLOCK,
     CONTAINS,
-    MODULE_ALIAS,
+    KEPT,
     PlayerState,
     RuleRefused,
     RuleRunner,
     parsed_expression,
     parsed_statements,
-    term_name,
 )
 from idleonwikibot.core.logic.seeded_random import RandConstants, SeededRandom
+from idleonwikibot.core.logic.term_names import (
+    ATTRIBUTE_CALLS,
+    BLOCK,
+    MODULE_ALIAS,
+    term_name,
+)
 from idleonwikibot.overrides.constants import bot_parameter
 
 #: The engine's helpers run on their arguments (`Lambda.has`, `StringTools.replace`), not read as its state.
@@ -189,7 +192,7 @@ class EnvironmentRunner(RuleRunner):
 
     def __init__(self, scope: Mapping[str, GameValue], environment: Environment, scratch: dict[str, GameValue] | None = None,
                  inputs: Mapping[str, GameValue] | None = None, passed: Mapping[str, GameValue] | None = None) -> None:
-        super().__init__({**(inputs or {}), **scope})
+        super().__init__({**(inputs or {}), **scope}, KEPT)
         self.environment = environment
         #: The page's inputs by term this run passes on to the rules it calls (`page_inputs.passed_on`).
         self.inputs = dict(inputs or {} if passed is None else passed)
@@ -326,7 +329,7 @@ class EnvironmentRunner(RuleRunner):
 
     def _engine(self, node: Node) -> GameValue:
         """The engine's own state a call reads, from the profile; None for a call the evaluator runs."""
-        name = term_name(node)
+        name = self.notes.name(node)
         if name is not None and name.startswith(SERVER):
             held = self.environment.build.server
             if name.removeprefix(SERVER) not in held:

@@ -8,7 +8,7 @@ takes those differences out, so a pattern written once (:mod:`facts.shapes`)
 matches every spelling of the same code:
 
 - **minified aliases are resolved**, in the rule runner's names
-  (:func:`core.logic.run_rule.term_name`): ``a.engine.getGameAttribute("X")``
+  (:func:`core.logic.term_names.term_name`): ``a.engine.getGameAttribute("X")``
   and ``a.engine.gameAttributes.h.X`` are ``X``; ``m._customBlock_F(..)`` is
   ``F(..)``; ``Math.floor(..)`` is ``floor(..)``; a random draw is
   ``random.randomFloat()`` whatever its receiver; a call on a module the

@@ -220,7 +220,7 @@ def _counter(counted: list[Drop], values: Mapping[str, float]) -> str:
 
 def _term_names(expression: str) -> set[str]:
     from idleonwikibot.core.extract.locate import parse
-    from idleonwikibot.core.logic.run_rule import term_name
+    from idleonwikibot.core.logic.term_names import term_name
 
     tree = parse(f"({expression});".encode())
     names: set[str] = set()

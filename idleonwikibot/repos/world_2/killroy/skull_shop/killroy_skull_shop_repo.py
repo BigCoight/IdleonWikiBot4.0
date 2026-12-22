@@ -22,7 +22,8 @@ from collections.abc import Callable
 
 from idleonwikibot.core.extract.arithmetic import real
 from idleonwikibot.core.extract.evaluated import Evaluated
-from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule, term_name
+from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.core.logic.term_names import term_name
 from idleonwikibot.facts._core.rules import GameRule, RuleBranch
 from idleonwikibot.facts.world_2.killroy.skull_shop.killroy_shop_rules import (
     KILLROY_SHOP,

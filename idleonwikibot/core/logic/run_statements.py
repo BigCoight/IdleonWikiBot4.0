@@ -36,13 +36,13 @@ from idleonwikibot.core.extract.evaluate_values import js_truthy
 from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.core.logic.run_rule import (
     FAMILY,
-    RANDOM_CALLS,
+    KEPT,
     RuleRefused,
     RuleRunner,
     parsed_expression,
     parsed_statements,
-    term_name,
 )
+from idleonwikibot.core.logic.term_names import RANDOM_CALLS
 
 #: The most passes one loop may make before the rule is refused.
 MOST_STEPS = 10_000
@@ -58,20 +58,13 @@ class StatementRunner(RuleRunner):
     Args:
         bindings: As :class:`RuleRunner`; a callable bound to
             ``random.<method>(...)`` answers every call of that draw.
-        names: Each node's term name, by the node's id, kept across runs of
-            the same parsed statements: a loop run once per draw reads the
-            same terms thousands of times, and naming one walks its text.
     """
 
-    def __init__(self, bindings: Mapping[str, Evaluated], names: dict[int, str | None]) -> None:
-        super().__init__(bindings)
-        self._names = names
+    def __init__(self, bindings: Mapping[str, Evaluated]) -> None:
+        super().__init__(bindings, KEPT)
 
     def _bound(self, node: Node) -> tuple[bool, Evaluated]:
-        if node.id in self._names:
-            name = self._names[node.id]
-        else:
-            name = self._names[node.id] = term_name(node)
+        name = self.notes.name(node)
         if name is not None and name in self.bindings:
             return True, self.bindings[name]
         return False, None
@@ -150,12 +143,6 @@ class StatementRunner(RuleRunner):
         return super()._eval_call_expression(node)
 
 
-#: Term names by node id, per parsed statements and expression (see
-#: :class:`StatementRunner`). Node ids are unique within one tree, and each key
-#: here has its own trees.
-_NAMES: dict[tuple[tuple[str, ...], str], dict[int, str | None]] = {}
-
-
 def run_statements(
     statements: Sequence[str],
     expression: str,
@@ -173,9 +160,8 @@ def run_statements(
     scope.update(zip(inputs, arguments, strict=False))
     _tree, block = parsed_statements(tuple(statements))
     _expression_tree, node = parsed_expression(expression)
-    names = _NAMES.setdefault((tuple(statements), expression), {})
     try:
-        runner = StatementRunner(scope, names)
+        runner = StatementRunner(scope)
         runner.run_statements(block)
         return runner.evaluate(node)
     except (ExtractionError, KeyError, IndexError, TypeError, ZeroDivisionError) as error:

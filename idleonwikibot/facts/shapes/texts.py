@@ -15,7 +15,7 @@ from idleonwikibot.core.extract.evaluate import Evaluator
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.values import json_of
 from idleonwikibot.core.logic.canonical import Canon, text
-from idleonwikibot.core.logic.run_rule import term_name
+from idleonwikibot.core.logic.term_names import term_name
 from idleonwikibot.facts.shapes.holes import HoleRefused
 from idleonwikibot.facts.shapes.inside import Around
 from idleonwikibot.facts.shapes.payouts import syntax_of
@@ -39,7 +39,7 @@ class Folded(Around):
 @dataclass(frozen=True, slots=True)
 class Joined(Around):
     """A text joined with ``+`` from literals and named terms, as its parts --
-    each a literal, or ``{"term": name}`` as :func:`core.logic.run_rule.term_name`
+    each a literal, or ``{"term": name}`` as :func:`core.logic.term_names.term_name`
     names it -- in order; None unless it holds both, or where a part is neither."""
 
     def read_in(self, node: Canon, source: bytes, root: Node) -> list[Json] | None:
@@ -86,7 +86,7 @@ class MemberNames:
 
 @dataclass(frozen=True, slots=True)
 class Term(Around):
-    """The term the code reads, as :func:`core.logic.run_rule.term_name` names
+    """The term the code reads, as :func:`core.logic.term_names.term_name` names
     it: ``c.asNumber(this._GenINFO[160])`` reads ``this._GenINFO[160]``,
     ``c.randomFloatBetween(.6,1)`` reads ``random.randomFloatBetween(0.6,1)``.
     Arithmetic or a literal refuses."""

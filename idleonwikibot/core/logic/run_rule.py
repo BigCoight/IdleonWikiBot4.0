@@ -48,12 +48,18 @@ from idleonwikibot.core.extract.evaluate_body import NO_RETURN, Unreturned
 from idleonwikibot.core.extract.evaluate_values import (
     js_truthy,
     parse_number,
-    unescape,
 )
 from idleonwikibot.core.extract.evaluated import Evaluated, HostValue, length
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.logic import new_account
-from idleonwikibot.core.logic.rule_math import CONVERSIONS, MATH, number_text
+from idleonwikibot.core.logic.rule_math import CONVERSIONS, MATH
+from idleonwikibot.core.logic.term_names import (
+    ATTRIBUTE_CALLS,
+    BLOCK,
+    MODULE_ALIAS,
+    NodeNotes,
+    term_name,
+)
 
 
 class RuleRefused(ValueError):
@@ -115,19 +121,6 @@ def player_states(whats: Mapping[str, str]) -> dict[str, PlayerState]:
     return {term: PlayerState(what) for term, what in whats.items()}
 
 
-#: Engine calls whose receiver is a game attribute's name.
-ATTRIBUTE_CALLS = ("getGameAttribute",)
-
-#: The engine call that reads a server variable.
-SERVER_CALL = "getServerVarLoad"
-
-#: The engine's random draws. Named ``random.<method>(<arguments>)`` whatever
-#: the receiver, so a caller binds the draw a table is taken at.
-RANDOM_CALLS = ("randomFloat", "randomInt", "randomFloatBetween")
-
-#: The prefix of the game's logic blocks.
-BLOCK = "_customBlock_"
-
 #: What follows a block's name where one binding answers every call of it.
 FAMILY = "(...)"
 
@@ -139,92 +132,6 @@ HAS_OWN = "Object.prototype.hasOwnProperty.call"
 #: The engine's list test, ``D.contains(list, value)``, on a module the minifier names.
 CONTAINS = "contains"
 
-#: The longest name the minifier gives a module: a call on one is named
-#: ``engine.<method>(...)``, whatever the module is called in this build.
-MODULE_ALIAS = 2
-
-
-def _unquoted(node: Node) -> str | None:
-    """The value of a string literal, or None."""
-    if node.type != "string":
-        return None
-    return unescape(nodes.own_text(node)[1:-1])
-
-
-def term_name(node: Node) -> str | None:
-    """The minifier-proof name of the term ``node`` reads, or None.
-
-    None where the node is not a term at all -- arithmetic, a literal -- or
-    names something through a local the rule did not declare as an input.
-    """
-    if node.type == "parenthesized_expression" and node.named_children:
-        return term_name(node.named_children[0])
-    if node.type in {"identifier", "this"}:
-        return nodes.own_text(node)
-    if node.type == "member_expression":
-        return _member_name(node)
-    if node.type == "subscript_expression":
-        target, index = node.child_by_field_name("object"), node.child_by_field_name("index")
-        if target is None or index is None:
-            return None
-        owner = term_name(target)
-        return f"{owner}[{_argument(index)}]" if owner is not None else None
-    if node.type == "call_expression":
-        return _call_name(node)
-    return None
-
-
-def _member_name(node: Node) -> str | None:
-    target, prop = node.child_by_field_name("object"), node.child_by_field_name("property")
-    if target is None or prop is None:
-        return None
-    name = nodes.own_text(prop)
-    # `a.engine.gameAttributes.h.Dream` is the attribute `Dream`.
-    if target.type == "member_expression" and nodes.own_text(target).endswith("gameAttributes.h"):
-        return name
-    if target.type == "this":
-        return f"this.{name}"
-    owner = term_name(target)
-    return f"{owner}.{name}" if owner is not None else None
-
-
-def _call_name(node: Node) -> str | None:
-    callee, arguments = node.child_by_field_name("function"), node.child_by_field_name("arguments")
-    if callee is None or arguments is None or callee.type != "member_expression":
-        return None
-    method = nodes.own_text(callee.child_by_field_name("property") or callee)
-    args = arguments.named_children
-    if method in CONVERSIONS or method == "__cast":
-        return term_name(args[0]) if args else None
-    if method in ATTRIBUTE_CALLS and len(args) == 1:
-        return _unquoted(args[0])
-    if method == SERVER_CALL and len(args) == 1:
-        found = _unquoted(args[0])
-        return f"server.{found}" if found is not None else None
-    listed = ",".join(_argument(one) for one in args)
-    if method in RANDOM_CALLS:
-        return f"random.{method}({listed})"
-    if method.startswith(BLOCK):
-        return f"{method[len(BLOCK):]}({listed})"
-    receiver = callee.child_by_field_name("object")
-    if receiver is not None and receiver.type == "identifier" and len(nodes.own_text(receiver)) <= MODULE_ALIAS:
-        # `u.getTotalBoxesOpened()`: a module the minifier named, renamed next build.
-        return f"engine.{method}({listed})"
-    owner = term_name(receiver) if receiver is not None else None
-    return f"{owner}.{method}({listed})" if owner is not None else None
-
-
-def _argument(node: Node) -> str:
-    """One argument or index as a name writes it: literals as the game wrote them."""
-    if node.type == "number":
-        return number_text(parse_number(nodes.own_text(node)))
-    if node.type == "binary_expression" and nodes.own_text(node).startswith("0|"):
-        right = node.child_by_field_name("right")
-        if right is not None:
-            return _argument(right)
-    named = term_name(node)
-    return named if named is not None else nodes.own_text(node)
-
 
 class RuleRunner(Evaluator):
     """The data evaluator, with every term looked up in the caller's bindings.
@@ -233,17 +140,20 @@ class RuleRunner(Evaluator):
         bindings: Values by term name (see :func:`term_name`). A callable bound
             to ``<block>(...)`` (``Companions(...)``) answers every call of that
             block, with the call's arguments.
+        notes: What the nodes it runs say, kept across runs: :data:`KEPT` for the nodes of
+            :func:`parsed_expression` and :func:`parsed_statements`, None for any other tree's.
     """
 
-    def __init__(self, bindings: Mapping[str, Evaluated]) -> None:
+    def __init__(self, bindings: Mapping[str, Evaluated], notes: NodeNotes | None = None) -> None:
         super().__init__(scope=dict(bindings))
+        self.notes = notes if notes is not None else NodeNotes()
         #: The bindings, and every local the expression assigns as it runs.
         self.bindings = self.scope
         #: The terms the caller bound, which a new account's value never overrides.
         self.given = frozenset(bindings)
 
     def _bound(self, node: Node) -> tuple[bool, Evaluated]:
-        name = term_name(node)
+        name = self.notes.name(node)
         if name is not None and name in self.bindings:
             found = self.bindings[name]
             if isinstance(found, PlayerState):
@@ -270,7 +180,7 @@ class RuleRunner(Evaluator):
         ``2<n&&(s=s*Math.pow(1.4,n-2))`` -- and evaluating the right side
         regardless applies the guarded step to every row.
         """
-        operator = nodes.own_text(self._field(node, "operator"))
+        operator = self._field(node, "operator").type
         if operator not in {"&&", "||"}:
             return super()._eval_binary_expression(node)
         left = self.evaluate(self._field(node, "left"))
@@ -295,6 +205,9 @@ class RuleRunner(Evaluator):
                 return NO_RETURN
             return self._exec(other.named_children[-1] if other.type == "else_clause" else other)
         return super()._exec(node)
+
+    def _eval_number(self, node: Node) -> int | float:
+        return self.notes.number(node)
 
     def _eval_this(self, node: Node) -> Evaluated:
         """The actor a rule is run on, bound as ``this``: its fields are read and set on it."""
@@ -321,7 +234,7 @@ class RuleRunner(Evaluator):
             return length(self.evaluate(target))
         if target is not None and target.type == "member_expression" and nodes.own_text(target).endswith("gameAttributes.h"):
             return self._new_account(term_name(node) or nodes.own_text(node))
-        if target is not None and term_name(target) is not None:
+        if target is not None and self.notes.name(target) is not None:
             return super()._eval_member_expression(node)
         raise RuleRefused(f"`{nodes.own_text(node)[:80]}` is not bound")
 
@@ -329,7 +242,7 @@ class RuleRunner(Evaluator):
         found, value = self._bound(node)
         if found:
             return value
-        name = term_name(node)
+        name = self.notes.name(node)
         root = _save_root(node)
         if name is not None and root is not None and root not in self.given and new_account.value(name)[0]:
             return self._new_account(name)
@@ -417,6 +330,8 @@ def _save_root(node: Node) -> str | None:
     return None
 
 
+#: What the nodes of the trees below say: they are never let go.
+KEPT = NodeNotes()
 #: Each expression's syntax node and the tree that owns it, parsed once.
 _EXPRESSIONS: dict[str, tuple[Tree, Node]] = {}
 #: Each block of statements' node and the tree that owns it, parsed once.
@@ -492,7 +407,7 @@ def run_rule(
     scope.update(zip(inputs, arguments, strict=False))
     _tree, node = parsed_expression(expression)
     try:
-        runner = RuleRunner(scope)
+        runner = RuleRunner(scope, KEPT)
         if statements:
             _block_tree, block = parsed_statements(tuple(statements))
             runner.run_body(block)

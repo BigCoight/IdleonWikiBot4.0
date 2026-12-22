@@ -31,11 +31,8 @@ from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.evaluate_values import parse_number
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.logic.rule_math import CONVERSIONS
-from idleonwikibot.core.logic.run_rule import (
-    RuleRefused,
-    run_rule,
-    term_name,
-)
+from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.core.logic.term_names import term_name
 from idleonwikibot.facts._core.rules import GameRule
 
 __all__ = ["level_formula", "readable"]

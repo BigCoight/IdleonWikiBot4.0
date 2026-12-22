@@ -34,12 +34,13 @@ from idleonwikibot.core.extract.arithmetic import whole
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.facts import Fact
 from idleonwikibot.core.logic.run_rule import (
+    KEPT,
     RuleRefused,
     RuleRunner,
     parsed_expression,
     parsed_statements,
-    term_name,
 )
+from idleonwikibot.core.logic.term_names import term_name
 from idleonwikibot.core.wiki.cost_formula import at, check, folded, total
 from idleonwikibot.core.wiki.fact_missing import FactMissing, needs
 from idleonwikibot.core.wiki.rule_terms import _Terms
@@ -176,7 +177,7 @@ def table_row(rule: GameRule, table: str, arguments: Sequence[Any]) -> int:
         if one.type == "subscript_expression" and target is not None and index is not None \
                 and term_name(target) == table:
             try:
-                found = RuleRunner(scope).evaluate(index)
+                found = RuleRunner(scope, KEPT).evaluate(index)
             except (ExtractionError, KeyError, IndexError, TypeError, ValueError) as error:
                 raise RuleRefused(f"{rule.name}: the row of {table} does not run: {error}") from error
             return whole(found)
@@ -200,7 +201,7 @@ def rule_cost(
         rule: The rule, as a rules fact holds it.
         arguments: A value per rule input, the row's index first.
         level: The term the rule reads the row's level from, by
-            :func:`core.logic.run_rule.term_name` (``ArcadeUpg[t]``).
+            :func:`core.logic.term_names.term_name` (``ArcadeUpg[t]``).
         bindings: Every other term the rule reads, at the value the page
             prices at: a bonus at none, a save value the price is shown for.
 
@@ -232,7 +233,7 @@ class RuleWriter(_Terms):
         scope = dict(bindings)
         scope.update(zip(rule.inputs, arguments, strict=False))
         self.rule = rule
-        self.runner = RuleRunner(scope)
+        self.runner = RuleRunner(scope, KEPT)
         #: Locals the rule computes from the level, as formula text, by name.
         self.symbols: dict[str, str] = {}
         #: Locals that stand for a game attribute (``e`` for ``DNSM``), by local.

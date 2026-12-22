@@ -31,7 +31,8 @@ from idleonwikibot.core.extract.facts import FactNotFound, Record
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.values import json_of
 from idleonwikibot.core.logic.canonical import Canon, number_value, text
-from idleonwikibot.core.logic.run_rule import RuleRefused, RuleRunner, term_name
+from idleonwikibot.core.logic.run_rule import RuleRefused, RuleRunner
+from idleonwikibot.core.logic.term_names import term_name
 from idleonwikibot.facts.shapes.anchors import Anchor, Literal, scopes
 
 #: The comparisons a step is written with, after canonical order faced them.

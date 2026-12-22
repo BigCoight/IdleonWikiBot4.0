@@ -22,7 +22,8 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from idleonwikibot.core.extract import nodes
-from idleonwikibot.core.logic.run_rule import RuleRefused, parsed_expression, term_name
+from idleonwikibot.core.logic.run_rule import RuleRefused, parsed_expression
+from idleonwikibot.core.logic.term_names import term_name
 from idleonwikibot.facts._core.rules import GameRule
 from idleonwikibot.models.plumbing.rules.upgrade_caps import CappedCall, UpgradeCap
 from idleonwikibot.overrides.constants import bot_parameter

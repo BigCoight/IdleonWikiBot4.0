@@ -2,7 +2,7 @@
 
 A rule the facts pass stores is run against a build (:mod:`core.logic.rule_environment`), and the
 runner takes nothing from a caller but the page's inputs. So the fact says where each term the rule
-reads comes from, in the same words the runner names terms with (:func:`core.logic.run_rule.term_name`):
+reads comes from, in the same words the runner names terms with (:func:`core.logic.term_names.term_name`):
 
 - **argument**: a parameter of the rule (``t``, ``i``);
 - **data**: a section of the build, read as ``CustomLists.h.<section>``;
@@ -34,7 +34,7 @@ from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import Definition, Rooted, find_definitions
 from idleonwikibot.core.logic.dispatch import Branch, dispatch_by_function
 from idleonwikibot.core.logic.rule_math import CONVERSIONS
-from idleonwikibot.core.logic.run_rule import (
+from idleonwikibot.core.logic.term_names import (
     ATTRIBUTE_CALLS,
     BLOCK,
     MODULE_ALIAS,

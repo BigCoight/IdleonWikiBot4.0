@@ -97,7 +97,6 @@
 "core/logic/rewrite_base.py" = 4
 "core/logic/rewrite_effects.py" = 1
 "core/logic/rule_environment.py" = 1
-"core/logic/run_rule.py" = 1
 "core/logic/simplify_hoists.py" = 2
 "core/logic/values.py" = 2
 "core/naming/subjects/save_slots.py" = 1
@@ -791,7 +790,7 @@
 "subjects/world_5/gaming/palette.py" = 2
 "subjects/world_5/gaming/superbits.py" = 2
 "subjects/world_5/sailing/sailing.py" = 23
-"subjects/world_6/compass/windwalker.py" = 22
+"subjects/world_6/compass/windwalker.py" = 21
 "subjects/world_6/farming/farming.py" = 16
 "subjects/world_6/grimoire.py" = 3
 "subjects/world_6/royal_armory/fills.py" = 2
