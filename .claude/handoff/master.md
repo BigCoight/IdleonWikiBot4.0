@@ -1,10 +1,10 @@
 # Master handoff (2026-12-22)
 
 ## Now
-- **T6** (`local_7fd6bf3a-6720-4467-9181-3998726c94c5`): part 1 merged; part 2 (a one-repository edit under 3 minutes, a full run under 10) continues on its branch. **Due on main: `facts-history`**, 36 minutes, waiting for the maintainer's go; the stored fact histories are out of date.
+- **T6** (`local_7fd6bf3a-6720-4467-9181-3998726c94c5`): part 1 merged; part 2 (772f7eb7a, the 350 s of page rebuilds) is being compared, do not merge before that is clean. **`facts-history`** (36 minutes) is due on main after part 2 merges, once, with the maintainer's go.
 - **C4** is the maintainer's next priority (2026-12-22): agents allowed, run by the master, plan in `tasks/C4-clean-the-whole-codebase.md`.
 - **W26** filed: every hidden cap in the bonus groups, plus the Menagerie cost question (#14's last two boxes).
-- **History**: the design (W25) is signed off and merged. Merge order: T6, **W27** (data, ready), **W28** (drawing, ready, sandbox go open), then W29's History half, then W30 (release, four gos). L5 (logic drafts) waits for L2's formula parts. C4 needs nobody else writing code, so it now also waits for these or for a pause in them.
+- **History**: the data (W27) and the timeline (W28) are merged, not on the wiki. **W29**'s History half is running; then **W30**, the release, with four gos. The release sends every changelog page's data again (new wording, `year`, The Slab). Known false arrival: Tempest Gear on 1.00e. L5 (logic drafts) waits for L2's formula parts. C4 needs nobody else writing code.
 - **W24** merged and live; the Gift Codes box on #14 stays open until its dates show (SteamDB rows for 1.25 to 1.27a needed in `docs/steam-manifests.md`; 1.27a's manifest is 7035348944154185679).
 - **L3** merged; its write-ups are posted on #2.
 - **Archived 2026-12-22:** the L3, T4, D4, W24 and W121 sessions. W121's 225 unmerged commits are also on `keep/w121-cool-solomon`.

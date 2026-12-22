@@ -40,7 +40,8 @@ One layout for every page kind.
   - the arrow beside a build folds everything in it to one line (`11 changed`);
   - a table's heading folds that table;
   - `Fold all` / `Open all` sits at the top of the timeline;
-  - at load the newest four builds are open, and so is an older build with three changes or fewer.
+  - at load the newest three builds are open and every older one is folded;
+  - builds after the fifth are behind `Show N more`, which `Open all` opens too.
 - **On a phone** the build and date sit above their rows; the three columns stay. Nothing scrolls sideways.
 - **Limited Specials** on an item: `Gem Shop: Limited Specials: 1.00a to 1.02 · 0.2.1a to 0.2.12b`, below the timeline.
 
