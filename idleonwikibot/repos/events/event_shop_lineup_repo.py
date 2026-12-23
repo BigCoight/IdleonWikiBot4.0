@@ -56,5 +56,5 @@ class EventShopLineupRepo(Repository[EventShopLineupSlot]):
         try:
             return rotated_lineup(rules[ROTATION], environment(self))
         except (RuleRefused, ValueError) as error:
-            self.version.problem(f"{EVENT_SHOP_ROTATION.name}: {error}")
+            self.refused(EVENT_SHOP_ROTATION.name, error)
             return None

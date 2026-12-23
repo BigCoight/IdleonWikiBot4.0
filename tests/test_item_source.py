@@ -183,8 +183,14 @@ class TestEndToEnd:
         from idleonwikibot.core.extract.runner import extract_bundle, load_section
 
         root = tmp_path / "sections"
-        report = extract_bundle(load_bundle(game_dir=steam), "1.19", root)
+        # An empty server archive: the server pass writes its histories for every
+        # bundle, and this test is about the bundle's own sections.
+        report = extract_bundle(load_bundle(game_dir=steam), "1.19", root, server_root=tmp_path / "server")
 
-        assert report.extracted == 1
+        # The passes write sections of their own (underscored: the code facts, the
+        # server's histories); the bundle's data sections are the rest.
+        assert [one.name for one in report.sections if one.status == "extracted" and not one.name.startswith("_")] == [
+            "JadeUpg"
+        ]
         assert report.sha256 is not None
         assert load_section("JadeUpg", "1.19", root) == [["A", "1"]]

@@ -3516,6 +3516,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Cards/sandbox",
+  "revid": 108780,
+  "summary": "Sandbox draft: skull bonuses, card set tiers, skills an EXP multiplier reaches",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Cards/sandbox/data.json",
+  "revid": 108779,
+  "summary": "Sandbox draft: skull bonuses, card set tiers, skills an EXP multiplier reaches",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Cards/test2",
   "revid": 108150,
   "summary": "Sandbox copy",
@@ -6498,6 +6510,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:LegendTalents/sandbox",
+  "revid": 108784,
+  "summary": "Sandbox draft: skull bonuses, card set tiers, skills an EXP multiplier reaches",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:LegendTalents/sandbox/data.json",
+  "revid": 108783,
+  "summary": "Sandbox draft: skull bonuses, card set tiers, skills an EXP multiplier reaches",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:LimitedSpecials/doc",
   "revid": 103392,
   "summary": "What this module is, and where its help is",
@@ -7089,6 +7113,18 @@
   "title": "Module:TheRift/doc",
   "revid": 103419,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:TheRift/sandbox",
+  "revid": 108782,
+  "summary": "Sandbox draft: skull bonuses, card set tiers, skills an EXP multiplier reaches",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:TheRift/sandbox/data.json",
+  "revid": 108781,
+  "summary": "Sandbox draft: skull bonuses, card set tiers, skills an EXP multiplier reaches",
   "how": "created by the bot"
  },
  {
@@ -8094,6 +8130,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Card set tiers, changes",
+  "revid": 108788,
+  "summary": "Sandbox draft: skull bonuses, card set tiers, skills an EXP multiplier reaches",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Card slots/Cards only",
   "revid": 107481,
   "summary": "Sandbox draft: Card slots/Cards only",
@@ -8991,6 +9033,12 @@
   "title": "User:BigCoight/sandbox/Lab Rotation/Changes",
   "revid": 104905,
   "summary": "Lab Rotation draft: what changes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Legend Talents",
+  "revid": 108787,
+  "summary": "Sandbox draft: skull bonuses, card set tiers, skills an EXP multiplier reaches",
   "how": "created by the bot"
  },
  {

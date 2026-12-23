@@ -76,7 +76,8 @@ class PetMart(d.Subject):
             col.picture("Pet", file=PICTURE, size=60, name="name", id="picture"),
             col.number("Price", "price", commas=True, after=CURRENCY,
                        under=[col.number(field="was", commas=True, before="<s>", after="</s>", empty="")]),
-            col.amount("Discount", "discount", after="% off", empty=""),
+            col.amount("Discount", "discount", after="% off", empty="",
+                       may_be_blank="the server discounts no companion on some days"),
         ],
     )
     screen = d.Values(pet_mart.PetMartScreenRepo, table="offer", one=True, under="")

@@ -41,6 +41,11 @@ def is_map(value: object) -> TypeIs[Mapping[object, object]]:
     return isinstance(value, Mapping)
 
 
+def is_listing(value: object) -> TypeIs[list[object] | tuple[object, ...]]:
+    """Whether ``value`` is a list or a tuple, its entries read as objects; text is neither."""
+    return isinstance(value, (list, tuple))
+
+
 def is_list(value: object) -> TypeIs[list[object]]:
     """Whether ``value`` is a list, its entries read as objects: a bare ``isinstance`` leaves them unknown."""
     return isinstance(value, list)
