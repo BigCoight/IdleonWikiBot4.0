@@ -4,7 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.core.bonuses.text_properties import Kind, Property, property_of
+from idleonwikibot.core.bonuses.text_properties import (
+    Kind,
+    Property,
+    Reading,
+    property_of,
+)
 
 
 @pytest.mark.parametrize(
@@ -67,3 +72,26 @@ def test_half_price_is_half_the_cost_and_not_the_cost_over_one_and_a_half() -> N
 )
 def test_the_kinds_no_wording_gives(states: Property, having: float, right: bool) -> None:
     assert (not states.problem(100, having)) == right
+
+
+@pytest.mark.parametrize(
+    ("reading", "stated", "having", "comes_to", "right"),
+    [
+        # "1.5x faster, applied TWICE": from 1.5x to 3x, not to 2.25x.
+        (Reading.REPEATED, Property(Kind.TIMES, 1.5), 3, 2, True),
+        (Reading.REPEATED, Property(Kind.TIMES, 1.5), 4.5, 2, False),
+        # 1.5x beside another 1.5x: 2x. Adding 50 where 0.50 is meant is no reading of the text.
+        (Reading.ADDED, Property(Kind.TIMES, 1.5), 2, 0, True),
+        (Reading.ADDED, Property(Kind.TIMES, 1.5), 76.5, 0, False),
+        (Reading.ADDED, Property(Kind.TIMES, 1.5), 1.5, 0, False),
+        # "-50% cost" as the cost over 1.50.
+        (Reading.DIVIDED, Property(Kind.CHEAPER, 50), 1, 0, True),
+        (Reading.DIVIDED, Property(Kind.CHEAPER, 50), 1.2, 0, True),
+        # More than the figure off is no reading of it.
+        (Reading.DIVIDED, Property(Kind.CHEAPER, 50), 0.75, 0, False),
+    ],
+)
+def test_another_reading_holds_only_for_its_own_number(
+    reading: Reading, stated: Property, having: float, comes_to: float, right: bool
+) -> None:
+    assert reading.holds(stated, 1.5, having, comes_to) is right

@@ -72,6 +72,8 @@ class Case:
     states: Property | None = None
     #: Judge it only on the account that keeps no system: elsewhere the sum it joins holds others.
     bare_only: bool = False
+    #: The last numbers the measured ones go into: told, not judged.
+    last: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -84,6 +86,8 @@ class Finding:
     without: float
     having: float
     problem: str
+    #: What the text states of the number, its figure filled in.
+    stated: Property | None = None
 
 
 def emptied(value: Json) -> Json:
@@ -147,6 +151,12 @@ def measure(
             if case.bare_only and systems:
                 continue
             before, after = answers[case.without], answers[case.having]
+            for name in case.last:
+                without, having = _number(before[name]), _number(after[name])
+                if without is None or having is None:
+                    failed.append(f"{case.name}, {len(systems)} systems, {name}: {_why(before[name], after[name])}")
+                else:
+                    found.append(Finding(case, systems, name, without, having, ""))
             for name in case.measured:
                 without, having = _number(before[name]), _number(after[name])
                 if without is None or having is None:
@@ -160,7 +170,7 @@ def measure(
                     continue
                 percent = _is_percent(after, case.printed)
                 problem = stated.problem(without, having, peer=peer, printed_as_percent=percent)
-                found.append(Finding(case, systems, name, without, having, problem))
+                found.append(Finding(case, systems, name, without, having, problem, stated))
     return found, failed
 
 

@@ -2,7 +2,7 @@
 
 A file here claims *this thing is identified as X*, and the identification needs evidence.
 
-30 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
+31 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
 
 | File | What it controls | Read by | Written by code | Check |
 | --- | --- | --- | --- | --- |
@@ -10,6 +10,7 @@ A file here claims *this thing is identified as X*, and the identification needs
 | `arcade_currencies.toml` | The Arcade Shop's currencies past its gold balls, and the arcade balls a gift box's Misc reward gives, by `OptionsListAccount` counter. | `core/wiki/override_claims.py`, `repos/world_2/arcade/arcade_levels.py`, `repos/world_2/arcade/arcade_overrides.py` | no | CHECKED BY: `ArcadeLevelStepRepo` on every run (its `JoinOverride`: each counter the `arcade_level_currencies` fact reads has an entry, and each entry a counter), `override_claims.table_claims` on every update (each item is in the build) and `override_claims.evidence_claims` on every update (the evidence item's field still says the quoted text). |
 | `asset_families.toml` | Which table an asset family's trailing number counts through. | `core/naming/store.py`, `repos/_core/overrides/names.py` | yes | CHECKED BY: `naming`: each run rebuilds every route from the build's code and reports an entry another route contradicts as contested; the loader refuses an entry without a verdict. |
 | `bonus_fields.toml` | Which field of a repository holds the effect, and which holds a joke. | `core/tools/labelling/save.py`, `repos/_core/overrides/bonuses.py` | no | NOT CHECKABLE: which field states the effect is a reading of the text, judged per field with its reason; the loader refuses an entry with no reason. |
+| `bonus_slots.toml` | Where a loaded account holds the level of each kind of bonus, so that a bonus can be turned on and off by itself. | `core/tools/checks/property_findings.py` | no | CHECKED BY: `core.tools.checks.property_findings`: a place the build's account does not have stops the run by name, and a slot that turns nothing on leaves its case's number as it was. |
 | `bonus_terms.toml` | What a term of the game's stat formulas reads, by the key the game reads it by. | `core/bonuses/places.py`, `core/bonuses/resolve.py`, `repos/plumbing/bonus_index/bonus_term_repo.py` | no | CHECKED BY: `StatBonusRepo` on every run: a term whose repositories the build cannot build, or that resolves to no row, is reported. |
 | `code_grants.toml` | What a handler in the game's code actually is, in words a player uses. | `repos/_core/overrides/names.py` | no | NOT CHECKABLE: the words for what a handler does are a person's; `ItemSourceRepo` reads the handlers from the build and names only those listed. |
 | `export_differences.toml` | Every way our TypeScript export differs from the 3.0 fork's, and why. | `core/tools/port/declared_differences.py` | no | NOT CHECKABLE: how this project's TypeScript export differs from the 3.0 fork's; a claim about two exports, not the game. `tests/test_export_differences.py` keeps it complete. |

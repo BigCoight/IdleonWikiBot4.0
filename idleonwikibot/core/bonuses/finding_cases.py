@@ -15,7 +15,7 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict, Field
 
 from idleonwikibot.core.bonuses.property_run import Case, Given
-from idleonwikibot.core.bonuses.text_properties import Kind, Property
+from idleonwikibot.core.bonuses.text_properties import Kind, Property, Reading
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.written_code import Fix, Written
 from idleonwikibot.core.harness.loaded import Ask, Change
@@ -65,12 +65,23 @@ class CaseRow(_Row):
     rule: str = ""
     amount: float = 0
     shown: str = ""
+    #: The last numbers the measured piece goes into, by question name.
+    last: tuple[str, ...] = ()
+    #: How the game goes on from the piece where no question can ask it: an event, a random draw.
+    last_read: str = ""
+    #: Another plain reading of the text that the game may follow, by its name, and the multiplier it comes to where the figure alone does not say.
+    reading: str = ""
+    reading_amount: float = 0
     bare_only: bool = False
     #: The proposed fix changes the text, not the code.
     text_fix: bool = False
     #: Whether the text is right as far as this case goes: a check of the check.
     right: bool = False
     why: str = ""
+
+    @property
+    def other_reading(self) -> Reading | None:
+        return Reading[self.reading] if self.reading else None
 
 
 class CaseFile(_Row):
@@ -151,7 +162,7 @@ class Slots:
             ", ".join(row.ids), row.text,
             Given(shared + without, row.companions_beside + row.companions_before),
             Given(shared + having, row.companions_beside + row.companions),
-            row.measured, shown=row.shown, bare_only=row.bare_only,
+            row.measured, shown=row.shown, bare_only=row.bare_only, last=row.last,
             states=Property(Kind[row.rule], row.amount) if row.rule else None,
         )  # fmt: skip
 

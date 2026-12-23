@@ -210,6 +210,11 @@ path = ["StampLevel", "#", "##"]
 evidence = "StampBonusOfTypeX: the tab, then the stamp"
 
 [[slot]]
+name = "stamp-most"
+path = ["StampLevelMAX", "#", "##"]
+evidence = "StampCostss: at its most levels a stamp asks for a material, below it for coins"
+
+[[slot]]
 name = "emporium"
 repositories = ["JadeEmporiumUpgrade"]
 path = ["Ninja", 102, 9]
@@ -522,3 +527,8 @@ repositories = ["LabChipRepo"]
 path = ["Lab", "#", "##"]
 off = -1
 evidence = "Lab: 1 and the character, then the chip's place"
+
+[[slot]]
+name = "cauldron-job"
+path = ["CauldronJobs", 1, "#"]
+evidence = "CauldronStats ResearchSpeed: what each character works on; 3 and less is a cauldron's brewing"

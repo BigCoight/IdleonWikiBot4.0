@@ -12,10 +12,11 @@ from idleonwikibot.core.bonuses.finding_cases import (
     questions,
     read_cases,
 )
+from idleonwikibot.core.bonuses.property_run import Case, Finding, Given
 from idleonwikibot.core.bonuses.text_properties import Kind, Property
 from idleonwikibot.core.extract.written_code import Fix, Written
 from idleonwikibot.core.harness.loaded import SERVER, Change
-from idleonwikibot.core.tools.checks.property_findings import CASES
+from idleonwikibot.core.tools.checks.property_findings import CASES, Told
 from idleonwikibot.models.overrides.names.bonus_slots import (
     BonusSlot,
     BonusSlotsFile,
@@ -76,7 +77,7 @@ def test_every_case_names_a_question_and_fills_its_slots() -> None:
     file = read_cases(CASES)
     slots = Slots(override_file(BonusSlotsFile).slot, [str(one) for one in range(100)])
     for row in file.case:
-        assert {name for name in (*row.measured, row.shown) if name} <= set(file.ask), row.ids
+        assert {name for name in (*row.measured, *row.last, row.shown) if name} <= set(file.ask), row.ids
         slots.case(row)
 
 
@@ -90,3 +91,26 @@ def test_a_question_keeps_the_finished_totals_only_where_it_says_so() -> None:
 def test_a_change_to_the_servers_own_list_names_the_variable_and_the_place() -> None:
     assert Change((SERVER, "voteCat2", 0), 27).server_place == ("voteCat2", 0)
     assert Change(("Rift", 0), 60).server_place is None
+
+
+def test_every_case_measured_on_a_piece_says_where_the_piece_goes() -> None:
+    file = read_cases(CASES)
+    pieces = [row for row in file.case if all(file.ask[name].code for name in row.measured)]
+    assert pieces
+    assert [row.ids for row in pieces if not row.last and not row.last_read] == []
+
+
+def test_the_other_reading_and_the_last_number_are_told_apart_from_a_fault() -> None:
+    row = CaseRow(ids=("1",), text="1.5x, applied TWICE", measured=("jewel",), last=("speed",), reading="REPEATED", reading_amount=2)
+    states = Property(Kind.TIMES, 1.5)
+    case = Case("1", row.text, Given(), Given(), row.measured, states=states)
+
+    def told(having: float, speed: float) -> Told:
+        problem = states.problem(1.5, having)
+        return Told(row, now=[Finding(case, (), "jewel", 1.5, having, problem, states), Finding(case, (), "speed", 10, speed, "")])
+
+    assert told(3, 20).verdict == "breaks on one reading of the text, holds on another"
+    assert told(3, 20).reaches is True
+    assert told(3, 10).reaches is False
+    assert told(6, 40).verdict != told(3, 20).verdict
+    assert told(2.25, 15).verdict == "holds"

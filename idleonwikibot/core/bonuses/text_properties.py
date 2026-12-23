@@ -90,6 +90,30 @@ class Property:
         return "" if near else f"{rise:.6g} more, where the text says {wanted:.6g}"
 
 
+class Reading(StrEnum):
+    """A second plain reading of a text. The game on the other reading is no fault of the code: only its maker can say which was meant."""
+
+    #: ``1.05x`` beside another ``1.05x`` in one sum: 1.10x, not 1.1025x.
+    ADDED = "the multipliers of one kind add up, and their sum multiplies"
+    #: ``-50% cost`` as a price divided by 1.50.
+    DIVIDED = "the price is divided by 1 and the percentage"
+    #: ``1.5x, applied twice`` as 3x, or ``1.25x each level`` as 2x at the fourth.
+    REPEATED = "each time gives the figure again, instead of multiplying by it again"
+
+    def holds(self, stated: Property, without: float, having: float, amount: float = 0) -> bool:
+        """Whether the two numbers are right on this reading. ``amount`` is what the bonus comes to on it, as a multiplier, where the figure alone does not say."""
+        if without <= 0:
+            return False
+        share = having / without
+        if self is Reading.ADDED:
+            return 1 < share < (stated.amount if stated.kind is Kind.TIMES else 1 + stated.amount / 100) + CLOSE
+        wanted = amount or 1 / (1 + stated.amount / 100)
+        if self is Reading.DIVIDED:
+            # Another bonus in the same divisor leaves this one a smaller part, never a larger one.
+            return wanted - CLOSE < share < 1
+        return not _unless(share, wanted)
+
+
 #: The kinds that are judged by what is added, not by the share.
 _BY_DIFFERENCE = frozenset({Kind.FLAT, Kind.CHANCE, Kind.GROWS, Kind.SAME})
 

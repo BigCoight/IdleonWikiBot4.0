@@ -5,6 +5,9 @@
 to disprove each one with the rule tool: 262 stood, 22 were refuted and 21 stayed unproven. A check against the game's own code then
 dropped 8, settled 2 of the unproven ones as real, joined 1 pair and added 1.
 
+**80 of the 258 are a matter of how the text is read, not faults:** the game does what another plain reading says. `text-against-code-game-run.md` lists
+them; do not report one, or propose its "right" code, before the maintainer has settled the reading.
+
 **258 findings are listed here.** None is posted, on the wiki, or in `text_effect.toml`. The fixes are proposals; none was run in the game.
 
 - **high** (139): the figure, the target or the limit is plainly another than the text's.
@@ -1087,7 +1090,7 @@ right: return 7200 * (1 - MainframeBonus(111) / 100) / (1 + (…) / 100)
 
 **What the code gives.** The game does not multiply by 1.5 a second time. With all three purple jewels active it doubles the multiplier itself, from 1.5x to 3x, and cooking speed is multiplied by that. The player gets 3x where the text describes 2.25x. This is without Spelunker Obol, the lab bonus that raises all jewels; with it at 1.5 the figures are 5.06x and 4.5x.
 
-Shown: 2.25x. Applied: 3x. Confidence: low.
+Shown: 2.25x. Applied: 3x. Confidence: low. **Not a fault: "twice" is meant as 1.50x two times over, 3x.**
 
 ```
 wrong: 2 * JewelDesc_entry * MainframeBonus(8)
