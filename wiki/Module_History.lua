@@ -202,6 +202,10 @@ function p.tree(build, entity)
 		table.insert(at_path(root, { one.kind }).items,
 			{ kind = 'changed', label = one.name, before = one.before, after = one.after })
 	end
+	for _, one in ipairs(build.listed or {}) do
+		table.insert(root.items,
+			{ kind = one.after and 'new' or 'removed', said = true, label = one.name, before = one.before, after = one.after })
+	end
 	for _, one in ipairs(build.entries or {}) do
 		local kind = one.before and one.after and 'changed' or one.after and 'new' or 'removed'
 		table.insert(at_path(root, one.path).entries,
@@ -308,7 +312,7 @@ local function draw_items(parent, items, above)
 	for _, one in ipairs(items) do
 		if one.by_hand then
 			draw_row(parent, one.label, one.before, one.after, true)
-		elseif one.kind == 'changed' then
+		elseif one.said or one.kind == 'changed' then
 			local what = joined(above, one.label) or ''
 			draw_row(parent, one.row and "'''" .. one.row .. "'''<br>" .. what or what, one.before, one.after)
 		else
@@ -332,7 +336,7 @@ end
 -- Whether a node is one line without a heading: its rows are all new, or all removed.
 local function one_line(tree)
 	for _, one in ipairs(tree.items) do
-		if one.by_hand or one.kind == 'changed' or one.kind ~= tree.items[1].kind then
+		if one.by_hand or one.said or one.kind == 'changed' or one.kind ~= tree.items[1].kind then
 			return false
 		end
 	end

@@ -20,12 +20,18 @@ from idleonwikibot.core.wiki.history.shapes import (
     Entry,
     History,
     Introduced,
+    Listing,
     Page,
     SourceChange,
     SystemPage,
     text,
 )
-from idleonwikibot.core.wiki.history.subject import SYSTEM, article_of, undrawn_systems
+from idleonwikibot.core.wiki.history.subject import (
+    SYSTEM,
+    article_of,
+    listings,
+    undrawn_systems,
+)
 from idleonwikibot.repos._core.names import NameSource
 
 #: Where the History's pages are, the entities' folder, and the page naming each system article's pages.
@@ -34,6 +40,8 @@ HISTORY, ENTITIES, SYSTEMS = "Module:History", "pages", "systems"
 FOLDER = "history"
 FILE = "data.json"
 ITEM = NameSource.ITEM.value
+#: The repository whose keys name each kind of list member.
+ITEMS_OF = {ITEM: "ItemRepo"}
 
 #: A system's place: its area, its name, and the article its rows are claimed for, or ``""``.
 type Place = tuple[str, str, str]
@@ -106,6 +114,8 @@ class _Gathering:
         self.own: dict[Page, set[Row]] = {}
         for row, page in entities.pages.items():
             self.own.setdefault(page, set()).add(row)
+        #: Each entity's joinings and leavings of a list, newest first.
+        self.listed: dict[Page, list[tuple[Pair, Listing]]] = {}
 
     def build(self, held: list[Build], pair: Pair) -> Build:
         """The pair's build at the end of an article's list, made there if it is not."""
@@ -129,8 +139,24 @@ class _Gathering:
         held = build.setdefault("sources", [])
         held += [one for one in changes if one not in held]
 
+    def _memberships(self, pair: Pair, repository: str, table: Entry) -> None:
+        """Who a pair's table of a list added and removed; a member's new place is neither."""
+        if repository not in listings():
+            return
+        kind, name = listings()[repository]
+        for side, row in rows_of(table):
+            if side == "changed":
+                continue
+            page = self.entities.page_of(ITEMS_OF[kind], text(row, "key"), text(row, "name"))
+            if page is None:
+                continue
+            said: Listing = {"name": name, "after": "Added"} if side == "new" else {"name": name, "before": "Removed"}
+            self.own.setdefault(page, set())
+            self.listed.setdefault(page, []).append((pair, said))
+
     def _table(self, pair: Pair, table: DrawnTable) -> None:
         repository = text(table.entry, "repository")
+        self._memberships(pair, repository, table.entry)
         systems: dict[Place, list[tuple[str, Entry]]] = {}
         own: dict[Page, list[tuple[str, Entry]]] = {}
         for side, row in rows_of(table.entry):
@@ -154,6 +180,23 @@ class _Gathering:
             self.build(self.pages.setdefault(page, []), pair)["tables"].append(_with_rows(table.entry, rows))
 
 
+def _say_listings(history: History, listed: Sequence[tuple[Pair, Listing]], arrivals: Arrivals) -> None:
+    """Each leaving, and each joining after the entity's own arrival, in its build of the history."""
+    first = history.get("introduced")
+    for pair, said in listed:
+        later = first is not None and (first.get("before", False) or arrivals.order[first["build"]] < arrivals.order[pair.new])
+        if "after" in said and not later:
+            continue
+        builds = history["builds"]
+        at = next((i for i, one in enumerate(builds) if arrivals.order[one["build"]] <= arrivals.order[pair.new]), len(builds))
+        if at == len(builds) or builds[at]["build"] != pair.new:
+            made: Build = {"build": pair.new, "tables": []}
+            if date := arrivals.dates.get(pair.new):
+                made["date"] = date
+            builds.insert(at, made)
+        builds[at].setdefault("listed", []).append(said)
+
+
 def histories(pairs: Sequence[Pair], entities: Entities, dates: Mapping[str, str | None]) -> Histories:
     """Every article's History, from every pair oldest first, the newest build's ``entities`` and each build's day."""
     gathering = _Gathering(entities, dates)
@@ -170,6 +213,7 @@ def histories(pairs: Sequence[Pair], entities: Entities, dates: Mapping[str, str
         history: History = {"builds": gathering.pages.get(page, [])}
         if (first := arrivals.of(sorted(rows))) is not None:
             history = {"introduced": first, **history}
+        _say_listings(history, gathering.listed.get(page, []), arrivals)
         if page[0] == ITEM and page[1] in offered:
             history["limited"] = offered[page[1]]
         found.entities[page] = history

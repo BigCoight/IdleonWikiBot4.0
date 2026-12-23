@@ -279,3 +279,10 @@ def test_an_entry_on_an_article_of_several_data_pages_is_drawn() -> None:
     data["Module:History/systems/data.json"] = {"articles": {"Spelunking": ["World 7/Spelunking", "World 7/Caves"]}}
     data["Module:History/World 7/Caves/data.json"] = {"history": {"builds": [{"build": "1.23", "tables": [], "entries": [_entry("Limit")]}]}}
     assert _drawn("", "Spelunking", data).count("hs-tag") == 1
+
+
+def test_a_listing_is_one_row_on_its_side_of_the_build() -> None:
+    joined: Json = {"build": "1.23", "tables": [], "listed": [{"name": "The Slab", "after": "Added"}]}
+    left: Json = {"build": "1.23", "tables": [], "listed": [{"name": "The Slab", "before": "Removed"}]}
+    for build, said in ((joined, "new The Slab"), (left, "removed The Slab")):
+        assert lua_modules.invoke("Probe", "slim", {}, first="item", data={"build": build}).splitlines() == [said]

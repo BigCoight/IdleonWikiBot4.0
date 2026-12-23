@@ -162,3 +162,37 @@ def test_the_cut_pages_are_the_shape_the_module_draws() -> None:
     entities = TypeAdapter(EntityPage).validate_json((FIXTURES / "entities.json").read_bytes())
     assert system["history"]["builds"]
     assert {key.partition(":")[0] for key in entities["entities"]} == {"item", "enemy", "npc", "class"}
+
+
+def _slab(side: str) -> DrawnTable:
+    row: Json = {"name": "{{ItemDisplay|Wooden Sword}}", "key": "Sword1", "fields": []}
+    return DrawnTable("World 5", "The Slab", {"name": "The Slab", "repository": "SlabItemOrderRepo", side: [row]})
+
+
+def _listed(*pairs: Pair) -> dict[str, list[tuple[str | None, str | None]]]:
+    builds = pages.histories(list(pairs), SWORD, {}).entities["item", "Wooden Sword"]["builds"]
+    found = {one["build"]: [(said.get("before"), said.get("after")) for said in one.get("listed", [])] for one in builds}
+    return {build: said for build, said in found.items() if said}
+
+
+def test_an_item_joining_a_list_after_its_arrival_says_so() -> None:
+    came = _pair("a", "b", added={"ItemRepo": ["Sword1"]})
+    assert _listed(came, _pair("b", "c", _slab("new"))) == {"c": [(None, "Added")]}
+    assert _listed(_pair("a", "b", _slab("new"))) == {"b": [(None, "Added")]}
+
+
+def test_an_item_arriving_on_the_list_says_nothing_of_it() -> None:
+    assert _listed(_pair("a", "b", _slab("new"), added={"ItemRepo": ["Sword1"]})) == {}
+
+
+def test_an_item_leaving_a_list_always_says_so() -> None:
+    came = _pair("a", "b", _slab("removed"), added={"ItemRepo": ["Sword1"]})
+    assert _listed(came) == {"b": [("Removed", None)]}
+
+
+def test_a_new_place_on_a_list_is_never_said_and_builds_stay_newest_first() -> None:
+    changed = _items("changed", "Sword1", "Sword")
+    history = pages.histories([_pair("a", "b", _slab("changed")), _pair("b", "c", changed)], SWORD, {})
+    assert [one["build"] for one in history.entities["item", "Wooden Sword"]["builds"]] == ["c"]
+    between = [_pair("a", "b", changed), _pair("b", "c", _slab("removed")), _pair("c", "d", changed)]
+    assert [one["build"] for one in pages.histories(between, SWORD, {}).entities["item", "Wooden Sword"]["builds"]] == ["d", "c", "b"]

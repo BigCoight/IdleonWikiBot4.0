@@ -21,7 +21,7 @@ The one current spec for History on the wiki's item, enemy, NPC, class and syste
 | Special talent tabs | Special Talents |
 | Anvil recipes | the anvil tab's article |
 | Events and the Event Shop | nowhere: no History |
-| What The Slab holds | The Slab, as items that came and left; not on the item, whose own arrival says it |
+| What The Slab holds | The Slab, as items that came and left. On the item: that it was removed, and that it was added where the build is later than the item's own |
 
 ## 2. The layout: timeline, before and after
 
@@ -49,7 +49,7 @@ One layout for every page kind.
 
 - A second wording of the same change: a curve's `Bonus per level`, its dollar form, and every `At level` line after the first.
 - Fields holding what the code reads (`reads`, `*_reads`), internal keys and index tables.
-- An item's place in The Slab, and its new name there: one inserted item renumbers every later one, and the item's own row says the name.
+- An item's place in The Slab, and its new name there: one inserted item renumbers every later one, and the item's own row says the name. A change of order is never shown.
 - The Upgrade Vault's page is 1.45 MB with its code-read fields and 0.82 MB without.
 
 ### Faults in the present data
