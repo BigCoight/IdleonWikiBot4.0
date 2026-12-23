@@ -112,6 +112,22 @@ def _walked(layer: Path) -> Iterator[Path]:
         yield from layer.rglob(pattern)
 
 
+def keep_cache(path: Path, text: str) -> None:
+    """Replace a cache file whole: written aside, then renamed over.
+
+    Parallel workers write one at once, and on Windows a rename over a file
+    another process is replacing fails. A cache only saves time, so a write that
+    loses that race is dropped and the other worker's copy stands.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    aside = path.with_name(f"{path.name}.{os.getpid()}")
+    aside.write_text(text, encoding="utf-8")
+    try:
+        os.replace(aside, path)
+    except PermissionError:
+        aside.unlink(missing_ok=True)
+
+
 def compact(path: Path) -> int:
     """Gzip the plain JSON file `path` in place: written, read back and compared, then the plain file removed.
 

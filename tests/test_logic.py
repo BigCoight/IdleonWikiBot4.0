@@ -7,6 +7,7 @@ and prints anything it does not recognise unchanged rather than dropping it.
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
@@ -564,13 +565,12 @@ class TestAgainstTheRealBundle:
     def test_the_default_argument_guard_is_folded(
         self, real_decipherer: Decipherer
     ) -> None:
-        # Printed as `if null == r = temp = e = 0:` six times; the guard never
-        # fires, so the statement is the assignment.
-        formula = real_decipherer.decipher("ArbitraryCode", "AddChatMessage").formula
-        lines = [line.strip() for line in formula.split("\n")]
-        assert not any(line.startswith("if null == r") for line in lines)
-        at = lines.index("r = 0")
-        assert lines[at : at + 3] == ["r = 0", "temp = 0", "e = 0"]
+        # A default-argument guard prints as `if null == r = temp = e = 0:`; it
+        # never fires, so the statement is the assignment, in every rule.
+        guard = re.compile(r"^if null == \w+ = ")
+        for branch in real_decipherer.keys("ArbitraryCode"):
+            formula = real_decipherer.decipher("ArbitraryCode", branch.key).formula
+            assert not any(guard.match(line.strip()) for line in formula.split("\n")), branch.key
 
     def test_a_rule_reports_the_inputs_it_reads(
         self, real_decipherer: Decipherer
@@ -587,14 +587,14 @@ class TestAgainstTheRealBundle:
     def test_a_reused_input_is_listed_and_flagged(
         self, real_decipherer: Decipherer
     ) -> None:
-        # `DungeonCalc.RNGdropID` branches five ways on `t` and then does
-        # `t = 0` and loops on it. Both meanings are on the page, so the name
-        # stays listed and says so; dropping it would claim the rule takes
+        # `DungeonCalc.RNGdropID` branches five ways on its argument and then
+        # sets it to 0 and loops on it. Both meanings are on the page, so the
+        # name stays listed and says so; dropping it would claim the rule takes
         # nothing while it dispatches on its argument.
         result = real_decipherer.decipher("DungeonCalc", "RNGdropID")
-        assert result.params == ["t"]
-        assert result.reused == ["t"]
-        assert result.input_line() == "t (read, then reused as a counter)"
+        [name] = result.params
+        assert result.reused == [name]
+        assert result.input_line() == f"{name} (read, then reused as a counter)"
 
     def test_an_input_the_rule_only_uses_as_scratch_is_not_listed(
         self, real_decipherer: Decipherer

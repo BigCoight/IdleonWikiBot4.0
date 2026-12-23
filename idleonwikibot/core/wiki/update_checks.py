@@ -23,6 +23,7 @@ from dataclasses import dataclass
 
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.data_page import DataPage
+from idleonwikibot.core.wiki.keyed_changes import changed_outside_rows
 
 #: What a render must not hold. A Lua error and an `#ifexpr` error both
 #: print `class="error"`; the number templates print the other two.
@@ -223,7 +224,8 @@ def affected(
     A page that shows one row (an item, an enemy) is kept only when a changed row names it;
     ``item_names`` turns the item ids a row holds into the pages' names. Any other page is kept
     only when its text quotes a changed row's name or id, or names a table that changed
-    (``texts`` reads a batch of pages, as ``Wiki.read_many`` does; a page it cannot read is kept).
+    (``texts`` reads a batch of pages, as ``Wiki.read_many`` does; a page it cannot read is kept),
+    and every one where the change is outside the rows (a table's ``values``, a top-level map).
     **No page nothing reaches is sampled.** A list page that draws every row without naming one
     is not found this way; ``--scan-all`` is the sweep for it.
     """
@@ -240,7 +242,7 @@ def affected(
             kept.append(page)
         elif page not in entity_pages:
             others.append(page)
-    if texts is None:
+    if texts is None or changed_outside_rows(old_text, new_text):
         return sorted(kept + others)
     read = texts(others) if others else {}
     for page in others:

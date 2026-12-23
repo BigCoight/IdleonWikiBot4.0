@@ -30,6 +30,11 @@ class TestANewAccountsValue:
             assert run_rule('1+q._customBlock_MenagerieStuff("UnlockOwned",2,0)') == 1
         assert filled == ["MenagerieStuff(...)"]
 
+    def test_a_new_account_owns_no_companion(self) -> None:
+        with new_account.recording() as filled:
+            assert run_rule("1+m._customBlock_Companions(35)") == 1
+        assert filled == ["Companions(...)"]
+
     def test_the_callers_binding_wins(self) -> None:
         with new_account.recording() as filled:
             assert run_rule(DOUBLED, ("t",), (3,), bindings={"Spelunk": {52: [3]}}) == 6
