@@ -6,7 +6,7 @@ from idleonwikibot.facts.world_7.ore_muncher.ore_munch_rules import ORE_MUNCH_RU
 from idleonwikibot.repos._core.declared import PricedRepo
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_declaration import Mode, Rule
-from idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_repo import OreMunchFoodRepo
+from idleonwikibot.repos.world_1.ore_muncher.ore_munch_food_repo import OreMunchFoodRepo
 
 
 class OreMunchPriceRepo(PricedRepo):

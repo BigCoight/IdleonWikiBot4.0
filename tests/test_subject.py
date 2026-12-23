@@ -256,6 +256,21 @@ def test_empty_columns_names_a_column_no_row_fills() -> None:
     assert Sparse(None, "1.22").empty_columns() == ["sparse.gap"]  # type: ignore[arg-type]
 
 
+def test_a_column_that_may_be_blank_says_why_and_is_kept() -> None:
+    gap = col.plain("Gap", "gap", may_be_blank="nothing is on offer some days")
+
+    class Daily(Subject):
+        daily = Table("every_row", key="name", columns=[col.amount("Level", "level"), gap, col.plain("Other", "other")])
+
+        def every_row(self) -> list[dict[str, str | int | None]]:
+            return [{"name": "a", "level": 1, "gap": None, "other": None}]
+
+    subject = Daily(None, "1.22")  # type: ignore[arg-type]
+    assert subject.empty_columns() == ["daily.other"]
+    declared = gap.declaration(lambda _row, _name: None, [])
+    assert declared == col.plain("Gap", "gap").declaration(lambda _row, _name: None, [])
+
+
 def test_discovery_finds_each_subject_once_in_its_own_module(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     # A subject imported into another module is that module's import, not a
     # second subject: published twice, it would be two pages under one title.

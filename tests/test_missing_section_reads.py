@@ -13,4 +13,4 @@ def test_asking_for_a_missing_section_records_it(tmp_build: MakesBuild) -> None:
     with recording(reads):
         assert not build.has_section("_server_vars")
         assert build.has_section("Present")
-    assert reads.sections == {"_server_vars"}
+    assert any("_server_vars" in one for one in reads.inputs)

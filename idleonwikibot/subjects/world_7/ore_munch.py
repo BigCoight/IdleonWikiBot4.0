@@ -17,11 +17,11 @@ from idleonwikibot.core.wiki.row import Shown
 from idleonwikibot.core.wiki.sampled import Sampled
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, Values
-from idleonwikibot.models.world_7.ore_muncher import OreMuncherExpFormula
+from idleonwikibot.models.world_1.ore_muncher.ore_muncher import OreMuncherExpFormula
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_rows import OreMunchFoods
-from idleonwikibot.repos.world_7.ore_muncher.ore_muncher_repos import (
+from idleonwikibot.repos.world_1.ore_muncher.ore_munch_food_rows import OreMunchFoods
+from idleonwikibot.repos.world_1.ore_muncher.ore_muncher_repos import (
     OreMuncherExpCalculatorRepo,
     OreMuncherExpRepo,
     OreMuncherRepo,

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
@@ -62,7 +63,7 @@ def find_sheets(
             ``AssetRepo`` predates ``monster`` is read from its re-derivation
             instead; the archived ``data.json`` is never rewritten.
     """
-    data = _sheet_data(version, archive)
+    data = data_with(version, archive, _names_monsters)
     assets = data.rows(key_of("AssetRepo"))
     monsters = data.rows(key_of("MonsterRepo"))
     worlds = monster_worlds(data)
@@ -102,14 +103,25 @@ def find_sheets(
     return found, refused
 
 
-def _sheet_data(version: ArchivedVersion, archive: Archive | None) -> ExportedData:
-    """The capture's data, or its re-derivation if the sheets carry no key.
+def _names_monsters(data: ExportedData) -> bool:
+    """Whether the sheets carry their monster's key."""
+    return any("monster" in row for row in data.rows(key_of("AssetRepo")).values())
 
-    ``rebuild=True``: the cache cannot see a model that changed today, and the
-    key is exactly that.
+
+def data_with(
+    version: ArchivedVersion, archive: Archive | None, holds: Callable[[ExportedData], bool]
+) -> ExportedData:
+    """The capture's data, or its re-derivation where it lacks what the sheets are cut by.
+
+    ``rebuild=True``: the cache cannot see a model that changed today, and what
+    the capture lacks is exactly that.
+
+    Args:
+        archive: Where the capture's bundle lives; None reads the capture as it stands.
+        holds: Whether the data has what the caller cuts its sheets by.
     """
     data = version.data()
-    if archive is None or any("monster" in row for row in data.rows(key_of("AssetRepo")).values()):
+    if archive is None or holds(data):
         return data
     try:
         rebuilt = rederive(archive, version.entry, rebuild=True)

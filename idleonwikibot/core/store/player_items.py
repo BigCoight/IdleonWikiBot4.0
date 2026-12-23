@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.player_gear import Worn
-from idleonwikibot.core.store.rederive import CannotRederive, rederive
+from idleonwikibot.core.store.sprites.find import data_with
 from idleonwikibot.models._core.exported_data import ExportedData, whole_in
 from idleonwikibot.repos._core.places import key_of
 
@@ -37,7 +37,7 @@ class GearItems:
 
 def gear_items(version: ArchivedVersion, archive: Archive | None) -> GearItems:
     """Every item the capture lets the player wear, by its slot, and the weapon sheet's maps."""
-    data = _data(version, archive)
+    data = data_with(version, archive, _maps_weapons)
     slots = {str(row.get("typeGen")): (whole_in(row, "row"), whole_in(row, "slot"))
              for row in data.rows(key_of("EquipSlotRepo")).values()}
     items = GearItems()
@@ -54,12 +54,6 @@ def gear_items(version: ArchivedVersion, archive: Archive | None) -> GearItems:
     return items
 
 
-def _data(version: ArchivedVersion, archive: Archive | None) -> ExportedData:
-    """The capture's data, or its re-derivation where it holds neither weapon map."""
-    data = version.data()
-    if archive is None or any(data.rows(key_of(one)) for one in MAPS):
-        return data
-    try:
-        return rederive(archive, version.entry, rebuild=True).version.data()
-    except CannotRederive:
-        return data
+def _maps_weapons(data: ExportedData) -> bool:
+    """Whether the data holds a weapon sheet's map."""
+    return any(data.rows(key_of(one)) for one in MAPS)

@@ -16,7 +16,7 @@ from idleonwikibot.models.overrides.names.ore_muncher_names import (
     OreMuncherNamesMuncher,
 )
 from idleonwikibot.models.plumbing.assets.asset_records import AssetRecord
-from idleonwikibot.models.world_7.ore_muncher import (
+from idleonwikibot.models.world_1.ore_muncher.ore_muncher import (
     OreMuncher,
     OreMuncherExpFormula,
     OreMuncherName,
@@ -30,7 +30,7 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
-from idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_repo import OreMunchFoodRepo
+from idleonwikibot.repos.world_1.ore_muncher.ore_munch_food_repo import OreMunchFoodRepo
 
 #: The save slot a step sets, by its name in `overrides/names/save_indexes`: the first muncher's
 #: rank (`Research[19][2t]` at `t` 0). Every muncher's `ExpReq` is the same curve of its own rank.
