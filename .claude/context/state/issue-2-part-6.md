@@ -450,9 +450,9 @@ For the last 100 seconds the form is still shown, but attacks use ordinary accur
 
 **Where.** `CreateDmgPixel` (the miss), `HitChancePCT`, `PlayerAccTot`, `TesseractArcanist`.
 
-## Baby Boa: a sixth of Killroy's extra mobs land on a platform with no way up (1.27a)
+## Baby Boa: a sixth of Killroy's extra mobs land on an invisible platform (1.27a)
 
-**What it does.** The map (19) has six platforms monsters can stand on. Platform 0, above the Darts game (x 309 to 543, y 56), is linked to the platform below it, but the link's position is **x = -30**, off the left edge of the map: there is no rope or ladder. Of every map in the game, it is the only one with a platform like this.
+**What it does.** The map (19) has six platforms monsters can stand on. Platform 0, above the Darts game (x 309 to 543, y 56), is linked to the platform below it, but the link's position is **x = -30**, off the left edge of the map, so no rope or ladder is seen. The walking code goes to a ladder's x without checking the map's edge, so AUTO can climb there, off the screen. Three more Killroy maps have a hidden platform: Froggy Fields, Up Up Down Down and Sleepy Skyline ([Part 7](issue-2-part-7.md)).
 
 Normal play does not use it: the map's 17 monsters are placed on platforms 1, 3 and 4. Killroy does. Each kill has a 60% chance to add a monster, on any platform at random:
 
@@ -461,7 +461,7 @@ platform = randomInt(0, NumberOfNodes - 1)        0 to 5
 CreateMonster(Baby Boa, platform, random x)
 ```
 
-So 1 in 6 of the added monsters, 0.1 a kill, appears where the player cannot walk. Attacks that reach across platforms may still hit them; that was not tested.
+A timer adds more the same way. So 1 in 6 of the added monsters appears on a platform the player cannot see, reached only from outside the screen.
 
 **The fix.** Give the link a real position (a rope on the map), or skip platforms with no usable link when Killroy picks one. The smallest change is to pick from 1 to 5 on map 19.
 
