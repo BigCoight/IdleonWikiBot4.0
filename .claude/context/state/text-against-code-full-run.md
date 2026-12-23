@@ -2119,9 +2119,9 @@ right: 10 * AchieveStatus(219 = I LOVE These Mobs)
 
 **What it says.** The Smokin' Stars achievement says it gives 20% All Skill EXP. It is a single reward with no levels.
 
-**What the code gives.** The code adds the reward to one shared sum of skill EXP bonuses. Only Mining, Smithing, Choppin, Fishing, Alchemy, Catching, Trapping, Worship, Cooking and Spelunking EXP read that sum. Construction, Breeding, Laboratory, Sailing, Divinity, Gaming, Farming, Sneaking, Summoning and Research EXP have their own sums, which leave this bonus out, so those ten skills get nothing from it. In the ten skills that do read it, the amount is also wrong: the code adds 25%, not the 20% the text shows.
+**What the code gives.** Two things differ. The code pays 25 where the text says 20, and the bonus goes into the shared skill EXP total, which only some skills use: nine get it in full (Mining, Smithing, Choppin, Alchemy, Fishing, Catching, Trapping, Worship and Cooking), Spelunking gets a tenth of it, and the other ten get nothing.
 
-Shown: +20% EXP in every skill. Applied: +25% in ten skills, +0% in the other ten. Confidence: high.
+Shown: +20% EXP in every skill. Applied: +25% in nine skills, +2.5% in Spelunking, +0% in the other ten. Confidence: high.
 
 ```
 wrong: 25 * AchieveStatus(284 = Smokin' Stars)
