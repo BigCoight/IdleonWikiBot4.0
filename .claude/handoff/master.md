@@ -7,6 +7,7 @@
 - **History**: the data (W27) and the timeline (W28) are merged, not on the wiki. W29 is merged too. **W30**, the release, started 2026-12-23 (`local_e5bb338c-d81c-4329-beee-dbb2144347c7`, branch `claude/task-w30-d5cce6`) on its dry runs: four gos, and the dates of 1.25 to 1.27a are in (2026-12-23), so its data is redrawn with them. The release sends every changelog page's data again (new wording, `year`, The Slab). Known false arrival: Tempest Gear on 1.00e. L5 (logic drafts) waits for L2's formula parts. C4 needs nobody else writing code.
 - **W24** merged and live; the Gift Codes dates are live since 2026-12-23 and the box on #14 is ticked.
 - **L6** merged 2026-12-23: issue #2's Part 7 is answered in `context/state/issue-2-part-7.md`. Its seven comments are posted and the boxes ticked.
+- **#14, two boxes added 2026-12-23:** W31 (what Celestial Skulls give) is filed. The Slab on the changelog is built and ships with W30; the box also asks for it in an item's own History, which the signed-off design leaves out: the maintainer is asked.
 - **L3** merged; its write-ups are posted on #2.
 - **Archived 2026-12-22:** the L3, T4, D4, W24 and W121 sessions. W121's 225 unmerged commits are also on `keep/w121-cool-solomon`.
 - **C1** resumed 2026-12-23 (`local_cb672825-61d4-4fe0-a58f-4b7b1157850e`): merges main, fixes the seven known failures, then READY; the rest of its `handoff/C1.md` follows.
