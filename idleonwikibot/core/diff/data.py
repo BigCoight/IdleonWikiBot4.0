@@ -17,6 +17,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from pathlib import Path
+from typing import TypeIs
 
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.store import generated_files
@@ -45,6 +46,11 @@ class _Missing:
 
 #: The one instance, so a caller can test for it with ``is``.
 MISSING = _Missing()
+
+
+def missing(value: Json | _Missing) -> TypeIs[_Missing]:
+    """Whether a compared side is :data:`MISSING`: it has no such field."""
+    return isinstance(value, _Missing)
 
 
 @dataclass(frozen=True, slots=True)
@@ -348,9 +354,9 @@ def diff_keyed(
     new: Keyed,
     old_version: str = "old",
     new_version: str = "new",
-    only: str | None = None,
+    only: str | None = None, names: frozenset[str] | None = None,
 ) -> ExportDiff:
-    """Compare two merged keyed exports, repository by repository.
+    """Compare two merged keyed exports, repository by repository; ``names`` limits it to those repositories.
 
     Both sides are ``Category/RepoName -> rows``, which is what a live export
     directory and an archived ``data.json`` both reduce to. Rows come out ordered
@@ -365,7 +371,7 @@ def diff_keyed(
     result = ExportDiff(old_version=old_version, new_version=new_version)
     for key in sorted(set(old) | set(new)):
         category, name = split_key(key)
-        if only and only.lower() not in name.lower():
+        if (only and only.lower() not in name.lower()) or (names is not None and name not in names):
             continue
         if key not in new or key not in old:
             # A repository on one side only still has rows, and they are the

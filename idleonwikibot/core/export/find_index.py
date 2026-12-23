@@ -25,6 +25,7 @@ indexes what it has, and ``meta`` says what it held.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sqlite3
 from collections.abc import Iterator
@@ -32,9 +33,16 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.store import generated_files
+from idleonwikibot.core.store.fingerprint import code_digest, digest_bytes, digest_text
 
 #: The index file's name, in a build's export directory.
 INDEX_FILE = "find.sqlite"
+
+#: What went into an index: how many of each, by name, and whether the logic files were there.
+type Summary = dict[str, str | int | bool]
+
+#: The index's own record of what it was made from.
+MADE_FROM = "made_from"
 
 #: A string past this length is cut; the beginning is what a search names.
 LONGEST = 300
@@ -149,7 +157,34 @@ def _repository_files(root: Path) -> Iterator[tuple[str, Path]]:
         yield path.relative_to(base).with_suffix("").as_posix(), path
 
 
-def build_index(label: str, sections: Path | None, exported: Path, target: Path | None = None) -> dict[str, Any]:
+def _digest(label: str, sections: Path | None, exported: Path) -> str:
+    """The digest of everything an index is made from."""
+    files = [] if sections is None else [(one.name, one) for one in generated_files.json_files(sections) if not one.stem.startswith("_")]
+    files += _repository_files(exported)
+    files += [(name.name, exported / name) for name in (RULES_FILE, HANDLERS_FILE) if generated_files.exists(exported / name)]
+    lines = (f"{name}={digest_bytes(generated_files.read_bytes(path))}" for name, path in files)
+    return digest_text(code_digest(only=("core/export/find_index.py",)), label, str(sections is None), *lines)
+
+
+def _standing(target: Path, made_from: str) -> Summary | None:
+    """What went into the index at ``target``, where it was made from the same files; None where it is made again."""
+    if not target.is_file():
+        return None
+    db = sqlite3.connect(target)
+    try:
+        held: Summary = {key: json.loads(value) for key, value in db.execute("SELECT key, value FROM meta")}
+    except sqlite3.DatabaseError:
+        return None
+    finally:
+        db.close()
+    if held.pop(MADE_FROM, None) != made_from:
+        return None
+    # An index is stale by its age against the logic files, which are written again with what they held.
+    os.utime(target)
+    return held
+
+
+def build_index(label: str, sections: Path | None, exported: Path, target: Path | None = None) -> Summary:
     """Write ``find.sqlite`` for one build.
 
     Args:
@@ -164,6 +199,10 @@ def build_index(label: str, sections: Path | None, exported: Path, target: Path 
         "handlers": bool, "hits": n}``.
     """
     target = target or exported / INDEX_FILE
+    made_from = _digest(label, sections, exported)
+    standing = _standing(target, made_from)
+    if standing is not None:
+        return standing
     partial = target.with_suffix(".building")
     partial.unlink(missing_ok=True)
     db = sqlite3.connect(partial)
@@ -175,7 +214,7 @@ def build_index(label: str, sections: Path | None, exported: Path, target: Path 
         for path in generated_files.json_files(sections):
             if path.stem.startswith("_"):
                 continue
-            writer.tree(SECTION, path.stem, json.loads(generated_files.read_bytes(path)))
+            writer.tree(SECTION, path.stem, generated_files.read_json(path))
             held += 1
 
     repositories = 0
@@ -190,7 +229,7 @@ def build_index(label: str, sections: Path | None, exported: Path, target: Path 
 
     db.execute("CREATE INDEX num_value ON num (value)")
     db.execute("CREATE INDEX txt_value ON txt (value)")
-    summary = {
+    summary: Summary = {
         "label": label,
         "sections": held,
         "repositories": repositories,
@@ -198,7 +237,7 @@ def build_index(label: str, sections: Path | None, exported: Path, target: Path 
         "handlers": handlers,
         "hits": writer.next - 1,
     }
-    db.executemany("INSERT INTO meta VALUES (?,?)", [(k, json.dumps(v)) for k, v in summary.items()])
+    db.executemany("INSERT INTO meta VALUES (?,?)", [(k, json.dumps(v)) for k, v in {**summary, MADE_FROM: made_from}.items()])
     db.commit()
     db.close()
     partial.replace(target)

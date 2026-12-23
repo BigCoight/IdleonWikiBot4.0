@@ -498,6 +498,114 @@
   "how": "created by the bot"
  },
  {
+  "title": "Changelog/1.26",
+  "revid": 108553,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/Account",
+  "revid": 108569,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/Cards",
+  "revid": 108567,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/Enemies",
+  "revid": 108568,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/General",
+  "revid": 108570,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/Items",
+  "revid": 108566,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1",
+  "revid": 108557,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Anvil",
+  "revid": 108558,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Forge",
+  "revid": 108559,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Ore Muncher",
+  "revid": 108575,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Resource Fund",
+  "revid": 108560,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 2",
+  "revid": 108561,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 3",
+  "revid": 108562,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 4",
+  "revid": 108563,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 6",
+  "revid": 108564,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 7",
+  "revid": 108565,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.27",
+  "revid": 108692,
+  "summary": "Generated from 1.27",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.27a",
+  "revid": 108738,
+  "summary": "Generated from 1.27a",
+  "how": "created by the bot"
+ },
+ {
   "title": "Changelog/All Builds",
   "revid": 106743,
   "summary": "Changelog: every build's page, newest first, with its date and what it changed",
@@ -3042,6 +3150,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Data:Changelog 2026 Notes",
+  "revid": 108764,
+  "summary": "Notes page for the changelog entries of 2026",
+  "how": "created by the bot"
+ },
+ {
   "title": "Data:Event Pets Notes",
   "revid": 103955,
   "summary": "Notes for the Event Pets tables: the pet the Giftmas 2025 wish gives",
@@ -3078,6 +3192,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Events/Giftmas/2026",
+  "revid": 108715,
+  "summary": "Giftmas 2026 event page, drawn from the game's version 1.27",
+  "how": "created by the bot"
+ },
+ {
   "title": "Events/Halloween",
   "revid": 105551,
   "summary": "The Halloween event and its editions",
@@ -3093,6 +3213,12 @@
   "title": "File:Halloween Pumpkin (Premium Helmet).png",
   "revid": 106913,
   "summary": "The Halloween Pumpkin hat's picture under its page's name",
+  "how": "created by the bot"
+ },
+ {
+  "title": "File:Motherlode Vein.png",
+  "revid": 108724,
+  "summary": "Same picture as the Node file; mining nodes use the Vein name",
   "how": "created by the bot"
  },
  {
@@ -3813,6 +3939,24 @@
   "title": "Module:Changelog/1.25/data.json",
   "revid": 107039,
   "summary": "Generated from 1.25",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.26/data.json",
+  "revid": 108552,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.27/data.json",
+  "revid": 108691,
+  "summary": "Generated from 1.27",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.27a/data.json",
+  "revid": 108737,
+  "summary": "Generated from 1.27a",
   "how": "created by the bot"
  },
  {
@@ -5040,6 +5184,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Events/test",
+  "revid": 108712,
+  "summary": "Sandbox draft: Module:Events reading the test data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Events/test/data.json",
+  "revid": 108711,
+  "summary": "Sandbox draft: Giftmas 2026 event data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Farming/doc",
   "revid": 103666,
   "summary": "What this module is, and where its help is",
@@ -6069,6 +6225,54 @@
   "title": "Module:History/sandbox",
   "revid": 105269,
   "summary": "History footer: sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/test",
+  "revid": 108760,
+  "summary": "Sandbox draft: History timeline",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/test/World 1/Anvil/Anvil Tab 3/data.json",
+  "revid": 108754,
+  "summary": "Sandbox draft: History timeline",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/test/World 7/Spelunking/data.json",
+  "revid": 108753,
+  "summary": "Sandbox draft: History timeline",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/test/pages/47/data.json",
+  "revid": 108756,
+  "summary": "Sandbox draft: History timeline",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/test/pages/50/data.json",
+  "revid": 108755,
+  "summary": "Sandbox draft: History timeline",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/test/pages/64/data.json",
+  "revid": 108757,
+  "summary": "Sandbox draft: History timeline",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/test/pages/86/data.json",
+  "revid": 108759,
+  "summary": "Sandbox draft: History timeline",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/test/systems/data.json",
+  "revid": 108752,
+  "summary": "Sandbox draft: History timeline",
   "how": "created by the bot"
  },
  {
@@ -7188,6 +7392,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Template:Changelog",
+  "revid": 108762,
+  "summary": "A changelog entry added by an editor",
+  "how": "created by the bot"
+ },
+ {
   "title": "Template:Changelog/styles.css",
   "revid": 105138,
   "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
@@ -7215,6 +7425,18 @@
   "title": "Template:History/styles.css",
   "revid": 105277,
   "summary": "History footer: styles",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:History/test",
+  "revid": 108763,
+  "summary": "Sandbox draft: History timeline",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:History/test/styles.css",
+  "revid": 108761,
+  "summary": "Sandbox draft: History timeline",
   "how": "created by the bot"
  },
  {
@@ -8094,6 +8316,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Events/Giftmas/2026",
+  "revid": 108713,
+  "summary": "Sandbox draft: Giftmas 2026",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Farming",
   "revid": 99126,
   "summary": "W13 sandbox: Farming's crops and stickers beside their drafts",
@@ -8379,6 +8607,48 @@
   "title": "User:BigCoight/sandbox/Hidden Caps Changes",
   "revid": 107983,
   "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History Timeline/Amarok",
+  "revid": 108767,
+  "summary": "Sandbox draft: History timeline",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History Timeline/Anvil Tab 3, every build",
+  "revid": 108772,
+  "summary": "Sandbox draft: History timeline",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History Timeline/Beast Master",
+  "revid": 108769,
+  "summary": "Sandbox draft: History timeline",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History Timeline/Gold Pocketwatch",
+  "revid": 108766,
+  "summary": "Sandbox draft: History timeline",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History Timeline/Scripticus",
+  "revid": 108768,
+  "summary": "Sandbox draft: History timeline",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History Timeline/Spelunking",
+  "revid": 108770,
+  "summary": "Sandbox draft: History timeline",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/History Timeline/Spelunking, every build",
+  "revid": 108771,
+  "summary": "Sandbox draft: History timeline",
   "how": "created by the bot"
  },
  {

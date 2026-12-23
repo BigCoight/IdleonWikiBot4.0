@@ -16,7 +16,7 @@ secret lives.
 
 **The credentials follow the wiki uploader's rule** -- a TOML file beside the
 checkout, never inside a working tree, refused by
-:func:`~idleonwikibot.core.wiki.upload.check_safe` when it is somewhere a
+:func:`~idleonwikibot.core.credentials_file.check_safe` when it is somewhere a
 secret escapes from -- in a file of its own, :data:`CREDENTIALS`::
 
     refresh_token = "..."
@@ -37,12 +37,12 @@ import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from idleonwikibot.core.server.firestore import API_KEY, Opener, urlopen
-from idleonwikibot.core.wiki.upload import (
+from idleonwikibot.core.credentials_file import (
     CredentialsProblem,
     check_safe,
     credentials_home,
 )
+from idleonwikibot.core.server.firestore import API_KEY, Opener, urlopen
 
 #: What the server credentials file is called, beside the checkout.
 CREDENTIALS = "idleon-server-credentials.toml"

@@ -165,6 +165,10 @@ WITHHELD: dict[str, str] = {
         "of one. A button collides with a worker mid-merge in a way a typed "
         "command does not."
     ),
+    "promote-overlay": (
+        "It follows a merge on main, which is one person's queue: a button "
+        "would move a branch's builds under a run still reading them."
+    ),
     "app": (
         "It is this server. A form for it is a second process on a bound port "
         "and a page nobody wants."

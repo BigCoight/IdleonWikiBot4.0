@@ -94,18 +94,22 @@ def json_files(directory: Path, *, recursive: bool = False) -> list[Path]:
 
     The overlay's and the shared folder's (:func:`paths.layers`), each named once.
     """
+    if not recursive:
+        # A repository naming its sections by a prefix asks for this list, so it is read by names alone.
+        names = {name.removesuffix(COMPACTED) for layer in paths.layers(directory) if layer.is_dir() for name in os.listdir(layer)}
+        return sorted(directory / name for name in names if name.endswith(COMPACTS))
     return sorted({
         directory / plain(one).relative_to(layer)
         for layer in paths.layers(directory)
-        for one in _walked(layer, recursive)
+        for one in _walked(layer)
     })
 
 
-def _walked(layer: Path, recursive: bool) -> Iterator[Path]:
+def _walked(layer: Path) -> Iterator[Path]:
     if not layer.is_dir():
         return
     for pattern in (f"*{COMPACTS}", f"*{COMPACTS}{COMPACTED}"):
-        yield from (layer.rglob(pattern) if recursive else layer.glob(pattern))
+        yield from layer.rglob(pattern)
 
 
 def keep_cache(path: Path, text: str) -> None:

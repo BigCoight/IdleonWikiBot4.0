@@ -97,7 +97,7 @@ print(len(records), hashlib.sha256(text.encode("utf-8")).hexdigest())
 #: hashed. The root is that run's alone: what is compared here is two
 #: derivations, and two writers are the subject of another test.
 PIPELINE = """
-import hashlib, sys
+import hashlib, re, sys
 from pathlib import Path
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import Artefact
@@ -108,7 +108,8 @@ archive = Archive()
 entry = next(one for one in archive.entries() if one.label == label)
 rederive(archive, entry, root=root)
 for one in Artefact:
-    data = (root / entry.short_hash / one.filename).read_bytes()
+    # How long each fact took is the run's own; it is no part of what was derived.
+    data = re.sub(rb'"fact_seconds": \\{[^}]*\\}', b"", (root / entry.short_hash / one.filename).read_bytes())
     print(one.filename, hashlib.sha256(data).hexdigest())
 """
 

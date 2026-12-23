@@ -25,12 +25,20 @@ of it, and :class:`Subject` says which part and what sort of thing it is.
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass, replace
-from enum import StrEnum
-from typing import Any, Protocol
+from dataclasses import replace
+from typing import Any
 
 from pydantic import ValidationError
 
+from idleonwikibot.core.diff.component_subjects import (
+    component_said,
+    custom_requirement_said,
+)
+from idleonwikibot.core.diff.subject import COINS as COINS
+from idleonwikibot.core.diff.subject import UNRESOLVED as UNRESOLVED
+from idleonwikibot.core.diff.subject import Names as Names
+from idleonwikibot.core.diff.subject import Subject as Subject
+from idleonwikibot.core.diff.subject import SubjectKind as SubjectKind
 from idleonwikibot.core.extract.game_values import is_entry
 from idleonwikibot.core.wiki.curves import CURVES, curve_text, fitted_curve
 from idleonwikibot.core.wiki.drops import talent_index
@@ -40,7 +48,6 @@ from idleonwikibot.models._core.common.component import Component
 from idleonwikibot.models._core.common.counted_curve import CountedCurve
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.common.scaling import Scaling
-from idleonwikibot.models._core.component_kind import ComponentKind
 from idleonwikibot.models._core.drop_kind import DropKind
 from idleonwikibot.models._core.formula import DECAY_KNEE, describe, is_known
 from idleonwikibot.models.account.friends.friend_bonuses_record import FriendCurve
@@ -49,6 +56,7 @@ from idleonwikibot.models.enemies.drop import Drop
 from idleonwikibot.models.enemies.numbers import positional as number
 from idleonwikibot.models.enemies.tempest_drops import DustRange
 from idleonwikibot.models.enemies.tempest_gear import StatRange
+from idleonwikibot.models.npcs.dialogue import NpcCustomRequirement
 from idleonwikibot.models.talents.classes.class_drops import TypeRange
 from idleonwikibot.models.world_6.sneaking.sneaking_mastery_scaling import (
     SneakingMasteryScaling,
@@ -56,99 +64,6 @@ from idleonwikibot.models.world_6.sneaking.sneaking_mastery_scaling import (
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie_cost_growth import (
     MenagerieCostGrowth,
 )
-
-#: What the game calls money in a drop table, and what a reader calls it.
-COINS = "Coins"
-
-
-class SubjectKind(StrEnum):
-    """What sort of thing a sentence is about, for a renderer that can draw it.
-
-    **Not the same question as which id namespace a name is in.** Money proves
-    it: a coin drop names nothing at all, and what a page draws for it is the
-    amount. A renderer maps these to whatever it has -- the wiki to its own
-    templates, the terminal to nothing.
-    """
-
-    Item = "Item"
-    Monster = "Monster"
-    Coins = "Coins"
-    Talent = "Talent"
-    #: A companion: drawn with its picture, but a pet has no page of its own.
-    Pet = "Pet"
-
-
-class Names(Protocol):
-    """The joins a sentence needs, as much of them as it needs.
-
-    A protocol rather than an import: `core.wiki.source.Source` satisfies it
-    already and this package does not depend on that one. A caller with no
-    repositories to hand passes :data:`UNRESOLVED` and every name comes back as
-    the id it went in as.
-    """
-
-    def item_name(self, internal: str) -> str: ...
-
-    def card_name(self, internal: str) -> str: ...
-
-    def recipe_at(self, tab: int, position: int) -> str: ...
-
-    def talent_at(self, index: int) -> str: ...
-
-
-class _Unresolved:
-    """Every name as the id it came in as, for a build with nothing to ask."""
-
-    def item_name(self, internal: str) -> str:
-        return internal
-
-    def card_name(self, internal: str) -> str:
-        return internal
-
-    def recipe_at(self, tab: int, position: int) -> str:
-        return f"SmithingRecipes{tab} {position}"
-
-    def talent_at(self, index: int) -> str:
-        return f"TalentBook {index}"
-
-
-#: What a changelog uses where the build being compared has no sections to build
-#: repositories from. An archived capture need not have them, and a changelog
-#: that refuses to render is worse than one whose names are ids.
-UNRESOLVED: Names = _Unresolved()
-
-
-@dataclass(frozen=True, slots=True)
-class Subject:
-    """One side's sentence, and the part of it a renderer may draw.
-
-    Three fields rather than one because the three questions are separate, and
-    money is what separates them: what the sentence *says*, which run of
-    characters inside it may be replaced by a drawing, and what to hand that
-    drawing. For an item all three agree -- the name is the text and the
-    argument. For a coin drop the text is ``69x Coins`` and the argument is
-    ``69``, because the wiki's own template says "coins" itself.
-    """
-
-    said: str
-    #: The run of characters inside :attr:`said` a renderer may replace. Empty
-    #: where nothing in the sentence is drawable.
-    shown: str = ""
-    #: What to hand the drawing. The same as :attr:`shown` unless a kind says
-    #: otherwise.
-    argument: str = ""
-    #: What sort of thing :attr:`shown` is, or None where it is nothing a
-    #: renderer has a way to draw.
-    kind: SubjectKind | None = None
-    #: The run inside :attr:`said` that is a probability (`` (0.001)``), drawn
-    #: as the wiki's chance template, and the probability written positionally
-    #: for it. Empty where the sentence states no odds.
-    odds: str = ""
-    chance: str = ""
-
-    def __post_init__(self) -> None:
-        if self.shown and not self.argument:
-            object.__setattr__(self, "argument", self.shown)
 
 
 def _quantity(drop: Drop) -> str:
@@ -217,35 +132,6 @@ def _drop_said(drop: Drop, names: Names) -> Subject:
         said=f"{_quantity(drop)}{shown}{chance}",
         shown=shown,
         kind=SubjectKind.Item,
-    )
-
-
-def component_said(part: Component, names: Names) -> Subject:
-    """One ingredient as a sentence, the way a drop is one.
-
-    A recipe's ingredient and a monster's drop are the same fact from two
-    sides, so they read the same way: `10000x Copper Ore`, with the item drawn.
-
-    **Only an item is drawn.** The other kinds are an index into a table of
-    their own -- `Liquid 3`, `Spice 2`, `Meal 14` -- and the wiki has no page
-    filed under that number, so the sentence says what the game says and asks
-    for no picture.
-
-    A negative quantity is the game's way of saying "this, and the amount is
-    somewhere else", so no count is written for one.
-    """
-    if part.kind is ComponentKind.Item:
-        shown = names.item_name(part.item)
-        return Subject(
-            said=shown if part.quantity < 0 else f"{reading(part.quantity)}x {shown}",
-            shown=shown,
-            kind=SubjectKind.Item,
-        )
-    reference = part.kind.value if not part.item else f"{part.kind.value} {part.item}"
-    return Subject(
-        said=reference
-        if part.quantity < 0
-        else f"{reading(part.quantity)}x {reference}"
     )
 
 
@@ -366,6 +252,7 @@ SAID: dict[type[Any], Callable[[Any, Names], Subject]] = {
     RollRange: roll_range_said,
     DustRange: coin_range_said,
     TypeRange: coin_range_said,
+    NpcCustomRequirement: custom_requirement_said,
 }
 
 

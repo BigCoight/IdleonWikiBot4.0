@@ -270,14 +270,19 @@ def discover(package: ModuleType) -> list[type[Subject]]:
     imported by another module is published once. The order is the titles', not
     the modules': moving a subject to another folder leaves the manifest as it was.
     """
-    found: list[type[Subject]] = []
+    return sorted(defined_in(package, Subject), key=_title)
+
+
+def defined_in[T](package: ModuleType, base: type[T]) -> list[type[T]]:
+    """Every subclass of ``base`` defined in a module under ``package``, in the modules' order."""
+    found: list[type[T]] = []
     for info in sorted(pkgutil.walk_packages(package.__path__, package.__name__ + "."), key=_module_name):
         module = importlib.import_module(info.name)
         for value in own_attributes(module).values():
-            if (is_class(value) and issubclass(value, Subject) and value is not Subject
+            if (is_class(value) and issubclass(value, base) and value is not base
                     and value.__module__ == module.__name__):
                 found.append(value)
-    return sorted(found, key=_title)
+    return found
 
 
 def _module_name(info: pkgutil.ModuleInfo) -> str:

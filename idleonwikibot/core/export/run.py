@@ -19,8 +19,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.core.export.cache import ExportCache
+from idleonwikibot.core.export.cache import ExportCache, asked_of
 from idleonwikibot.core.export.find_index import build_index
+from idleonwikibot.core.export.kept_repositories import keeping
 from idleonwikibot.core.export.parts import (
     RepoResult,
     build_one,
@@ -183,9 +184,11 @@ def export_all(
             progress(len(results) + len(summary.absent), total, name)
 
     pending = [name for name in names if name not in results]
+    if store is not None and pending:
+        keeping(version)
     count = worker_count(PER_WORKER, len(pending), workers if workers > 0 else None)
     if len(pending) > 1 and count > 1:
-        _in_workers(version, root, pending, typescript, tolerant, count, results, done)
+        _in_workers(version, root, pending, typescript, tolerant, count, results, done, store is not None)
     else:
         for name in pending:
             results[name] = build_one(version, by_class[name], root, typescript, tolerant)
@@ -237,12 +240,13 @@ def _in_workers(
     count: int,
     results: dict[str, RepoResult],
     done: Callable[[str], None],
+    keep: bool,
 ) -> None:
     """Build ``pending`` in ``count`` processes, each holding its own ``Version``."""
     with ProcessPoolExecutor(
         max_workers=count,
         initializer=start_worker,
-        initargs=(version.version, str(version.sections_root), version.strict),
+        initargs=(version.version, str(version.sections_root), version.strict, keep),
     ) as pool:
         futures = {
             pool.submit(work, name, str(root), typescript, tolerant): name for name in pending
@@ -260,18 +264,20 @@ def _keep(
     reused: list[str],
 ) -> None:
     """Store every export built this run under the key of what it read."""
-    keys: dict[str, str] = {}
+    keys = dict(store.restored)
+
+    def below(name: str) -> dict[str, str]:
+        return {one: key_of(one) for one in results[name].reads.get("repositories", []) if one in results}
 
     def key_of(name: str) -> str:
         if name not in keys:
-            reads = results[name].reads
-            below = {one: key_of(one) for one in reads.get("repositories", []) if one in results}
-            keys[name] = store.key(name, reads, below)
+            result = results[name]
+            keys[name] = store.key(name, asked_of(result), result.models, below(name))
         return keys[name]
 
     for name in names:
         if name not in reused and results[name].failed is None:
-            store.store(results[name], key_of(name), root)
+            store.store(results[name], key_of(name), below(name), root)
 
 
 def _write_problems(root: Path, version: Version) -> None:

@@ -189,6 +189,12 @@ def read_in_batches(wiki: Wiki, titles: Sequence[str], size: int = 50) -> dict[s
     return found
 
 
+def item_names_of(text: str) -> dict[str, str]:
+    """Item ids to the names of their pages, from the Item data page's text."""
+    items = named_lists(text).get("items", [])
+    return {str(one["internalName"]): str(one["name"]) for one in items if "internalName" in one and "name" in one}
+
+
 #: The fields that name a row, the strings an article quotes to show it.
 KEY_FIELDS = ("name", "internalName", "internalname", "id", "key", "Name", "NameKey")
 

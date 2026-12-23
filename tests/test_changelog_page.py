@@ -9,7 +9,7 @@ from idleonwikibot.core.diff.changelog.common import ABSENT
 from idleonwikibot.core.diff.changelog.pages import FieldLine, Page, PatchPages, RowLine
 from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
 from idleonwikibot.core.extract.game_values import Json
-from idleonwikibot.core.wiki.changelog_page.cells import filled
+from idleonwikibot.core.wiki.changelog_page.fills import filled
 from idleonwikibot.core.wiki.changelog_page.held import held as changelog_page_held
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay, unmarked
 from idleonwikibot.core.wiki.changelog_page.page import (
@@ -33,6 +33,7 @@ from idleonwikibot.core.wiki.changelog_page.titles import (
     page_title,
     split,
 )
+from idleonwikibot.core.wiki.history.shapes import objects, text
 
 CURVE: dict[str, Json] = {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
 
@@ -92,17 +93,17 @@ def test_the_older_build_counts_only_where_it_had_rows() -> None:
 
 
 def test_a_mark_is_filled_from_the_rows_one_curve() -> None:
-    row = {"bonusCurve": CURVE, "effect": "+{% Critters"}
+    row: Json = {"bonusCurve": CURVE, "effect": "+{% Critters"}
     assert filled("+{% Critters", row) == "+{2 per level}% Critters"
     assert filled("}x Souls", row) == "{1 + 0.02 per level}x Souls"
 
 
-def test_a_row_with_no_curve_or_two_keeps_its_mark() -> None:
-    assert filled("+{% Critters", {"effect": "+{% Critters"}) == "+{% Critters"
-    assert filled("+{% Critters", {"a": CURVE, "b": {**CURVE, "per": 3}}) == "+{% Critters"
+def test_a_mark_no_one_curve_fills_reads_x() -> None:
+    assert filled("+{% Critters", {"effect": "+{% Critters"}) == "+x% Critters"
+    assert filled("+{% Critters", {"a": CURVE, "b": {**CURVE, "per": 3}}) == "+x% Critters"
 
 
-def _system(fields: tuple[FieldLine, ...], row: dict[str, Json], slug: str = "SailingArtifactRepo") -> dict[str, object]:
+def _system(fields: tuple[FieldLine, ...], row: dict[str, Json], slug: str = "SailingArtifactRepo") -> dict[str, Json]:
     line = RowLine(kind="added", title="Moai Head", key="0", fields=fields)
     page = Page(kind="data", slug=slug, title="Sailing Artifact", rows=[line])
     repo = RepoDiff(name=slug, added=["0"], rows={"0": row})
@@ -124,9 +125,9 @@ def test_a_mantissa_and_its_exponent_are_one_number() -> None:
         (FieldLine("Cost mantissa", ABSENT, "5"), FieldLine("Cost exponent", ABSENT, "108")),
         {"costMantissa": 5, "costExponent": 108},
     )
-    (field,) = drawn["new"][0]["fields"]  # type: ignore[index]
+    (field,) = objects(objects(drawn["new"])[0]["fields"])
     assert field["label"] == "Cost"
-    assert field["after"].startswith("{{Numdisplay|5000")
+    assert text(field, "after").startswith("{{Numdisplay|5000")
 
 
 def test_screen_positions_and_a_repeated_curve_are_not_shown() -> None:
@@ -135,7 +136,7 @@ def test_screen_positions_and_a_repeated_curve_are_not_shown() -> None:
         (curve, FieldLine("Icon x", ABSENT, "195"), FieldLine("Bonus", ABSENT, "+{% Lumi")),
         {"bonusCurve": CURVE, "iconX": 195, "bonus": "+{% Lumi"},
     )
-    assert drawn["new"][0]["fields"] == [{"label": "Bonus", "after": "+{2 per level}% Lumi"}]  # type: ignore[index]
+    assert objects(drawn["new"])[0]["fields"] == [{"label": "Bonus", "after": "+{2 per level}% Lumi"}]
 
 
 def test_an_unanswered_chance_is_published_as_written_and_reported() -> None:
@@ -144,14 +145,14 @@ def test_an_unanswered_chance_is_published_as_written_and_reported() -> None:
     page = Page(kind="data", slug="SailingArtifactRepo", title="Sailing Artifact", rows=[line])
     drawn = system(page, RepoDiff(name="SailingArtifactRepo", rows={"0": {}}), undecided)
     assert drawn is not None
-    assert drawn["new"][0]["fields"] == [{"label": "Drop chance", "after": "0.25"}]
+    assert objects(drawn["new"])[0]["fields"] == [{"label": "Drop chance", "after": "0.25"}]
     assert undecided == {"SailingArtifactRepo.Drop chance"}
 
 
 def test_a_row_is_named_by_its_rule_or_another_repositorys_row() -> None:
     assert _named("{name}, purchase {purchase}", {"name": "OBOLS", "purchase": 2}, "0:2", {}) == "OBOLS, purchase 2"
     rule = {"from": "StatueRepo", "key": "statue", "format": "{name} Statue"}
-    export = {"Item/StatueRepo": {"0": {"name": "Power"}}}
+    export: dict[str, Json] = {"Item/StatueRepo": {"0": {"name": "Power"}}}
     assert _named(rule, {"statue": 0}, "0", export) == "Power Statue"
     assert _named("{missing}", {"name": "x"}, "0", {}) == ""
 
@@ -189,10 +190,10 @@ def test_a_row_carries_its_picture_where_the_wiki_holds_one() -> None:
     line = RowLine(kind="added", title="Moai Head", key="0", fields=(FieldLine("Bonus", ABSENT, "x"),))
     page = Page(kind="data", slug="SailingArtifactRepo", title="Sailing Artifact", rows=[line])
     repo = RepoDiff(name="SailingArtifactRepo", rows={"0": {"name": "Moai Head"}})
-    export = {"Worlds/5/SailingArtifactRepo": {"0": {"name": "Moai Head"}}}
+    export: dict[str, Json] = {"Worlds/5/SailingArtifactRepo": {"0": {"name": "Moai Head"}}}
     drawn = system(page, repo, set(), export, PictureIndex({"SailingArtifactRepo": {"0": {"file": "Moai Head.png"}}}))
     assert drawn is not None
-    assert drawn["new"][0]["picture"] == "Moai Head.png"
+    assert objects(drawn["new"])[0]["picture"] == "Moai Head.png"
 
 
 def test_tables_nest_by_place_and_what_the_build_brings_is_marked() -> None:
@@ -219,7 +220,7 @@ def test_tables_nest_by_place_and_what_the_build_brings_is_marked() -> None:
 
 def test_a_field_repeating_the_rows_name_is_dropped() -> None:
     drawn = _system((FieldLine("Name", ABSENT, "Moai Head"), FieldLine("Bonus", ABSENT, "x")), {"name": "Moai Head"})
-    assert drawn["new"][0]["fields"] == [{"label": "Bonus", "after": "x"}]  # type: ignore[index]
+    assert objects(drawn["new"])[0]["fields"] == [{"label": "Bonus", "after": "x"}]
 
 
 def test_a_name_rule_naming_an_empty_field_gives_way_to_the_next() -> None:
@@ -234,22 +235,22 @@ def test_a_row_headed_by_its_key_takes_its_own_name() -> None:
     page = Page(kind="data", slug="SneakingItemRepo", title="Sneaking Item", rows=[line])
     drawn = system(page, RepoDiff(name="SneakingItemRepo", rows={"NjSym3": {"name": "Supra Symbol"}}), set())
     assert drawn is not None
-    assert drawn["new"][0]["name"] == "Supra Symbol"
+    assert objects(drawn["new"])[0]["name"] == "Supra Symbol"
 
 
 def test_a_placeholder_old_value_is_not_shown_as_a_value() -> None:
     drawn = _system((FieldLine("Bonus", "+{% who knows", "+{% Lumi Gains"), FieldLine("Map", "fillername", "Molten Edge")), {})
-    assert drawn["new"][0]["fields"] == [  # type: ignore[index]
-        {"label": "Bonus", "after": "+{% Lumi Gains"},
+    assert objects(drawn["new"])[0]["fields"] == [
+        {"label": "Bonus", "after": "+x% Lumi Gains"},
         {"label": "Map", "after": "Molten Edge"},
     ]
 
 
 def test_game_text_has_its_breaks_drawn_and_readouts_cut() -> None:
     drawn = _system((FieldLine("Description", ABSENT, "Get a }x multi! @ Total Bonus:$x"),), {})
-    assert drawn["new"][0]["fields"] == [{"label": "Description", "after": "Get a }x multi!"}]  # type: ignore[index]
+    assert objects(drawn["new"])[0]["fields"] == [{"label": "Description", "after": "Get a xx multi!"}]
     drawn = _system((FieldLine("Description", ABSENT, "Each_Gold_Vial @@ gives more"),), {})
-    assert drawn["new"][0]["fields"] == [{"label": "Description", "after": "Each Gold Vial<br>gives more"}]  # type: ignore[index]
+    assert objects(drawn["new"])[0]["fields"] == [{"label": "Description", "after": "Each Gold Vial<br>gives more"}]
 
 
 def test_a_bonus_a_level_fills_the_mark_where_the_row_has_no_curve() -> None:
@@ -265,12 +266,12 @@ def test_an_item_named_by_its_id_is_drawn_as_the_item() -> None:
     page = Page(kind="data", slug="GemShopItemRepo", title="Gem Shop Item", rows=[line])
     drawn = system(page, RepoDiff(name="GemShopItemRepo", rows={"0": {}}), set(), names=Named())  # type: ignore[arg-type]
     assert drawn is not None
-    assert drawn["new"][0]["fields"] == [{"label": "Item", "after": "{{ItemDisplay|Insta Operation}}"}]
+    assert objects(drawn["new"])[0]["fields"] == [{"label": "Item", "after": "{{ItemDisplay|Insta Operation}}"}]
 
 
 def test_a_fill_rule_says_what_a_names_mark_stands_for() -> None:
-    rule = {"fill": "{base} (+{step} each time)"}
-    row = {"base": 4000, "step": 2000}
+    rule: dict[str, Json] = {"fill": "{base} (+{step} each time)"}
+    row: Json = {"base": 4000, "step": 2000}
     assert _marked_by(rule, "Reach a Total Account LV of {", row, "0") == "Reach a Total Account LV of 4000 (+2000 each time)"
     assert _marked_by({}, "Reach a Total Account LV of {", row, "0") == "Reach a Total Account LV of {"
 
@@ -338,7 +339,9 @@ def test_an_area_past_the_cap_sends_a_page_per_system_and_parts(tmp_path: Path) 
 
 
 def test_an_areas_units_are_its_systems_or_its_own_tables() -> None:
-    area = {"name": "Items", "systems": [{"name": "Items", "tables": [{"name": "Item", "changed": [1] * 30}]}]}
+    thirty: list[Json] = [1] * 30
+    eighty: list[Json] = [1] * 80
+    area: dict[str, Json] = {"name": "Items", "systems": [{"name": "Items", "tables": [{"name": "Item", "changed": thirty}]}]}
     assert units_of(area) == [("Item", 30)]
-    area = {"name": "NPCs", "systems": [{"name": "Npc", "tables": [{"name": "Npc", "new": [1] * 80}]}]}
+    area = {"name": "NPCs", "systems": [{"name": "Npc", "tables": [{"name": "Npc", "new": eighty}]}]}
     assert units_of(area) == [("Npc", 80)]

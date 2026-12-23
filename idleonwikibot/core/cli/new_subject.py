@@ -116,7 +116,7 @@ def _drafted(args: argparse.Namespace) -> SubjectDraft:
     if args.section:
         if new_repo.run(argparse.Namespace(**{**vars(args), "name": args.model or args.name})):
             raise ValueError(f"new-repo could not write {args.model or args.name}'s repository")
-        registry.all_repositories.cache_clear()
+        registry.walked_repositories.cache_clear()
         names = [f"{args.model or args.name}Repo"]
     else:
         names = [one.strip() for one in args.repo.split(",") if one.strip()]

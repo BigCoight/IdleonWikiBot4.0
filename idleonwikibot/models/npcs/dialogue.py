@@ -23,6 +23,7 @@ class NpcCustomRequirement(Model):
 
     class Meta:
         match_on = "description"
+        whole = True
 
     def render(self) -> str:
         return f"{self.description} {self.target}"

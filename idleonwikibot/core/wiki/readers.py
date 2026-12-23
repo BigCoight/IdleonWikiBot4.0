@@ -6,10 +6,14 @@ import re
 from collections.abc import Collection
 
 from idleonwikibot.core.wiki.client import Wiki
+from idleonwikibot.core.wiki.update_checks import item_names_of, read_in_batches
 
 #: The namespaces a reader can pass through on its way to an article. Everything
 #: else (Help, User, Talk) is a page about the data, not a use of it.
 CARRIERS = ("Module", "Template", "Data")
+
+#: What a page that is not code ends with: it names a table where its rows or styles do, and queries none.
+NOT_CODE = (".json", ".css")
 
 
 def _queries(text: str, table: str) -> bool:
@@ -38,6 +42,7 @@ class Lookups:
         self.wiki = wiki
         self._embedded: dict[str, list[str]] = {}
         self._carriers: dict[str, list[str]] = {}
+        self._item_names: dict[str, str] | None = None
 
     def embedded_in(self, title: str) -> list[str]:
         if title not in self._embedded:
@@ -47,11 +52,16 @@ class Lookups:
     def carriers(self, table: str) -> list[str]:
         """The templates and modules that query a Cargo table."""
         if table not in self._carriers:
-            self._carriers[table] = [
-                title for title in self.wiki.search_text(table, "10|828")
-                if (text := self.wiki.read(title)) and _queries(text, table)
-            ]
+            named = [one for one in self.wiki.search_text(table, "10|828") if not one.endswith(NOT_CODE)]
+            texts = read_in_batches(self.wiki, named)
+            self._carriers[table] = [one for one in named if (text := texts.get(one)) and _queries(text, table)]
         return self._carriers[table]
+
+    def item_names(self) -> dict[str, str]:
+        """Item ids to the names of their pages, from the Item data page as it stands."""
+        if self._item_names is None:
+            self._item_names = item_names_of(self.wiki.read("Module:Item/data.json") or "{}")
+        return self._item_names
 
 
 def readers_of(wiki: Wiki, data_title: str, tables: Collection[str], lookups: Lookups | None = None) -> list[str]:

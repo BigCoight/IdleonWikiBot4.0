@@ -15,8 +15,8 @@ from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.export.run import PROBLEMS
 from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.wiki import changes
-from idleonwikibot.core.wiki.changelog_page.marking import gameplay
-from idleonwikibot.core.wiki.changelog_page.rows import system
+from idleonwikibot.core.wiki.changelog_page.marking import marking, published_in
+from idleonwikibot.core.wiki.changelog_page.rows import cards_kept, system
 from idleonwikibot.core.wiki.changelog_page.titles import (
     BUILDS_FILE,
     BUILDS_TITLE,
@@ -27,6 +27,7 @@ from idleonwikibot.core.wiki.changelog_page.titles import (
     area_text,
     area_title,
     data_title,
+    former_name,
     page_text,
     page_title,
     split_text,
@@ -157,6 +158,7 @@ def data_page(
     arrived: frozenset[str] = frozenset(),
     names: Names = UNRESOLVED,
     existed: frozenset[tuple[str, ...]] | None = None,
+    holding: Mapping[str, int] | None = None,
 ) -> Built:
     """The build's data page: areas -> systems -> subsystems -> tables, in ``places.toml``'s order.
 
@@ -171,9 +173,10 @@ def data_page(
         arrived: The repositories with no rows on the older build.
         existed: The places with rows on the older build (:func:`places_with_rows`),
             for marking a system the newer build brings; ``None`` marks none.
+        holding: The rows of each repository either build holds, for :func:`published_in`.
     """
     repos = {one.name: one for one in diff.repos}
-    published = gameplay()
+    published = published_in(holding or {})
     tables: list[dict[str, Any]] = []
     undecided: set[str] = set()
     for page in pages.data:
@@ -182,19 +185,24 @@ def data_page(
         drawn = system(page, repos[page.slug], undecided, export, pictures, names)
         if drawn is None:
             continue
+        if page.slug in arrived:
+            drawn = cards_kept(drawn)
         at = place(page.slug, page.category)
+        title = marking().title_of(page.slug)
         drawn = {
-            **drawn, "name": short_name(page.title, at), "table": page.title, "place": list(at),
+            **drawn, "name": title or short_name(page.title, at), "table": title or page.title, "place": list(at),
             "repository": page.slug,
         }
         if page.slug in arrived:
             drawn["arrived"] = True
         tables.append(drawn)
+    was = former_name(pages.new_version)
     return Built(
         page={
             "_generated": {"from": pages.new_version},
             "old": changes.wiki_label(pages.old_version),
             "new": changes.wiki_label(pages.new_version),
+            **({"was": was} if was else {}),
             "areas": _nested(tables, existed),
         },
         held=dict(held_back),
@@ -219,8 +227,10 @@ def row_counts(version: ArchivedVersion) -> dict[str, int]:
     }
 
 
-def write(root: Path, built: Built) -> Path:
+def write(root: Path, built: Built, year: str = "") -> Path:
     """The data page and the held repositories, into a changelog tree.
+
+    The page says the ``year`` its build was published, whose notes page holds the entries added by hand.
 
     A split an earlier run recorded is removed: whether this page splits is
     measured again.
@@ -230,7 +240,7 @@ def write(root: Path, built: Built) -> Path:
     (root / BUILDS_FILE).unlink(missing_ok=True)
     (root / HELD_FILE).write_text(json.dumps(built.held, indent=1) + "\n", encoding="utf-8", newline="\n")
     path = root / DATA_FILE
-    path.write_text(json.dumps(built.page, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    path.write_text(json.dumps({"year": year, **built.page} if year else built.page, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     return path
 
 

@@ -10,6 +10,10 @@ from __future__ import annotations
 import ctypes
 import os
 
+#: Set in the environment while several steps run at once: the parts the machine is split into,
+#: one of which a step's workers may fill.
+SHARE = "IDLEONWIKIBOT_SHARE"
+
 
 def free_memory() -> int | None:
     """Bytes of physical memory available now, or ``None`` where the system will not say."""
@@ -49,8 +53,9 @@ def worker_count(per_worker: int, tasks: int, asked: int | None = None) -> int:
     """
     if asked is not None:
         return max(1, min(asked, tasks))
-    cores = max(1, (os.cpu_count() or 1) - 1)
+    share = max(1, int(os.environ.get(SHARE, "1")))
+    cores = max(1, ((os.cpu_count() or 1) - 1) // share)
     free = free_memory()
     # Half of what is free, so the parent and the machine's other work keep room.
-    by_memory = cores if free is None else max(1, free // 2 // per_worker)
+    by_memory = cores if free is None else max(1, free // 2 // share // per_worker)
     return max(1, min(cores, by_memory, tasks))

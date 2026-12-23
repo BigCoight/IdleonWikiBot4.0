@@ -18,7 +18,9 @@ labels = [
   "Icon x", "Icon y", "Screen x", "Screen y", "Background x", "Background y",
   "Level x", "Level y", "Level offset x", "Level offset y", "Description x",
   "Description y", "Description width", "Particle hue", "Image id", "Filler",
-  "Sprite offset x", "Sprite offset y",
+  "Sprite offset x", "Sprite offset y", "Value marks", "Mark curves",
+  # A rule's record: which rule the code runs, and what it is given.
+  "Fact", "Rule", "Arguments", "Input",
 ]
 patterns = ['^Unread column [0-9]+$']
 
@@ -28,6 +30,8 @@ patterns = ['^Unread column [0-9]+$']
 [placeholders]
 texts = ["fillername", "desc", "name"]
 phrases = ["who knows", "not officially in the game"]
+# The game's text for an empty one: left off on either side.
+empty = ["blank420q"]
 
 # How one system's rows read. Every key is optional.
 #   name    What a row is called where its key is an index: a format over the
@@ -36,9 +40,14 @@ phrases = ["who knows", "not officially in the game"]
 #           format = "<format over that row>" }. A list is tried in order; a
 #           format naming an empty field gives way to the next. Without one, a
 #           row headed by its key takes its own `name` or `displayName`.
+#   title   What the table is called, where its repository's name is not what a
+#           reader calls it.
 #   fill    What a `{` in the row's name stands for where no curve fills it: a
 #           format over the row's fields.
 #   rename  A field's label, as the wiki says it.
+#   filled_by  In a table keyed by place (a shop slot), the field naming what
+#           fills the place: another thing there is drawn as one that came and
+#           one that left.
 #   hide    Fields of this system only that a reader has no use for.
 [readable.AlchemyBubbleRepo]
 hide = ["Index", "Bonus key"]
@@ -70,7 +79,16 @@ name = "Level {level}"
 [readable.DancingCoralUpgradeRepo]
 name = "{shrine}"
 
+# A recipe's steps are its components' own recipes, each said on its own item.
+[readable.ItemRepo]
+hide = ["Steps"]
+
+# What a dialogue line asks for is said by its quest.
+[readable.NpcRepo]
+hide = ["Kind", "Level requirement", "Level type"]
+
 [readable.GemShopItemRepo]
+filled_by = "item"
 name = "{shopName}"
 
 [readable.MenagerieJellyPanelRepo]
@@ -81,6 +99,12 @@ fill = "{base} (+{step} each time)"
 
 [readable.MenagerieRankRepo]
 name = "Rank {rank}"
+
+# Which items it holds: an item's new name is said on the item, and its place is
+# hidden by the model.
+[readable.SlabItemOrderRepo]
+title = "The Slab"
+hide = ["Display name"]
 
 [readable.SneakingUpgradeRepo]
 hide = ["Width", "Height", "Position"]

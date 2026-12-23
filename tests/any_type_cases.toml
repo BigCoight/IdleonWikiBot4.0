@@ -233,7 +233,7 @@
 "misc" = 15
 
 ["idleonwikibot/core/cli/update_checklist.py"]
-"misc" = 45
+"misc" = 43
 
 ["idleonwikibot/core/cli/update_report.py"]
 "misc" = 9
@@ -246,7 +246,7 @@
 
 ["idleonwikibot/core/cli/wiki_changes.py"]
 "explicit-any" = 1
-"misc" = 49
+"misc" = 48
 
 ["idleonwikibot/core/cli/wiki_check.py"]
 "misc" = 6
@@ -332,8 +332,8 @@
 "misc" = 9
 
 ["idleonwikibot/core/coverage/not_yet_read.py"]
-"explicit-any" = 5
-"misc" = 64
+"explicit-any" = 4
+"misc" = 35
 
 ["idleonwikibot/core/diff/assets.py"]
 "misc" = 4
@@ -400,8 +400,7 @@
 "misc" = 3
 
 ["idleonwikibot/core/export/cache.py"]
-"explicit-any" = 8
-"misc" = 77
+"misc" = 4
 
 ["idleonwikibot/core/export/find_index.py"]
 "explicit-any" = 3
@@ -427,7 +426,7 @@
 
 ["idleonwikibot/core/export/run.py"]
 "explicit-any" = 3
-"misc" = 20
+"misc" = 13
 
 ["idleonwikibot/core/export/ts_export.py"]
 "comparison-overlap" = 7
@@ -1113,10 +1112,6 @@
 
 ["idleonwikibot/core/wiki/card_check.py"]
 "misc" = 20
-
-["idleonwikibot/core/wiki/changelog_history.py"]
-"explicit-any" = 18
-"misc" = 185
 
 ["idleonwikibot/core/wiki/changelog_page/cells.py"]
 "call-overload" = 1
@@ -4159,11 +4154,6 @@
 "explicit-any" = 14
 "misc" = 91
 
-["tests/test_changelog_history.py"]
-"explicit-any" = 5
-"misc" = 130
-"type-var" = 1
-
 ["tests/test_changelog_maps.py"]
 "explicit-any" = 3
 "misc" = 75
@@ -4239,9 +4229,6 @@
 
 ["tests/test_coverage_fact_reads.py"]
 "explicit-any" = 1
-
-["tests/test_coverage_not_data.py"]
-"misc" = 4
 
 ["tests/test_coverage_structures.py"]
 "misc" = 3

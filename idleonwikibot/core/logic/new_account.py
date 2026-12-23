@@ -3,7 +3,7 @@
 A rule the game runs reads the player's save -- ``Spelunk[52]``, the upgrades a
 player has doubled, or ``MenagerieStuff("UnlockOwned", ...)`` -- and a table the
 bot draws from it holds what a new account would see. **One table, keyed by
-term name** (:func:`core.logic.run_rule.term_name`), says what that is:
+term name** (:func:`core.logic.term_names.term_name`), says what that is:
 
 - a save attribute is a zero grid, or an empty list where the game pushes onto it;
 - a logic block (``<Block>(...)``) answers 0 to every call.

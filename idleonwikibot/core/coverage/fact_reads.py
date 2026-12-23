@@ -5,56 +5,30 @@ Most facts read the whole file and declare no location, so a list of code that
 over a source that notes each byte range it slices; the ranges are where the
 fact took its text from.
 
-**A short slice is a read; a long one is a search.** A reader looking for its
-function slices whole bodies to match against, and one fact scanning that way
-touches thousands of functions it takes nothing from. A slice longer than
-:data:`LONGEST_READ` is therefore not counted. It costs a reader that takes a
-long expression in one slice and parses it itself, which then reads as not
-having read it; that errs towards listing data a person will find already done,
-never towards hiding data nobody has read.
+The slices are noted as the facts pass reads (:mod:`core.extract.watched_source`,
+which says what counts as a read) and kept with each fact's answer, so a build
+whose facts are read is traced without reading them again.
 """
 
 from __future__ import annotations
 
 import bisect
 import re
-from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass, field, replace
-from typing import Any, SupportsIndex
+from dataclasses import dataclass, field
+from typing import Any
 
-from tree_sitter import Node, Tree
+from tree_sitter import Tree
 
-from idleonwikibot.core.extract.facts import Fact, Record, read_facts
-from idleonwikibot.core.extract.workers import worker_count
+from idleonwikibot.core.extract.facts import Fact
+from idleonwikibot.core.extract.facts_pass import answers_for
+from idleonwikibot.core.extract.watched_source import LONGEST_READ
 from idleonwikibot.facts._core.registry import all_facts
-
-#: The longest slice counted as a read, in bytes. Long enough for the longest
-#: literal a fact takes whole -- a packed table string -- and short enough to
-#: leave out the bodies a reader scans.
-LONGEST_READ = 4000
 
 #: The share of a structure's literals a fact must slice, and the share of their
 #: values its record must keep, to have read it. Measured on 1.22: facts that
 #: read a structure keep 0.5 to 0.83 of its values; readers that only search
 #: past it keep at most 0.2.
 READ_SHARE = 0.5
-
-
-class _Watched(bytes):
-    """The bundle, noting each slice taken of it against the fact reading now."""
-
-    reads: FactReads
-    reading: str
-
-    def __getitem__(self, index: SupportsIndex | slice) -> Any:
-        if (
-            isinstance(index, slice)
-            and index.start is not None
-            and index.stop is not None
-            and 0 < index.stop - index.start <= LONGEST_READ
-        ):
-            self.reads.note(self.reading, index.start, index.stop)
-        return bytes.__getitem__(self, index)
 
 
 @dataclass
@@ -147,59 +121,19 @@ def _kept(record: Any, into: set[str]) -> None:
         into.update(spellings(record))
 
 
-#: What one process tracing facts peaks at: its own parse and what the pass remembers.
-PER_WORKER = 2_400 * 2**20
-
-
 def trace_facts(
-    tree: Tree, source: bytes, facts: tuple[Fact[Any], ...] | None = None, workers: int | None = 1
+    source: bytes, facts: tuple[Fact[Any], ...] | None = None, workers: int | None = 1, tree: Tree | None = None
 ) -> FactReads:
-    """Run every fact's reader over ``source``, noting what each one slices.
+    """What every fact's reader slices of ``source``: kept from the facts pass, and read now for a fact it
+    did not read (:func:`core.extract.facts_pass.answers_for`).
 
-    One pass per process, so the readers share the queries the facts pass
-    shares. With ``workers`` other than ``1`` the facts are shared among
-    processes, every ``count``-th to one, each parsing the bundle itself.
+    Args:
+        facts: The facts to trace; every fact by default.
+        workers: Processes reading the facts nothing is kept for.
+        tree: The bundle's tree, where it is parsed already.
     """
-    chosen = all_facts() if facts is None else facts
-    count = 1 if len(chosen) < 8 else worker_count(PER_WORKER, len(chosen), workers)
-    if count > 1:
-        reads = FactReads()
-        with ProcessPoolExecutor(count - 1) as pool:
-            jobs = [pool.submit(_trace_share, source, [one.name for one in chosen[at::count]]) for at in range(1, count)]
-            parts = [_trace(tree, source, chosen[::count]), *(job.result() for job in jobs)]
-        for part in parts:
-            reads.ranges.update(part.ranges)
-            reads.kept.update(part.kept)
-            reads.refused.update(part.refused)
-        return reads
-    return _trace(tree, source, chosen)
-
-
-def _trace_share(source: bytes, names: list[str]) -> FactReads:
-    """Trace the facts named on a parse of this process's own. Run in a worker."""
-    from idleonwikibot.core.extract.locate import parse
-    from idleonwikibot.facts._core.registry import fact_named
-
-    return _trace(parse(source), source, tuple(fact_named(name) for name in names))
-
-
-def _trace(tree: Tree, source: bytes, chosen: tuple[Fact[Any], ...]) -> FactReads:
-    reads = FactReads()
-    watched = _Watched(source)
-    watched.reads = reads
-    watched.reading = ""
-
-    def attributed(fact: Fact[Any]) -> Fact[Any]:
-        def read(node: Node, given: bytes) -> Record:
-            watched.reading = fact.name
-            try:
-                return fact.read(node, given)
-            finally:
-                watched.reading = ""
-
-        return replace(fact, read=read)
-
-    records, reads.refused = read_facts(tree, watched, tuple(attributed(one) for one in chosen))
-    for name, record in records.items():
+    found = answers_for(tree, source, all_facts() if facts is None else facts, workers)
+    reads = FactReads(ranges={name: [*spans] for name, spans in found.spans.items() if spans}, refused=dict(found.refused))
+    for name, record in found.records.items():
         _kept(record, reads.kept.setdefault(name, set()))
     return reads

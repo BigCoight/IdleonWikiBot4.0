@@ -22,9 +22,13 @@ appeared, vanished, or started failing.
 from __future__ import annotations
 
 import json
+import os
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any
+
+from pydantic import BaseModel
 
 from idleonwikibot.core.extract.assets_pass import (
     ASSETS_SECTION,
@@ -50,6 +54,8 @@ from idleonwikibot.core.extract.sections import Extractor, safe_filename, sectio
 from idleonwikibot.core.extract.server_pass import server_pass
 from idleonwikibot.core.extract.source import BundleSource
 from idleonwikibot.core.store import generated_files
+from idleonwikibot.core.store.fingerprint import digest_bytes
+from idleonwikibot.core.store.kept_outputs import kept
 from idleonwikibot.core.store.release import format_version
 from idleonwikibot.paths import SERVER_ARCHIVE_ROOT
 
@@ -120,38 +126,23 @@ def extract_bundle(
         bundle = BundleSource(
             data=bundle.read_bytes(), origin=str(bundle), sha256=""
         )
-    extractor = Extractor(parse(bundle.data))
     destination = output_root / version
     destination.mkdir(parents=True, exist_ok=True)
-
-    with ProcessPoolExecutor(max_workers=1) as pool:
-        beside = (
-            pool.submit(_mbs_alone, bundle.data, destination, indent, pak)
-            if workers != 1
-            else None
-        )
-        results = section_pass(extractor, destination, indent)
-        results += asset_pass(bundle.data, destination, indent, pak)
-        results += font_pass(bundle.data, destination, indent, pak)
-        results += scene_pass(bundle.data, destination, indent, pak)
-        at = len(results)
-        if beside is None:
-            results += mbs_pass(bundle.data, extractor.tree, destination, indent, pak)
-        results += save_key_pass(extractor.tree, destination, indent)
-        results += facts_pass(extractor.tree, bundle.data, destination, indent, workers=workers or None)
-        results += grant_pass(extractor.tree, destination, indent)
-        results += server_pass(bundle.sha256, destination, indent, server_root)
-        if beside is not None:
-            # Where the pass runs in the order, so the manifest lists the same either way.
-            results[at:at] = beside.result()
+    read = _code_passes(bundle.data, destination, indent, pak, workers)
+    results = [
+        *read.before,
+        *facts_pass(None, bundle.data, destination, indent, workers=workers or None),
+        *read.after,
+        *server_pass(bundle.sha256, destination, indent, server_root),
+    ]
 
     report = ExtractionReport(
         extracted_as=version,
         sha256=bundle.sha256 or None,
         build_id=bundle.build_id,
         format_version=format_version(),
-        total_definitions=len(extractor.definitions),
-        candidates=len(extractor.candidates()),
+        total_definitions=read.definitions,
+        candidates=read.candidates,
         extracted=sum(1 for r in results if r.status == "extracted"),
         empty=sum(1 for r in results if r.status == "empty"),
         failed=sum(1 for r in results if r.status == "failed"),
@@ -161,6 +152,51 @@ def extract_bundle(
         json.dumps(report.to_json(), indent=2, ensure_ascii=False), encoding="utf-8"
     )
     return report
+
+
+class _Read(BaseModel):
+    """What the passes over the bundle and its pak reported: the sections in the manifest's order,
+    before the facts and after them, and how many definitions the bundle holds."""
+
+    before: list[SectionResult]
+    after: list[SectionResult]
+    definitions: int
+    candidates: int
+
+
+def _code_passes(data: bytes, destination: Path, indent: int, pak: Pak | None, workers: int) -> _Read:
+    """Every pass but the facts and the server's, which are kept or read on their own: written once per
+    bundle, pak and code (:mod:`core.store.kept_outputs`)."""
+
+    def work() -> tuple[list[Path], _Read]:
+        # Written apart, so every file kept is one these passes wrote.
+        with TemporaryDirectory(dir=destination.parent, prefix=f"{destination.name}.") as apart:
+            read = _run_passes(data, Path(apart), indent, pak, workers)
+            files = [one for one in sorted(Path(apart).rglob("*")) if one.is_file()]
+            placed = [destination / one.relative_to(apart) for one in files]
+            for file, target in zip(files, placed, strict=True):
+                target.parent.mkdir(parents=True, exist_ok=True)
+                os.replace(file, target)
+        return placed, read
+
+    inputs = (digest_bytes(data), "no pak" if pak is None else digest_bytes(pak.data), str(indent))
+    return kept("extract", inputs, (__name__,), destination, _Read, work)
+
+
+def _run_passes(data: bytes, destination: Path, indent: int, pak: Pak | None, workers: int) -> _Read:
+    extractor = Extractor(parse(data))
+    with ProcessPoolExecutor(max_workers=1) as pool:
+        beside = pool.submit(_mbs_alone, data, destination, indent, pak) if workers != 1 else None
+        before = section_pass(extractor, destination, indent)
+        before += asset_pass(data, destination, indent, pak)
+        before += font_pass(data, destination, indent, pak)
+        before += scene_pass(data, destination, indent, pak)
+        keys = save_key_pass(extractor.tree, destination, indent)
+        after = grant_pass(extractor.tree, destination, indent)
+        # In the passes' order, so the manifest lists the same either way.
+        before += beside.result() if beside is not None else mbs_pass(data, extractor.tree, destination, indent, pak)
+    return _Read(before=[*before, *keys], after=after, definitions=len(extractor.definitions),
+                 candidates=len(extractor.candidates()))
 
 
 def _mbs_alone(

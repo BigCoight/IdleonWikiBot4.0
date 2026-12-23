@@ -32,7 +32,7 @@ def _rederive(archive_root: Path, sha256: str) -> None:
 class EarlyPredecessor:
     """The previous build's rebuild, started in another process if it will be needed."""
 
-    def __init__(self, archive: Archive, at_the_time: bool, workers: int) -> None:
+    def __init__(self, archive: Archive, at_the_time: bool, workers: int, label: str | None = None) -> None:
         self._pool: ProcessPoolExecutor | None = None
         self._future: Future[None] | None = None
         #: The label being rebuilt, or ``None`` when nothing was started.
@@ -40,6 +40,9 @@ class EarlyPredecessor:
         if at_the_time or workers == 1:
             return
         entries = archive.in_build_order()
+        labels = [one.label for one in entries]
+        # A build not yet filed is newer than every one that is.
+        entries = entries[: labels.index(label)] if label in labels else entries
         if not entries:
             return
         previous = entries[-1]

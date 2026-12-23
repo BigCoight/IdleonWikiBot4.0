@@ -39,13 +39,13 @@ def _spans(source: bytes, function: int) -> list[tuple[int, int]]:
 
 
 def test_a_fact_reads_what_it_sliced_and_kept() -> None:
-    traced = trace_facts(parse(SOURCE), SOURCE, (KEEPS_F,))
+    traced = trace_facts(SOURCE, (KEEPS_F,))
     assert traced.reader_of(_spans(SOURCE, 0), SOURCE) == "keeps_f"
 
 
 def test_slicing_without_keeping_is_a_search_not_a_read() -> None:
     # The reader slices `g`'s numbers too; its record holds none of them.
-    traced = trace_facts(parse(SOURCE), SOURCE, (KEEPS_F,))
+    traced = trace_facts(SOURCE, (KEEPS_F,))
     assert traced.reader_of(_spans(SOURCE, 1), SOURCE) is None
 
 

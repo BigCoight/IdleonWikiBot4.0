@@ -22,7 +22,12 @@ from idleonwikibot.core.extract.game_values import Json, listed, mapped, records
 from idleonwikibot.core.logic.rule_environment import GameValue
 from idleonwikibot.core.store import generated_files
 from idleonwikibot.repos._core.handler_sections import SCENES_SECTION
-from idleonwikibot.repos._core.reads import note_section
+from idleonwikibot.repos._core.read_inputs import (
+    EVERY_FACT,
+    LABEL,
+    note_section_asked,
+)
+from idleonwikibot.repos._core.reads import note_input, note_section
 
 SECTIONS_ROOT = paths.SECTIONS_ROOT
 
@@ -100,6 +105,11 @@ class Version:
                 silently.
         """
         note_section(name)
+        if name == FACTS_SECTION:
+            note_input(EVERY_FACT)
+        return self._loaded(name)
+
+    def _loaded(self, name: str) -> Json:
         if name not in self._cache:
             path = self.directory / f"{name}.json"
             if not generated_files.exists(path):
@@ -137,6 +147,17 @@ class Version:
         """
         return self.section_map(FACTS_SECTION) if self.has_section(FACTS_SECTION) else {}
 
+    def fact_record(self, name: str) -> Json:
+        """Fact ``name``'s record as this build's facts section holds it, or None. The caller records the ask,
+        by the fact's name: the section around it is not what was read."""
+        return mapped(self._loaded(FACTS_SECTION), FACTS_SECTION).get(name) if self.has_section(FACTS_SECTION) else None
+
+    def own_label(self) -> str:
+        """This build's label, for a repository that writes it in its rows; the read is recorded, since two
+        builds of one bundle can carry different labels."""
+        note_input(LABEL)
+        return self.version
+
     def scene_names(self) -> dict[int, str]:
         """The game's scene names by scene number (``_scenes``); empty on a build captured without them."""
         if not self.has_section(SCENES_SECTION):
@@ -152,12 +173,8 @@ class Version:
         return generated_files.json_files(self.directory)
 
     def has_section(self, name: str) -> bool:
-        """Whether the build holds a section. One it lacks is noted as read, so what is
-        built without it is keyed to its absence and rebuilt once it appears."""
-        present = generated_files.exists(self.directory / f"{name}.json")
-        if not present:
-            note_section(name)
-        return present
+        note_section_asked(name)
+        return generated_files.exists(self.directory / f"{name}.json")
 
     def available_sections(self) -> list[str]:
         return sorted(path.stem for path in self.files() if not path.stem.startswith("_"))

@@ -14,7 +14,6 @@
 "core/tools/reports/repo_overlap.py" = 1
 "core/wiki/animation_files.py" = 1
 "core/wiki/asset_files.py" = 1
-"core/wiki/changelog_history.py" = 1
 "core/wiki/draft_guess.py" = 1
 "core/wiki/files.py" = 1
 "core/wiki/files_client.py" = 1
@@ -98,7 +97,6 @@
 "core/logic/rewrite_base.py" = 4
 "core/logic/rewrite_effects.py" = 1
 "core/logic/rule_environment.py" = 1
-"core/logic/run_rule.py" = 1
 "core/logic/simplify_hoists.py" = 2
 "core/logic/values.py" = 2
 "core/naming/subjects/save_slots.py" = 1
@@ -343,7 +341,6 @@
 "core/tools/scenes/map_picture/created.py" = 2
 "core/tools/scenes/map_picture/paste.py" = 5
 "core/wiki/bonus_notes_check.py" = 4
-"core/wiki/changelog_history.py" = 1
 "core/wiki/columns.py" = 3
 "core/wiki/data_pages.py" = 2
 "core/wiki/draft_schema.py" = 1
@@ -458,7 +455,6 @@
 "core/wiki/columns.py" = 1
 "core/wiki/cost_checks.py" = 1
 "core/wiki/curves.py" = 1
-"core/wiki/data_pages.py" = 2
 "core/wiki/draft_guess.py" = 5
 "core/wiki/draft_schema.py" = 1
 "core/wiki/effect_notes.py" = 1
@@ -466,7 +462,7 @@
 "core/wiki/max_levels.py" = 1
 "core/wiki/override_claims.py" = 3
 "core/wiki/part.py" = 3
-"core/wiki/reads_map.py" = 3
+"core/wiki/reads_map.py" = 2
 "core/wiki/subject.py" = 5
 "core/wiki/subject_declare.py" = 14
 "core/wiki/subject_draft.py" = 2
@@ -523,22 +519,20 @@
 "core/bonuses/resolve.py" = 3
 "core/cli/progress.py" = 2
 "core/cli/wiki_changes.py" = 2
-"core/cli/wiki_history_calls.py" = 2
 "core/cli/wiki_pictures.py" = 3
 "core/coverage/column_reads.py" = 11
-"core/coverage/fact_reads.py" = 6
-"core/coverage/not_yet_read.py" = 6
+"core/coverage/fact_reads.py" = 3
+"core/coverage/not_yet_read.py" = 5
 "core/diff/changelog/common.py" = 6
 "core/diff/changelog/one_sided.py" = 8
 "core/diff/changelog/rows.py" = 2
-"core/diff/changelog/values.py" = 9
+"core/diff/changelog/values.py" = 8
 "core/diff/changelog/within.py" = 7
 "core/diff/presentation/model_style.py" = 2
 "core/diff/presentation/row_style.py" = 4
-"core/diff/stored_change.py" = 4
+"core/diff/stored_change.py" = 3
 "core/diff/subjects.py" = 3
-"core/export/cache.py" = 8
-"core/export/find_index.py" = 4
+"core/export/find_index.py" = 3
 "core/export/images.py" = 2
 "core/export/json_export.py" = 4
 "core/export/parts.py" = 4
@@ -549,7 +543,6 @@
 "core/extract/behaviours.py" = 6
 "core/extract/code_literals.py" = 11
 "core/extract/fact_history.py" = 14
-"core/extract/facts_pass.py" = 4
 "core/extract/font_pass.py" = 3
 "core/extract/maps.py" = 9
 "core/extract/mbs.py" = 7
@@ -593,7 +586,6 @@
 "core/store/new.py" = 3
 "core/store/sprites/find.py" = 2
 "core/store/stated_version.py" = 4
-"core/store/steps.py" = 3
 "core/store/update_report.py" = 5
 "core/tools/assets/asset_families.py" = 2
 "core/tools/assets/grid_check.py" = 2
@@ -630,12 +622,9 @@
 "core/tools/scenes/map_picture/gates.py" = 2
 "core/tools/scenes/map_picture/loading.py" = 2
 "core/wiki/bonus_notes_check.py" = 4
-"core/wiki/changelog_history.py" = 17
-"core/wiki/changelog_page/cells.py" = 10
 "core/wiki/changelog_page/marking.py" = 2
 "core/wiki/changelog_page/page.py" = 9
-"core/wiki/changelog_page/rows.py" = 14
-"core/wiki/changelog_page/titles.py" = 5
+"core/wiki/changelog_page/titles.py" = 3
 "core/wiki/changelog_store.py" = 8
 "core/wiki/client.py" = 3
 "core/wiki/columns.py" = 19
@@ -801,7 +790,7 @@
 "subjects/world_5/gaming/palette.py" = 2
 "subjects/world_5/gaming/superbits.py" = 2
 "subjects/world_5/sailing/sailing.py" = 23
-"subjects/world_6/compass/windwalker.py" = 22
+"subjects/world_6/compass/windwalker.py" = 21
 "subjects/world_6/farming/farming.py" = 16
 "subjects/world_6/grimoire.py" = 3
 "subjects/world_6/royal_armory/fills.py" = 2

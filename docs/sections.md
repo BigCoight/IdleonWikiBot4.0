@@ -109,7 +109,7 @@ Every section of 1.27a, the newest build extracted, with its raw shape, the decl
 | `GemShopExtraDisplay` | `map[list[text]]` | `Section(GemShopExtraDisplayRow, "GemShopExtraDisplay", keyed=True)` | -- |
 | `GemshopEtcLANG` | `list[list[list[text]]]` | `Section(GemshopEtcLANGRow, "GemshopEtcLANG", grouped=True)` | -- |
 | `Genders` | `list[text]` | `Section(Texts, "Genders", one=True)` | -- |
-| `GiftCodes` | `list[list[text]]` | `Section(GiftCodesRow, "GiftCodes")` | DailyGiftCodeRepo |
+| `GiftCodes` | `list[list[text]]` | `Section(GiftCodesRow, "GiftCodes")` | DailyGiftCodeHistoryRepo, DailyGiftCodeRepo |
 | `GiftsPlushies` | `list[list[text]]` | `Section(GiftsPlushiesRow, "GiftsPlushies")` | DailyGiftPlushieRepo |
 | `GiftsSets` | `list[list[text]]` | `Section(GiftsSetsRow, "GiftsSets")` | DailyGiftSetRepo |
 | `GodsInfo` | `list[list[text]]` | `Section(GodsInfoRow, "GodsInfo")` | DivinityGodRepo, TextMarkReadoutRepo |

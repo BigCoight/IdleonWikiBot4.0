@@ -130,6 +130,12 @@ def for_enemy(internal: str, enemy: Enemy | None) -> str | None:
     return None
 
 
+def items_off(source: Source) -> frozenset[str]:
+    """The items not for the wiki (:func:`for_item`), by key."""
+    specific = source.repo(SpecificItemRepo)
+    return frozenset(key for key, _ in source.repo(ItemRepo).items() if for_item(key, specific.get(key)))
+
+
 def reasons(source: Source) -> dict[str, str]:
     """Every page title that is not for the wiki, and why.
 

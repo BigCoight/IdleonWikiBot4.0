@@ -2,4 +2,6 @@ Draws one build's changelog: <code><nowiki>{{#invoke:Changelog|build|1.23}}</now
 
 Everything it draws is in <code>Module:Changelog/<build>/data.json</code>, which the bot writes from the game. Each area (World 5, Items...) holds its systems; each system holds its changed, new and removed rows; each row holds its fields, a field's <code>before</code> and <code>after</code> as wikitext, and a field holding others holds them as <code>inside</code>. Every row is drawn, and each system starts folded.
 
+Editors add entries with {{tl|Changelog}} on the notes page of the build's year, <code>Data:Changelog <year> Notes</code>. Each is drawn at the bottom of the heading its <code>group</code> names, with an Editor tag. <code><nowiki>{{#invoke:Changelog|check|1.23}}</nowiki></code> says what is wrong with a call's build, and <code><nowiki>{{#invoke:Changelog|unread}}</nowiki></code> lists the calls on a notes page that could not be read.
+
 Which systems are published, how areas are named, and how a system's rows are named are the bot's (<code>changelog_systems.toml</code>); how the page looks is this module and [[Template:Changelog/styles.css]].

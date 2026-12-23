@@ -32,9 +32,11 @@ and sends nothing to the wiki:
 | `export` | every repository as JSON and TypeScript under `generated/exported/<label>/` ([export.md](export.md)) |
 | `logic` | the game's rules as readable formulas |
 | `archive` | the capture, with the bundle and the pack file |
+| `checks` | what the checklist's checks of the build alone found (`exported/<label>/_run/checks.json`) |
 | `images` | the images, sprites, NPC and scenery animations |
+| `not yet read` | the not-yet-read lists |
 | `changelog` | `changelog.md`, `new/` and the changelog data page, both builds re-derived with today's code |
-| `report` | the not-yet-read lists and `update_report.json` |
+| `report` | `update_report.json` |
 | `pictures` | the picture index (reads the wiki: only with `--wiki-reads`) |
 | `wiki data` | the data pages under `exported/<label>/wiki/` |
 | `wiki changelog` | the wiki changelog and History (`wiki-changes`, offline unless `--wiki-reads`) |
@@ -184,7 +186,19 @@ archive pair with no stored change and draws every build's page and the History;
 after a restructure (places, joins, labels, hidden fields, holds)
 `wiki-changes --redraw` redraws them all from the stored changes in seconds,
 comparing nothing. A stored change stands until it is compared again on purpose
-(`--backfill --recompare`, after a change to a model, a fact or the comparison). A changelog row shows only what a player reads: a field
+(`--backfill --recompare`, after a change to a model or the comparison): only the pairs
+holding a repository whose code moved are read again, and only what moved is compared;
+`--recompare <Repository>` compares that one alone, as after a change to a fact it reads,
+which its code does not show.
+
+**Entries editors add** are `{{Changelog}}` calls on `Data:Changelog <year> Notes`. The
+changelog page draws them as soon as the notes page is saved; an article's History has them
+after the next `wiki-changes`, or `wiki-changes --notes`, which writes the newest build's
+History again and compares nothing. An `--offline` run takes them as last read
+(`generated/history/changelog_notes.json`). An entry on no History is printed as
+`ENTRY NOT ON A HISTORY`, with its line and the reason.
+
+A changelog row shows only what a player reads: a field
 named as bookkeeping (index, position, id, slot, source, …) is hidden unless
 its model shows it (`Meta.show`), and every model holding one confirms it.
 

@@ -94,13 +94,6 @@ excluded = [
   # `DropTableRepo`'s, which publishes its own page.
   "MonsterDropRepo",
 
-  # Where a thing sits in a menu, and nothing else. Its three fields are an
-  # order and two names, and inserting one item renumbers everything after it:
-  # 1,514 of a patch's changed rows on 1.19 -> 1.20a were that renumbering.
-  # `Item.slabOrder` is hidden for the same reason, so the number does not
-  # simply move onto the page every reader does open.
-  "SlabItemOrderRepo",
-
   # Every one of its 1,810 entries is a row of another repository, read from
   # the item's side instead of that repository's: 1,067 recipes, 213 quests,
   # 203 bubbles, 118 post office, 86 vials, 39 refinery, 27 buildings, 24
@@ -248,6 +241,11 @@ excluded = [
 
 # Kept deliberately, and why -- so the argument is not had twice.
 #
+#   SlabItemOrderRepo   The items The Slab gained and lost, and nothing else. Its
+#                       order is hidden on the model: one item inserted renumbers
+#                       every later one, 1,514 rows of 1.19 -> 1.20a. An item's
+#                       new name is hidden in changelog_systems.toml: the item's
+#                       own row says it. `Item.slabOrder` stays hidden too.
 #   TalentTreeRepo      The tabs, and with them every talent the game places,
 #                       each talent's own row, its attack move and its
 #                       enhancement.

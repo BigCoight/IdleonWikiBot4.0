@@ -206,7 +206,7 @@ def tmp_build(tmp_path: Path) -> MakesBuild:
 
     return make
 
-pytest_plugins = ["marks_by_file"]
+pytest_plugins = ["marks_by_file", "kept_apart"]
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:

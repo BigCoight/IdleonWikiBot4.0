@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from typing import NamedTuple
 
 from idleonwikibot.core.logic.highlight import classify, to_document
 from idleonwikibot.core.logic.layout import wrap as lay_out
@@ -225,15 +226,36 @@ def write_all(
     which is structural rather than a check that has to be remembered.
 
     Returns:
-        The paths written.
+        The paths written, the index first.
     """
+    pages = write_pages(destination, decipherer, colour)
+    return [write_index(version, destination, pages), *pages.files]
+
+
+class Pages(NamedTuple):
+    """What :func:`write_pages` wrote: every file but the index, and what the index counts."""
+
+    files: list[Path]
+    counts: list[tuple[str, int]]
+    residue: int
+
+
+def write_index(version: str, destination: Path, pages: Pages) -> Path:
+    """Write the index of ``pages``, the one file that names the build."""
+    index = destination / "README.md"
+    index.write_text(index_page(sorted(pages.counts, key=lambda c: -c[1]), version, pages.residue), encoding="utf-8")
+    return index
+
+
+def write_pages(destination: Path, decipherer: Decipherer, colour: bool = False) -> Pages:
+    """Write one page per logic function, and the records the pages are made of."""
     known = {
         name: {branch.key for branch in branches}
         for name, branches in decipherer.functions.items()
     }
 
     destination.mkdir(parents=True, exist_ok=True)
-    written = [destination / "README.md"]
+    written: list[Path] = []
 
     counts = []
     records: dict[str, RuleRecord] = {}
@@ -251,11 +273,6 @@ def write_all(
     # rule browser filters on. The comment said "once" and the code asked the
     # decipherer a second time, which doubled every per-run count it carries.
     bodies = {name: record.formula for name, record in records.items()}
-    residue_flags = residue_of(bodies)
-    written[0].write_text(
-        index_page(sorted(counts, key=lambda c: -c[1]), version, len(residue_flags)),
-        encoding="utf-8",
-    )
     written.append(write_rules(records, destination))
     written.append(write_residue(bodies, destination))
-    return written
+    return Pages(written, counts, len(residue_of(bodies)))

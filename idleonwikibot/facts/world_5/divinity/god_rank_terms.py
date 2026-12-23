@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.collect import Collect, Method
 from idleonwikibot.facts.shapes.composite import Is
 from idleonwikibot.facts.shapes.holes import Code, HoleType, Int, Number
@@ -97,7 +98,7 @@ GOD_RANK_TERMS = Fact(
     at=WHOLE_FILE,
     about="every bonus a rule scales by Divinity's God Rank, with its rule and term",
     read=Collect(
-        PATTERNS, holes=HOLES, by=Method(), least=0, keyed=True, whole=("power", Is("pow($_, $_)")), record=_terms,
+        PATTERNS, holes=HOLES, anchor=Literal("Divinity"), by=Method(), least=0, keyed=True, whole=("power", Is("pow($_, $_)")), record=_terms,
     ),
     gives=GodRankTermsRecord,
     place=Place("Divinity"),

@@ -74,8 +74,10 @@ def dust_name(items: ItemRepo, kind: int) -> str:
     return spaced(item.display_name) if item is not None else f"Dust{kind}"
 
 
-def _lists(source: Source) -> dict[str, Any]:
-    """The abominations, the Compass and the Tempest drops, as the module reads them."""
+def _lists(source: Source, _version: str = "") -> dict[str, Any]:
+    """The abominations, the Compass and the Tempest drops, as the module reads them.
+
+    It prices every upgrade, so a page works it out once (``built_by``)."""
     rules = source.repo(CompassRules).only(WindwalkerRulesFacts)
     items = source.repo(ItemRepo)
     maps = source.repo(MapNameRepo).as_list
@@ -85,7 +87,7 @@ def _lists(source: Source) -> dict[str, Any]:
     slayers = [one for one in upgrades if one.group == SLAYERS]
     lists = {number: _listing(rando, number) for number in range(len(rando.as_list))}
 
-    abominations: list[dict[str, Any]] = []
+    abominations: list[dict[str, Json]] = []
     for index, titan in enumerate(titans):
         slayer = slayers[index] if index < len(slayers) else None
         map_id = int(titan.map_id)
@@ -156,6 +158,8 @@ class WindWalker(Subject):
 
     notes = "Data:Wind Walker Notes"
 
+    built_by = _lists
+
     abominations = Table[Mapping[str, Json]](
         "abomination_rows",
         key="name",
@@ -177,14 +181,14 @@ class WindWalker(Subject):
     tempestGear = Table(TempestGearRepo, key="name", row=TempestGearRow, notes=False)  # noqa: N815 - the module's name for the table
 
     def abomination_rows(self) -> list[dict[str, Any]]:
-        return [one | {"value": one["value"] or 0} for one in _lists(self.source)["abominations"]]
+        return [one | {"value": one["value"] or 0} for one in dict[str, Any](self._built)["abominations"]]
 
     def compass_rows(self) -> list[dict[str, Any]]:
         out: list[dict[str, Any]] = []
-        upgrades = _lists(self.source)["compass"]
+        upgrades = dict[str, Any](self._built)["compass"]
         for tab in CAPTIONS:
-            rows: list[dict[str, Any]] = []
-            opening: list[dict[str, Any]] = []
+            rows: list[dict[str, Json]] = []
+            opening: list[dict[str, Json]] = []
             for one in upgrades:
                 if tab_of(one) != tab:
                     continue
@@ -192,29 +196,29 @@ class WindWalker(Subject):
                 if one.get("dollarReadsSave"):
                     for sentence in SAVE_SENTENCES:
                         text = sentence.sub("", text)
-                bounded = one["costToMax"] is not None
+                top: Json = one["maxLevel"] if one["costToMax"] is not None else None
                 curve = one.get("curve")
-                row = {
+                row: dict[str, Json] = {
                     "name": one["name"], "group": tab, "tab_caption": CAPTIONS[tab], "text": text,
                     "picture_check": "yes" if one["index"] >= OWN_PICTURES else "no",
                     "curve": curve or {"kind": "add", "per": one["value"]},
                     "multi_curve": curve, "dollar_curve": one.get("dollarCurve"), "dollar_note": one.get("dollarNote"),
                     "dust": one["dust"], "cost": one["cost"], "growth": one["growth"], "cost_to_max": one["costToMax"],
                     "cost_formula": one["costFormula"] if one["maxLevel"] != 1 else None,
-                    "level_max": one["maxLevel"] if bounded else None,
-                    "max_shown": one["maxLevel"] if bounded else None,
+                    "level_max": top,
+                    "max_shown": top,
                 }
                 # A group's Path upgrade opens its tab.
                 (opening if one["group"] == "" and tab != "Misc" else rows).append(row)
             out += opening + rows
         return out
 
-    def _no_rows(self) -> list[dict[str, Any]]:
+    def _no_rows(self) -> list[dict[str, Json]]:
         return []
 
     def drop_values(self) -> dict[str, Any]:
         """The Tempest drops, which `Module:WindWalker` draws as tiles."""
-        return dict(_lists(self.source)["drops"])
+        return dict(dict[str, Any](self._built)["drops"])
 
 
 #: ``CompassUpgCost``, read with an upgrade's level as ``L``.

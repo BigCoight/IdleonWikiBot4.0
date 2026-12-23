@@ -1,235 +1,181 @@
 # The History section: design
 
-The spec for the History section on entity and system pages, agreed with the maintainer on the sandbox (2026-10-21/22). The decisions behind each rule, with the maintainer's words, are in [`history_section.md`](history_section.md). A prototype that draws it is on branch `task-W80` (listed at the end); building it wide, publishing it and the backfill are W84's.
+The one current spec for History on the wiki's item, enemy, NPC, class and system pages, and for entries a person adds by hand. Where an older decision file differs, this one holds. Figures were measured on 2026-12-22 (data of build 1.25 unless said).
 
-Sandbox (all drawn by `Module:History/sandbox` from 1.21–1.23 data): `User:BigCoight/sandbox/History/` Magni Pufferfin, Magmaspike, Magni Pufferfin Card, Arcade, Spelunking, Spelunking/History, Talent Book Library.
+**Status: signed off by the maintainer, 2026-12-22.** The agreed sample, with every layout compared and hand-written entries: <https://claude.ai/artifact/8nj5w5Pcx2hNZfNXWNB6hc> (private to the maintainer), layout "Timeline, before and after".
 
 ## 1. Where it is drawn
 
-- **A footer**, `== History ==`, the last thing on the page, drawn by `Template:History` → `Module:History`'s `history`.
-- **One call per article, one History per page**, added as a one-off edit to each article (no marker):
-  - `{{History|item}}` on an item's page (carries `ItemInfobox`);
-  - `{{History|enemy}}` on a monster's page (carries `EnemyInfobox`, `NodeInfobox`, `BossInfobox` or `InfoDungeonEnemy`);
-  - `{{History}}` on a system's page;
-  - `{{History|page=<title>}}` on a History subpage (§3).
-- The call carries no rows: the page's title and the kind say what it draws.
-- **An entity is its kind and its key, never its name.** The item Copper Ore and the ore node Copper Ore are two entities. A monster whose title is an item's or an NPC's page has no page of its own and gets no call.
-- **A system whose title redirects** is drawn on the article the redirect names (`Deathnote` → `Death Note`, `Royal Armory` → `Royal Guardian`), at the article's foot. Systems sharing an article, and an entity and a system sharing a title, merge into the one footer. A redirect to a page that is not an article (`NPCs` → `Category:NPC`) gives no footer.
-- **Talents** have no page of their own (`Roll Da Dice` redirects to `Special Talents`); their changes are drawn on the system page drawing the talent table.
-- Measured on the 1.23 index: 37 system articles, 197 monster pages, 2,295 item pages get a call. Pages left out, with the reason:
+- `== History ==` is the last section of an article, drawn by one call: `{{History|item}}`, `{{History|enemy}}`, `{{History|npc}}`, `{{History|class}}`, or `{{History}}` on a system's page. The call carries no rows.
+- **One edit per article**, about 2,650 edits: a little over 2 hours at the bot's 3 seconds a write. No article has a History call or heading today.
+- An entity is its kind and its key, never its name. An item and an ore node called Copper Ore are two entities.
+- A system's article shows each table's newest change; `<page>/History` shows every build. An entity's page shows every build.
+- Pages split by year are not needed. The largest sandbox History renders 704,121 bytes and the next 499,739, against a cap of 2,097,152.
 
-  | Kind | Missing | Another infobox | Redirect |
-  |---|---|---|---|
-  | item | 18 | 2 | 3 |
-  | enemy | 97 | 72 | 20 |
+### What goes where
 
-  Also left out: 2 systems with no article (Enemies, Merit Shops).
-- Superseded from the brief: "through the infobox and `Module:GameTable`, with no article edits". An infobox draws at the top, and Lua cannot tell which call on a page is its last.
+| Changes to | Are drawn on |
+|---|---|
+| The Gem Shop's Limited Specials | `Gem Shop/Limited Specials`; on the item, one line of periods |
+| A class's talents | the class's page (the Basics tabs on Warrior, Archer and Mage) |
+| Special talent tabs | Special Talents |
+| Anvil recipes | the anvil tab's article |
+| Events and the Event Shop | nowhere: no History |
+| What The Slab holds | The Slab, as items that came and left; not on the item, whose own arrival says it |
 
-## 2. What it draws
+## 2. The layout: timeline, before and after
 
-- **Builds, newest first.** Each build that changed the page is a fold headed `<build>  N new · N changed · N removed`. The newest is open, older ones folded.
-- **A system's article shows each table's latest change only**, grouped under the builds they come from, and links `Full history: <page>/History`; the subpage draws every build. **An entity's page (item, enemy, NPC) draws every build.**
-- **Inside a build, each table is a fold**: open in the newest build, folded in older ones. It is headed by its place without the place's repeated words, as the changelog page names it:
-  - on a system page, `Spelunking Lore › Chapter`;
-  - on an entity page, `system › table` (`Enemies › Enemy`, `Pets › Companion`).
-- **New first**:
-  - a table the build brings comes first, as one line: its name, `NEW TABLE`, and `N rows in the changelog` linking to its place on `Changelog/<build>`. Its rows are never drawn.
-  - In a table: new rows, then changed, then removed, each row with its fields.
-- **Every changed field, before → after** (before struck through), and every field of a new row. Nothing is capped; the room rule (§3) is the only limit.
-- **A list field** (drops, rewards, costs) on a changed row:
-  - its entries are grouped as Added, Changed and Removed, new first, never by their place in the list (`Drops › 2` is the game's bookkeeping);
-  - a changed entry naming the same thing on both sides names it once: `Magmaspike: 1 in 10 K → 1 in 100 M`;
-  - a new or removed row lists its entries.
-- **Odds through `{{Chancedisplay}}`.** A drop's chance is written positionally and drawn "1 in N"; raw `1x10^-8` text is gone at its source (the changelog's drop cell), so the changelog page reads the same.
-- **Only what a player cares about** (`main`, 75cd3368): no sources, routes, references, internal table names, positions or origins. Sibling tables keyed by the same index are one row (W84 joins them in the changelog data). A slice row may therefore carry fields from several repositories; the drawing needs nothing more.
-- **Condensed**:
-  - rows sit in a grid, several to a line where narrow; a row whose longest line, as read, passes 60 characters takes the full width;
-  - inside a row, narrow fields flow several to a line, and a group of fields keeps its own line;
-  - one column at 375 px, nothing scrolls sideways.
-- **The footer sits beside a floated infobox**, to its left and narrowed by it (`display: flow-root`), never under it and never pushed below it.
-- **Each build ends with `Every change in <build>`**, linking `Changelog/<build>`.
-- **`Introduced: <build>`** (linked) or `Introduced: before 1.00` closes an entity's History. An entity that never changed shows its History with the Introduced line only. A page with nothing recorded shows no section.
+One layout for every page kind.
 
-## 3. Compacting: latest changes on a system's article, every build on its subpage
+- **Top line:** `Introduced <build> <date> · Last changed <build> <date>`. An entity older than the first archived build says `before 0.1.13 (before the Steam release)`.
+- **Left, the timeline:** each build, newest first, linked to its changelog page, with its date. **Right, three columns:** What, Before, After. The columns line up from the first build to the last. Old values are red, new values green.
+- **A heading only where it holds more than one thing.** Applied inside each build:
+  - one change in a table is one row, named by its path: `Weekly Battles: Boss Shop`, `Fireball: Damage`;
+  - a table with a single subtable changed is one heading: `Cove: Upgrade`;
+  - several changes in one table share its heading; several subtables nest under their table;
+  - an entity's own fields have no heading;
+  - an item's sources share a heading only where more than one of the same kind changed.
+- **New** fills only After, **removed** only Before. New rows are named on one line (`16 new`), with their values in a closed fold. A table the build brings is one row, `New table`, with its row names in a fold.
+- **Folds:**
+  - the arrow beside a build folds everything in it to one line (`11 changed`);
+  - a table's heading folds that table;
+  - `Fold all` / `Open all` sits at the top of the timeline;
+  - at load the newest three builds are open and every older one is folded;
+  - builds after the fifth are behind `Show N more`, which `Open all` opens too.
+- **On a phone** the build and date sit above their rows; the three columns stay. Nothing scrolls sideways.
+- **Limited Specials** on an item: `Gem Shop: Limited Specials: 1.00a to 1.02 · 0.2.1a to 0.2.12b`, below the timeline.
 
-Every system page has a History subpage (`<page>/History`, holding `{{History|page=<page>}}`), and its article shows only each table's latest change (§2). The room measurement below remains in the prototype (`rooms`, the index's `subpage` mark) but the drawing no longer acts on it: measured 2026-10-22, Spelunking with its latest changes renders 1,690,717 of 2,097,152 bytes post-expand. W84 keeps the measurement as a check at each update and, where an article's latest changes alone would pass its room, the rule for that case is the maintainer's to set.
+### Left out of a row
 
+- A second wording of the same change: a curve's `Bonus per level`, its dollar form, and every `At level` line after the first.
+- Fields holding what the code reads (`reads`, `*_reads`), internal keys and index tables.
+- An item's place in The Slab, and its new name there: one inserted item renumbers every later one, and the item's own row says the name.
+- The Upgrade Vault's page is 1.45 MB with its code-read fields and 0.82 MB without.
 
-- **A system page's room** is the 2,097,152-byte include cap, less what the article renders without its History call, less a 50,000-byte margin. It is measured on the article the system is drawn on (an `action=parse` limit report, nothing saved).
-- **Each build in a slice carries its rendered size**: its data bytes × 5. The factor was measured on the sandbox: Spelunking 4.8, Alchemy 4.3.
-- **Where a system's whole History does not fit its room**, the index marks it `subpage`:
-  - the article draws its newest build and `Full history: <title>/History`;
-  - the subpage `<title>/History`, holding `{{History|page=<title>}}`, draws every build with the whole budget to itself.
-- Measured 2026-10-22: Spelunking only, with 13,305 bytes of room (it renders 1,960,959 bytes without a History). Next tightest: Cards 347,850, Gem Shop 368,334.
-- Entity pages are small (Copper Ore renders 38,847 bytes with its History) and have no room.
+### Faults in the present data
 
-Measured on the sandbox (History data embedded in the draft, so the Lua time is an upper bound):
+The build corrects these before any page is sent:
 
-| Page | Post-expand bytes, without → with | Lua seconds, without → with |
+- Monuments rows of The Caverns print a rule's raw JSON.
+- An internal table name is shown as a source (`DropTable13`).
+- NPC dialogue rows show `LevelReq` and `Level type 0`; some rows are headed by a bare number (`36`, `17`).
+- Santa Hat lists one box's removed source 70 times: identical lines become one.
+- A monster with no picture prints a `File:` link.
+
+## 3. The data on the wiki
+
+| Page | How many | Holds |
 |---|---|---|
-| Spelunking | 1,960,959 → 1,978,069 | 2.57 → 2.68 |
-| Alchemy | 716,291 → 764,261 | 1.93 → 2.17 |
-| Copper Ore | 38,648 → 38,847 | 0.36 → 0.42 |
+| `Module:History/<area>/<system>/data.json` | 94 | one system's builds; a page of its own for each anvil tab and for the Limited Specials |
+| `Module:History/pages/<00–ff>/data.json` | 256 | the entities whose title hashes there |
+| `Module:History/systems/data.json` | 1 | each system article's title, and the system pages it draws (3.4 KB) |
 
-## 4. The data
+- **The `systems` page is loaded by system articles alone**, since `{{History}}` on one names no area. A change to it re-renders those 94 or so articles and no item, enemy, NPC or class. It changes only when a system gains or loses a page.
+- **No shared index of entities.** An index is loaded by every article, so each update would re-render about 2,600 of them. Each page carries the builds, dates and `introduced` its own rows need.
+- **An entity's page number** is the first two hex digits of the MD5 of `<kind>:<title>`, computed alike in Lua (`mw.hash`) and Python. An article loads one such page: 18 KB on average, 49 KB at most.
+- An entity's rows are written out in full, item sources included. All 2,707 entities take 4.61 MB on 1.27a, 1.3 KB at the median and 36 KB at most.
+  - The first estimate was 2.77 MB, 10 KB on average and 33 KB at most; no page built since has reached it.
+  - What repeats is already gone: a recipe's breakdown into raw materials (it is the sum of other items' recipes), and a source's terms that both builds share. What is left are changes.
+- **What an update rewrites:** a build touches 2 entities at the median, 25 to 110 in a usual major update, and 446 at most. A usual update therefore rewrites at most 110 of these pages, under 6 minutes; all 256 take 13 minutes. One page per entity would take about 2 hours for a full rewrite.
 
-Written beside each build's changelog tree, under `history/`, rewritten whole on each update. A slice an earlier run left is removed first. The upload sends every slice, then the index.
+## 4. Entries added by hand
 
-### `Module:History/<area>/<system>/data.json`: one per system
+An editor adds what the game's data does not show, above all a change in how something works.
 
-```json
-{
-  "_generated": {"from": "1.23"},
-  "area": "World 7", "system": "Spelunking",
-  "builds": [
-    {"build": "1.23", "old": "1.22", "size": 14605, "arrived": true,
-     "tables": [ <the build page's table nodes, unchanged> ]},
-    {"build": "1.21", "old": "1.20d", "size": 3150, "tables": [ ... ]}
-  ]
-}
+```wikitext
+{{Changelog|version=1.27a|group=Category,Sub-category|before=wikitext|after=wikitext}}
 ```
 
-- `builds`: every build that changed the system, newest first, by the archive's build order.
-- `size`: rendered bytes (§3). `arrived` is set where the system is new in that build.
-- `tables` are copied from `Module:Changelog/<build>/data.json`, subsystems flattened into the list. Each keeps `name`, `table`, `place`, `arrived`, its rows (`changed`, `new`, `removed`; each row `name`, `key`, `picture`, `fields`), and **`repository`**: the repository's class name, added to the build page by this task. It is how an entity's rows are found and how Introduced is read.
-- Built from the build pages alone.
-- **Split rule**: the largest slice at 3 builds is Gaming, 158,247 bytes. A slice that passes 2,097,152 bytes splits by build: `data.json` keeps the newest builds, and `<system>/2/data.json`, `3/`, … hold older ones. The index names the parts in order, and the drawing reads a further part only when it draws builds from it. Not reached in the prototype; W84 measures it on the backfill.
+### The arguments
 
-### `Module:History/data.json`: the index
+| Argument | |
+|---|---|
+| `version` | The build, as its changelog page names it. An early build answers to its old and its new name. Required. |
+| `group` | The category, then any headings below it, split at commas. Required. |
+| `before`, `after` | Wikitext. One may be left out: only `after` reads as new, only `before` as removed. |
+| `what` | Optional: the text in the What column. Without it, the last heading of `group` is used. |
+| `page` | Optional: the article whose History also shows the entry. Needed for an item, enemy, NPC or class; a system is found from `group`. |
 
-```json
-{
-  "_generated": {"from": "1.23"},
-  "builds": ["1.23", "1.22", "1.21"],
-  "system": {"Spelunking": {"slices": {"World 7/Spelunking": true}, "subpage": true},
-             "Death Note": {"slices": {"Enemies/Deathnote": true}}},
-  "item":   {"Magni Pufferfin Card": {"slices": {"Cards/Cards": [["CardRepo", "J22"]]}, "introduced": "1.05"},
-             "Magmaspike": {"slices": {}, "introduced": "1.05"}},
-  "enemy":  {"Magni Pufferfin": {"slices": {"Enemies/Enemies": [["EnemyRepo", "w7b10"]],
-                                            "Account/Pets": [["CompanionRepo", "w7b10"]]}, "introduced": "1.05"}}
-}
-```
+### Where an entry lands
 
-- `builds`: every build with a build page, newest first; it orders the folds.
-- Per kind, per page title:
-  - `slices`: the slices the page reads, each `true` (every row, a system page) or the `[repository, key]` rows it draws;
-  - `introduced`: an entity's first build;
-  - `subpage`: §3.
-- Systems are filed under their article's title (§1).
-- Measured on 1.23: 40 systems, 2,318 items and 386 enemies in 210,040 bytes, every entity of the newest build included.
+1. `group` is matched against that build's headings from the top, ignoring case. A heading that itself holds a comma is matched whole before the text is split.
+2. The entry goes at the **bottom** of the deepest heading matched.
+3. A heading not found is made: below the last one matched, or as a new category at the end of the page.
+4. Entries keep the order they are written in.
+5. A small `Editor` tag marks each one, so a reader can tell it from the game's data.
+6. Entries count in their headings' totals, and follow the same one-row rule (§2).
 
-### How an entity gathers its rows
+### Where the calls are kept
 
-- **Its own rows only**: the rows of every published repository whose declared style names the namespace of its keys (`RowStyle.names`: an item or a monster).
-  - Named as the changelog names them: the game's name for the row, or a card's own name.
-  - Read from the newest build's data, never a hand list.
-  - Measured on 1.23: Item 2,448 rows, Anvil Recipe 408, Enemy 406, Card 274, Companion 175, Death Note 104, Breeding pet stat 68, Rift monster 60, Dungeon enemy 48, Fishing toolkit 28, Dungeon keychain 25, Trapping critter 11.
-  - Recipes count as the item's own.
-  - A card item draws its card row, since its stats come from the card.
-- **Not drawn**: a row of another table that only names the entity in a field (an enemy's drop of Magmaspike, a recipe using an item). Sources and uses belong to their own pages.
+- **`Data:Changelog <year> Notes`**, one page a year, holding only these calls. The bot never writes it, and rewriting a changelog page cannot lose an entry. This is how every other table's notes work, read by the same `Module:Notes`.
+- A year has 21 to 56 builds, so saving a notes page re-renders at most that many changelog pages.
+- **On the changelog page an entry shows as soon as the notes page is saved.**
+- **On an article's History it shows after the next update or `wiki-changes --notes`.** The bot reads the notes pages and writes each entry into the data page of the article it belongs to. If articles read the notes pages directly, every saved entry would re-render about 2,650 of them.
+- `Template:Changelog` shows a call on its notes page as it will read, and says there what is wrong: an unknown build, a missing `group`, or neither `before` nor `after`. The page's list of unread calls comes from `Module:Notes`.
+- An entry whose `page` has no History is reported by the bot, never dropped silently.
 
-### Introduced
+### Drafts from the game's logic
 
-- The first archived build whose data holds the row's key, read from every archived build's data artefact. Measured: 54 builds read in 4 worker processes in 12–15 s.
-- A key already in the oldest build reads `before 1.00`.
-- An entity with several own rows takes the oldest, by the archive's build order.
+- When a build is compared, the bot writes `generated/history/logic/<old>__<new>.html` **on this machine only**. Nothing in it reaches the wiki unless a person copies it.
+- For each changed rule: its system, its name, and the formula before and after, coloured and split into parts as on the sandbox logic pages, with the parts that differ marked.
+- Under each, a ready call to copy, with `version` and `group` filled in and `before` and `after` empty. The editor writes the change in words.
+- New and removed rules are listed by system. Rules that differ only in brackets are left out.
+- The amount to go through: 13 changed rules from 1.24 to 1.25, 40 from 1.23b to 1.24, 87 from 1.22 to 1.23. Comparing two builds' saved rules takes 3 to 5 seconds.
 
-## 5. How the drawing loads
+## 5. Upkeep
 
-`Module:History`:
-1. loads the index (`mw.loadJsonData`, once a page);
-2. takes the page's entry by kind and title, merged with a system entry of the same title;
-3. loads only the slices that entry names;
-4. picks the named rows;
-5. draws builds in the index's order.
+- **A comparison is stored once per pair of builds** (`generated/history/changes/<old>__<new>.json`: 227 pairs, 704 MB) and never edited. Changelog pages and History are both drawn from it by regrouping.
+- **A new build** adds one comparison and draws one build. Drawing a stored pair takes 0.07 to 0.56 seconds after a 12-second start; reading all 227 takes 6.6 seconds with six workers.
+- **Row keys are kept per build**, so `introduced` does not re-read the archive: the History step falls from 112 to 21 seconds.
+- **Renames are applied when drawing**, not only when comparing. 8 of the 641 stored repository names are out of date (324 of 336,000 rows).
+- **A fingerprint per repository** decides what is compared again: the digest of the code its rows are read with, and of its rows on both builds. `wiki-changes --backfill` never compares a stored pair; `--recompare [REPOSITORY ...]` compares again the repositories whose code moved, in the pairs that hold one. A changed model re-compares its own repositories only. The 227 pairs stored before the fingerprints stand until a repository is named. Without it, any change to the comparing code calls for the full run, 3 to 4 hours.
 
-Rows and fields are drawn by `Module:Changelog`'s own functions (exported: `count`, `counted`, `rows`, `badge`, `anchor`, `STYLES`), so a row reads the same on both pages. Styles are `Template:Changelog/styles.css` plus `Template:History/styles.css`.
+## 6. How it lands
 
-## 6. Two layers: stored changes and drawn history
+- **Nothing is merged from `task-W121`.** A trial merge gives 179 conflicts, mostly in `repos/`. Its History files are ported one at a time onto the present machinery.
+- **Kept:** the entities, item sources and their terms, class and anvil pages, the Limited Specials page, the early-build names, the curve and slot wording.
+- **Redone:** the drawing (§2), the shared index (§3), Gem Shop rows matched by name (Blinding Lantern gets 674 rows that way; rows are matched by key).
+- **Order of release:** the 167 early changelog pages move to their `0.x` names first. Then the data pages, the module and template, and the calls for every page kind together.
+- Every send is a dry run first, and waits for the maintainer's go.
 
-Comparing two builds is the only expensive step, and it happens once per pair. Everything a reader sees is drawn from the stored comparisons by regrouping, in seconds.
+## 7. The build, as tasks
 
-### The stored change: one file per build pair
+| | Task | Needs | Size |
+|---|---|---|---|
+| A | History data on the present machinery | – | L |
+| B | The timeline drawn on the wiki | A | M |
+| C | Entries added by hand | A; its changelog half needs nothing | M |
+| D | Drafts from the game's logic | the logic pages' formula parts and systems, on main | M |
+| E | Early-build moves and the release | A, B, C | M |
 
-`generated/history/changes/<old>__<new>.json`, written by `wiki-changes` from the comparison (`ExportDiff`), never edited by the drawn layer:
+D holds up nothing: it may finish after the release.
 
-```json
-{
-  "format": 1,
-  "old": "1.22", "new": "1.23",
-  "mode": "rederived",
-  "compared": {"ArcadeBonusRepo": "<fingerprint>", "...": "..."},
-  "held": {"ClamworksUpgradeRepo": "1.22: clamworks_names is not in _customblocks"},
-  "rows_before": {"ArcadeBonusRepo": 73, "MenagerieBoostRepo": 0},
-  "names": {"item:w7B10": "Magmaspike", "card:J22": "Magni Pufferfin Card"},
-  "repos": {
-    "ArcadeBonusRepo": {
-      "category": "World 2/Arcade",
-      "unchanged": 59,
-      "added":   {"Bonus 73": {"<the whole new row>": "..."}},
-      "removed": {"old 12": {"<the whole old row>": "..."}},
-      "changed": {"Bonus 23": {
-        "fields": [["effect", "<before>", "<after>"], ["lvlUpText", "<before>", "<after>"]],
-        "before": {"<the whole old row>": "..."}, "after": {"<the whole new row>": "..."}
-      }}
-    }
-  }
-}
-```
+### A. History data on the present machinery
 
-- **Keyed by repository and stable row key**: the comparison's own key. A position-keyed table keeps its content-aligned key, and a removed row keeps `old N` (W79). Only touched repositories are stored, and only their touched rows.
-- **Raw values**, as the models export them, never drawn text. `fields` is the comparison's `FieldChange` list (field, before, after), with a field absent on one side written `{"$missing": true}`. `before` and `after` are the whole rows, which drawing needs to name a row, fill its marks and read its curve.
-- **`held`**: the repositories the comparison could not trust on that pair, with the reason (W79's rule). They are stored so a redraw holds them without re-reading the captures.
-- **`rows_before`**: each repository's row count on the older build, which marks a table or system as arrived.
-- **`names`**: every id the touched rows reference, resolved against the newer build's sources when compared. A redraw never needs an old build's sections.
-- **`compared`**: a fingerprint per repository of the code that compared it: its model's and repository's source, the facts it reads, and the comparison's format version.
-- **`mode`**: re-derived or at-the-time, as today.
+- **Files:** `core/wiki/changelog_history.py` split into `core/wiki/history/`; `core/wiki/changelog_store.py`; `repos/_core/renamed.py`; `core/cli/wiki_changes.py`; `subjects/` for the class, anvil and Limited Specials pages; their tests.
+- **Ported:** `history_shapes`, `history_entities`, `history_rows`, `history_parts`, `history_introduced`, `history_articles`, `history_subject`, `changelog_sources`, `source_rows`, `early_builds`, `wiki_build_names`, `curve_levels`, `row_curves`, `text_curves`, `groups`, `slots`, `shown_names`, the `*_history` subjects.
+- **Order:** renames when drawing; fingerprints per repository; row keys kept per build; entities and sources; the 256 pages; the faults of §2.
+- **Done when:** a new build adds its own changes without comparing an older pair, and a renamed repository keeps its rows.
 
-### The drawn layer: regrouping only
+### B. The timeline drawn on the wiki
 
-`Module:Changelog/<build>/data.json` and every `Module:History` page are built from the stored changes alone. The drawn layer applies:
-- places (`places.toml`), short table names, systems and subsystems;
-- sibling tables joined by key (W84);
-- labels and hidden fields (`[readable]`, `Meta.hide`; only player-facing fields);
-- whole-value sentences (`Meta.whole`, `SAID`), per-level marks and curves;
-- number templates (`number_templates.toml`) and the drop's chance;
-- pictures (the newest build's picture index);
-- the History's slices, index, entities (the newest build's data), Introduced (the archive's row keys), rooms and subpages.
+- **Files:** `wiki/Module_History.lua`, `wiki/Template_History.wiki`, `wiki/Template_History_styles.css`; the gadget, only if `Fold all` cannot be done with the wiki's own collapsing.
+- **Order:** the one-row rule as a function with its own test; the drawing; the folds; phone width; sandbox pages for one item, enemy, NPC, class and system.
+- **Done when:** the sandbox matches the agreed sample, no page passes the include cap or the Lua limit, and the maintainer has seen it.
 
-It never reads a capture's comparison, and never compares.
+### C. Entries added by hand
 
-- **A new build** adds one stored comparison (`<old>__<new>.json`) and one entry in each slice it changed; nothing older is touched.
-- **A restructure** only redraws: a join, a moved area, a hidden or renamed field, a renamed row. The redraw rebuilds every build page and History file from the stored changes, and sends only the pages that differ (`--changed-only`).
-- **A change to what is compared** is a repository whose fingerprint differs, such as a comparison bug or a repository that now reads more from old builds. It re-compares only those repositories, over the stored pairs holding them, and keeps every other stored change.
+- **Files:** `wiki/Template_Changelog.wiki`, `wiki/Module_Changelog.lua`, a first `Data:Changelog <year> Notes`, `core/wiki/changelog_notes.py`, `core/cli/wiki_changes.py`; the notes index of `Help:Bot Data/Notes`.
+- **Order:** the template and its messages; placing entries on the changelog page; the bot's reading; entries in the History pages.
+- **Done when:** tests cover an entry in a matched category, in a matched sub-category, under a new heading, in a new category, several in order, a heading holding a comma, and an unknown build.
 
-**Tests hold the line**:
-- drawing twice from the same stored changes gives identical pages;
-- drawing never calls the comparison (a test makes the comparison raise during a redraw);
-- a stored change round-trips (`ExportDiff` → file → the same drawn page as the live comparison).
+### D. Drafts from the game's logic
 
-The prototype draws the History from the build pages (`Module:Changelog/<build>/data.json`), which this split moves: the build pages and the History are drawn side by side from the stored changes, not one from the other.
+- **Files:** `core/diff/changelog/logic_drafts.py`, `core/cli/logic.py`; uses `core/diff/logic.py`, and `formula_parts.py` and `systems.py` from the logic pages' branch.
+- **Done when:** each changed rule of a build has its coloured before and after and a call that, pasted with words filled in, lands under its system.
 
-## 7. The update step
+### E. Early-build moves and the release
 
-1. `wiki-changes <old> <new>` writes the build page, then the History. It reads every written build page up to `<new>`, takes the entities of `<new>`'s data and reads Introduced from the archive. It also resolves each system title's redirect and measures each system article's room, then lists the subpages needed (`History SUBPAGE`). `--offline` skips the wiki.
-2. `wiki-upload --tree changes` sends the build page, its article, every slice and the index.
-3. `wiki-history-calls <build> --kind system|enemy|item` adds the call to articles that lack it and creates the needed subpages. It runs as a dry run by default; with `--upload` it sends a batch, each save revision-guarded. A new build's new entities are added by running it again.
-
-## 8. For W84
-
-- **The re-derivation cache serves stale captures.** `wiki-changes 1.22 1.23` without `--rebuild` read a cached re-derivation and wrote 198 tables, with `(no such field)` before-values and unfilled `+{%` marks. With `--rebuild` it wrote 45 tables, matching the live page. The backfill must not trust the cache until W82's keying lands.
-- **Changelog cells outside drops** still write raw numbers on older builds: number lists such as `1) … · 2) 1.5x10^16` (150 on 1.22's page), and 12 sentences whose `{%` mark has no curve. These are W84's (only player values; numbers through `{{Numdisplay}}`).
-- **Five articles render leaked braces of their own**: Magni Pufferfin, Magmaspike, Magni Pufferfin Card, Arcade and Spelunking show `{{ ItemWrittenSourceStore }}` in a notice. A render check compares against the live article's own problems.
-- `Changelog/1.23`'s data page must be re-sent for the drop chances and the `repository` field.
-
-## Prototype on `task-W80`
-
-- `core/wiki/changelog_history.py`: slices, the index, `entities`, `introduced`, `rooms`, `articles`, the subpage rule, `write` and `written`.
-- `core/cli/wiki.py`: `wiki-changes` writes the History; the changelog upload sends it.
-- `core/cli/wiki_history_calls.py`: `wiki-history-calls`.
-- `core/wiki/client.py`: `Wiki.include_size`, `INCLUDE_CAP`.
-- `core/diff/subjects.py` and `core/wiki/changes.py`: the drop's odds as a drawn chance.
-- `core/wiki/changelog_page.py`: `repository` on each table.
-- `wiki/`: `Module_History.lua`, `Template_History.wiki`, `Template_History_styles.css`, and `Module_Changelog.lua` with its exports and the list rule.
-- `tests/test_changelog_history.py`.
+- **Files:** `core/cli/wiki_build_names.py`, `core/cli/wiki_history_calls.py`, `overrides/` for the build names.
+- **Order:** the moves; the data pages; the module and template; the calls. Each step has its own go, and a failed step stops the rest.
+- **Done when:** every article in §1 has its History and no script error, and old changelog addresses redirect.

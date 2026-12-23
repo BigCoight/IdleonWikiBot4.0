@@ -65,6 +65,9 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Branches` (`facts.shapes.branches`): What a ``PerBranch`` read: the terms tested, each key's reading in the code's order, and the reading for any other key (None for a dispatch)
 - class `PerBranch` (`facts.shapes.branches`): A reading per branch, as one record
 - class `Keyed` (`facts.shapes.branches`): A keyed chain of values, ``{"reads", "keys", "otherwise"}``: a :class:`PerBranch` whose arms are literals
+- `required` (`facts.shapes.candidate_index`): The labels every match of ``p`` holds somewhere in it
+- class `CandidateIndex` (`facts.shapes.candidate_index`): One canonical tree in walk order, with each label's places in it
+- `index_of` (`facts.shapes.candidate_index`): ``tree``'s index, built once per facts pass
 - class `Step` (`facts.shapes.chain`): One band of a chain: the value below ``below``; None is the last band
 - class `ChainRead` (`facts.shapes.chain`): What running a chain gave
 - class `Chain` (`facts.shapes.chain`): A threshold chain, run over its input
@@ -192,6 +195,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `body_tree` (`facts.shapes.offer`): The canonical tree of a body, as its shapes will see it
 - class `Bound` (`facts.shapes.pattern`): A match's holes; :attr:`locals` the minifier's locals it bound, by the pattern's name for each, which a later pattern of the same reading holds to
 - `is_code_local` (`facts.shapes.pattern`): Whether a name the code holds is a minifier's local: one or two characters
+- `is_pattern_local` (`facts.shapes.pattern`): Whether a name a pattern writes stands for any of the minifier's locals
 - class `PatternError` (`facts.shapes.pattern`): A pattern that cannot be parsed, or is not a pattern of one thing
 - `pattern` (`facts.shapes.pattern`): ``source`` as a canonical tree with holes
 - `is_hole` (`facts.shapes.pattern`)
@@ -268,9 +272,9 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Spent` (`facts.shapes.spent`): ``read``'s record, and ``spends``: for each ``key`` its ``rows`` name, the targets the counter ``_customBlock_<via>``'s branch for it adds to is spent on, in the code's order
 - class `Callers` (`facts.shapes.spent`): ``{into: [place, ...]}``: each ``<behaviour>.<method>`` or block calling ``_customBlock_<block>``, sorted; its definition is not a call
 - class `Folded` (`facts.shapes.texts`): The value of code built from literals alone, as the evaluator folds it (``"a" + "b"`` is ``"ab"``); None where it reads anything else
-- class `Joined` (`facts.shapes.texts`): A text joined with ``+`` from literals and named terms, as its parts -- each a literal, or ``{"term": name}`` as :func:`core.logic.run_rule.term_name` names it -- in order; None unless it holds both, or where a part is neither
+- class `Joined` (`facts.shapes.texts`): A text joined with ``+`` from literals and named terms, as its parts -- each a literal, or ``{"term": name}`` as :func:`core.logic.term_names.term_name` names it -- in order; None unless it holds both, or where a part is neither
 - class `MemberNames` (`facts.shapes.texts`): The names of every member the code reads whose name starts with ``prefix``, of any object, sorted: the lists a text reads (``this._DeadDialogue[...]``)
-- class `Term` (`facts.shapes.texts`): The term the code reads, as :func:`core.logic.run_rule.term_name` names it: ``c.asNumber(this._GenINFO[160])`` reads ``this._GenINFO[160]``, ``c.randomFloatBetween(.6,1)`` reads ``random.randomFloatBetween(0.6,1)``
+- class `Term` (`facts.shapes.texts`): The term the code reads, as :func:`core.logic.term_names.term_name` names it: ``c.asNumber(this._GenINFO[160])`` reads ``this._GenINFO[160]``, ``c.randomFloatBetween(.6,1)`` reads ``random.randomFloatBetween(0.6,1)``
 - class `Tiers` (`facts.shapes.tiers`): A chain of conditionals, each arm read as ``{"test": <test read>, **<arm read>}``, the last arm's test None: ``test`` reads an arm's test, ``arm`` the code it runs, as a mapping
 - class `ChainOf` (`facts.shapes.tiers`): The chain of conditionals whose arm holds this code, read from its top by ``tiers``; code in no arm refuses
 - class `Mark` (`facts.shapes.trace`): A span of the bundle and what it was read as
@@ -310,7 +314,6 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `PlayerState` (`core.logic.run_rule`): A term bound as the player's own state: reading or calling it raises :class:`ReadsSave`
 - `player_state` (`core.logic.run_rule`): ``terms`` bound as the player's own ``what``: a row reading one answers that it reads the save
 - `player_states` (`core.logic.run_rule`): Each term or block branch bound as the player's own state it names: ``{"FuelCap": "the station's fuel cap"}``
-- `term_name` (`core.logic.run_rule`): The minifier-proof name of the term ``node`` reads, or None
 - class `RuleRunner` (`core.logic.run_rule`): The data evaluator, with every term looked up in the caller's bindings
 - `parsed_expression` (`core.logic.run_rule`): A rule's return expression as a syntax node, with the tree that owns it; parsed once
 - `parsed_statements` (`core.logic.run_rule`): A rule's statements as one block node, with the tree that owns it; parsed once

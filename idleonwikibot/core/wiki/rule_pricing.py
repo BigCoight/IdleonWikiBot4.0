@@ -26,11 +26,11 @@ from idleonwikibot.core.logic.rule_environment import (
     GameValue,
 )
 from idleonwikibot.core.logic.run_rule import (
-    BLOCK,
     RuleRefused,
     parsed_expression,
     parsed_statements,
 )
+from idleonwikibot.core.logic.term_names import BLOCK
 from idleonwikibot.core.wiki.cost_formula import at, folded
 from idleonwikibot.core.wiki.fact_missing import FactMissing, needs
 from idleonwikibot.core.wiki.rule_formula import RuleCost, RuleWriter

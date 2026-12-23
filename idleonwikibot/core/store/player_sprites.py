@@ -26,15 +26,14 @@ from PIL import Image
 from pydantic import BaseModel
 
 from idleonwikibot.core.export.images import IMAGES_DIR, INDEX, Progress, Source
-from idleonwikibot.core.extract.facts import read_facts
 from idleonwikibot.core.extract.images import NotAnImage
-from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.mbs_resources import Animation
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.sprites.animate import framed, upscaled
 from idleonwikibot.core.sprites.grid import Grid
-from idleonwikibot.core.sprites.transparent_gif import save_transparent_gif
+from idleonwikibot.core.sprites.kept_gifs import save_transparent_gif
 from idleonwikibot.core.store.archived_version import SPRITES, ArchivedVersion
+from idleonwikibot.core.store.bundle_reading import fact_of
 from idleonwikibot.core.store.images import Pictures
 from idleonwikibot.core.store.npcs import (
     LONGEST_HOLD,
@@ -55,6 +54,7 @@ from idleonwikibot.core.store.player_gear import (
 )
 from idleonwikibot.core.store.player_items import GearItems, gear_items
 from idleonwikibot.core.text import file_named
+from idleonwikibot.facts._core.registry import fact_named
 from idleonwikibot.facts.items.gear_frames import GEAR_FRAMES
 from idleonwikibot.models.items.gear_frames import GearFrames
 
@@ -132,11 +132,11 @@ def export_version_player(
         result.actors.append(export_version_actor(
             pictures, version, destination, actor, PLAYER_CATEGORY, folder, progress, as_npcs=False))
     source, pak, read = actor_inputs(pictures, version)
-    records, refused = read_facts(parse(source), source, (GEAR_FRAMES,))
-    if GEAR_FRAMES.name not in records:
-        result.refused["gear"] = refused.get(GEAR_FRAMES.name, "not read")
+    record, refused = fact_of(source, fact_named(GEAR_FRAMES.name))
+    if record is None:
+        result.refused["gear"] = refused
     else:
-        gear = GEAR_FRAMES.validate(records[GEAR_FRAMES.name])
+        gear = GEAR_FRAMES.validate(record)
         cutter = _Cutter(read, result, gear, gear_items(version, pictures.archive), source, pak)
         for actor, folder in GEAR_ACTORS:
             cutter.cut(actor, root / folder)

@@ -9,6 +9,9 @@ from idleonwikibot.models.account.daily_gifts.daily_gift_calendar import (
 from idleonwikibot.models.account.daily_gifts.daily_gift_code import (
     DailyGiftCode as DailyGiftCode,
 )
+from idleonwikibot.models.account.daily_gifts.daily_gift_code_run import (
+    DailyGiftCodeRun as DailyGiftCodeRun,
+)
 from idleonwikibot.models.account.daily_gifts.daily_gift_plushie import (
     DailyGiftPlushie as DailyGiftPlushie,
 )
@@ -29,6 +32,9 @@ from idleonwikibot.models.account.daily_gifts.daily_gift_set import (
 )
 from idleonwikibot.repos.account.daily_gifts.daily_gift_calendar_facts import (
     DailyGiftCalendarFacts as DailyGiftCalendarFacts,
+)
+from idleonwikibot.repos.account.daily_gifts.daily_gift_code_history_repo import (
+    DailyGiftCodeHistoryRepo as DailyGiftCodeHistoryRepo,
 )
 from idleonwikibot.repos.account.daily_gifts.daily_gift_code_repo import (
     DailyGiftCodeRepo as DailyGiftCodeRepo,

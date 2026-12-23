@@ -11,7 +11,8 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.logic.run_rule import RuleRefused, term_name
+from idleonwikibot.core.logic.run_rule import RuleRefused
+from idleonwikibot.core.logic.term_names import term_name
 from idleonwikibot.repos._core.overrides.saves import named_slot
 
 

@@ -40,26 +40,28 @@ pipeline; that one never does, which is what lets a web request ask it.
 
 from __future__ import annotations
 
+import shutil
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
-from idleonwikibot.core.export.run import export_all
+from idleonwikibot.core.export.run import PROBLEMS, export_all
 from idleonwikibot.core.extract.runner import extract_bundle
 from idleonwikibot.core.extract.source import BundleSource
-from idleonwikibot.core.logic.markdown import write_all
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion, MissingArtefact
 from idleonwikibot.core.store.capture import collect
 from idleonwikibot.core.store.entry import UNSTAMPED, Artefact, VersionEntry
 from idleonwikibot.core.store.images import archived_pak
+from idleonwikibot.core.store.kept_logic import KeptLogic
 from idleonwikibot.core.store.rederived_build import BUILDING, beside, swap_in
 from idleonwikibot.core.store.rederived_cache import (
     REDERIVED,
     Progress,
     complete,
     quiet,
+    served,
     stale,
     stamp,
     stamped_as,
@@ -256,6 +258,32 @@ def rederive(
     return Rederived(ArchivedVersion(rebuilt, work, archive), rebuilt=True)
 
 
+def take_live(archive: Archive, entry: VersionEntry, sections_root: Path, exported_root: Path, root: Path = REDERIVED) -> bool:
+    """Make a build's own live folders its re-derivation, where nothing served is cached; whether it did.
+
+    An update has just run every step a re-derivation runs, over the same archived bundle with this code: its
+    folders hold what deriving the build again would write. Only the caller can say so, so only an update's
+    comparison asks this, once the steps it reads are finished.
+    """
+    work = root / entry.short_hash
+    if served(work) or not archive.has_bundle(entry.sha256):
+        return False
+    building = beside(work, BUILDING)
+    with Heartbeat(building):
+        shutil.copytree(sections_root / entry.label, building / "sections" / entry.short_hash)
+        collect(
+            entry.label, {"sections": sections_root / entry.label, "exported": exported_root / entry.label},
+            exported_root, building,
+        )
+        # The one file of the export a comparison reads as it stands (what no repository could read).
+        problems = building / "exported" / entry.short_hash / PROBLEMS
+        problems.parent.mkdir(parents=True)
+        shutil.copyfile(exported_root / entry.label / PROBLEMS, problems)
+    stamp(building, stamped_as(entry, work))
+    swap_in(building, work)
+    return True
+
+
 def _run_pipeline(
     archive: Archive, entry: VersionEntry, into: Path, progress: Progress
 ) -> None:
@@ -297,11 +325,9 @@ def _run_pipeline(
     )
 
     progress(f"{entry.label}: deciphering logic")
-    write_all(
-        name,
-        exported_root / name / "logic",
-        Decipherer(name, source.data, sections_root),
-    )
+    KeptLogic(
+        name, source.data, sections_root / name, lambda: Decipherer(name, source.data, sections_root)
+    ).rules(exported_root / name / "logic")
 
     into.mkdir(parents=True, exist_ok=True)
     collect(

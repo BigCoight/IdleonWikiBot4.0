@@ -28,6 +28,11 @@ def renamed_repositories() -> dict[str, str]:
     return dict(override_file(RenamedFile).repositories)
 
 
+def stored_repositories() -> dict[str, str]:
+    """Every old class name a stored comparison may hold -> the repository that says its rows today."""
+    return {**override_file(RenamedFile).stored, **renamed_repositories()}
+
+
 def renamed_fields() -> dict[str, dict[str, str | dict[str, str]]]:
     """Current repository class name -> {old field path: current key}.
 
@@ -87,6 +92,17 @@ def current_keyed(keyed: Mapping[str, Mapping[str, ExportedRow]]) -> dict[str, d
     )
 
     return recompose(out, combined_repositories())
+
+
+def current_values(values: ExportedRow, row: ExportedRow, repository: str) -> ExportedRow:
+    """Some of a row's fields under today's names, ``row`` being the whole row, which says what kind it is.
+
+    Args:
+        repository: The row's repository, by its current name.
+    """
+    renames = renamed_repositories()
+    named = _rename_path(values, _for_row(row, renamed_fields().get(repository, {})))
+    return {field: _current_values(value, renames) for field, value in named.items()}
 
 
 def _current_values(value: Json, renames: Mapping[str, str]) -> Json:

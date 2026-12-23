@@ -13,6 +13,7 @@ import argparse
 from difflib import unified_diff
 from pathlib import Path
 
+from idleonwikibot.core import credentials_file
 from idleonwikibot.core.cli.common import (
     add_api,
     add_archive_root,
@@ -32,10 +33,11 @@ from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.report import AT_THE_TIME
-from idleonwikibot.core.wiki import changelog_history, changes, upload
+from idleonwikibot.core.wiki import changes, upload
 from idleonwikibot.core.wiki.changelog_page import hub
 from idleonwikibot.core.wiki.changelog_page.page import written
 from idleonwikibot.core.wiki.client import Wiki, WikiError
+from idleonwikibot.core.wiki.history import pages as history_pages
 from idleonwikibot.core.wiki.trees import Tree, root_of, title_of
 
 
@@ -110,7 +112,7 @@ def _add_account(send: argparse.ArgumentParser) -> None:
         # is what `commands --write` puts in the committed docs, and this one
         # is a path under whoever's checkout ran it.
         help=f"A TOML file holding `username` and `password`. Defaults to "
-        f"${upload.CREDENTIALS_VAR}, then to `{upload.CREDENTIALS}` in the "
+        f"${upload.CREDENTIALS_VAR}, then to `{credentials_file.CREDENTIALS}` in the "
         f"directory holding the checkout. Refused if it sits inside a git "
         f"working tree. A bot password from the wiki's Special:BotPasswords "
         f"belongs here, not a real one.",
@@ -140,7 +142,7 @@ def _written_pages(
         return [
             (title, text)
             for title, text in written(root / tree.value, version)
-            + changelog_history.written(root / tree.value / changelog_history.FOLDER)
+            + history_pages.written(root / tree.value / history_pages.FOLDER)
             if not only or only in title
         ]
     found: list[tuple[str, str]] = []
@@ -361,17 +363,17 @@ def _sent(
     """Log in and write each page the plan creates or edits; the manifest records the run."""
     try:
         username, password = upload.credentials(args.username, args.credentials)
-    except upload.CredentialsProblem as error:
+    except credentials_file.CredentialsProblem as error:
         return fail(error)
     if not username:
         return fail(
             f"no wiki account: pass --username, set ${upload.USER_VAR}, or put "
-            f"`username` in {args.credentials or upload.credentials_home()}"
+            f"`username` in {args.credentials or credentials_file.credentials_home()}"
         )
     if not password:
         return fail(
             f"no wiki password: set ${upload.PASSWORD_VAR}, or put `password` "
-            f"in {args.credentials or upload.credentials_home()}"
+            f"in {args.credentials or credentials_file.credentials_home()}"
         )
 
     try:

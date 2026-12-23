@@ -2,76 +2,82 @@
 
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Mapping
-from typing import Any
 
 from idleonwikibot.core.diff.changelog.pages import Page, RowLine
-from idleonwikibot.core.diff.data import RepoDiff
+from idleonwikibot.core.diff.data import RepoDiff, missing
 from idleonwikibot.core.diff.presentation.model_style import style_for
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.extract.game_values import Json
-from idleonwikibot.core.wiki import changes
-from idleonwikibot.core.wiki.changelog_page.cells import Cells, _curve, _fields, filled
+from idleonwikibot.core.wiki import changes, template
+from idleonwikibot.core.wiki.changelog_page.cells import _ID, Cells, _fields
+from idleonwikibot.core.wiki.changelog_page.curve_levels import level_line
+from idleonwikibot.core.wiki.changelog_page.fills import curve_of, filled, marked
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay, marking
+from idleonwikibot.core.wiki.changelog_page.slots import refilled
+from idleonwikibot.core.wiki.history.shapes import SIDES, Entry, objects, text
 from idleonwikibot.core.wiki.part import with_breaks
 from idleonwikibot.core.wiki.subject_drawings import heading_kind, is_drawn
+from idleonwikibot.overrides.constants import wiki_choice
 from idleonwikibot.views.picture_index import PictureIndex
 
 
-def units_of(area: Mapping[str, Any]) -> list[tuple[str, int]]:
+def units_of(area: Mapping[str, Json]) -> list[tuple[str, int]]:
     """An area's parts when drawn a page each, as ``Module:Changelog``'s ``units_of``:
     its systems, or a system named as its area's tables and subsystems; with each
     one's longest row list, which decides how many parts it would take."""
 
-    def longest(node: Any) -> int:
-        if isinstance(node, dict):
-            here = max((len(node.get(side, [])) for side in ("new", "changed", "removed")), default=0)
-            return max([here, *(longest(one) for key in ("tables", "subsystems") for one in node.get(key, []))])
-        return 0
+    def longest(node: Entry) -> int:
+        here = max(len(held) if isinstance(held := node.get(side), list) else 0 for side in SIDES)
+        return max([here, *(longest(one) for key in ("tables", "subsystems") for one in objects(node.get(key)))])
 
     out: list[tuple[str, int]] = []
-    for system in area.get("systems", []):
+    for system in objects(area.get("systems")):
         if system.get("name") == area.get("name"):
-            for kid in [*system.get("tables", []), *system.get("subsystems", [])]:
-                out.append((str(kid.get("name")), longest(kid)))
+            for kid in [*objects(system.get("tables")), *objects(system.get("subsystems"))]:
+                out.append((text(kid, "name"), longest(kid)))
         else:
-            out.append((str(system.get("name")), longest(system)))
+            out.append((text(system, "name"), longest(system)))
     return out
 
 
-def _old_row(repo: RepoDiff, key: str) -> Any:
+def _old_row(repo: RepoDiff, key: str) -> Json:
     """The row as the older build had it: the whole row with each changed field put back."""
     row = repo.rows.get(key)
     change = next((one for one in repo.changed if one.key == key), None)
     if row is None or change is None:
         return row
-    old: dict[str, object] = dict(row)
+    old: dict[str, Json] = dict(row)
     for one in change.fields:
-        if "." not in one.field and "[" not in one.field:
+        if "." in one.field or "[" in one.field:
+            continue
+        old.pop(one.field, None)
+        if not missing(one.before):
             old[one.field] = one.before
     return old
 
 
-def _marked_by(rule: Mapping[str, Any], text: str, row: Any, key: str) -> str:
+def _marked_by(rule: Mapping[str, Json], name: str, row: Json, key: str) -> str:
     """A text with its ``{`` filled by its system's ``fill`` rule, where it has one."""
     form = rule.get("fill")
-    if not form or "{" not in text or not isinstance(row, dict):
-        return text
+    if not form or "{" not in name or not isinstance(row, dict):
+        return name
     said = _formatted(str(form), row, key)
-    return text.replace("{", said) if said else text
+    return name.replace("{", said) if said else name
 
 
-def _marked(row: Any) -> bool:
+def _marked(row: Json) -> bool:
     """Whether a whole row holds a game text with a mark to fill."""
-    return isinstance(row, dict) and any(isinstance(v, str) and ("{" in v or "}" in v) for v in row.values())
+    return isinstance(row, dict) and any(isinstance(v, str) and marked(v) for v in row.values())
 
 
 #: The fields a row's own name is read from where the game ships no display name.
 NAME_FIELDS = ("name", "displayName")
 
 
-def _named(rule: Any, row: Any, key: str, export: Mapping[str, Any]) -> str:
+def _named(rule: object, row: Json, key: str, export: Mapping[str, Json]) -> str:
     """A row's name from its system's ``name`` rule, or ``""`` where the rule gives none.
 
     A list of rules is tried in order, so a row the first cannot name (an order
@@ -88,7 +94,7 @@ def _named(rule: Any, row: Any, key: str, export: Mapping[str, Any]) -> str:
     return _formatted(str(rule), row, key)
 
 
-def _formatted(form: str, row: Mapping[str, Any], key: str) -> str:
+def _formatted(form: str, row: Mapping[str, Json], key: str) -> str:
     """``form`` filled from the row, or ``""`` where a field it names is missing or empty."""
     filled = {name: value for name, value in row.items() if value not in (None, "")}
     try:
@@ -97,7 +103,7 @@ def _formatted(form: str, row: Mapping[str, Any], key: str) -> str:
         return ""
 
 
-def _own_name(row: RowLine, whole: Any) -> str:
+def _own_name(row: RowLine, whole: Json) -> str:
     """The row's own name field where its heading is only its key, or ``""``."""
     if row.title not in ("", row.key) or not isinstance(whole, dict):
         return ""
@@ -144,7 +150,7 @@ def _undefined(row: Json) -> bool:
     the export, left off the page."""
     return isinstance(row, dict) and row.get("defined") is False
 
-def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, Any] | None:
+def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, Json] | None:
     rule = marking().readable.get(page.slug, {})
     new = repo.rows.get(row.key)
     old = _old_row(repo, row.key) if row.kind == "changed" else new
@@ -153,6 +159,28 @@ def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, An
     whole: Json = new if new is not None else old
     if _undefined(whole):
         return None
+    cells.changed = row.kind == "changed"
+    heading = _heading(row, page, rule, whole, cells)
+    name = heading["name"]
+    cells.curve_shown = _marked(whole) and curve_of(whole) is not None
+    fields: list[dict[str, Json]] = []
+    for where, lines in row.groups:
+        inside = _fields(list(lines), cells, rule, old, new)
+        if where and inside:
+            fields.append({"label": where, "inside": list(inside)})
+        else:
+            fields += inside
+    # A field saying only the row's own name repeats its heading.
+    fields = [one for one in fields if not (one.get("after") == name and one.get("before", name) == name)]
+    if row.kind == "changed" and not fields:
+        return None
+    if cells.changed and (levels := level_line(old, new)) is not None:
+        fields.append(levels)
+    return {**heading, "key": row.key, "fields": list(fields)}
+
+
+def _heading(row: RowLine, page: Page, rule: Mapping[str, Json], whole: Json, cells: Cells) -> dict[str, str]:
+    """A row's name as the page draws it, and its picture where it has one."""
     name = (
         _named(rule.get("name"), whole, row.key, cells.export)
         or _own_name(row, whole)
@@ -160,34 +188,63 @@ def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, An
     )
     if not is_drawn(name):
         name = with_breaks(filled(_marked_by(rule, name, whole, row.key), whole)).replace("<br>", " ")
+        if _ID.match(name) and (item := cells.names.item_name(name)) != name:
+            name = template.inline("ItemDisplay", item)
     drawn = cells.picture(row.key, whole, name)
-    cells.curve_shown = _marked(whole) and _curve(whole) is not None
-    fields: list[dict[str, Any]] = []
-    for where, lines in row.groups:
-        inside = _fields(list(lines), cells, rule, old, new)
-        if where and inside:
-            fields.append({"label": where, "inside": inside})
-        else:
-            fields += inside
-    # A field saying only the row's own name repeats its heading.
-    fields = [one for one in fields if not (one.get("after") == name and one.get("before", name) == name)]
-    if row.kind == "changed" and not fields:
-        return None
     if drawn.item:
-        return {"name": f"{{{{ItemDisplay|{drawn.item}}}}}", "key": row.key, "fields": fields}
-    if drawn.file:
-        return {"name": name, "key": row.key, "picture": drawn.file, "fields": fields}
-    return {"name": name, "key": row.key, "fields": fields}
+        return {"name": template.inline("ItemDisplay", drawn.item)}
+    return {"name": name, "picture": drawn.file} if drawn.file else {"name": name}
+
+
+def _refills(rows: dict[str, list[dict[str, Json]]], page: Page, repo: RepoDiff, cells: Cells) -> None:
+    """Moves each changed row whose place another thing now fills to the new and the removed rows."""
+    rule = marking().readable.get(page.slug, {})
+    moved = {one.key for one in repo.changed if any(line.field == rule.get("filled_by") for line in one.fields)}
+    lines = {one.key: one for one in page.rows if one.key in moved}
+    for row in [one for one in rows["changed"] if text(one, "key") in moved]:
+        rows["changed"].remove(row)
+        key = text(row, "key")
+        came, left = refilled(row, dict(_heading(lines[key], page, rule, _old_row(repo, key), cells)))
+        rows["new"].append(came)
+        rows["removed"].append(left)
+
+
+#: A table a build brings whole that draws more items than this links them by name: an item's hover card is
+#: some 4 KB of a page's 2 MB. `Module:History`'s ``HOVER_CARDS`` is the same limit.
+HOVER_CARDS = wiki_choice(200, why="Module:History draws a history naming more items than this without their cards")
+
+#: A row's name that is one item's drawing.
+_ITEM = re.compile(re.escape(template.inline("ItemDisplay", "\0")).replace("\0", r"([^|{}]+)"))
+
+
+def cards_kept(table: Mapping[str, Json]) -> dict[str, Json]:
+    """A table a build brings, its items as links by name where it draws more than :data:`HOVER_CARDS`."""
+    rows = objects(table.get("new"))
+    if sum(_ITEM.fullmatch(text(one, "name")) is not None for one in rows) <= HOVER_CARDS:
+        return dict(table)
+    return {**table, "new": [{**one, "name": _ITEM.sub(r"[[\1]]", text(one, "name"))} for one in rows]}
+
+
+def said_once(rows: list[dict[str, Json]]) -> list[dict[str, Json]]:
+    """The rows without those a reader sees twice: one drawn as an earlier row is, all but its key.
+
+    The game keeps copies of an item under one name (a nametag and its replica),
+    and a patch changes both alike.
+    """
+    first: dict[str, dict[str, Json]] = {}
+    for row in rows:
+        first.setdefault(json.dumps({**row, "key": ""}, sort_keys=True), row)
+    return list(first.values())
 
 
 def system(
     page: Page,
     repo: RepoDiff,
     undecided: set[str],
-    export: Mapping[str, Any] | None = None,
+    export: Mapping[str, Json] | None = None,
     pictures: PictureIndex | None = None,
     names: Names = UNRESOLVED,
-) -> dict[str, Any] | None:
+) -> dict[str, Json] | None:
     """One repository's changes as the data page holds them, or ``None`` with none to show.
 
     Args:
@@ -196,11 +253,11 @@ def system(
         pictures: The build's picture index, for each row's picture; ``None`` draws none.
     """
     cells = Cells(page.slug, export=export or {}, pictures=pictures, names=names)
-    out: dict[str, Any] = {"name": page.title}
-    for kind, key in (("changed", "changed"), ("added", "new"), ("removed", "removed")):
-        rows = [drawn for one in page.rows if one.kind == kind and (drawn := _row(one, page, repo, cells))]
-        if rows:
-            out[key] = rows
+    out: dict[str, Json] = {"name": page.title}
+    drawn = {key: [row for one in page.rows if one.kind == kind and (row := _row(one, page, repo, cells))]
+             for kind, key in (("changed", "changed"), ("added", "new"), ("removed", "removed"))}
+    _refills(drawn, page, repo, cells)
+    out |= {key: list(once) for key, rows in drawn.items() if (once := said_once(rows))}
     undecided |= cells.undecided
     if not any(key in out for key in ("changed", "new", "removed")):
         return None

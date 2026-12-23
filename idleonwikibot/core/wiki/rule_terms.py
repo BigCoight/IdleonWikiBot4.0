@@ -9,7 +9,8 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.evaluate_values import js_truthy
-from idleonwikibot.core.logic.run_rule import RuleRefused, RuleRunner, term_name
+from idleonwikibot.core.logic.run_rule import RuleRefused, RuleRunner
+from idleonwikibot.core.logic.term_names import term_name
 from idleonwikibot.core.wiki.cost_formula import number
 from idleonwikibot.facts._core.rules import GameRule
 

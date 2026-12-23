@@ -41,7 +41,11 @@ from idleonwikibot.core.tools.labelling.labels import (
 from idleonwikibot.core.tools.labelling.render import model_source
 from idleonwikibot.paths import PACKAGE_ROOT
 from idleonwikibot.repos._core.base import AnyRepository
-from idleonwikibot.repos._core.registry import all_repositories, by_name
+from idleonwikibot.repos._core.registry import (
+    all_repositories,
+    by_name,
+    walked_repositories,
+)
 
 #: How many of a section's rows the page shows as a table.
 ROWS_SHOWN = 40
@@ -299,7 +303,7 @@ def forget_repositories() -> None:
     list, built once, would answer ``No repository named`` for it until the app
     restarted."""
     importlib.invalidate_caches()
-    all_repositories.cache_clear()
+    walked_repositories.cache_clear()
     _keys.cache_clear()
     _readers.cache_clear()
 

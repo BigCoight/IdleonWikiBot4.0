@@ -19,6 +19,7 @@ from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.published import pacific_day
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.repos._core.base import AnyRepository
+from idleonwikibot.repos._core.read_inputs import note_file
 
 
 class Stored[V](NamedTuple):
@@ -52,6 +53,7 @@ def recorded(root: Path, subject: tuple[str, str]) -> list[Recorded]:
     """Every record of ``subject``'s history file (its file, and the key its value is under), oldest
     build first; none where there is no file."""
     path = root / subject[0]
+    note_file(path)
     if not path.is_file():
         return []
     found = generated_files.read_json(path)
@@ -85,7 +87,7 @@ def _stored[V](repo: AnyRepository, subject: tuple[str, str], root: Path, own: V
             break
         found.append(Stored(one.build, _day(one, undated), read(one.value)))
     own_day = next((_day(one, undated) for one in records if one.sha256 == sha256), None) or undated(sha256)
-    found.append(Stored(repo.version.version, own_day, own))
+    found.append(Stored(repo.version.own_label(), own_day, own))
     return found
 
 

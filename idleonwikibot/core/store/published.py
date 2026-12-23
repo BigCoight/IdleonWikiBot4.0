@@ -13,6 +13,7 @@ the same week fit either of two captures equally well.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from datetime import UTC, datetime, timedelta
 from functools import cache
 from pathlib import Path
@@ -20,6 +21,7 @@ from pathlib import Path
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.sweep import parse_list
 from idleonwikibot.paths import DOCS_ROOT
+from idleonwikibot.repos._core.read_inputs import note_file
 
 #: The hand-transcribed list of every manifest of the depot.
 MANIFESTS = DOCS_ROOT / "steam-manifests.md"
@@ -36,7 +38,20 @@ def published(entry: VersionEntry, manifests: Path = MANIFESTS) -> datetime | No
     """When the capture's manifest was published (UTC), or None if nothing says."""
     if not entry.manifest:
         return None
+    note_file(manifests)
     return _published(manifests).get(str(entry.manifest))
+
+
+def years(days: Mapping[str, str | None]) -> dict[str, str]:
+    """The year each build was published, by label, from every build's day in build order: a build with
+    no day is of the year of the one before it, and one before any day has none."""
+    found: dict[str, str] = {}
+    year = ""
+    for label, day in days.items():
+        year = day.partition("-")[0] if day else year
+        if year:
+            found[label] = year
+    return found
 
 
 def pacific(when: datetime) -> datetime:

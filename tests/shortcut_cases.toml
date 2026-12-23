@@ -435,7 +435,7 @@
 "lambda" = 3
 "lookup" = 15
 "method" = 15
-"rounding" = 20
+"rounding" = 19
 "untyped read" = 5
 
 ["subjects"."subjects/world_6/farming/farming.py"]

@@ -50,7 +50,7 @@ local function data()
             rewards = values.rewards,
             boxes = values.boxes,
             levels = values.plushieLevels,
-            codes = values.codes,
+            codes = values.codes or T.rows(SUBJECT, 'codes'),
             plushies = T.rows(SUBJECT, 'plushies'),
         }
     end
@@ -285,15 +285,19 @@ function p.misc(frame)
     })
 end
 
--- Every code, with its text.
+-- Every code, with its text and the days it was accepted.
 function p.codes(frame)
     local rows = {}
     for _, one in ipairs(data().codes) do
-        rows[#rows + 1] = { key = one.code, cells = { code = one.code, reward = T.text(one.reward) } }
+        rows[#rows + 1] = { key = one.code, cells = { code = one.code, reward = T.text(one.reward), availability = one.availability } }
     end
     return T.draw(frame, {
         name = 'codes',
-        columns = { { id = 'code', head = 'Code' }, { id = 'reward', head = 'Text', role = 'long' } },
+        columns = {
+            { id = 'code', head = 'Code' },
+            { id = 'reward', head = 'Text', role = 'long' },
+            { id = 'availability', head = 'Availability' },
+        },
         rows = rows,
     })
 end

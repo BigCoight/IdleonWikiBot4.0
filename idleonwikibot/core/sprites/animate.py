@@ -47,7 +47,7 @@ from pathlib import Path
 from PIL import Image, ImageChops
 
 from idleonwikibot.core.sprites.grid import Grid
-from idleonwikibot.core.sprites.transparent_gif import save_transparent_gif
+from idleonwikibot.core.sprites.kept_gifs import save_transparent_gif
 
 #: Milliseconds a frame is held. The resource table gives a real duration per
 #: frame, but the last one of every animation is 10,000 -- the pause before the

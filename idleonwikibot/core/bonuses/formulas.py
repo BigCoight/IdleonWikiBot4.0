@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
+from typing import Protocol
 
 from idleonwikibot.core.bonuses.branches import Bound, call_bindings
-from idleonwikibot.core.bonuses.terms import Term, code_percent, code_terms
+from idleonwikibot.core.bonuses.terms import Term, code_terms
 from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import (
     StatFormulasRecord,
     StatRule,
@@ -21,6 +22,13 @@ class Leaf:
     term: Term
     #: The stats between the one asked about and the term, nearest first.
     via: tuple[str, ...] = ()
+
+
+class _Read(Protocol):
+    """One rule's code as read already."""
+
+    @property
+    def terms(self) -> list[Term]: ...
 
 
 @dataclass
@@ -72,9 +80,9 @@ class Formulas:
         """The rule's code, as one function body (`StatRule.code`)."""
         return self.rules[rule].code
 
-    def percent(self, stat: str) -> frozenset[Term]:
-        """The stat's terms that only multiply it by a percentage."""
-        return code_percent(self.code(stat))
+    def told(self, readings: Mapping[str, _Read]) -> None:
+        """Take each stat's own terms, given by its code, as read already (:mod:`core.bonuses.rule_readings`)."""
+        self._terms.update({(stat, ()): [*readings[self.code(stat)].terms] for stat in self.rules})
 
     def terms(self, stat: str, bound: Bound = ()) -> list[Term]:
         """The stat's own terms, other stats included as calls; with ``bound``, those of the branches it runs."""

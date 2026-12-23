@@ -1134,11 +1134,6 @@
 "reportUnknownMemberType" = 10
 "reportUnknownVariableType" = 4
 
-["idleonwikibot/core/wiki/changelog_history.py"]
-"reportUnknownArgumentType" = 7
-"reportUnknownMemberType" = 7
-"reportUnknownVariableType" = 11
-
 ["idleonwikibot/core/wiki/changelog_page/cells.py"]
 "reportPrivateUsage" = 1
 "reportUnknownArgumentType" = 5
@@ -2230,9 +2225,6 @@
 "reportGeneralTypeIssues" = 1
 "reportPrivateUsage" = 18
 "reportUnknownVariableType" = 2
-
-["tests/test_changelog_history.py"]
-"reportPrivateUsage" = 5
 
 ["tests/test_changelog_marking.py"]
 "reportPrivateUsage" = 1

@@ -91,7 +91,7 @@ class EventShopHistoryRepo(Repository[EventShopHistory]):
                 stored.append((str(one["build"]), record))
         own = edition(self.version.fact_records(), values_of(self.ninja))
         if own is not None:
-            stored.append((self.version.version, own))
+            stored.append((self.version.own_label(), own))
         editions: list[tuple[str, dict[str, Any]]] = []
         for label, record in stored:
             if editions and _same(editions[-1][1], record):

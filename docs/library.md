@@ -61,6 +61,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `long_day` (`core.wiki.words`): ``2026-09-18`` as ``September 18, 2026``
 - `dated` (`core.wiki.words`): A day as :func:`long_day` writes it, or the build (``Version 1.02``) where it is not known
 - `span` (`core.wiki.words`): From ``start`` to ``end``, with an en dash: ``March 17, 2026 &ndash; Current``
+- `available` (`core.wiki.words`): The days something was in the game, ``December 13, 2026 &ndash; Current``: from the day its first build was published to the day of the first build without it, each a build's name (:func:`dated`) where the day is unknown
 - `capitalised` (`core.wiki.words`): The game's words as the wiki writes a name of them, each capitalised once: a purchase's, a talent's
 - `yes_no` (`core.wiki.words`): A flag as a table cell says it: ``Yes`` or ``No``
 - `blank_if_none` (`core.wiki.words`): ``text``, or the empty text a page tests for where there is none
@@ -264,7 +265,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `AnyRepository` (`repos._core.base`): Builds models for one kind of game data: a repository of any model, as a mixed collection holds one
 - class `Repository` (`repos._core.base`): A repository of ``T`` rows
 - `classes_in` (`repos._core.registry`): Every subclass of ``base`` defined in a module under ``paths`` (the package ``prefix`` names), but those ``skipped`` (by the module name's end), in the order of the walk and of each module's names
-- `all_repositories` (`repos._core.registry`): Every concrete repository, sorted by its export folder then name
+- `all_repositories` (`repos._core.registry`): Every concrete repository, sorted by its export folder then name; the walk is recorded
+- `walked_repositories` (`repos._core.registry`): :func:`all_repositories`, walked once and not recorded as a read
 - `by_name` (`repos._core.registry`): Find a repository by class name
 - `builds_rows` (`repos._core.registry`): Whether ``repository`` builds rows: by a build of its own, or by the default over its one declared row section
 - `section_readers` (`repos._core.registry`): Each section's reading repositories, by class name, from what each declares or lists
@@ -273,6 +275,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 
 - class `Subject` (`core.wiki.subject`): A wiki subject: its declared tables, published to ``Module:<name>/data.json``
 - `discover` (`core.wiki.subject`): Every `Subject` subclass defined in a module under ``package``, by page title
+- `defined_in` (`core.wiki.subject`): Every subclass of ``base`` defined in a module under ``package``, in the modules' order
 - class `RowMethod` (`core.wiki.subject`): A subject's method that reads one field of a row
 - class `Sample` (`core.wiki.sampled`): One step: the step as the page numbers it, then each rule's figure there
 - class `Series` (`core.wiki.sampled`): One row's steps, keyed as the repositories' rows

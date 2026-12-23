@@ -5,7 +5,7 @@ Each comparison ``score > needed`` whose branch creates one ``"Chest?"`` is one
 chest kind, inside a loop counted ``N > counter``; ``needed`` is a base score
 from a list, read at the screen's number, times a power of the counter. The
 record keeps the comparison as written and names the screen's number and the
-counter by the names a caller binds (:func:`core.logic.run_rule.term_name`).
+counter by the names a caller binds (:func:`core.logic.term_names.term_name`).
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from idleonwikibot.core.extract.code_literals import (
 from idleonwikibot.core.extract.evaluate_values import parse_number
 from idleonwikibot.core.extract.facts import FactNotFound, Record
 from idleonwikibot.core.extract.game_values import Json
-from idleonwikibot.core.logic.run_rule import term_name
+from idleonwikibot.core.logic.term_names import term_name
 
 
 @dataclass(frozen=True, eq=False)

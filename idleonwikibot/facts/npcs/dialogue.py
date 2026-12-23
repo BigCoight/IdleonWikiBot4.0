@@ -22,7 +22,7 @@ speaker and place in ``computed``, and the lines the code does write out are
 published beside it. A text joined from literals and named terms alone --
 ``"Yo_"+UserInfo[0]+",_IdleOn_is_now..."`` -- is also kept as its parts, under
 ``spliced``: each part a literal or ``{"term": <name>}`` (as
-:func:`core.logic.run_rule.term_name` names it), for a repository that knows
+:func:`core.logic.term_names.term_name` names it), for a repository that knows
 what a term stands for.
 """
 
