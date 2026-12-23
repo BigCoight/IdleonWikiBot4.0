@@ -19,7 +19,8 @@ from idleonwikibot.overrides.constants import bot_parameter
 #: How many of a reading's other bonuses are named.
 NAMED = bot_parameter(12, why="how many bonuses of one reading a page names")
 #: What a page tells its reader before the first part.
-HOW_TO_READ = """In a text, `{` and `$` are the bonus's value, `}` is `1 + value/100`, `@` is a line break.
+HOW_TO_READ = """In a text, `{` and `$` are the bonus's value, `}` is `1 + value/100`, `@` is a line break. Where the
+code that writes a mark is shown ("The screen writes the text"), that code says what the mark is instead.
 In the code, `»…«` marks where the bonus is read, and `…` stands for what was cut.
 `save.` is the player's own state, `cache.` what the game has worked out, and any other list the game's own tables."""
 
@@ -38,6 +39,8 @@ def reading_page(one: Evidence) -> str:
         others = [f"{held.name or held.key}: {held.grant_text}" for held in one.entries[1:NAMED + 1]]
         more = len(one.entries) - 1 - len(others)
         out.append("Same words and reads: " + "; ".join(others) + (f"; and {more} more" if more else ""))
+    for held in one.fills:
+        out += ["", f"The screen writes the text in {held.place}:", "```", held.code, "```"]
     if one.value_rules:
         out.append("Value worked out by: " + ", ".join(one.value_rules))
     out += ["", "Stats that read it:", *(f"- {said}" for said in one.stats or ["none by name: the code reads its level or its number"])]

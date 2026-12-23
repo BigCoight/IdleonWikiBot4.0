@@ -8,7 +8,8 @@ from idleonwikibot.core.bonuses.code_excerpt import excerpt
 from idleonwikibot.core.bonuses.evidence import Standing, evidence_book
 from idleonwikibot.core.bonuses.evidence_pages import pages, unjudged, unnamed_page
 from idleonwikibot.core.bonuses.formulas import Formulas
-from idleonwikibot.core.bonuses.game_code import GameCode, written_term
+from idleonwikibot.core.bonuses.game_code import GameCode, reads_a_row, written_term
+from idleonwikibot.core.bonuses.mark_fills import MarkFills, fill_code
 from idleonwikibot.core.bonuses.terms import Term
 from idleonwikibot.core.bonuses.unlinked_rows import Unlinked, level_list
 from idleonwikibot.core.bonuses.unread_rows import Unnamed
@@ -103,3 +104,37 @@ def test_a_row_no_stat_names_is_judged_from_its_level_s_reads_and_left_out_where
     book = evidence_book([], [], code, Formulas(rules={}), {}, held)
     assert [one.first.key for one in book.readings] == ["Pearl"]
     assert "return min(6, round(»save.Sailing[3][36]«))" in pages(book)["OneRepo"]
+
+
+SCREEN = GameCode({
+    "Shop.Bonus": "return save.Shop[2][floor(t)] * CustomLists.ShopUpg[floor(t)][3]",
+    "Screen.draw": "\n".join([
+        "this._DT1 = str(CustomLists.ShopUpg[floor(this._DN)][5])",
+        "this._DN2 = 5",
+        'if this._DN == 7:', '    this._DT1 = replace(this._DT1, "$", str(Shop("Total", 0)))',
+        "this._DN3 = Shop(\"Bonus\", this._DN, 0)",
+        'this._DT1 = replace(this._DT1, "}", str(this._DN3))',
+    ]),
+    "Screen.other": 'this._DT1 = replace(this._DT1, "}", str(Other(1)))',
+}, frozenset({"Screen.draw", "Screen.other"}))
+
+
+@pytest.mark.parametrize(("row", "marks"), [(7, ['"$"', '"}"']), (3, ['"}"'])])
+def test_a_mark_is_filled_by_its_row_s_own_code_then_its_system_s(row: int, marks: list[str]) -> None:
+    found = MarkFills(SCREEN).of([Term("call", "Shop", ("Bonus", row))])
+    assert [SCREEN.texts[one.place][one.start:one.end] for one in found] == marks
+    assert "this._DN3 = Shop" in fill_code(SCREEN.texts, found[-1]) and "this._DN2" not in fill_code(SCREEN.texts, found[-1])
+
+
+def test_the_later_statements_that_limit_a_value_are_shown_past_the_first() -> None:
+    text = "\n".join(["x = Read(1)", *(f"y{at} = x" for at in range(4)), "x = 100 + pow(x - 100, 0.8)", "z = pow(x, 2)"])
+    shown = _around(text, "Read(1)")
+    assert "x = 100 + pow(x - 100, 0.8)" in shown and "z = " not in shown
+
+
+@pytest.mark.parametrize(("code", "kept"), [
+    (b'x._customBlock_Sailing("ArtifactBonus",9,1)', True), (b"x._customBlock_Sailing(e,9)", False),
+    (b'x._customBlock_Sailing("ArtifactBonus",9,1)+a.engine.getGameAttribute("CustomLists")', False),
+])
+def test_an_event_that_reads_a_row_by_number_and_no_table_is_evidence_too(code: bytes, kept: bool) -> None:
+    assert reads_a_row(code) is kept

@@ -865,6 +865,28 @@ Needs the build's `export` and `logic`.
 python -m idleonwikibot bonus-evidence --version 1.23
 ```
 
+### `bonus-sweep`
+
+Runs bonuses at each of their levels on an account that owns nothing else, and
+prints each one's value and the stats that read it beside the figure its text
+gives. A row is flagged where the effect stops growing, moves only at some
+levels, or is not the text's figure: a question to check against the code.
+`--repository` writes a whole system's tables under `sweep/` in the build's
+export; `--every` takes hours. Needs the build's `export` and `logic`.
+
+```bash
+python -m idleonwikibot bonus-sweep --version 1.23 --only "SailingArtifactRepo|Ender Pearl"
+```
+
+### `try-rule`
+
+Runs one of the game's rules with the numbers given, one term changed at a
+time. Everything not set reads `--rest` (0), and is listed under the table.
+
+```bash
+python -m idleonwikibot try-rule AFKgainrates.Research --version 1.23 --vary "Sailing[3][36]=0..7"
+```
+
 ### `wiki-sailing-map`
 
 Draws the Sailing map from a build's own pictures, numbered, into the export.

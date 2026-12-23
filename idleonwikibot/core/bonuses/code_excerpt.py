@@ -1,7 +1,7 @@
 """The part of a rule's readable code around one read: what decides what the read does.
 
 The excerpt is the read's own statement under the tests it runs in, then the statements
-that read what it is assigned to. In a long statement, brackets that do not hold the read
+that read what it is assigned to, and those that limit it later. In a long statement, brackets that do not hold the read
 are cut to ``…``: a sum of forty bonuses keeps the one asked about and says how many others
 it is added to. What encloses the read (``min``, ``floor``, ``/ 100``) is never cut.
 """
@@ -21,6 +21,8 @@ PLAIN = bot_parameter(240, why="the longest statement an excerpt keeps whole")
 LONGEST = bot_parameter(1100, why="the longest statement an excerpt shows")
 #: How many statements that read the assigned value are shown.
 FOLLOWED = bot_parameter(3, why="how many later statements an excerpt follows a value into")
+#: How many of the later statements that limit the assigned value are shown past those.
+CAPPED = bot_parameter(10, why="the damage formula's soft caps on one factor")
 #: A sum with no more other terms than this keeps them.
 FEW = bot_parameter(2, why="how many other terms of a sum an excerpt keeps")
 _ASSIGNED = re.compile(r"(?P<name>[\w.]+(?:\[[^\]]*\])?) [-+*/]?= ")
@@ -162,6 +164,12 @@ def depth_of(line: str) -> int:
     return len(line) - len(line.lstrip(" "))
 
 
+def _caps(line: str, name: str) -> bool:
+    """Whether ``line`` limits the value ``name`` holds: set again from itself through a power or a least."""
+    held = line.strip()
+    return held.startswith(f"{name} = ") and re.search(r"\b(?:pow|min)\(", held) is not None and name in held[len(name):]
+
+
 def excerpt(text: str, start: int, end: int) -> str:
     """The code around the read ``start:end`` of ``text``: the tests it runs in, its statement, and the statements
     that read what it is assigned to."""
@@ -182,6 +190,8 @@ def excerpt(text: str, start: int, end: int) -> str:
         later = [(one, found) for one in lines[at + 1:] if (found := said.search(one)) is not None]
         for one, found in later[:FOLLOWED]:
             shown.append(cut_statement(one, found.start(), found.end()))
+        caps = [one for one, _ in later[FOLLOWED:] if _caps(one, name)]
         if len(later) > FOLLOWED:
-            shown.append(f"… {len(later) - FOLLOWED} more statements read {name}")
+            shown.append(f"… {len(later) - FOLLOWED} more statements read {name}" + (", these limit it:" if caps else ""))
+        shown += [one if len(one) <= PLAIN else one[:PLAIN] + "…" for one in caps[:CAPPED]]
     return "\n".join(shown)

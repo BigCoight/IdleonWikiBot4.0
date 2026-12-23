@@ -11,6 +11,7 @@ from idleonwikibot.core.bonuses.code_checks import (
     WRITTEN,
     WRONG_STEP,
     enclosing,
+    missing_events,
     never_rolled,
     other_index,
     short_groups,
@@ -21,7 +22,7 @@ from idleonwikibot.core.bonuses.code_checks import (
 from idleonwikibot.core.bonuses.game_code import GameCode
 from idleonwikibot.core.bonuses.unread_rows import Unnamed
 from idleonwikibot.core.wiki.effect_notes import mismatch_note
-from idleonwikibot.models.overrides.names.text_groups import TextGroup
+from idleonwikibot.models.overrides.names.text_groups import EventRead, TextGroup
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonus, StatBonusGrant
 
 PARCHMENT = 'RoyalG("ArmoryUpgBonus", 39, 0)'
@@ -106,6 +107,22 @@ def test_rows_read_only_in_the_stat_that_feeds_a_group_are_that_stat_s_one_findi
     rows = [_grant(f"One({at})", "+{% Resources from Caverns", str(at)) for at in range(3)]
     found = short_groups([_stat("All", *rows), _stat("Well", includes=("All",)), _stat("Harp")], [CAVERNS])
     assert [(one.repository, one.key, one.reaches) for one in found] == [("StatBonusRepo", "All", ("Harp",))]
+
+
+EVENTS = TextGroup(
+    name="caverns", says="from caverns", named={"Harp": "the Harp"}, members=["Well", "Harp", "Jar", "Lost"], through=["All"], evidence="cut",
+    event=[EventRead(member="Jar", reached_by="All", code="All() * Jar()"), EventRead(member="Lost", code="min(1, Lost())")],
+)
+
+
+def test_an_exception_the_text_names_is_no_miss_and_an_event_s_reads_count() -> None:
+    row = _grant("One(1)", "+{% Resources from Caverns, except the Harp")
+    stats = [_stat("All", row), _stat("Well", includes=("All",)), _stat("Harp"), _stat("Jar"), _stat("Lost", includes=("All",))]
+    assert [one.reaches for one in short_groups(stats, [EVENTS])] == [("Lost",)]
+
+
+def test_an_event_a_group_describes_must_be_in_the_build() -> None:
+    assert missing_events([EVENTS], GameCode({"Event": "x = min(1, Lost())"})) == ["caverns: All() * Jar()"]
 
 
 def test_a_group_naming_no_stat_of_the_build_refuses() -> None:

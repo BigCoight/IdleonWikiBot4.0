@@ -23,14 +23,25 @@ from idleonwikibot.core.bonuses.terms import Argument, Term
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.nodes import walk
 from idleonwikibot.core.logic.blocks import group_of
-from idleonwikibot.core.logic.handlers import load_handlers
-from idleonwikibot.core.logic.report import RENAME, readable_names
+from idleonwikibot.core.logic.handlers import (
+    decipher_handler,
+    find_handlers,
+    load_handlers,
+    reads_tables,
+    ruled_blocks,
+)
+from idleonwikibot.core.logic.report import RENAME, Decipherer, readable_names
 from idleonwikibot.core.logic.rewrite import Rewriter
 from idleonwikibot.core.logic.rules import load_rules
 from idleonwikibot.core.logic.simplify import simplify
 
 #: What a rule read with its block's shared statements adds to the rule's name.
 WHOLE = " (with what its block runs first)"
+
+#: What an event's name takes on where the pages hold another of its name.
+OTHER = " (another)"
+#: A block called with a row's number: ``_customBlock_Sailing("ArtifactBonus",9``.
+_ROW = re.compile(rb'_customBlock_\w+\((?:"[^"]*",)?-?\d')
 
 #: One argument of a written term: a quoted text, a number, or ``·`` for a computed one.
 _ARGUMENT = re.compile(r"'(?P<text>(?:[^'\\]|\\.)*)'|(?P<number>-?\d+(?:\.\d+)?)|(?P<computed>·)")
@@ -119,6 +130,11 @@ def _readable(code: str, names: dict[str, str]) -> str:
     return simplify(Rewriter(source, rename=RENAME, names=names).rewrite(body, position="statement").text)
 
 
+def reads_a_row(code: bytes) -> bool:
+    """Whether a handler's code calls a block with a row's number, and reads none of the game's tables."""
+    return _ROW.search(code) is not None and not reads_tables(code)
+
+
 @dataclass
 class GameCode:
     """A build's readable code, by rule and handler name."""
@@ -137,6 +153,23 @@ class GameCode:
         rules = {name: one.formula for name, one in load_rules(label, exported_root).items()}
         handlers = {name: one.formula for name, one in load_handlers(label, exported_root).items()}
         return cls({**handlers, **rules}, frozenset(handlers) - frozenset(rules))
+
+    def with_events(self, bundle: bytes, label: str) -> GameCode:
+        """This code with each handler that reads a row by its number and no table, which the logic pages leave out."""
+        decipherer = Decipherer(label, bundle)
+        found = find_handlers(decipherer.tree, bundle, ruled_blocks(decipherer), reads_a_row)
+        texts = {one.name if one.name not in self.texts else f"{one.name}{OTHER}": decipher_handler(decipherer, one).formula for one in found}
+        return GameCode({**self.texts, **texts}, self.handlers | texts.keys())
+
+    @staticmethod
+    def block(term: Term) -> str:
+        """The block a call reads, by its name in the readable code."""
+        return RENAME.get(term.name, term.name)
+
+    def written(self, term: Term) -> str:
+        """A call as the readable code writes it, up to the last argument ``term`` gives, all of them known."""
+        said = ", ".join(f'"{one}"' if isinstance(one, str) else str(one) for one in term.args)
+        return f"{self.block(term)}({said}"
 
     def with_formulas(self, formulas: Formulas, wanted: Iterable[str]) -> GameCode:
         """This code with each ``wanted`` stat rule as the ``stat_formulas`` fact holds it, the statements its block

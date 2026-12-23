@@ -6,7 +6,9 @@
 #
 # A bonus whose text matches `says` (and not `but`) is reported where it reaches some member and not all.
 # `through` names the stats that exist to feed the members (Skill EXP): a bonus read only there is not
-# reported by itself, the stat is, once.
+# reported by itself, the stat is, once. `named` is the word a text leaves a member out by ("except Research").
+# `event` is what an event does with a member that no formula shows: `reached_by` a stat it reads beside the
+# member, or, without one, a member whose gain it keeps from any effect. Its `code` must be in the build.
 
 [[group]]
 name = "resources from all caverns"
@@ -23,10 +25,21 @@ evidence = "World 7 has two skills with an EXP rule, Spelunking and Research; it
 [[group]]
 name = "EXP in all skills"
 says = 'all skills? e?xp|exp (?:gain )?(?:earned )?(?:for|from|in) all skills'
-but = 'except'
 members = ["SkillStats.MiningEXPmulti", "SkillStats.SmithingEXPmulti", "SkillStats.ChoppinEXPmulti", "SkillStats.FishingEXPmulti", "ExpMulti.5", "SkillStats.CatchingEXPmulti", "skillstats2.TrappingEXPmulti", "WorkbenchStuff.PlayerConExp", "skillstats2.WorshipEXPmulti", "skillstats2.CookingEXPmulti", "skillstats2.BreedingEXPmulti", "skillstats2.LaboratoryEXPmulti", "Sailing.SailingExpMulti", "Divinity.DivPerHr_EXP", "GamingStatType.GamingExpPCT", "FarmingStuffs.FarmingEXP", "Ninja.xp", "Summoning.SummEXPgain", "Spelunk.SpelunkingExpMulti", "ResearchStuff.ResearchEXPmulti"]
 through = ["SkillStats.AllSkillxpz", "SkillStats.AllSkillxpMULTI"]
 evidence = "one EXP rule for each skill of Worlds 1 to 7"
+
+[group.named]
+"ResearchStuff.ResearchEXPmulti" = "Research"
+
+[[group.event]]
+member = "GamingStatType.GamingExpPCT"
+reached_by = "SkillStats.AllSkillxpMULTI"
+code = 'SkillStats("AllSkillxpMULTI") * (1 + GamingStatType("GamingExpPCT", 0, 0) / 100)'
+
+[[group.event]]
+member = "Sailing.SailingExpMulti"
+code = 'min(1, Sailing("SailingExpMulti", 0, 0))'
 
 [[group]]
 name = "efficiency in all skills"

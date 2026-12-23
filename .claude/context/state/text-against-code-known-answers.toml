@@ -208,12 +208,12 @@ held_back = true
 [[bug]]
 repository = "Sushi"
 key = "Tobiko Maki"
-state = "open"
+state = "agrees"
 shape = "fixed number"
 caught = ""
-text = "{% chance it's 1 tier higher (20)"
+text = "{% chance it's 1 tier higher (10)"
 code = "bonus >= 1 && 0.1 > random"
-fault = "10%, not 20%"
+fault = "10% shown and 10% paid; the number is fixed in the code, so a change of the row alone would not reach it"
 held_back = false
 
 [[bug]]

@@ -28,6 +28,7 @@ from idleonwikibot.core.bonuses.game_code import (
     in_order,
     written_term,
 )
+from idleonwikibot.core.bonuses.mark_fills import MarkFills, fill_code
 from idleonwikibot.core.bonuses.terms import Term
 from idleonwikibot.core.bonuses.unlinked_rows import Unlinked
 from idleonwikibot.core.extract.game_values import Json
@@ -44,9 +45,10 @@ from idleonwikibot.overrides.constants import bot_parameter
 #: How many reads of a bonus, and of the rule that reads it, are shown with their code; the rest are named.
 READS_SHOWN = bot_parameter(6, why="how many of a bonus's reads a page shows")
 ONWARD_SHOWN = bot_parameter(2, why="how many reads of the reading rule a page shows")
+FILLS_SHOWN = bot_parameter(3, why="how many fills of a text's marks a page shows: one a mark")
 #: A rule read in more places than this is a stat many rules read: its readers are counted, not shown.
 HUB = bot_parameter(12, why="past how many readers a rule's are counted, not shown")
-ROW_LENGTH = bot_parameter(700, why="the characters of a row a page shows")
+ROW_LENGTH = bot_parameter(1500, why="the characters of a row a page shows: an artifact's six tiers and their texts")
 RULE_LENGTH = bot_parameter(3000, why="the characters of a value's rule a page shows")
 
 _NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
@@ -85,6 +87,8 @@ class Evidence:
     #: The rules that work its value out.
     value_rules: list[str]
     row: str = ""
+    #: Where a screen fills the marks of its text.
+    fills: list[Shown] = field(default_factory=list[Shown])
 
     @property
     def first(self) -> BonusEntry:
@@ -138,6 +142,7 @@ class _Reader:
 
     def __init__(self, code: GameCode, formulas: Formulas, terms: dict[str, Term]) -> None:
         self.code, self.formulas, self.terms = code, formulas, terms
+        self.marks = MarkFills(code)
         self.reads: dict[str, list[CodeRead]] = {text: code.reads(term) for text, term in terms.items()}
 
     def fill(self, rules: Mapping[str, str]) -> None:
@@ -156,7 +161,7 @@ class _Reader:
             left_out.insert(0, "also read in " + ", ".join({one.place: None for one in reads[READS_SHOWN:]}))
         return Evidence(repository, entries, standing, _stats(used[entries[0].bonus]), self._shown(reads[:READS_SHOWN]),
                         onward, left_out, list({one: None for term in terms if (one := self._value_rule(self.terms[term]))}),
-                        _row(row) if repository != "ItemRepo" else "")
+                        _row(row) if repository != "ItemRepo" else "", self._fills(entries[0], terms))
 
     def unlinked(self, held: Iterable[Unlinked], rows: Mapping[str, Mapping[str, Mapping[str, Json]]]) -> list[Evidence]:
         """The evidence of each row no stat names, from the calls and level reads the code holds; the rest left out."""
@@ -169,6 +174,13 @@ class _Reader:
             if any(self.reads[text] for text in texts):
                 out.append(self.evidence(one.repository, [entry], texts, {entry.bonus: []}, rows.get(one.repository, {}).get(one.key)))
         return out
+
+    def _fills(self, entry: BonusEntry, terms: tuple[str, ...]) -> list[Shown]:
+        """What a screen writes for the marks the bonus's own words hold."""
+        words = f"{entry.grant_text} {entry.text}"
+        found = [one for one in self.marks.of(self.terms[term] for term in terms)
+                 if self.code.texts[one.place][one.start:one.end].strip('"x') in words]
+        return [Shown(one.place, fill_code(self.code.texts, one)) for one in found[:FILLS_SHOWN]]
 
     def _shown(self, reads: Iterable[CodeRead]) -> list[Shown]:
         return [Shown(one.place, excerpt(self.code.texts[one.place], one.start, one.end)) for one in reads]

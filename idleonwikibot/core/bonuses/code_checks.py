@@ -171,8 +171,9 @@ def short_groups(stats: Iterable[StatBonus], groups: Iterable[TextGroup]) -> lis
             if not re.search(group.says, row.text, re.IGNORECASE) or (group.but and re.search(group.but, row.text, re.IGNORECASE)):
                 continue
             read = {stat.id for stat, _ in row.uses}
-            missed = tuple(names[one] for one in group.members if one not in set().union(*(reach[stat] for stat in read)))
-            if not missed or not set().union(*(reach[stat] for stat in read)) & set(group.members):
+            reached = _reached(group, {one for stat in read for one in reach[stat]})
+            missed = tuple(names[one] for one in group.members if one not in reached and not _left_out(group, one, row.text))
+            if not missed or not reached:
                 continue
             shared = read & set(group.through)
             if shared and read <= shared:
@@ -182,6 +183,25 @@ def short_groups(stats: Iterable[StatBonus], groups: Iterable[TextGroup]) -> lis
             else:
                 found[(row.repository, row.key + row.text)] = Mismatch(SHORT_GROUP, *row.named, reaches=missed)
     return list(found.values())
+
+
+def _reached(group: TextGroup, stats: set[str]) -> set[str]:
+    """The members a row reaches: through the formulas, and through what an event reads beside one."""
+    beside = {one.member for one in group.event if one.reached_by in stats}
+    lost = {one.member for one in group.event if not one.reached_by}
+    return (stats & set(group.members) | beside) - lost
+
+
+def _left_out(group: TextGroup, member: str, text: str) -> bool:
+    """Whether ``text`` says it leaves ``member`` out: "all skills, except Research"."""
+    _, _, excepted = text.lower().partition("except")
+    return member in group.named and group.named[member].lower() in excepted
+
+
+def missing_events(groups: Iterable[TextGroup], code: GameCode) -> list[str]:
+    """Each event a group describes whose code the build does not hold."""
+    return [f"{group.name}: {one.code}" for group in groups for one in group.event
+            if not any(one.code in text for text in code.texts.values())]
 
 
 @dataclass(frozen=True, slots=True)
@@ -223,8 +243,15 @@ def _order(one: Mismatch) -> tuple[str, str, str, str]:
 
 def code_mismatches(stats: Iterable[StatBonus], code: GameCode, unnamed: Iterable[Unnamed],
                     groups: Iterable[TextGroup]) -> list[Mismatch]:
-    """Everything these checks report, by repository and key."""
-    listed = list(stats)
+    """Everything these checks report, by repository and key.
+
+    Raises:
+        ValueError: If a group describes an event this build's code does not hold, or names no stat of the build.
+    """
+    listed, groups = list(stats), list(groups)
+    gone = missing_events(groups, code)
+    if gone:
+        raise ValueError(f"text_groups.toml: no event of this build holds {'; '.join(gone)}")
     found = [*never_rolled(listed, code), *wrong_steps(listed, code), *written_multipliers(listed),
              *short_groups(listed, groups), *other_index(listed, unnamed)]
     return sorted(found, key=_order)
