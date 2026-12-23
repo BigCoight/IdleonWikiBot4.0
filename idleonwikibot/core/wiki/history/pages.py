@@ -102,10 +102,22 @@ def _with_rows(table: Entry, rows: Sequence[tuple[str, Entry]]) -> Entry:
     return out
 
 
+def _founding(pairs: Sequence[Pair]) -> dict[str, str]:
+    """By repository of a list, the build that brought the list: the first whose table holds anything."""
+    found: dict[str, str] = {}
+    for pair in pairs:
+        for table in pair.tables:
+            repository = text(table.entry, "repository")
+            if repository in listings() and rows_of(table.entry):
+                found.setdefault(repository, pair.new)
+    return found
+
+
 class _Gathering:
     """Every article's builds, gathered pair by pair from the newest."""
 
-    def __init__(self, entities: Entities, dates: Mapping[str, str | None]) -> None:
+    def __init__(self, entities: Entities, dates: Mapping[str, str | None], founding: Mapping[str, str]) -> None:
+        self.founding = founding
         self.entities = entities
         self.dates = dates
         self.systems: dict[Place, list[Build]] = {}
@@ -140,12 +152,13 @@ class _Gathering:
         held += [one for one in changes if one not in held]
 
     def _memberships(self, pair: Pair, repository: str, table: Entry) -> None:
-        """Who a pair's table of a list added and removed; a member's new place is neither."""
+        """Who a pair's table of a list added and removed; a member's new place is neither, and the build
+        that brought the list added no one to it."""
         if repository not in listings():
             return
         kind, name = listings()[repository]
         for side, row in rows_of(table):
-            if side == "changed":
+            if side == "changed" or (side == "new" and self.founding.get(repository) == pair.new):
                 continue
             page = self.entities.page_of(ITEMS_OF[kind], text(row, "key"), text(row, "name"))
             if page is None:
@@ -199,7 +212,7 @@ def _say_listings(history: History, listed: Sequence[tuple[Pair, Listing]], arri
 
 def histories(pairs: Sequence[Pair], entities: Entities, dates: Mapping[str, str | None]) -> Histories:
     """Every article's History, from every pair oldest first, the newest build's ``entities`` and each build's day."""
-    gathering = _Gathering(entities, dates)
+    gathering = _Gathering(entities, dates, _founding(pairs))
     for pair in reversed(pairs):
         gathering.add(pair)
     arrivals = Arrivals(pairs, dates)

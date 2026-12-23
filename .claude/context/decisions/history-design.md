@@ -21,7 +21,7 @@ The one current spec for History on the wiki's item, enemy, NPC, class and syste
 | Special talent tabs | Special Talents |
 | Anvil recipes | the anvil tab's article |
 | Events and the Event Shop | nowhere: no History |
-| What The Slab holds | The Slab, as items that came and left. On the item: that it was removed, and that it was added where the build is later than the item's own |
+| What The Slab holds | The Slab, as items that came and left. On the item: that it was removed, and that it was added where the build is later than the item's own and is not the one that brought The Slab |
 
 ## 2. The layout: timeline, before and after
 

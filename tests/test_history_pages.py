@@ -177,12 +177,19 @@ def _listed(*pairs: Pair) -> dict[str, list[tuple[str | None, str | None]]]:
 
 def test_an_item_joining_a_list_after_its_arrival_says_so() -> None:
     came = _pair("a", "b", added={"ItemRepo": ["Sword1"]})
-    assert _listed(came, _pair("b", "c", _slab("new"))) == {"c": [(None, "Added")]}
-    assert _listed(_pair("a", "b", _slab("new"))) == {"b": [(None, "Added")]}
+    founded = _pair("b", "c", _slab("new"))
+    assert _listed(came, founded, _pair("c", "d", _slab("new"))) == {"d": [(None, "Added")]}
+    assert _listed(founded, _pair("c", "d", _slab("new"))) == {"d": [(None, "Added")]}
+
+
+def test_the_build_that_brings_a_list_adds_no_one_to_it() -> None:
+    came = _pair("a", "b", added={"ItemRepo": ["Sword1"]})
+    assert _listed(came, _pair("b", "c", _slab("new"))) == {}
 
 
 def test_an_item_arriving_on_the_list_says_nothing_of_it() -> None:
-    assert _listed(_pair("a", "b", _slab("new"), added={"ItemRepo": ["Sword1"]})) == {}
+    founded = _pair("a", "b", _slab("new"))
+    assert _listed(founded, _pair("b", "c", _slab("new"), added={"ItemRepo": ["Sword1"]})) == {}
 
 
 def test_an_item_leaving_a_list_always_says_so() -> None:
