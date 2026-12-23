@@ -1,0 +1,49 @@
+# CHECKED BY: `core.bonuses.code_checks.short_groups` on `update-checklist`: every member is a stat of the build, or the check refuses by name.
+#
+# The groups a bonus's text names ("all caverns", "all skills"), and the stats each stands for.
+#
+# WRITTEN BY CODE: no. A person lists a group's members from the game's code: which rule works out each one.
+#
+# A bonus whose text matches `says` (and not `but`) is reported where it reaches some member and not all.
+# `through` names the stats that exist to feed the members (Skill EXP): a bonus read only there is not
+# reported by itself, the stat is, once. `named` is the word a text leaves a member out by ("except Research").
+# `event` is what an event does with a member that no formula shows: `reached_by` a stat it reads beside the
+# member, or, without one, a member whose gain it keeps from any effect. Its `code` must be in the build.
+
+[[group]]
+name = "resources from all caverns"
+says = 'resources from (?:all )?caverns'
+members = ["Holes.BucketFillRate", "Holes.HarpNoteProduced", "Holes.JarRupieValue", "Holes2.Fount_CurrencyALLmulti"]
+evidence = "the four caverns whose resource has a gain rule: The Well's sediment, The Harp's notes, The Jar's rupies, The Fountain's currencies; the skilling caverns pay skill resources"
+
+[[group]]
+name = "EXP in all World 7 skills"
+says = 'world 7 skills'
+members = ["ResearchStuff.ResearchEXPmulti", "Spelunk.SpelunkingExpMulti"]
+evidence = "World 7 has two skills with an EXP rule, Spelunking and Research; its third is not in the game yet"
+
+[[group]]
+name = "EXP in all skills"
+says = 'all skills? e?xp|exp (?:gain )?(?:earned )?(?:for|from|in) all skills'
+members = ["SkillStats.MiningEXPmulti", "SkillStats.SmithingEXPmulti", "SkillStats.ChoppinEXPmulti", "SkillStats.FishingEXPmulti", "ExpMulti.5", "SkillStats.CatchingEXPmulti", "skillstats2.TrappingEXPmulti", "WorkbenchStuff.PlayerConExp", "skillstats2.WorshipEXPmulti", "skillstats2.CookingEXPmulti", "skillstats2.BreedingEXPmulti", "skillstats2.LaboratoryEXPmulti", "Sailing.SailingExpMulti", "Divinity.DivPerHr_EXP", "GamingStatType.GamingExpPCT", "FarmingStuffs.FarmingEXP", "Ninja.xp", "Summoning.SummEXPgain", "Spelunk.SpelunkingExpMulti", "ResearchStuff.ResearchEXPmulti"]
+through = ["SkillStats.AllSkillxpz", "SkillStats.AllSkillxpMULTI"]
+evidence = "one EXP rule for each skill of Worlds 1 to 7"
+
+[group.named]
+"ResearchStuff.ResearchEXPmulti" = "Research"
+
+[[group.event]]
+member = "GamingStatType.GamingExpPCT"
+reached_by = "SkillStats.AllSkillxpMULTI"
+code = 'SkillStats("AllSkillxpMULTI") * (1 + GamingStatType("GamingExpPCT", 0, 0) / 100)'
+
+[[group.event]]
+member = "Sailing.SailingExpMulti"
+code = 'min(1, Sailing("SailingExpMulti", 0, 0))'
+
+[[group]]
+name = "efficiency in all skills"
+says = 'all skills? efficiency|efficiency for all skills'
+members = ["SkillStats.MiningEfficiency", "SkillStats.ChoppinEfficiency", "SkillStats.FishingEfficiency", "SkillStats.CatchingEfficiency", "skillstats2.TrappingEfficiency", "skillstats2.WorshipEfficiency", "skillstats2.CookingEfficiency", "skillstats2.LaboratoryEfficiency", "Spelunk.SpelunkingEfficiency"]
+through = ["SkillStats.AllEfficiencies", "SkillStats.AllBaseSkillEff"]
+evidence = "the skills with an efficiency rule"

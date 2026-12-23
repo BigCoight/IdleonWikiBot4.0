@@ -1,0 +1,534 @@
+# CHECKED BY: `core.tools.checks.property_findings`: a place the build's account does not have stops the run by name, and a slot that turns nothing on leaves its case's number as it was.
+#
+# Where a loaded account holds the level of each kind of bonus, so that a bonus can be turned on and off by itself.
+#
+# WRITTEN BY CODE: no. A person reads each place off the function that reads the bonus.
+#
+# `path` is a place among the game's attributes. `#` and `##` stand for the numbers a case gives; `@every` is every character.
+# `on` is what the place holds with the bonus, where that is no level; `off` what it holds without it.
+# With `letters`, the place is a text that holds one letter for each owned row.
+
+[[slot]]
+name = "achieve"
+repositories = ["AchievementRepo"]
+path = ["AchieveReg", "#"]
+on = -1
+evidence = "AchieveStatus: -1 is done"
+
+[[slot]]
+name = "bribe"
+repositories = ["BribeRepo"]
+path = ["BribeStatus", "#"]
+on = 1
+evidence = "GetBribeBonus: 1 is bought"
+
+[[slot]]
+name = "bubble"
+repositories = ["AlchemyBubbleRepo"]
+path = ["CauldronInfo", "#", "##"]
+evidence = "CauldronInfo 0 to 3: a cauldron's bubble levels; 4: the vials'"
+
+[[slot]]
+name = "sigil"
+repositories = ["AlchemySigilRepo"]
+path = ["CauldronP2W", 4, "#"]
+off = -1
+evidence = "Labb SigilBonus: the level stands at 1 + 2 times the row"
+
+[[slot]]
+name = "armory"
+repositories = ["ArmoryUpgradeRepo"]
+path = ["RoyalG", 2, "#"]
+evidence = "RoyalG ArmoryUpgBonus"
+
+[[slot]]
+name = "atom"
+repositories = ["AtomColliderRepo"]
+path = ["Atoms", "#"]
+evidence = "AtomCollider AtomBonuses"
+
+[[slot]]
+name = "tower"
+path = ["TowerInfo", "#"]
+evidence = "TowerInfo: a building's level"
+
+[[slot]]
+name = "option"
+path = ["OptionsListAccount", "#"]
+evidence = "OptionsListAccount holds many rows' counts: the pet arena's waves (89, and 628 for the Crucible), the Emperor (369), the Killroy skulls (228 on)"
+
+[[slot]]
+name = "menagerie-unlock"
+path = ["Menagerie", 2, "#"]
+on = 1
+evidence = "MenagerieStuff UnlockOwned"
+
+[[slot]]
+name = "boost"
+repositories = ["MenagerieBoostRepo"]
+path = ["Menagerie", 3, "#"]
+evidence = "MenagerieStuff BoostQTY"
+
+[[slot]]
+name = "breeding"
+repositories = ["BreedingUpgradeRepo"]
+path = ["Breeding", 2, "#"]
+evidence = "Breeding PetUpgBONUS"
+
+[[slot]]
+name = "shiny"
+repositories = ["BreedingPetRepo"]
+path = ["Breeding", "#", "##"]
+evidence = "Breeding ShinyBonusS: 22 and the world, then the pet; the progress, not the level"
+
+[[slot]]
+name = "bubba"
+repositories = ["BubbaUpgradeRepo"]
+path = ["Bubba", 1, "#"]
+evidence = "Bubbastuff TotUpgBonus"
+
+[[slot]]
+name = "card"
+repositories = ["CardRepo"]
+path = ["Cards", 0, "#"]
+evidence = "Cards 0: how many of a monster's card are held"
+
+[[slot]]
+name = "card-equipped"
+path = ["Cards", 2, "#"]
+off = "B"
+evidence = "Cards 2: the cards a character has on"
+
+[[slot]]
+name = "compass"
+repositories = ["CompassUpgrade"]
+path = ["Compass", 0, "#"]
+evidence = "Windwalker CompassBonus"
+
+[[slot]]
+name = "vault"
+repositories = ["VaultUpgradeRepo"]
+path = ["UpgVault", "#"]
+evidence = "Summoning VaultUpgBonus"
+
+[[slot]]
+name = "grimoire"
+repositories = ["GrimoireUpgradeRepo"]
+path = ["Grimoire", "#"]
+evidence = "Summoning GrimoireUpgBonus"
+
+[[slot]]
+name = "meal"
+repositories = ["CookingMealRepo"]
+path = ["Meals", 0, "#"]
+evidence = "Meals 0: a meal's level"
+
+[[slot]]
+name = "cosmo"
+repositories = ["CosmoUpgradeRepo"]
+path = ["Holes", "#", "##"]
+evidence = "Holes CosmoBonusQTY: 4 and the row's group, then the row"
+
+[[slot]]
+name = "hole"
+repositories = ["HoleBuildingRepo"]
+path = ["Holes", 13, "#"]
+on = 1
+evidence = "Holes B_UPG: 0 is not built"
+
+[[slot]]
+name = "holes"
+path = ["Holes", "#", "##"]
+evidence = "Holes: the caverns' counts, by their own lists"
+
+[[slot]]
+name = "bless"
+repositories = ["DivinityGodRepo"]
+path = ["Divinity", "#"]
+evidence = "Divinity BlesssBonus: 28 and the god"
+
+[[slot]]
+name = "dungeon"
+repositories = ["DungeonPassiveRepo"]
+path = ["DungUpg", 5, "#"]
+evidence = "FlurboShop"
+
+[[slot]]
+name = "sets"
+repositories = ["EquipmentSetRepo"]
+path = ["OptionsListAccount", 379]
+evidence = "GetSetBonus: the sets kept for good, by name"
+
+[[slot]]
+name = "event-shop"
+repositories = ["EventShopUpgradeRepo"]
+path = ["OptionsListAccount", 311]
+letters = true
+evidence = "Summoning EventShopOwned"
+
+[[slot]]
+name = "farm-upgrade"
+repositories = ["FarmingMarketUpgradeRepo"]
+path = ["FarmUpg", "#"]
+evidence = "FarmingStuffs BasketUpgQTY: 2 and the row"
+
+[[slot]]
+name = "palette"
+repositories = ["GamingPalette"]
+path = ["Spelunk", 9, "#"]
+evidence = "GamingStatType PaletteBonus"
+
+[[slot]]
+name = "superbits"
+repositories = ["GamingSuperbit"]
+path = ["Gaming", 12]
+letters = true
+evidence = "GamingStatType SuperBitType"
+
+[[slot]]
+name = "import"
+repositories = ["GamingShopUpgradeRepo"]
+path = ["GamingSprout", "#", 0]
+evidence = "GamingStatType ImportItemBonus: 25 and the row"
+
+[[slot]]
+name = "gem"
+repositories = ["GemShopItemRepo"]
+path = ["GemItemsPurchased", "#"]
+evidence = "GemItemsPurchased: how many were bought"
+
+[[slot]]
+name = "guild"
+repositories = ["GuildBonus"]
+path = ["GuildTasks", 0, "#"]
+evidence = "GuildBonuses"
+
+[[slot]]
+name = "stamp"
+repositories = ["ItemRepo"]
+path = ["StampLevel", "#", "##"]
+evidence = "StampBonusOfTypeX: the tab, then the stamp"
+
+[[slot]]
+name = "stamp-most"
+path = ["StampLevelMAX", "#", "##"]
+evidence = "StampCostss: at its most levels a stamp asks for a material, below it for coins"
+
+[[slot]]
+name = "emporium"
+repositories = ["JadeEmporiumUpgrade"]
+path = ["Ninja", 102, 9]
+letters = true
+evidence = "Ninja EmporiumBonus"
+
+[[slot]]
+name = "sneaking"
+repositories = ["SneakingUpgradeRepo"]
+path = ["Ninja", 103, "#"]
+evidence = "Ninja NLbonuses"
+
+[[slot]]
+name = "ninja"
+repositories = ["SneakingItemRepo"]
+path = ["Ninja", "#", "##"]
+off = "Blank"
+evidence = "Ninja: the ninjas' and the inventory's items, 0 the item and 1 its level"
+
+[[slot]]
+name = "jelly"
+repositories = ["JellyObstructionRepo"]
+path = ["Research", 7, 9]
+evidence = "JellyOperation RoG_BonusQTY: how many obstructions are broken, each with the ones before"
+
+[[slot]]
+name = "legend"
+repositories = ["LegendTalentRepo"]
+path = ["Spelunk", 18, "#"]
+evidence = "Thingies LegendPTS_bonus"
+
+[[slot]]
+name = "minehead"
+repositories = ["MineheadUpgradeRepo"]
+path = ["Research", 8, "#"]
+evidence = "Minehead UpgradeQTY"
+
+[[slot]]
+name = "grid"
+repositories = ["ResearchGridBonusRepo"]
+path = ["Research", 0, "#"]
+evidence = "ResearchStuff Grid_Bonus"
+
+[[slot]]
+name = "orblet"
+repositories = ["OrbletMarketUpgrade"]
+path = ["RoyalG", 23, "#"]
+evidence = "Thingies OrbletMarketBonus"
+
+[[slot]]
+name = "ore-muncher"
+repositories = ["OreMunchFoodRepo"]
+path = ["Research", 19, "#"]
+evidence = "OreMunch: a muncher's rank stands at twice its number"
+
+[[slot]]
+name = "box"
+repositories = ["PostOfficeBox"]
+path = ["PostOfficeInfo", 3, "#", 0]
+evidence = "PostOfficeINFO BonusAmount"
+
+[[slot]]
+name = "level"
+path = ["Lv0", "#"]
+evidence = "Lv0: the character's level, then its skills'"
+
+[[slot]]
+name = "levels"
+repositories = ["RiftSkillMasteryFacts"]
+path = ["PlayerDATABASE", "@every", "Lv0", "#"]
+evidence = "RiftStuff skillLvRanks: the skill's levels of all characters added up"
+
+[[slot]]
+name = "rift"
+path = ["Rift", 0]
+evidence = "RiftStuff: the skill masteries open at 15"
+
+[[slot]]
+name = "artifact"
+repositories = ["SailingArtifactRepo"]
+path = ["Sailing", 3, "#"]
+evidence = "Sailing ArtifactBonus"
+
+[[slot]]
+name = "captain"
+repositories = ["SailingCaptainBonusRepo"]
+path = ["Captains", 0, "#"]
+evidence = "CaptBonusCalc: 1 and 2 the bonuses, 3 the level, 5 and 6 their strengths"
+
+[[slot]]
+name = "boat"
+path = ["Boats", 0, "#"]
+evidence = "Boats: 0 the captain, 1 the island, 3 and 5 the two levels"
+
+[[slot]]
+name = "chapter"
+repositories = ["SpelunkingChapterRepo"]
+path = ["Spelunk", 8, "#"]
+evidence = "Spelunk ChapterBonus: 4 times the chapter and the bonus"
+
+[[slot]]
+name = "spelunk"
+repositories = ["SpelunkingUpgradeRepo"]
+path = ["Spelunk", 5, "#"]
+evidence = "Spelunk ShopUpgBonus"
+
+[[slot]]
+name = "spelunks"
+path = ["Spelunk", "#", "##"]
+evidence = "Spelunk: the lists it keeps, by number"
+
+[[slot]]
+name = "star-sign"
+repositories = ["StarSignRepo"]
+path = ["PersonalValuesMap", "StarSign"]
+off = "-1"
+evidence = "StarSigns: the signs the character has on, by number"
+
+[[slot]]
+name = "statue"
+repositories = ["Statue"]
+path = ["StatueLevels", "#", 0]
+evidence = "ArbitraryCode StatueBonusGiven"
+
+[[slot]]
+name = "statues"
+path = ["PlayerDATABASE", "@every", "StatueLevels", "#", 0]
+evidence = "A golden statue's level is the best of all characters', worked out again on every map: set it beside `statue`"
+
+[[slot]]
+name = "then"
+path = ["@then", "DNSM", "#", "##"]
+evidence = "DNSM: what the maps have worked out, set once they stand"
+
+[[slot]]
+name = "lab-on"
+path = ["@then", "ActorEvents_548", "_GenINFO", 92, "#"]
+on = 1
+evidence = "MainframeBonus: the lab bonuses a connection reaches, then the jewels from the length of the bonuses on"
+
+[[slot]]
+name = "breeding-screen"
+path = ["@then", "ActorEvents_548", "_GenINFO", "#"]
+evidence = "ActorEvents_548 _GenINFO: 44 the world the breeding screen shows"
+
+[[slot]]
+name = "egg"
+path = ["Breeding", 0, "#"]
+evidence = "Breeding 0: the rarity of each egg"
+
+[[slot]]
+name = "fountain"
+repositories = ["FountainUpgradeRepo"]
+path = ["Holes", 31, "#", "##"]
+evidence = "Holes2 Fountain_BonTOT: the row of the fountain, then the upgrade"
+
+[[slot]]
+name = "then-one"
+path = ["@then", "DNSM", "#"]
+evidence = "DNSM: one number the game counts up, set once the maps stand"
+
+[[slot]]
+name = "speed"
+path = ["@then", "DummyNumbersStatManager", "PlayerSpeedBonusDN"]
+evidence = "PlayerSpeedBonus: the speed before the last bonuses are added, 1 for 100%"
+
+[[slot]]
+name = "salt-lick"
+path = ["SaltLick", "#"]
+evidence = "SaltLick: a row's level"
+
+[[slot]]
+name = "breeding-multi"
+path = ["@then", "ActorEvents_548", "_GenINFO", 53, "#"]
+on = 1
+evidence = "ActorEvents_548 _GenINFO 53: the breeding multipliers unlocked"
+
+[[slot]]
+name = "breeding-mobs"
+path = ["Breeding", 1, "#"]
+evidence = "Breeding 1: how many mobs of a world are discovered"
+
+[[slot]]
+name = "cook-master"
+path = ["CookMaster", 1, "#"]
+evidence = "CookMaster 1: the mastery level, then its EXP"
+
+[[slot]]
+name = "shrine"
+path = ["ShrineInfo", "#", "##"]
+evidence = "ShrineInfo: 0 the map a shrine stands on, 3 its level"
+
+[[slot]]
+name = "royal-map"
+path = ["RoyalMaps", "#", "##"]
+evidence = "RoyalMaps: an outpost's points and, from 3 on, its EXP; 12 is a sign of its own"
+
+[[slot]]
+name = "vote"
+repositories = ["MeritocracyBonusRepo"]
+path = ["servervars", "voteCat2", 0]
+off = -1
+evidence = "ActorEvents_670 writes the server's vote into OptionsListAccount 453 on every map; Summoning2 MeritocBonusz reads it there"
+
+[[slot]]
+name = "summoning"
+repositories = ["SummoningUpgradeRepo"]
+path = ["Summon", 0, "#"]
+evidence = "Summoning SummUpgBonus"
+
+[[slot]]
+name = "sushi"
+repositories = ["SushiStationUpgradeRepo"]
+path = ["Sushi", 2, "#"]
+evidence = "SushiStuff UpgradeQTY"
+
+[[slot]]
+name = "talent"
+repositories = ["TalentRepo"]
+path = ["SkillLevels", "#"]
+evidence = "GetTalentNumber"
+
+[[slot]]
+name = "talents"
+path = ["PlayerDATABASE", "@every", "SkillLevels", "#"]
+evidence = "getbonus2: the best of all characters"
+
+[[slot]]
+name = "task"
+repositories = ["TaskShopUpgradeRepo"]
+path = ["Tasks", 2, "#", "##"]
+evidence = "Tasks 2: the merit shop, by world"
+
+[[slot]]
+name = "prayer-on"
+repositories = ["WorshipPrayerRepo"]
+path = ["PrayersActive", "#"]
+off = -1
+evidence = "prayersReal: the prayers a character has on"
+
+[[slot]]
+name = "prayer"
+path = ["PrayersUnlocked", "#"]
+evidence = "prayersReal: a prayer's level"
+
+[[slot]]
+name = "class"
+path = ["CharacterClass"]
+evidence = "CharacterClass: the class's number"
+
+[[slot]]
+name = "map"
+path = ["CurrentMap"]
+evidence = "CurrentMap: where the character stands"
+
+[[slot]]
+name = "god-link"
+path = ["Divinity", "#"]
+off = -1
+evidence = "Divinity Bonus_Minor: 12 and the character, then the god linked"
+
+[[slot]]
+name = "gear"
+path = ["EquipmentOrder", "#", "##"]
+off = "Blank"
+evidence = "EquipmentOrder: what a character wears: 0 the equipment, 1 the tools, 2 the food"
+
+[[slot]]
+name = "food-count"
+path = ["EquipmentQuantity", 2, "#"]
+evidence = "EquipmentQuantity 2: how much of a food is worn"
+
+[[slot]]
+name = "royal-statue"
+path = ["RoyalG", 0, "#"]
+evidence = "RoyalG 0: a Royal Statue's level"
+
+[[slot]]
+name = "jewel"
+repositories = ["LabJewelRepo"]
+path = ["Lab", 14, "#"]
+on = 1
+evidence = "Lab 14: the jewels owned; one counts only where a character's connection reaches it"
+
+[[slot]]
+name = "research-row"
+path = ["Research", "#", "##"]
+evidence = "Research: the lists it keeps, by number"
+
+[[slot]]
+name = "classes"
+repositories = ["GameClassRepo"]
+path = ["PlayerDATABASE", "@every", "CharacterClass"]
+off = 1
+evidence = "FamBonusQTYs: the best level of each class in the family, a class's second bonus at twice its number"
+
+[[slot]]
+name = "bubba-row"
+path = ["Bubba", "#", "##"]
+evidence = "Bubba: the lists it keeps, by number"
+
+[[slot]]
+name = "gaming-import"
+path = ["GamingSprout", "#", "##"]
+evidence = "GamingSprout: an import's level, then its own counts"
+
+[[slot]]
+name = "chip"
+repositories = ["LabChipRepo"]
+path = ["Lab", "#", "##"]
+off = -1
+evidence = "Lab: 1 and the character, then the chip's place"
+
+[[slot]]
+name = "cauldron-job"
+path = ["CauldronJobs", 1, "#"]
+evidence = "CauldronStats ResearchSpeed: what each character works on; 3 and less is a cauldron's brewing"

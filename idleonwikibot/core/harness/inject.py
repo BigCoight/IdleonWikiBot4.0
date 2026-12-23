@@ -27,12 +27,17 @@ rule and "the nearest one that declares the receiver" is.
 
 from __future__ import annotations
 
+import re
+
 from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract import nodes
 
 #: The prefix on every one of the game's rule functions.
 BLOCK = "_customBlock_"
+
+#: Where the text assigns one of them.
+ASSIGNED = re.compile(rb"\._customBlock_\w+\s*=\s*function")
 
 #: Node types that open a new variable scope.
 FUNCTIONS = frozenset(
@@ -43,8 +48,8 @@ FUNCTIONS = frozenset(
 #: else the harness needs is done from outside, so that what runs inside the
 #: game's own scope is as close to nothing as it can be.
 ACCESSOR = (
-    "globalThis.__wikibotScope=function(n){"
-    "try{return eval(n)}catch(e){return undefined}};"
+    "globalThis.__wikibotScope=function(__asked){"
+    "try{return eval(__asked)}catch(__failed){return undefined}};"
 )
 
 
@@ -53,13 +58,17 @@ class NoScope(Exception):
 
 
 def rule_assignments(tree: Tree, source: bytes) -> list[tuple[Node, str]]:
-    """Every ``X._customBlock_Y = function`` in the bundle, with its receiver."""
+    """Every ``X._customBlock_Y = function`` in the bundle, with its receiver.
+
+    The text says where to look and the tree says what is there: walking the whole
+    tree for these few hundred nodes takes seconds a call.
+    """
     found: list[tuple[Node, str]] = []
-    stack = [tree.root_node]
-    while stack:
-        node = stack.pop()
-        stack.extend(node.children)
-        if node.type != "assignment_expression":
+    for at in ASSIGNED.finditer(source):
+        node = tree.root_node.descendant_for_byte_range(at.start(), at.start() + 1)
+        while node is not None and node.type != "assignment_expression":
+            node = node.parent
+        if node is None:
             continue
         left = node.child_by_field_name("left")
         if left is None or left.type != "member_expression":

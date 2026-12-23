@@ -29,6 +29,7 @@ line and other code reads.
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -72,6 +73,11 @@ DRAWING = frozenset(
 
 #: What the drawing context is printed as.
 GRAPHICS = "graphics"
+
+
+def reads_tables(code: bytes) -> bool:
+    """Whether a body's code reads the game's tables."""
+    return TABLES in code
 
 
 @dataclass(frozen=True)
@@ -121,7 +127,7 @@ class HandlerRecord:
         )
 
 
-def find_handlers(tree: Tree, source: bytes, ruled: set[str]) -> list[Handler]:
+def find_handlers(tree: Tree, source: bytes, ruled: set[str], wanted: Callable[[bytes], bool] = reads_tables) -> list[Handler]:
     """Every body that reads the game's tables and is not a rule, by name.
 
     Args:
@@ -129,13 +135,14 @@ def find_handlers(tree: Tree, source: bytes, ruled: set[str]) -> list[Handler]:
         source: The bundle's bytes.
         ruled: The block names the rule corpus renders, without the
             `_customBlock_` marker; those stay rules.
+        wanted: Whether a body's code is one to find; those that read the tables by default.
     """
     aliases = find_module_aliases(tree)
     found: list[Handler] = []
     for definition in find_property_definitions(tree):
         if not (definition.name.startswith(HANDLER) or definition.name == SETUP):
             continue
-        if not _reads_tables(definition.body, source):
+        if not wanted(source[definition.body.start_byte : definition.body.end_byte]):
             continue
         behaviour = _behaviour(definition.body, aliases, source)
         found.append(
@@ -145,7 +152,7 @@ def find_handlers(tree: Tree, source: bytes, ruled: set[str]) -> list[Handler]:
         name = definition.name.removeprefix(MARKER)
         if name == definition.name or name in ruled:
             continue
-        if returns_a_value(definition.body) or not _reads_tables(definition.body, source):
+        if returns_a_value(definition.body) or not wanted(source[definition.body.start_byte : definition.body.end_byte]):
             continue
         behaviour = aliases.get(definition.owner, definition.owner).removeprefix("scripts.")
         found.append(
@@ -158,10 +165,6 @@ def ruled_blocks(decipherer: Decipherer) -> set[str]:
     """The block names the rule corpus renders, as the bundle spells them."""
     renamed = {shown: raw for raw, shown in RENAME.items()}
     return {renamed.get(name, name) for name in decipherer.functions}
-
-
-def _reads_tables(body: Node, source: bytes) -> bool:
-    return TABLES in source[body.start_byte : body.end_byte]
 
 
 def _behaviour(body: Node, aliases: dict[str, str], source: bytes) -> str:

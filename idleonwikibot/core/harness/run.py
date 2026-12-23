@@ -19,6 +19,7 @@ this is a tool rather than part of the pipeline.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -30,6 +31,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.harness.bridge import Bridge
 from idleonwikibot.core.harness.environment import Environment
 from idleonwikibot.core.harness.inject import ACCESSOR, BLOCK, receivers, scope_offset
+from idleonwikibot.overrides.constants import bot_parameter
 
 #: The runner, which ships with the package the way the jinja2 templates do.
 #: Beside this module rather than spelled out from `PACKAGE_ROOT`. Nothing type
@@ -41,6 +43,13 @@ RUNNER = Path(__file__).resolve().parent / "runner.js"
 #: How long the whole run may take. Loading the bundle is about a second and
 #: every call after that is fast; a minute means something is looping.
 TIMEOUT = 300.0
+
+
+#: How much of what the runner printed an error carries.
+TOLD = bot_parameter(800, why="the end of a stack trace, where its cause is")
+
+#: `<name>.engine`, where the name is a whole variable and not a member of another.
+ENGINE_READ = re.compile(rb"(?<![\w$.])([A-Za-z_$][\w$]*)\.engine\b")
 
 
 class NoRuntime(Exception):
@@ -148,20 +157,12 @@ def engine_holders(tree: Any, source: bytes) -> list[str]:
             convention this rests on has gone.
     """
     found: list[str] = []
-    stack = [tree.root_node]
-    while stack:
-        node_ = stack.pop()
-        stack.extend(node_.children)
-        if node_.type != "member_expression":
+    for at in ENGINE_READ.finditer(source):
+        name = at.group(1).decode("ascii")
+        if name in found:
             continue
-        prop = node_.child_by_field_name("property")
-        obj = node_.child_by_field_name("object")
-        if prop is None or obj is None or obj.type != "identifier":
-            continue
-        if source[prop.start_byte : prop.end_byte] != b"engine":
-            continue
-        name = source[obj.start_byte : obj.end_byte].decode("utf-8", "replace")
-        if name not in found:
+        node = tree.root_node.descendant_for_byte_range(at.start(1), at.end(1))
+        if node is not None and node.type == "identifier":
             found.append(name)
     if not found:
         raise Broken("No `<name>.engine` read anywhere in the bundle.")
@@ -227,7 +228,7 @@ def _invoke(job: dict[str, Any], source: bytes) -> Run:
             check=False,
         )
     if finished.returncode != 0 and not finished.stdout:
-        raise Broken(finished.stderr.decode("utf-8", "replace")[-800:] or "no output")
+        raise Broken(finished.stderr.decode("utf-8", "replace")[-TOLD:] or "no output")
     try:
         payload = json.loads(finished.stdout.decode("utf-8", "replace"))
     except json.JSONDecodeError as problem:

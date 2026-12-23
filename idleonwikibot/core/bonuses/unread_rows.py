@@ -21,12 +21,13 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 
 from idleonwikibot.core.bonuses.code_keys import keyed_from_code
-from idleonwikibot.core.bonuses.resolve import Source, bonus_terms
+from idleonwikibot.core.bonuses.resolve import Resolver, Source, bonus_terms
 from idleonwikibot.core.bonuses.terms import Argument, Term
+from idleonwikibot.core.extract.game_values import JsonLike
 from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import STAT_FORMULAS
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.version import Version
@@ -47,6 +48,21 @@ class Unread:
     repository: str
     key: str
     text: str
+
+
+@dataclass(frozen=True, slots=True)
+class Unnamed(Unread):
+    """A row no call asks for by its number, in a system some call reads by a computed one: a loop may
+    still reach it, so it is a row to look at and no finding by itself."""
+
+    #: The call its system is read by, and the branch it asks for ("" where the call has none).
+    call: str = ""
+    dispatch: str = ""
+
+    @property
+    def shows_a_value(self) -> bool:
+        """Whether its text shows the row's own value; one without only unlocks something, and no rule need read it."""
+        return "{" in self.text or "}" in self.text
 
 
 #: What a judged row can be.
@@ -99,6 +115,8 @@ class Finding:
     computed: list[str]
     #: Systems no call in the bundle reads at all.
     unasked: list[str]
+    #: The rows of the ``computed`` systems no call names by a literal number.
+    unnamed: list[Unnamed]
 
 
 def _arguments(code: str, start: int) -> tuple[Argument, ...]:
@@ -185,7 +203,12 @@ def unread_rows(code: bytes, version: Version) -> Finding:
         for key, row in rows.items():
             if key in reached[repository] or not any(one.keeps(row) for one in mine):
                 continue
-            unread.append(Unread(repository, key, _text(row, mine[0])))
+            unread.append(Unread(repository, key, _words(resolver, mine, key, row)))
+    unnamed = [Unnamed(repository, key, _words(resolver, mine, key, resolver.repositories[repository][key]),
+                       mine[0].call, mine[0].dispatch)
+               for repository in sorted(computed)
+               for mine in [[one for one in judged if one.repository == repository]]
+               for key in {key: None for one in mine for key in resolver.keys_of(one)} if key not in reached[repository]]
     asked = set(reached)
     unasked = sorted({one.repository for one in judged} - asked)
     verdicts = judgements()
@@ -193,11 +216,10 @@ def unread_rows(code: bytes, version: Version) -> Finding:
                if any(one.covers(row) for one in verdicts)]
     held = {id(one) for _, one in covered}
     return Finding([row for row in unread if not any(one.covers(row) for one in verdicts)], covered,
-                   [one for one in verdicts if id(one) not in held], sorted(computed), unasked)
+                   [one for one in verdicts if id(one) not in held], sorted(computed), unasked, unnamed)
 
 
-def _text(row: object, source: Source) -> str:
-    if isinstance(row, dict):
-        value = row.get(source.text) or row.get("name") or ""
-        return str(value)
-    return ""
+def _words(resolver: Resolver, sources: list[Source], key: str, row: Mapping[str, JsonLike]) -> str:
+    """The row's words for the effect one of the ``sources`` that keep it reads, else its name."""
+    said = (resolver.words(one, key) for one in sources if one.keeps(row))
+    return next((one for one in said if one), "") or str(row.get("name") or "")

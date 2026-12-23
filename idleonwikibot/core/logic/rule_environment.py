@@ -31,8 +31,16 @@ from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.evaluate_body import NO_RETURN, Unreturned
 from idleonwikibot.core.extract.evaluate_values import js_truthy
-from idleonwikibot.core.extract.evaluated import Evaluated, HostValue
+from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.core.logic import new_account, page_inputs
+from idleonwikibot.core.logic.environment_values import (
+    Fresh,
+    GameValue,
+    Path,
+    Sections,
+    entries_set,
+    entry_of,
+)
 from idleonwikibot.core.logic.run_rule import (
     CONTAINS,
     KEPT,
@@ -51,16 +59,12 @@ from idleonwikibot.core.logic.term_names import (
 )
 from idleonwikibot.overrides.constants import bot_parameter
 
+__all__ = ["Branch", "Build", "Environment", "EnvironmentRunner", "Fresh", "GameValue", "Path", "run_branch"]
+
 #: The engine's helpers run on their arguments (`Lambda.has`, `StringTools.replace`), not read as its state.
 RUN_ON_ARGUMENTS = frozenset({CONTAINS, "replace"})
 #: The game attribute whose ``h`` map holds the build's sections.
 LISTS = "CustomLists"
-
-#: A slot path: the literal indices after the attribute, outermost first.
-Path = tuple[int | str, ...]
-
-#: A value a rule reads or works out: what JSON holds, a save slot not yet read, or a block's answer.
-type GameValue = Evaluated
 
 #: A logic block answering every call of it (``MenagerieStuff(...)``), as the new-account table holds one.
 
@@ -108,18 +112,6 @@ class Build:
 
 
 @dataclass(frozen=True, slots=True)
-class Fresh(HostValue):
-    """A save attribute, or a slot path into one, not yet read: the profile answers it where it ends."""
-
-    attribute: str
-    path: Path = ()
-
-    def at(self, key: GameValue) -> Fresh:
-        step = int(key) if isinstance(key, int | float) and float(key).is_integer() else str(key)
-        return Fresh(self.attribute, (*self.path, step))
-
-
-@dataclass(frozen=True, slots=True)
 class Environment:
     """One build, the fresh-account profile, and the branches a rule calls."""
 
@@ -160,6 +152,11 @@ class Environment:
         """This environment with ``slots`` set as well (a page's step, a row's own level)."""
         return replace(self, slots={**self.slots, **slots})
 
+    def runner(self, scope: Mapping[str, GameValue], scratch: dict[str, GameValue] | None,
+               inputs: Mapping[str, GameValue] | None, passed: Mapping[str, GameValue] | None) -> EnvironmentRunner:
+        """What runs a rule here; a trial account's own runner (:mod:`core.logic.run_trial`)."""
+        return EnvironmentRunner(scope, self, scratch, inputs, passed)
+
     def profile(self, term: str) -> tuple[bool, GameValue]:
         """Whether the fresh-account profile holds ``term``, and its value: the build's, else the table's."""
         if term in self.build.profile:
@@ -181,7 +178,7 @@ class Environment:
             if isinstance(held, list) and 0 <= int(step) < len(held):
                 held = held[int(step)]
             elif isinstance(held, Mapping):
-                held = _keyed(held, step)
+                held = entry_of(held, step)
             else:
                 return 0
         return held
@@ -221,6 +218,10 @@ class EnvironmentRunner(RuleRunner):
                 self._exec_expression(step)
         raise RuleRefused(f"a loop ran past {LOOP_LIMIT} steps: `{nodes.own_text(node)[:QUOTED]}`")
 
+    def returned_by(self, block: Node) -> GameValue | Unreturned:
+        """What a ``return`` among a rule's statements gives, which ends the rule there; `NO_RETURN` where none is reached."""
+        return self._exec(block)
+
     def _eval_update_expression(self, node: Node) -> GameValue:
         """``i++`` and ``--i``: the target moved by one, the old value or the new as the code writes it."""
         target = self._field(node, "argument")
@@ -246,7 +247,7 @@ class EnvironmentRunner(RuleRunner):
     def attribute(self, name: str, node: Node) -> GameValue:
         """A game attribute as the build and the profile give it."""
         if name == LISTS:
-            return {"h": _Sections(self.environment.build.section)}
+            return {"h": Sections(self.environment.build.section)}
         if name in self.environment.build.scratch:
             return self.scratch.setdefault(name, {"h": {}})
         return self._ended(Fresh(name), node)
@@ -258,7 +259,7 @@ class EnvironmentRunner(RuleRunner):
     def _member(self, node: Node, target: GameValue, key: GameValue) -> GameValue:
         if isinstance(target, Fresh):
             if key == "length":
-                return len(self._as_list(target))
+                return max(len(self._as_list(target)), entries_set(self.environment.slots, target))
             return self._ended(target.at(key), node)
         found: GameValue = super()._member(node, target, key)
         return found
@@ -362,14 +363,6 @@ class EnvironmentRunner(RuleRunner):
         return run_branch(branch, arguments[1:] if keyed else arguments, self.environment, self.scratch, self.inputs)
 
 
-def _keyed(held: Mapping[str, GameValue] | Mapping[int, GameValue], step: int | str) -> GameValue:
-    """A save map's entry ``step``, keyed as text or as a number; 0 where it holds none."""
-    for key, value in held.items():
-        if str(key) == str(step):
-            return value
-    return 0
-
-
 def _held(value: GameValue) -> GameValue:
     """A bound term's value, as the caller bound it: the binding's own type."""
     return value
@@ -378,22 +371,6 @@ def _held(value: GameValue) -> GameValue:
 def _expression(node: Node) -> Node:
     """A loop's test, without the statement a parser may wrap it in."""
     return node.named_children[0] if node.type == "expression_statement" and node.named_children else node
-
-
-class _Sections(dict[str, GameValue]):
-    """The build's sections as ``CustomLists.h`` holds them, each read when a rule first reads it."""
-
-    def __init__(self, section: Callable[[str], GameValue]) -> None:
-        super().__init__()
-        self._section = section
-
-    def __missing__(self, name: str) -> GameValue:
-        value = self._section(name)
-        self[name] = value
-        return value
-
-    def __contains__(self, name: object) -> bool:
-        return True
 
 
 def run_branch(
@@ -415,10 +392,12 @@ def run_branch(
     scope = dict(zip(branch.inputs, arguments, strict=False))
     try:
         passed = page_inputs.passed_on(inputs or {}, branch.expression, branch.statements, branch.inputs)
-        runner = EnvironmentRunner(scope, environment, scratch, inputs, passed)
+        runner = environment.runner(scope, scratch, inputs, passed)
         if branch.statements:
             _tree, block = parsed_statements(tuple(branch.statements))
-            runner.run_body(block)
+            returned = runner.returned_by(block)
+            if not isinstance(returned, Unreturned):
+                return returned
         _tree, node = parsed_expression(branch.expression)
         value: GameValue = runner.evaluate(node)
         return value
