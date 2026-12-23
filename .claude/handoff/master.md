@@ -5,7 +5,7 @@
 - **C4** is the maintainer's next priority (2026-12-22): agents allowed, run by the master, plan in `tasks/C4-clean-the-whole-codebase.md`.
 - **W26** started 2026-12-23 (`local_5844a214-c4b8-4871-a8ac-9cb62f816c33`, branch `claude/task-w26-20d1a4`): the maintainer picked all its suggestions and it is building the notes; heavy runs wait for W30's evening run. The Menagerie reply is posted on #14. Both go on since the restart. Heavy runs only at night, the maintainer's word: W30 at 11:30 pm, W26 at 12:30 am (2026-12-23). L4 follows.
 - **History**: the data (W27) and the timeline (W28) are merged, not on the wiki. W29 is merged too. **W30**, the release, started 2026-12-23 (`local_e5bb338c-d81c-4329-beee-dbb2144347c7`, branch `claude/task-w30-d5cce6`) on its dry runs: four gos, and the dates of 1.25 to 1.27a are in (2026-12-23), so its data is redrawn with them. The release sends every changelog page's data again (new wording, `year`, The Slab). Known false arrival: Tempest Gear on 1.00e. L5 (logic drafts) waits for L2's formula parts. C4 needs nobody else writing code.
-- **W24** merged and live; the Gift Codes box on #14 stays open until its dates show: they are recorded since 2026-12-23, so the page's data needs one more send, with a go.
+- **W24** merged and live; the Gift Codes dates are live since 2026-12-23 and the box on #14 is ticked.
 - **L6** merged 2026-12-23: issue #2's Part 7 is answered in `context/state/issue-2-part-7.md`. Its seven comments are posted and the boxes ticked.
 - **L3** merged; its write-ups are posted on #2.
 - **Archived 2026-12-22:** the L3, T4, D4, W24 and W121 sessions. W121's 225 unmerged commits are also on `keep/w121-cool-solomon`.
