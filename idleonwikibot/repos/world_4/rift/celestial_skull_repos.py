@@ -27,6 +27,9 @@ from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 from idleonwikibot.repos.enemies.deathnote.death_note_monster_repo import (
     DeathNoteMonsterRepo,
 )
+from idleonwikibot.repos.world_4.rift.celestial_skull_bonus_repo import (
+    CelestialSkullBonusRepo,
+)
 
 #: Each row's skulls claimed, set where the rules read them.
 BY_ROW = ((SLOT, "claimed"),)
@@ -102,6 +105,8 @@ class CelestialSkullCalculatorRepo(Repository[CelestialSkullFormulas]):
 
     place = Place("Rift", plumbing=True)
 
+    bonuses: CelestialSkullBonusRepo
+
     def build(self) -> None:
         if self.fact(CELESTIAL_SKULL_RULES) is None:
             return
@@ -113,4 +118,5 @@ class CelestialSkullCalculatorRepo(Repository[CelestialSkullFormulas]):
         roll = self.fact(CRYSTAL_SKULL_ROLL)
         self.add(ONLY, CelestialSkullFormulas(
             kills=price("Celestial_KillsREQ"), crystal_skulls=price("Celestial_SkullsReq"), drop_odds=price(odds),
-            rolled_by=roll.stat if roll is not None and roll.rule == odds else None))
+            rolled_by=roll.stat if roll is not None and roll.rule == odds else None,
+            bonuses=self.bonuses.as_list))

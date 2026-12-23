@@ -29,7 +29,8 @@ def test_a_source_with_no_top_leaves_the_blessing_max_open(cut_source: Source) -
 
 def test_every_source_with_a_top_sums_to_the_most(cut_source: Source) -> None:
     held = max_level(cut_source, "FarmingStuffs.LandRank5thColumnMaxLV")
-    assert held["most"] == 1 + 10 + 5 + 60
+    # Datadigging gives 5, and 10 once the jelly operation counts double.
+    assert held["most"] == 1 + 10 + 2 * 5 + 60
 
 
 def test_two_bits_with_one_description_are_both_read(cut_source: Source) -> None:
