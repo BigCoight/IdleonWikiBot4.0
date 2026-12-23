@@ -6,9 +6,9 @@ them kept ("full"). Then every proposed fix is made in one changed bundle, and t
 
 | Result | Findings |
 | --- | --- |
-| Confirmed: the text fails in the game and holds with the proposed fix | 171 |
+| Confirmed: the text fails in the game and holds with the proposed fix | 169 |
 | Confirmed: the text fails; the text is to change, not the code | 6 |
-| A matter of the reading: the game does what another plain reading of the text says | 80 |
+| A matter of the reading: the game does what another plain reading of the text says | 82 |
 | Not a fault: the game does what the text says | 1 |
 
 Trading Rank (008-18) is the one that is no fault: the 10 PTS read as this upgrade's come with a value of the outpost's own (`RoyalMaps` 12), whatever the upgrade.
@@ -23,10 +23,13 @@ and the numbers are held against that one too. A finding that fits it is listed 
 | --- | --- | --- | --- |
 | "applied twice", "1.25x each level" | multiply again each time | each time gives the figure again: 3x, or 2x at the fourth level | 3 |
 | `1.05x` beside another `1.05x` | 1.05 x 1.05 | they add up first: 1.10x | 38 |
-| `-50% cost`, `30% cheaper` | half the price | the price divided by 1.50 | 39 |
+| `-50% cost`, `30% cheaper` | half the price | the price divided by 1.50 | 41 |
 
-- Settled by the maintainer as no fault: the 39 divisions (Lava uses "100% cheaper" for half off) and the Amethyst Rhinestone. That leaves 40 to settle:
-  the 38 multipliers that add up, Profoun-tain and RNG Oxidizing Layer. The table above counts all 80 by what the run found.
+- Settled by the maintainer as no fault: the 41 divisions (Lava uses "100% cheaper" for half off), the 38 multipliers that add up, and the Amethyst Rhinestone.
+  That leaves 2 to settle: Profoun-tain and RNG Oxidizing Layer. The table above counts all 82 by what the run found.
+- One of the 169 is a placeholder: Blind Adrenaline (053-26), talent 113, is on none of the 33 talent tabs; the Barbarian tab holds talent 81 between 112
+  and 114. The other findings were held against the game's own ways to get them, where it has data for that: every item, stamp and set piece has a source,
+  every pet an offer, a pull or an event, every talent a tab, every battle reward a battle.
 - For a multiplier in a shared sum the check is that the bonus gives something, and no more than its figure. For a price it is the division itself, or less where another bonus shares the divisor.
 - The game cannot mean the first reading of "cheaper" everywhere: on the full save the Gold Coupon's figure adds up to 7,479%, and with the proposed
   fixes the sneaking upgrades' price and the ninja's knocked-out time fall below 0. Those fixes must not be proposed as they stand.
@@ -41,7 +44,7 @@ and the numbers are held against that one too. A finding that fits it is listed 
   read instead: "read" in the last column. None of the 111 was refuted.
 - With the fix the last number is that of a game with every other fix made too, so compare the shares, not the amounts.
 - "The number itself" means the case already measures a named function's answer.
-- By the reviewers' confidence, 138 of the 177 confirmed are high, 23 medium and 16 low.
+- By the reviewers' confidence, 138 of the 175 confirmed are high, 21 medium and 16 low.
 - Some cases set what the maps, a screen or the laboratory work out, where a save alone does not reach that state.
 - The last offer of the Killroy Skull Shop (037-32) names nothing to measure: the bundle's one read of it is the shop's own print, and four likely numbers do not move.
 - For the arena ranks 16 and 21 the case takes all the ranks with the same effect together: each is earned first and alone gives what it says.
@@ -51,7 +54,7 @@ and the numbers are held against that one too. A finding that fits it is listed 
 Cases: `tests/fixtures/text_findings/`. Slots: `overrides/names/bonus_slots.toml`. Run: `python -m idleonwikibot.core.tools.checks.property_findings`
 (`--only` takes finding numbers). The same numbers as data: `game` on each row of `L4-full/findings.json` in the shared notes folder.
 
-## Confirmed, and the fix is right (171)
+## Confirmed, and the fix is right (169)
 
 | Finding | Text of the case | Now | With the fix | The last number |
 | --- | --- | --- | --- | --- |
@@ -70,9 +73,7 @@ Cases: `tests/fixtures/text_findings/`. Slots: `overrides/names/bonus_slots.toml
 | Boat (049-65) | %@Sailing Spd | 1.936 to 24.38 (12.59x), bare: 22.4479 more, where the text says 28.0599 | 2.17 to 30.23 (13.93x), bare | boat speed: 1.102e+06 to 1.389e+07 (12.59x); with the fix 1.285e+06 to 1.791e+07 (13.93x) |
 | Speedy Sailing (060-29) | +{% Faster Sailing speed for all boats! | 15.52 to 16.32 (1.052x), bare: 0.8 more, where the text says 1 | 19.15 to 20.15 (1.052x), bare | boat speed: 8.836e+06 to 9.292e+06 (1.052x); with the fix 1.134e+07 to 1.193e+07 (1.052x) |
 | LO COST MO JADE (003-49) | The Jade Cost of 'Currency Conduit' scales {% slower: at level 0 nothing has scaled yet | 4.421 to 2.239 (0.5065x), bare: changes by -2.18163, which the text does not say | 0.6856 to 0.6856 (1x), bare | the number itself |
-| Atom Redux (027-60) | All atom upgrading is now 10% cheaper | 2.023e+10 to 1.839e+10 (0.9091x), bare: 0.909091 times, where the text says 0.9 | 2.023e+10 to 1.821e+10 (0.9x), bare | the number itself |
 | Demonicle (036-04) | The first 5 upgrades in the Royal Armory are 50% cheaper: the 6th and the 9th | 71.57 to 71.57 (1x), bare: 1 times, where the text says 0.5 | 71.57 to 35.78 (0.5x), bare | the number itself |
-| Crescent Bling (036-10) | All Sushi upgrades are 25% cheaper | 6 to 4.8 (0.8x), bare: 0.8 times, where the text says 0.75 | 6 to 4.5 (0.75x), bare | the number itself |
 | Pair (036-19) | The first 10 upgrades in the Royal Armory are an extra 30% cheaper | 71.57 to 71.57 (1x), bare: 1 times, where the text says 0.7 | 35.78 to 25.05 (0.7x), bare | the number itself |
 | Cheaper Bargain (046-44) | The cost of 'Way of Bargain' upgrade goes up }x slower, level 100 (2x slower is half the growth) | 0.13 to 0.1219 (0.9375x), bare: 0.9375 times, where the text says 0.5 | 0.13 to 0.065 (0.5x), bare | Way of Bargain price: 1.265e+07 to 3.193e+06 (0.2524x); with the fix 1.962e+06 to 3.673e+04 (0.01872x) |
 | Cheaper Stealth (046-47) | The cost of 'Way of Stealth' upgrade goes up }x slower, level 100 (2x slower is half the growth) | 0.08 to 0.075 (0.9375x), bare: 0.9375 times, where the text says 0.5 | 0.08 to 0.04 (0.5x), bare | Way of Stealth price: 0.9873 to 0.2834 (0.2871x); with the fix 0.1531 to 0.0084 (0.05486x) |
@@ -227,12 +228,14 @@ Cases: `tests/fixtures/text_findings/`. Slots: `overrides/names/bonus_slots.toml
 | Shiny Snitch (060-69) | Shiny Critters drop in bundles of { instead of 1. | 1 to 119 (119x), bare: 119 times, where the text says 118 | 1 to 118 (118x), bare | read: The dropped bundle is this times the opening's own multiplier, rounded. |
 | Arena rank 25: 35% RESEARCH EXP GAINS (X-25) | 35% RESEARCH EXP GAINS | 7.215 to 7.215 (1x), bare: does not rise | 112.6 to 137.6 (1.222x), bare | the number itself |
 
-## A matter of the reading: the game does what another plain reading says (80)
+## A matter of the reading: the game does what another plain reading says (82)
 
 | Finding | Text of the case | Now | With the fix | The last number |
 | --- | --- | --- | --- | --- |
 | Best Plate (001-10) | -10% lower cost to upgrade meals at the Dinner Table | 10 to 9.091 (0.9091x), bare: 0.909091 times, where the text says 0.9 | 10 to 9 (0.9x), bare | the number itself |
 | ATOM SPLIT (003-27) | +{% lower particle cost for upgrading all atoms | 2.023e+10 to 1.805e+10 (0.8923x), bare: 0.892308 times, where the text says 0.87931 | 2.023e+10 to 1.779e+10 (0.8793x), bare | the number itself |
+| Atom Redux (027-60) | All atom upgrading is now 10% cheaper | 2.023e+10 to 1.839e+10 (0.9091x), bare: 0.909091 times, where the text says 0.9 | 2.023e+10 to 1.821e+10 (0.9x), bare | the number itself |
+| Crescent Bling (036-10) | All Sushi upgrades are 25% cheaper | 6 to 4.8 (0.8x), bare: 0.8 times, where the text says 0.75 | 6 to 4.5 (0.75x), bare | the number itself |
 | CHOCO MILKSHAKE (004-69) | -{% Kitchen Upgrading Cost. | 2.073e+07 to 1.564e+07 (0.7547x), bare: 0.754717 times, where the text says 0.675 | 1.415e+07 to 9.548e+06 (0.675x), bare | the number itself |
 | ENVELOPE PILE (006-07) | Decreases the cost of upgrading stamp MAX LEVELS by -{% | 1 to 0.8 (0.8x), bare: 0.8 times, where the text says 0.75 | 1 to 0.75 (0.75x), bare | stamp material: 3.516e+06 to 2.812e+06 (0.8x); with the fix 3.516e+06 to 2.637e+06 (0.75x) |
 | GARLIC GLOVE (006-08) | Decreases the cost of all kitchen upgrades by -{% | 2.073e+07 to 1.535e+07 (0.7407x), bare: 0.740741 times, where the text says 0.65 | 1.415e+07 to 9.195e+06 (0.65x), bare | the number itself |

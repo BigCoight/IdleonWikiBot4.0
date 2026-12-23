@@ -5,8 +5,9 @@
 to disprove each one with the rule tool: 262 stood, 22 were refuted and 21 stayed unproven. A check against the game's own code then
 dropped 8, settled 2 of the unproven ones as real, joined 1 pair and added 1.
 
-**80 of the 258 are a matter of how the text is read, not faults:** the game does what another plain reading says. `text-against-code-game-run.md` lists
-them; do not report one, or propose its "right" code, before the maintainer has settled the reading.
+**82 of the 258 are a matter of how the text is read, not faults:** the game does what another plain reading says. `text-against-code-game-run.md` lists
+them; do not report one, or propose its "right" code, before the maintainer has settled the reading. Settled as no fault: all but
+Profoun-tain and RNG Oxidizing Layer. Blind Adrenaline is a placeholder: no talent tab holds it.
 
 **258 findings are listed here.** None is posted, on the wiki, or in `text_effect.toml`. The fixes are proposals; none was run in the game.
 
