@@ -10,6 +10,7 @@ from idleonwikibot.core.bonuses.code_checks import (
     SHORT_GROUP,
     WRITTEN,
     WRONG_STEP,
+    GroupReach,
     enclosing,
     missing_events,
     never_rolled,
@@ -119,6 +120,12 @@ def test_an_exception_the_text_names_is_no_miss_and_an_event_s_reads_count() -> 
     row = _grant("One(1)", "+{% Resources from Caverns, except the Harp")
     stats = [_stat("All", row), _stat("Well", includes=("All",)), _stat("Harp"), _stat("Jar"), _stat("Lost", includes=("All",))]
     assert [one.reaches for one in short_groups(stats, [EVENTS])] == [("Lost",)]
+
+
+def test_a_page_lists_the_members_a_text_s_group_reaches_and_misses() -> None:
+    held = GroupReach.of_build([_stat("Well"), _stat("Harp"), _stat("Jar"), _stat("Lost")], [EVENTS])
+    assert held.lines("+{% Resources from Caverns", ["Well"]) == ["caverns: reaches Well; does not reach Harp, Jar, Lost"]
+    assert held.lines("+{% Coins", ["Well"]) == []
 
 
 def test_an_event_a_group_describes_must_be_in_the_build() -> None:

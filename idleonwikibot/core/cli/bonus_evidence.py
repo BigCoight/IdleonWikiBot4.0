@@ -38,6 +38,7 @@ def add_parser(subcommands: Commands) -> None:
 
 
 def run(args: argparse.Namespace) -> int:
+    from idleonwikibot.core.bonuses.code_checks import text_groups
     from idleonwikibot.core.bonuses.evidence import evidence_book
     from idleonwikibot.core.bonuses.evidence_pages import pages, unjudged, unnamed_page
     from idleonwikibot.core.bonuses.unread_rows import unread_rows
@@ -48,7 +49,7 @@ def run(args: argparse.Namespace) -> int:
     except FileNotFoundError as error:
         return fail(error)
     code = held.code.with_events(held.bundle, held.label)
-    book = evidence_book(held.stats.as_list, held.entries, code, held.formulas, held.rows, held.unlinked)
+    book = evidence_book(held.stats.as_list, held.entries, code, held.formulas, held.rows, held.unlinked, text_groups())
     unnamed = unread_rows(held.bundle, held.version).unnamed
     exported: Path = args.exported_root
     folder = exported / held.label / PAGES

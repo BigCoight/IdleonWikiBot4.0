@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 
 from idleonwikibot.core.bonuses.game_code import CodeRead, GameCode, written_term
@@ -196,6 +196,33 @@ def _left_out(group: TextGroup, member: str, text: str) -> bool:
     """Whether ``text`` says it leaves ``member`` out: "all skills, except Research"."""
     _, _, excepted = text.lower().partition("except")
     return member in group.named and group.named[member].lower() in excepted
+
+
+@dataclass(frozen=True, slots=True)
+class GroupReach:
+    """Which members of the groups a text names a row reaches, by a build's stats."""
+
+    names: Mapping[str, str]
+    reach: Mapping[str, set[str]]
+    groups: Sequence[TextGroup]
+
+    @classmethod
+    def of_build(cls, stats: Iterable[StatBonus], groups: Iterable[TextGroup]) -> GroupReach:
+        listed = list(stats)
+        return cls({one.id: stat_name(one) for one in listed}, reach_of(listed), [*groups])
+
+    def lines(self, text: str, read: Iterable[str]) -> list[str]:
+        """Each group ``text`` names, with the members a row read in the stats ``read`` reaches and those it does not."""
+        said: list[str] = []
+        stats = {one for stat in read for one in self.reach.get(stat, {stat})}
+        for group in self.groups:
+            if not re.search(group.says, text, re.IGNORECASE) or (group.but and re.search(group.but, text, re.IGNORECASE)):
+                continue
+            reached = _reached(group, stats)
+            named = [one for one in group.members if not _left_out(group, one, text)]
+            in_it, out = ([self.names.get(one, one) for one in named if (one in reached) is held] for held in (True, False))
+            said.append(f"{group.name}: reaches {', '.join(in_it) or 'none'}; does not reach {', '.join(out) or 'none, it is whole'}")
+        return said
 
 
 def missing_events(groups: Iterable[TextGroup], code: GameCode) -> list[str]:

@@ -290,5 +290,5 @@ fixed: JellyOperation("UpgradeQTY", 32, 0) * floor(JellyOperation("CellLV_tot", 
 4,220 readings can be judged. A reader costs about 64,000 tokens to start and 2,250 a reading, the reviewer about 4,000 a claim past the
 same start. At 70 readings a file: 60 readers, about 13 million tokens; the reviewer 2 to 5 million more, at 5 to 13% claims.
 
-The readers find caps, tiers, summed multipliers and unsaid effects; the checks find groups, scaled values and unread rows. Listing a
-group's members on the page would settle the two unsure ones, and comes first.
+The readers find caps, tiers, summed multipliers and unsaid effects; the checks find groups, scaled values and unread rows. The page
+lists a group's members since this test, which left two readings unsure without them.

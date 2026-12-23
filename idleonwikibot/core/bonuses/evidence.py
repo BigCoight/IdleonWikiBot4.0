@@ -19,6 +19,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from enum import StrEnum
 
+from idleonwikibot.core.bonuses.code_checks import GroupReach
 from idleonwikibot.core.bonuses.code_excerpt import excerpt
 from idleonwikibot.core.bonuses.formulas import Formulas
 from idleonwikibot.core.bonuses.game_code import (
@@ -34,6 +35,7 @@ from idleonwikibot.core.bonuses.unlinked_rows import Unlinked
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.report import RENAME
 from idleonwikibot.models._core.bonus_face import BonusFace
+from idleonwikibot.models.overrides.names.text_groups import TextGroup
 from idleonwikibot.models.plumbing.bonus_index.bonus_entry import BonusEntry
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import (
     BonusKey,
@@ -89,6 +91,8 @@ class Evidence:
     row: str = ""
     #: Where a screen fills the marks of its text.
     fills: list[Shown] = field(default_factory=list[Shown])
+    #: Each group its text names ("all caverns"), with the members it reaches and those it does not.
+    groups: list[str] = field(default_factory=list[str])
 
     @property
     def first(self) -> BonusEntry:
@@ -116,10 +120,13 @@ class EvidenceBook:
 
 
 def evidence_book(stats: Iterable[StatBonus], entries: Iterable[BonusEntry], code: GameCode, formulas: Formulas,
-                  rows: Mapping[str, Mapping[str, Mapping[str, Json]]], unlinked: Iterable[Unlinked] = ()) -> EvidenceBook:
+                  rows: Mapping[str, Mapping[str, Mapping[str, Json]]], unlinked: Iterable[Unlinked] = (),
+                  groups: Iterable[TextGroup] = ()) -> EvidenceBook:
     """The evidence for every entry, from the build's stats and code, then for each row no stat names that the code
     reads; ``rows`` is each repository's rows as exported."""
     used: dict[BonusKey, list[tuple[StatBonus, StatBonusGrant]]] = defaultdict(list)
+    stats = list(stats)
+    members = GroupReach.of_build(stats, groups)
     for stat in stats:
         for grant in stat.grants:
             used[grant.bonus].append((stat, grant))
@@ -134,6 +141,8 @@ def evidence_book(stats: Iterable[StatBonus], entries: Iterable[BonusEntry], cod
     readings = [found.evidence(repository, held, terms, used, rows.get(repository, {}).get(held[0].key))
                 for (repository, _, terms), held in grouped.items()]
     readings += found.unlinked(unlinked, rows)
+    for one in readings:
+        one.groups = members.lines(one.first.grant_text, [stat.id for stat, _ in used[one.first.bonus]])
     return EvidenceBook(readings, found.value_texts(readings))
 
 

@@ -44,6 +44,7 @@ def reading_page(one: Evidence) -> str:
     if one.value_rules:
         out.append("Value worked out by: " + ", ".join(one.value_rules))
     out += ["", "Stats that read it:", *(f"- {said}" for said in one.stats or ["none by name: the code reads its level or its number"])]
+    out += [f"The text names a group, {said}" for said in one.groups]
     for heading, shown in (("Read in", one.reads), ("Then, in", one.onward)):
         for held in shown:
             out += ["", f"{heading} {held.place}:", "```", held.code, "```"]
