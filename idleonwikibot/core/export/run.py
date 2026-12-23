@@ -196,6 +196,12 @@ def export_all(
 
     built: list[type[AnyRepository]] = []
     plans: list[TsPlan] = []
+    # A dependency a worker built beside a repository records its problems there; this
+    # process takes them in as a serial run records them, unless it exported that one itself.
+    for result in list(results.values()):
+        for name, problems in result.beside.items():
+            if name not in results:
+                version.adopt(name, problems, [])
     for repo_class in present:
         result = results[repo_class.__name__]
         if result.failed is not None:

@@ -40,8 +40,10 @@ def test_a_bound_term_is_read_by_its_name() -> None:
 
 
 def test_an_unbound_term_is_refused_not_read_as_zero() -> None:
-    with pytest.raises(RuleRefused, match="Companions"):
-        run_rule("1+m._customBlock_Companions(35)")
+    # A block with a new account's value (`Companions`) reads as that value and is
+    # recorded; one with none is refused under its own name.
+    with pytest.raises(RuleRefused, match="NoSuchBlock"):
+        run_rule("1+m._customBlock_NoSuchBlock(35)")
 
 
 def test_a_block_answers_every_call_when_bound_as_a_family() -> None:

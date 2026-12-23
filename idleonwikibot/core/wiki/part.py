@@ -35,6 +35,7 @@ from pydantic import BaseModel
 
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.curves import PerLevel
+from idleonwikibot.models._core.field_reads import is_listing, is_map
 from idleonwikibot.models._core.types import GameText, writes_as_integer
 
 if TYPE_CHECKING:
@@ -89,9 +90,9 @@ def said(value: object) -> Json:
     if isinstance(value, PerLevel):
         curve: dict[str, Json] = dict(value.published())
         return curve
-    if isinstance(value, Mapping):
+    if is_map(value):
         return {str(key): said(one) for key, one in value.items()}
-    if isinstance(value, (list, tuple)):
+    if is_listing(value):
         return [said(one) for one in value]
     if isinstance(value, Enum):
         held: object = value.value
@@ -146,6 +147,8 @@ class Part:
             ``Field`` where they differ by row (an anchor).
         noted: A `Noted` argument of the row's note that stands for the value where the note sets it.
         trim: The column left out where no drawn row fills it (an article's call keeping some rows).
+        may_be_blank: Why the column may hold nothing in any row on some days: it is kept, and the
+            check for empty columns passes it. Never published.
     """
 
     #: The Lua function in ``Module:GameTable``'s ``KINDS`` that draws this part.
@@ -182,6 +185,7 @@ class Part:
         cell: str | None = None,
         noted: Noted | None = None,
         trim: bool = False,
+        may_be_blank: str = "",
         then: Sequence[Part] = (),
         under: Sequence[Part] = (),
         **options: Any,
@@ -201,6 +205,7 @@ class Part:
             "empty": empty, "role": role, "chip": chip, "align": align, "cell": cell, "noted": noted,
             "trim": trim,
         }
+        self.may_be_blank = may_be_blank
         self.settings = options
 
     def parts(self) -> Iterator[Part]:
@@ -297,10 +302,10 @@ def fields_in(one: object) -> Iterator[Field]:
     elif isinstance(one, Noted):
         if one.key:
             yield Field(one.key)
-    elif isinstance(one, Mapping):
+    elif is_map(one):
         for each in one.values():
             yield from fields_in(each)
-    elif isinstance(one, (list, tuple)):
+    elif is_listing(one):
         for each in one:
             yield from fields_in(each)
 
@@ -308,10 +313,10 @@ def fields_in(one: object) -> Iterator[Field]:
 def _parts_in(one: object) -> Iterator[Part]:
     if isinstance(one, Part):
         yield one
-    elif isinstance(one, Mapping):
+    elif is_map(one):
         for each in one.values():
             yield from _parts_in(each)
-    elif isinstance(one, (list, tuple)):
+    elif is_listing(one):
         for each in one:
             yield from _parts_in(each)
 
@@ -325,9 +330,9 @@ def _declared(one: object, read: Reader, rows: Sequence[Drawn]) -> object:
         return {"note": one.arg} | {name: getattr(one, name) for name in ("table", "key", "format", "page", "template", "row",
                                                                    "args")
                                      if getattr(one, name)}
-    if isinstance(one, Mapping):
+    if is_map(one):
         return {str(key): _declared(each, read, rows) for key, each in one.items()}
-    if isinstance(one, (list, tuple)):
+    if is_listing(one):
         return [_declared(each, read, rows) for each in one]
     return one
 
@@ -359,7 +364,7 @@ def entries_of(value: object, field: str) -> list[object]:
     """
     if not value:
         return []
-    if isinstance(value, (list, tuple)):
+    if is_listing(value):
         return [*value]
     raise TypeError(f"{field} holds {type(value).__name__}, not a list of entries")
 

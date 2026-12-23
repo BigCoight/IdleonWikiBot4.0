@@ -582,3 +582,10 @@ verdict = "Source"
 fields = "candy, drop_item"
 sample = 5
 reason = "a star sign's bonus rolls a candy on an AFK claim, or an item at one in drop_one_in (1.23)"
+
+[[route]]
+repository = "card_choices"
+verdict = "Source"
+fields = "trap.card, worship.card"
+sample = 19
+reason = "a trap gives the card its chain picks by the critter's number, and a Worship battle the card its chain picks by the totem (11 trap and 8 battle cards, 1.27a)"

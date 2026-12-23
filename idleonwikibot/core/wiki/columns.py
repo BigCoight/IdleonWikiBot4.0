@@ -12,7 +12,7 @@ A subject writes the kinds by their lowercase names, through the module:
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Sequence
 from typing import Any
 
 from idleonwikibot.core.wiki.curves import fitted_curve
@@ -29,6 +29,7 @@ from idleonwikibot.core.wiki.part import (
     records_of,
     said,
 )
+from idleonwikibot.models._core.field_reads import is_map
 
 
 class Plain(Part):
@@ -212,7 +213,7 @@ class Template(Part):
     def __init__(self, head: str | None, template: str, *args: str, id: str | None = None,  # noqa: A002
                  field: str | None = None, **named: Any) -> None:
         common = {key: named.pop(key) for key in ("before", "after", "bold", "italic", "small", "empty",
-                                                  "role", "chip", "align", "cell", "noted", "trim", "then", "under")
+                                                  "role", "chip", "align", "cell", "noted", "trim", "may_be_blank", "then", "under")
                   if key in named}
         super().__init__(head, field, id=id or template.lower(), **common)
         self.template, self.args, self.named = template, list(args), {k: str(v) for k, v in named.items()}
@@ -244,10 +245,9 @@ class PerLevel(Part):
     def prepare(self, value: Any) -> Any:
         """A fitted curve (``models.common.level_curve``) as its data; a number as it is.
 
-        A constant curve is published as None: the mark is then the game's
-        number, which a page writes as it stands.
+        A constant curve is published as None: the mark is then the game's number, which a page writes as it stands.
         """
-        if hasattr(value, "kind") and not isinstance(value, Mapping):
+        if hasattr(value, "kind") and not is_map(value):
             return fitted_curve(value)
         return said(value)
 

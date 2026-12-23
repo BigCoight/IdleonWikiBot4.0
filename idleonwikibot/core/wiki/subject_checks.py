@@ -70,7 +70,8 @@ class _Checks(_Declaring):
         any row is a declaration naming the wrong field, or a field the build
         never fills; either way the table would draw an empty column. A column
         whose value is a note's argument (``noted=``), or a field the table declares
-        ``written``, is the notes page's to fill.
+        ``written``, is the notes page's to fill; one declared ``may_be_blank`` states why
+        a day can leave it empty.
         """
         empty = []
         for name, table in self.tables().items():
@@ -87,6 +88,7 @@ class _Checks(_Declaring):
                 # A column the notes fill (a note's argument, or a field the table declares ``written``), or
                 # one left out where no row fills it, may be empty.
                 if (not found and (part.field or list(part.parts())) and part.common.get("noted") is None
-                        and part.field not in written and not part.common.get("trim")):
+                        and part.field not in written and not part.common.get("trim")
+                        and not part.may_be_blank):
                     empty.append(f"{name}.{part.id}")
         return empty

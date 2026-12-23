@@ -114,6 +114,7 @@ COMMON: dict[str, Option] = {
     "cell": _o("value", "Attributes on each of the column's cells."),
     "noted": _o("noted", "A note argument standing for the value where the note sets it."),
     "trim": _o("bool", "Left out where no drawn row fills it."),
+    "may_be_blank": _o("text", "Why it may hold nothing in any row on some days; kept all the same."),
     "then": _o("parts", "Parts drawn straight after it."),
     "under": _o("parts", "Parts on lines below it."),
 }
