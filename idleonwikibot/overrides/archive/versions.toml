@@ -383,22 +383,22 @@ manifest = "2121262096979456127"
 sha256 = "0e47e87bbe36198cbecc41943ea3cd8949f51e9350a4c125d67e3b7de9771ba4"
 label = "1.25"
 steam_build = "26365625"
-manifest = false
+manifest = "8270407355869506898"
 
 [[version]]
 sha256 = "f523d810d22ba308b2c458150d9cfbdfc9f75897a64c2f34dfed697b3e0d3ade"
 label = "1.26"
 steam_build = "27363209"
-manifest = false
+manifest = "1688364494280900869"
 
 [[version]]
 sha256 = "1692c575e909f127ff92cbc9de417f7dcab06b3c62d588ff73e9f425ab468339"
 label = "1.27"
 steam_build = "27513843"
-manifest = false
+manifest = "3672446920312714322"
 
 [[version]]
 sha256 = "3a1f87cee740cab8e956c1fa1c6be6a9fea21f75a523abde9c6abb48027e0e3a"
 label = "1.27a"
 steam_build = "27539087"
-manifest = false
+manifest = "7035348944154185679"
