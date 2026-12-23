@@ -9,15 +9,25 @@ not installed, which is allowed because nothing else in this project needs it.
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import replace
 
 import pytest
 
+from idleonwikibot import paths
+from idleonwikibot.core.bonuses.property_run import emptied
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.harness import run
 from idleonwikibot.core.harness.environment import _assemble
 from idleonwikibot.core.harness.inject import NoScope, receivers, scope_offset
 from idleonwikibot.core.save.state import Fragment
-from idleonwikibot.core.tools.checks.oracle import unwrap
+from idleonwikibot.core.tools.checks.harness_oracle import (
+    at_the_recording,
+    calls_for,
+    game_and_account,
+    judge,
+)
+from idleonwikibot.core.tools.checks.oracle import read_answers, unwrap
 from idleonwikibot.repos._core.version import Version
 
 #: A bundle the shape the real one is: an outer function that declares nothing,
@@ -86,7 +96,6 @@ def test_the_installed_game_runs_outside_the_game(
     newest: Callable[[], Version],
 ) -> None:
     """The whole point, end to end: the game's own arithmetic, offline."""
-    from idleonwikibot import paths
     from idleonwikibot.core.extract.source import GameNotFound, load_bundle
     from idleonwikibot.core.harness import environment
     from idleonwikibot.core.save.evidence import newest_save
@@ -118,3 +127,24 @@ def test_the_installed_game_runs_outside_the_game(
     # What a live client returned for the same call on the same account, on
     # 2026-08-24. Not a number this project computed.
     assert answer.value == 6
+
+
+def test_an_emptied_save_entry_keeps_its_shape_and_its_names() -> None:
+    held: Json = [[3, "Blank", -1], {"0": 5, "length": 1}]
+    assert emptied(held) == [[0, "Blank", 0], {"0": 0, "length": 1}]
+
+
+@pytest.mark.slow
+def test_the_game_loads_a_save_and_reproduces_the_live_client() -> None:
+    """The recorded answers, from a game that started itself on the save they were recorded beside."""
+    try:
+        run.node()
+    except run.NoRuntime as problem:  # pragma: no cover -- depends on the machine
+        pytest.skip(str(problem))
+    recorded = read_answers(paths.ORACLE_ROOT)
+    game, account = game_and_account("1.20b")
+    account = replace(account, save=at_the_recording(account.save, paths.OUTSIDE_DATA / "recording_moment.json"))
+    [answers] = game.ask([account], calls_for(recorded))
+    counted = judge(recorded, answers).counted
+    assert set(counted) <= {"agree", "differ"}
+    assert counted["differ"] <= 18

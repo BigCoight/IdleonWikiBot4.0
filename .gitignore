@@ -22,6 +22,8 @@ codefiles/
 # The runner's stand-in for the Firebase SDK, which it requires. Source, by
 # exact path, for the runner's reason.
 !idleonwikibot/core/harness/firebase_stub.js
+!idleonwikibot/core/harness/load_game.js
+!idleonwikibot/core/harness/loaded_runner.js
 # The host's `firebase.js`, kept once per content beside the server snapshots.
 # Game information that cannot be fetched again, like `archive/`.
 !archive-server/firebase/*.js

@@ -133,8 +133,8 @@ JavaScript's rather than Python's.
 `N.js` in Node with a stub DOM, splices one `eval` accessor into the module
 scope, and answers `getGameAttribute` from a real save and the extracted
 sections. **237 rule functions reachable**, against the 57 the corpus covers;
-`harness_oracle` reproduces **130 of 353** live-client answers exactly and counts
-the rest rather than hiding them. **Node is needed for this and nothing else.**
+`harness/loaded.py` starts the game on a save with its own loader, and
+`harness_oracle` then reproduces **335 of 353** live-client answers. **Node is needed for this and nothing else.**
 
 ---
 
