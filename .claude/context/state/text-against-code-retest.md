@@ -105,8 +105,9 @@ fixed: floor(1 + randomFloat() + RoyalG("ParchmentDouble", 0, 0))
 
 ### CompanionRepo: reindeer
 
-The base companion's 2.00x is right. The upgraded text says 2.50x with a value of 1.5, but the code only tests for exactly 1 and then multiplies by a fixed 2, so no value can give 2.50x. If the upgraded companion reads 1.5, the test fails and nothing is paid. The evidence does not show which value the upgraded companion reads.
-Shown: 2.50x when upgraded. Applied: 1x if the companion reads its upgraded value 1.5 (100 to 100); 2x at most if it still reads 1 (100 to 200).
+**What it says.** The Spirit Reindeer gives 2.00x Gold Ball Shop bonuses, and 2.50x once it is upgraded.
+
+**What the code gives.** The game stores one number for each companion owned: 1 for a plain Spirit Reindeer, 1.5 for an upgraded one. The Gold Ball Shop doubles its bonuses only when that number is exactly 1. A plain Reindeer therefore gives its 2.00x, and an upgraded one fails the test and gives nothing: 1.00x, so upgrading it loses the bonus. The shop screen makes the same test, so it shows the lower figure too. Read in the code, not tried in the game.
 
 ```
 bad:   if Companions(27 = Spirit Reindeer) == 1:
