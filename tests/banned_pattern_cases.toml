@@ -24,7 +24,7 @@
 "facts/account/friends/friend_bonuses.py" = 1
 "facts/account/guild_bonuses/guild_bonus_screen.py" = 1
 "facts/account/tournament/tournament_raid_names.py" = 2
-"facts/world_2/alchemy/alchemy_bubbles/alchemy_bubble_fills.py" = 1
+"facts/world_2/alchemy/alchemy_bubble_fills.py" = 1
 "facts/world_3/construction/jewel_cog_roll.py" = 1
 "facts/world_3/construction/tiny_cog_bonus.py" = 1
 "facts/world_7/research/research_grid_fills.py" = 2
@@ -636,7 +636,7 @@
 "core/wiki/files_client.py" = 3
 "core/wiki/help_index.py" = 3
 "core/wiki/ledger.py" = 3
-"core/wiki/max_levels.py" = 9
+"core/wiki/max_levels.py" = 7
 "core/wiki/module_layout.py" = 4
 "core/wiki/notes.py" = 3
 "core/wiki/override_claims.py" = 4

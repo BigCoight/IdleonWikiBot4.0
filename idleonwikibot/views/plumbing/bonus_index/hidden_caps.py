@@ -48,6 +48,9 @@ class HiddenCap(Model):
     #: The effect of the row it holds back, where the row has several.
     slot: int | None = None
 
+    class Meta:
+        hide = ("slot",)
+
 
 class RowCaps(Model):
     """A row's hidden caps, and the name a table lists the row by."""

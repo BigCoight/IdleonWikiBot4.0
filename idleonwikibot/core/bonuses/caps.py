@@ -19,7 +19,11 @@ from tree_sitter import Node
 
 from idleonwikibot.core.bonuses.terms import Term, term_nodes
 from idleonwikibot.core.extract import nodes
-from idleonwikibot.core.logic.run_rule import parsed_expression, run_supposing
+from idleonwikibot.core.logic.run_rule import (
+    RuleRefused,
+    parsed_expression,
+    run_supposing,
+)
 from idleonwikibot.core.logic.term_names import RANDOM_CALLS, term_name
 from idleonwikibot.overrides.constants import bot_parameter
 
@@ -101,7 +105,11 @@ class CappedExpression:
         Raises:
             RuleRefused: If it reads something with no name, or gives no number.
         """
-        return run_supposing(self.expression, {**self._set, **{one.name: others for one in self.reads}, **amounts})
+        try:
+            return run_supposing(self.expression, {**self._set, **{one.name: others for one in self.reads}, **amounts})
+        except ArithmeticError as error:
+            # An amount far past any real one: the number is too large to hold.
+            raise RuleRefused(f"{type(error).__name__}: {error}") from error
 
     def _capped(self, value: float) -> bool:
         return value >= self.cap if self.bound == "min" else value <= self.cap

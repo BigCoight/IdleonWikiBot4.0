@@ -1683,7 +1683,7 @@
 ["idleonwikibot/facts/world_1/star_signs/starting_star_signs.py"]
 "explicit-any" = 1
 
-["idleonwikibot/facts/world_2/alchemy/alchemy_bubbles/alchemy_bubble_fills.py"]
+["idleonwikibot/facts/world_2/alchemy/alchemy_bubble_fills.py"]
 "explicit-any" = 1
 
 ["idleonwikibot/facts/world_2/alchemy/alchemy_shop_rewards.py"]

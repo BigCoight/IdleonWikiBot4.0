@@ -413,7 +413,7 @@ def run_rule(
             _block_tree, block = parsed_statements(tuple(statements))
             runner.run_body(block)
         return runner.evaluate(node)
-    except (ExtractionError, KeyError, IndexError, TypeError, ArithmeticError) as error:
+    except (ExtractionError, KeyError, IndexError, TypeError, ZeroDivisionError) as error:
         raise RuleRefused(f"{type(error).__name__}: {error}") from error
 
 

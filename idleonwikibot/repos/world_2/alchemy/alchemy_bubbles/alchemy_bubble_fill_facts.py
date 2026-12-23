@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world_2.alchemy.alchemy_bubbles.alchemy_bubble_fills import (
+from idleonwikibot.facts.world_2.alchemy.alchemy_bubble_fills import (
     ALCHEMY_BUBBLE_FILLS,
 )
 from idleonwikibot.models.world_2.alchemy.alchemy_bubbles.alchemy_bubble_fill import (
