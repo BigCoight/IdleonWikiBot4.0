@@ -22,6 +22,44 @@ class CelestialSkull(Model):
 
 
 
+class SkullMultiplier(Model):
+    """One multiplier of the ``celestial_skull_bonuses`` record: ``per`` percent for each skull past ``past``."""
+
+    index: int
+    per: float = 1
+    past: int = 0
+
+
+class SkullMultikill(Model):
+    """The most Multikill damage tiers with no skull claimed; each skull is one more."""
+
+    base: int
+
+
+class SkullBonusesRead(Model):
+    """The ``celestial_skull_bonuses`` record."""
+
+    multipliers: list[SkullMultiplier]
+    multikill: SkullMultikill
+
+
+class CelestialSkullBonus(Model):
+    """One bonus the Celestial Skulls give, and how it grows: a multiplier by its number in the game's
+    rule, or the most Multikill damage tiers (``multikill``)."""
+
+    bonus: str
+    #: The first skull that raises it.
+    starts_at: Count
+    #: What each skull from there on adds: percent of a multiplier, or tiers.
+    per_skull: float
+    percent: bool
+    #: The bonus's rule, written in the skulls claimed.
+    formula: RuleFormula
+
+    def render(self) -> str:
+        return f"{self.bonus}: +{self.per_skull:g} from skull {self.starts_at}"
+
+
 class CelestialSkullFormulas(Model):
     """The skull rules, each written in the skulls claimed so far (the page's ``skullsClaimed``)."""
 
@@ -30,3 +68,5 @@ class CelestialSkullFormulas(Model):
     drop_odds: RuleFormula
     #: The stat a kill's Crystal Skull roll multiplies its chance by (``crystal_skull_roll``).
     rolled_by: str | None = None
+    #: What the skulls claimed give, each by its own rule.
+    bonuses: list[CelestialSkullBonus] = []

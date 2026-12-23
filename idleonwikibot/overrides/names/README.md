@@ -2,7 +2,7 @@
 
 A file here claims *this thing is identified as X*, and the identification needs evidence.
 
-29 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
+30 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
 
 | File | What it controls | Read by | Written by code | Check |
 | --- | --- | --- | --- | --- |
@@ -31,6 +31,7 @@ A file here claims *this thing is identified as X*, and the identification needs
 | `save_containers.toml` | What a `save.<Container>` attribute actually is: the player's own saved state, or a runtime cache the developer never persists (as `DNSM` turned out to be -- decision 65). | `repos/_core/overrides/saves.py` | no | NOT CHECKABLE: whether a save container is persisted is judged from saves and the code; each entry carries its evidence and the question list drops it. |
 | `save_indexes/` | What each numbered slot of a `save.<attribute>` holds | `core/naming/store.py`, `repos/_core/overrides/saves.py` | -- | CHECKED BY: `naming`: each run rebuilds every route from the build's code and reports an entry another route contradicts as contested; the loader refuses an entry without a verdict. |
 | `section_indexes/` | What each entry of a ragged section holds | `core/naming/store.py`, `core/naming/subjects/section_indexes.py`, `core/tools/reports/index_atlas.py`, `core/tools/reports/question_finders.py`, `repos/_core/overrides/sections.py` | -- | CHECKED BY: `core.wiki.override_claims.index_claims` on every update: each entry a repository reads by name is still where its `first` says; an entry a rule names is claimed only on the builds whose code names the rule. |
+| `skill_exp_rules.toml` | The rule a skill's EXP is worked out by, where the code that grants the EXP does not name it: it passes a number worked out earlier, or adds to the save itself. Every other skill's rules are read from its grants (`skill_exp_grants`) and from `ExpMulti`, by the skill's number. | `repos/general/skills/skill_exp_multiplier_repo.py` | no | CHECKED BY: `repos.general.skills.skill_exp_multiplier_repo` on every build: each rule is one the build's stat formulas hold, and every rule reading the Skill EXP multiplier is some skill's. |
 | `stat_names.toml` | What a player calls each stat the game computes. | `repos/plumbing/bonus_index/stat_lists.py` | no | CHECKED BY: `StatBonusRepo` on every run: a named rule that is not a stat of the build, or a store rule not read, is reported. |
 | `text_effect.toml` | Rows `core.bonuses.text_effect` reports whose text and effect a person has judged. | `core/bonuses/text_effect.py` | no | CHECKED BY: `core.bonuses.text_effect`: a judgement holds only while the row's key and text match, so a build that changes the row lists it again on `update-checklist`. |
 | `unread_bonuses.toml` | Bonus rows the game shows whose number no call in its code asks for, judged. | `core/bonuses/unread_rows.py` | no | CHECKED BY: `core.bonuses.unread_rows`: a judgement holds only while the row's text matches, so a build that changes the row lists it again on `update-checklist`. |

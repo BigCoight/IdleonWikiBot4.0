@@ -8,8 +8,10 @@
   screen shows only the player's progress.
 - **Celestial Skulls** (`CelestialSkullTaskRepo`): each skull's monster, the Deathnote kills and
   Crystal Skulls its tasks ask, and one in how many a Crystal Skull drops before Drop Rarity.
-- **Skull calculator** (`CelestialSkullCalculatorRepo`): the same three, each the game's rule written
-  in the skulls claimed so far.
+- **Skull bonuses** (`CelestialSkullBonusRepo`): what the skulls give, the skull each bonus starts at and
+  what each skull from there on adds.
+- **Skull calculator** (`CelestialSkullCalculatorRepo`): what the next skull's tasks ask and what the skulls
+  claimed give, each the game's rule written in the skulls claimed so far.
 """
 
 from __future__ import annotations
@@ -25,13 +27,25 @@ from idleonwikibot.core.wiki.calculator import (
 )
 from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.row import Shown
+from idleonwikibot.core.wiki.skull_words import (
+    each_skull_adds,
+    named_apart,
+    skull_bonus_name,
+    skull_bonus_outputs,
+)
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, Values
 from idleonwikibot.facts.world_4.rift.celestial_skull_rules import CLAIMED
 from idleonwikibot.models._core.types import spaced
-from idleonwikibot.models.world_4.rift.celestial_skull import CelestialSkullFormulas
+from idleonwikibot.models.world_4.rift.celestial_skull import (
+    CelestialSkullBonus,
+    CelestialSkullFormulas,
+)
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
+from idleonwikibot.repos.world_4.rift.celestial_skull_bonus_repo import (
+    CelestialSkullBonusRepo,
+)
 from idleonwikibot.repos.world_4.rift.celestial_skull_repos import (
     CelestialSkullCalculatorRepo,
     CelestialSkullTaskRepo,
@@ -86,9 +100,23 @@ class SkullRow(Shown[CelestialSkullTaskRepoRow]):
         return super().of(one, source, drop_chance=one.drop_chance, **given)
 
 
+class SkullBonusRow(Shown[CelestialSkullBonus]):
+    """A skull bonus by its name, and what each skull from its first on adds."""
+
+    name: str
+    adds: str
+    #: Said of the bonus the game names apart from the multipliers it lists as the skulls' bonuses.
+    apart: str | None = None
+
+    @classmethod
+    def of(cls, one: CelestialSkullBonus, source: Source, **given: object) -> Self:
+        return super().of(one, source, name=skull_bonus_name(one), adds=each_skull_adds(one), apart=named_apart(one),
+                          **given)
+
+
 class SkullCalculator(Shown[CelestialSkullFormulas]):
     """The skull calculator as ``T.calculator`` draws it: a box for the skulls claimed, and what the
-    next skull's tasks ask, each the bot's formula of the game's rule."""
+    next skull's tasks ask and the claimed ones give, each the bot's formula of the game's rule."""
 
     inputs: list[CalculatorInput]
     outputs: list[RuleOutput | CalculatorOutput]
@@ -109,6 +137,7 @@ class SkullCalculator(Shown[CelestialSkullFormulas]):
             inputs.append(CalculatorInput(name="dropRarity", label="Drop Rarity", least=1))
             outputs.append(CalculatorOutput(id="skullOddsAt", label="Crystal Skull drop, 1 in (at that Drop Rarity)",
                                             formula=one_in_at("skullOdds", "dropRarity"), words=""))
+        outputs += skull_bonus_outputs(one.bonuses)
         return super().of(one, source, inputs=inputs, outputs=outputs, **given)
 
 
@@ -131,6 +160,8 @@ class TheRift(Subject):
         CelestialSkullTaskRepo, key="number", row=SkullRow, order="number",
         files={"picture_file": "{name} Idle.gif"}, optional_pictures=("picture_file",),
     )
+    skull_bonuses = Table(CelestialSkullBonusRepo, key="name", row=SkullBonusRow,
+                          hidden=("bonus", "per_skull", "percent", "formula"))
     skull_calculator = Values(CelestialSkullCalculatorRepo, row=SkullCalculator)
 
     def challenge_rows(self) -> list[dict[str, Any]]:

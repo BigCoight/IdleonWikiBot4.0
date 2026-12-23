@@ -15,7 +15,8 @@ and `Module:GameTable` anchors the n-th as ``research-grid-<n>``.
 
 The table draws each talent's picture, name, the game's text with the wiki's
 links put in and, for a raised talent, the square that raises it, and its
-most levels with the square's extra on hover. ``raised_by`` lists every source
+most levels with the square's extra on hover. ``skills_note`` names the skills a Skill EXP
+multiplier leaves out without its text saying so. ``raised_by`` lists every source
 of the talent's extra levels (the square, the Menagerie unlock) for the line under
 its text.
 """
@@ -28,13 +29,18 @@ from typing import Any
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.effect_notes import noted
 from idleonwikibot.core.wiki.numbers import figure
+from idleonwikibot.core.wiki.skill_exp_notes import missed_skills_note
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_7.legend_talents.legend_talent_fill import (
     LegendTalentFill,
 )
+from idleonwikibot.models.world_7.research.research_grid_fills import ResearchGridFills
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.general.skills.skill_exp_multiplier_repo import (
+    SkillExpMultiplierRepo,
+)
 from idleonwikibot.repos.world_7.legend_talents.legend_talent_fill_repo import (
     LegendTalentFillRepo,
 )
@@ -67,9 +73,8 @@ COLUMNS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 GRID_ANCHOR = "research-grid"
 
 
-def _raised_by(source: Source) -> dict[int, dict[str, Any]]:
+def _raised_by(source: Source, grid: ResearchGridFills | None) -> dict[int, dict[str, Any]]:
     """Each talent a Research Grid square raises, by the talent's place in the game's list."""
-    grid = source.repo(ResearchGridFillsFacts).row()
     if grid is None:
         return {}
     squares = {int(one.square): one for one in source.repo(ResearchGridBonusRepo).as_list}
@@ -99,9 +104,8 @@ def _menagerie_unlocks(source: Source) -> dict[int, str]:
     return {int(one.position): spaced(one.text).strip() for one in source.repo(MenagerieUnlockRepo).as_list}
 
 
-def _menagerie_extra(source: Source) -> tuple[dict[int, int], str]:
+def _menagerie_extra(source: Source, grid: ResearchGridFills | None) -> tuple[dict[int, int], str]:
     """The Max LV each talent gains from the Menagerie, and the unlock's text."""
-    grid = source.repo(ResearchGridFillsFacts).row()
     given = grid.menagerie_legend_talents if grid is not None else None
     if given is None:
         return {}, ""
@@ -112,8 +116,9 @@ def _talents(source: Source) -> list[dict[str, Any]]:
     """The talents in the screen's order (Spelunky[26]); index is the talent's place in the game's list."""
     talents = source.repo(LegendTalentRepo)
     fills = {int(one.index): one for one in source.repo(LegendTalentFillRepo).as_list}
-    raised = _raised_by(source)
-    extra, extra_text = _menagerie_extra(source)
+    grid = source.repo(ResearchGridFillsFacts).row()
+    raised = _raised_by(source, grid)
+    extra, extra_text = _menagerie_extra(source, grid)
     unlocks = _menagerie_unlocks(source)
     return sorted(
         (
@@ -154,8 +159,10 @@ class LegendTalents(Subject):
             raised = one.get("raisedBy")
             row = {
                 "number": (one["position"] if one["position"] is not None else at) + 1,
-                "name": one["name"], "text": text, "max_level": one["maxLevel"],
+                "name": (name := spaced(one["name"])), "text": text, "max_level": one["maxLevel"],
                 "curve": one.get("curve"), "dollar_curve": one.get("dollarCurve"), "dollar_note": one.get("dollarNote"),
+                "skills_note": missed_skills_note(
+                    self.source.repo(SkillExpMultiplierRepo).multiplier(LegendTalentRepo, name)),
                 "raised_link": None, "raised_extra": None, "raised_hover": None,
                 "unlocked_by": one.get("unlockedBy") or None,
                 "unlocked_link": MENAGERIE_UNLOCKS if one.get("unlockedBy") else None,

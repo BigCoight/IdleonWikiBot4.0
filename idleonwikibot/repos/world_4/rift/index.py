@@ -7,6 +7,9 @@ from idleonwikibot.models.world_4.rift.celestial_skull import (
     CelestialSkull as CelestialSkull,
 )
 from idleonwikibot.models.world_4.rift.celestial_skull import (
+    CelestialSkullBonus as CelestialSkullBonus,
+)
+from idleonwikibot.models.world_4.rift.celestial_skull import (
     CelestialSkullFormulas as CelestialSkullFormulas,
 )
 from idleonwikibot.models.world_4.rift.rift_construct_mastery import (
@@ -20,6 +23,9 @@ from idleonwikibot.models.world_4.rift.rift_monster import RiftMonster as RiftMo
 from idleonwikibot.models.world_4.rift.rift_task import RiftTask as RiftTask
 from idleonwikibot.models.world_4.rift.skill_mastery.rift_skill_mastery import (
     RiftSkillMastery as RiftSkillMastery,
+)
+from idleonwikibot.repos.world_4.rift.celestial_skull_bonus_repo import (
+    CelestialSkullBonusRepo as CelestialSkullBonusRepo,
 )
 from idleonwikibot.repos.world_4.rift.celestial_skull_repos import (
     CelestialSkullCalculatorRepo as CelestialSkullCalculatorRepo,

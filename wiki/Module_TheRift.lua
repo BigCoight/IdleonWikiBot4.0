@@ -6,7 +6,8 @@
 -- to change a table, with worked examples; Module:GameTable/doc lists every
 -- option.
 --
--- An article draws a table with {{#invoke:TheRift|<table>}}. The tables: challenges, bonuses, skulls.
+-- An article draws a table with {{#invoke:TheRift|<table>}}. The tables: challenges, bonuses, skulls,
+-- skull_bonuses.
 -- {{#invoke:TheRift|skullCalculator}} draws the Celestial Skull calculator.
 
 local T = require('Module:GameTable')
@@ -61,6 +62,17 @@ layout.skulls = {
         { kind = 'amount', head = 'Deathnote Kills', id = 'kills', field = 'kills' },
         { kind = 'amount', head = 'Crystal Skulls', id = 'skulls', field = 'crystalSkulls' },
         { kind = 'chance', head = 'Crystal Skull Drop', id = 'chance', field = 'dropChance' },
+    },
+}
+
+layout.skull_bonuses = {
+    caption = 'Celestial Skull Bonuses',
+    form = 'table',
+    columns = {
+        { kind = 'plain', head = 'Bonus', id = 'bonus', field = 'name',
+            under = { { kind = 'plain', field = 'apart', small = true, italic = true } } },
+        { kind = 'number', head = 'First skull', id = 'first', field = 'startsAt', format = '%d' },
+        { kind = 'plain', head = 'Each skull adds', id = 'adds', field = 'adds' },
     },
 }
 
