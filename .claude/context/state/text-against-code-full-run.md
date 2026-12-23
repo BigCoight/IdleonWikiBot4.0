@@ -11,8 +11,8 @@ dropped 8, settled 2 of the unproven ones as real, joined 1 pair and added 1.
 - **medium** (100): the text's wording decides it. A percentage off that is divided, a multiplier that is added to others, or an effect the text leaves out.
 - **low** (19): the difference shows only at levels few reach, or the text can be read both ways.
 
-"Read in the game's code" marks a finding also checked in the game's own file. Findings whose size depends on a unit (a missing `/100`, points against percent) were
-followed to where the number is used. The others rest on the evidence and, where a rule can be run, on the
+"Read in the game's code" marks a finding also checked in the game's own file. About a dozen of those most at risk of a wrong unit (a missing `/100`, points
+against percent) were followed to where the number is used, which dropped four. The others rest on the evidence and, where a rule can be run, on the
 rule tool; a script matched the quoted code against the evidence, apart from a few findings that
 quote more than one rule and carry a remark. "Applied" figures that depend on other bonuses name the ones assumed.
 
