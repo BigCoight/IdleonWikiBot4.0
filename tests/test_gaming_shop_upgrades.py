@@ -53,10 +53,14 @@ def test_upgrades_are_the_games_formulas(cut: Callable[..., Version]) -> None:
     assert rows["King Rat of Olde (Upgrade 1)"].cost_formula == "2 * (pow(1.15, L) + L)"
     assert rows["Kitsune Roxie"].cost_formula == "15 * pow(10, 14) / 4 * pow(1.4, L)"
     assert rows["Mutation (Upgrade)"].bonus_formula == "0.13 + 0.11 * L / (150 + L)"
-    # A value no shape draws carries its formula, which the calculator works.
+    # The text shows the chance as a percentage, so the curve holds the formula's figures times 100.
     mutation = rows["Mutation (Upgrade)"].bonus_curve
-    assert mutation is not None and (mutation.kind, mutation.formula) == ("formula", "0.13 + 0.11 * L / (150 + L)")
-    assert rows["Bog Log (Highest Round)"].bonus_formula == "max(1, pow(1.2, L - 1))"
+    assert mutation is not None
+    assert (mutation.kind, mutation.base, mutation.x1, mutation.x2) == ("decay", 13, 11, 150)
+    # A value no shape draws carries its formula, which the calculator works.
+    log = rows["Bog Log (Highest Round)"]
+    assert log.bonus_formula == "max(1, pow(1.2, L - 1))"
+    assert log.bonus_curve is not None and (log.bonus_curve.kind, log.bonus_curve.formula) == ("formula", log.bonus_formula)
 
 
 def test_gaming_stats_read_their_upgrades(cut: Callable[..., Version]) -> None:
