@@ -618,8 +618,8 @@ name_column = 0
 column = 5
 mark = "}"
 unsayable = "the grid bonus's running total, which reads the square's level out of the save"
-from = 'ResearchStuff("Grid_Bonus", t) = CustomLists.ResGridSquares[t][2] * save.Research[0][t] * ..., with eight indices adjusted further -- 31, 67, 68, 94, 107, 112, 151, 168. On 1.22, rows 185 Cellular_Warfare and 187 Jelly_Operator_Linguistics carry it too: JellyOperation CellDMG and CurrencyMulti read them as 1 + Grid_Bonus(t) / 100'
-covers = 21
+from = 'ResearchStuff("Grid_Bonus", t) = CustomLists.ResGridSquares[t][2] * save.Research[0][t] * ..., with eight indices adjusted further -- 31, 67, 68, 94, 107, 112, 151, 168. On 1.22, rows 185 Cellular_Warfare and 187 Jelly_Operator_Linguistics carry it too: JellyOperation CellDMG and CurrencyMulti read them as 1 + Grid_Bonus(t) / 100. On 1.27a every other row, 189 Sushi_Station_Linguistics, 190 Masterius_Cookerius and 210 Oresome_Munchers among them, takes the plain running total'
+covers = 23
 
 [[section.reading]]
 column = 5

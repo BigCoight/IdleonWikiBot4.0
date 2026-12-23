@@ -8,7 +8,7 @@ from idleonwikibot.facts.world_7.ore_muncher.ore_munch_cost_item import (
 from idleonwikibot.facts.world_7.ore_muncher.ore_munch_rules import ORE_MUNCH_RULES
 from idleonwikibot.models._core.rule_price import RULE_NAMED, RulePrice
 from idleonwikibot.models._core.types import ItemId
-from idleonwikibot.models.world_7.ore_munch_food import (
+from idleonwikibot.models.world_1.ore_muncher.ore_munch_food import (
     OreMunchFood,
     OreMunchFoodItem,
 )
@@ -18,8 +18,8 @@ from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_declaration import Mode, Rule
-from idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_repo import OreMunchFoodRepo
-from idleonwikibot.repos.world_7.ore_muncher.ore_munch_price_repo import OreMunchPriceRepo
+from idleonwikibot.repos.world_1.ore_muncher.ore_munch_food_repo import OreMunchFoodRepo
+from idleonwikibot.repos.world_1.ore_muncher.ore_munch_price_repo import OreMunchPriceRepo
 
 
 class OreMunchRankRepo(ValuedRepo):

@@ -26,7 +26,6 @@ writes it and reads it -- see :func:`behaviour_prototype`.
 from __future__ import annotations
 
 import json
-import os
 from bisect import bisect_right
 from collections.abc import Callable
 from functools import cache
@@ -311,10 +310,7 @@ def _constant[T](value: T) -> Callable[[], T]:
 
 def _keep_asked(patterns: set[str]) -> None:
     """Write the patterns asked of a bundle, replacing the file whole."""
-    WHOLE_BUNDLE_QUERIES.parent.mkdir(parents=True, exist_ok=True)
-    temporary = WHOLE_BUNDLE_QUERIES.with_name(f"{WHOLE_BUNDLE_QUERIES.name}.{os.getpid()}")
-    temporary.write_text(json.dumps(sorted(patterns), indent=0), encoding="utf-8")
-    os.replace(temporary, WHOLE_BUNDLE_QUERIES)
+    generated_files.keep_cache(WHOLE_BUNDLE_QUERIES, json.dumps(sorted(patterns), indent=0))
 
 
 def _strings(root: Node) -> dict[str, list[Node]]:

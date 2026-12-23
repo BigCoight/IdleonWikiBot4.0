@@ -414,7 +414,7 @@ each place listed. See [maintaining.md](maintaining.md#when-a-shape-does-not-fit
 - `--about` -- what it is, in one line.
 
 ```bash
-python -m idleonwikibot new-fact killroy_weekly_ball_limit --string "balls..._Come_back_next_week!" --version 1.22
+python -m idleonwikibot new-fact killroy_weekly_ball_limit --string "balls..._Come_back_next_week!" --place Killroy --version 1.22
 ```
 
 ### `new-subject`

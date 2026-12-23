@@ -527,7 +527,7 @@ once (**Tools -> Commands -> new-fact**, or "Draft a fact" beside new code on th
 update page):
 
 ```bash
-python -m idleonwikibot new-fact killroy_weekly_ball_limit --string "balls..._Come_back_next_week!" --version 1.22
+python -m idleonwikibot new-fact killroy_weekly_ball_limit --string "balls..._Come_back_next_week!" --place Killroy --version 1.22
 ```
 
 It writes the declaration, its record model, a one-row repository

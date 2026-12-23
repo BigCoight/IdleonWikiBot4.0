@@ -8,7 +8,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.rule_text import level_formula
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.world_7.ore_muncher.ore_muncher_repos import (
+from idleonwikibot.repos.world_1.ore_muncher.ore_muncher_repos import (
     OreMuncherExpCalculatorRepo,
     OreMuncherExpRepo,
     OreMuncherRepo,

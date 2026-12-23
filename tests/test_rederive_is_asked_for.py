@@ -46,8 +46,8 @@ from idleonwikibot.paths import PACKAGE_ROOT
 #: by a command a person ran: `changelog` and `wiki-changes` are commands,
 #: `store/update.py` is what `update` runs, and `store/report.py` rebuilds one
 #: artefact a capture never held rather than reporting "no changes" for it.
-#: `store/sprites.py` is reached by `sprites` alone and only when `AssetRepo`
-#: rows predate `monster`. `store/rederive.py` is the module itself.
+#: `store/sprites/find.py` is reached by `sprites` alone, and only when a capture
+#: lacks what its sheets are cut by (a sheet's monster, a weapon sheet's maps). `store/rederive.py` is the module itself.
 #:
 #: **`core/app/views/` is deliberately absent.** The app serves what is cached
 #: and runs the real command through `app/runner.py` when it is not; a
