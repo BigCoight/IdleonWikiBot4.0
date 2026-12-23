@@ -98,9 +98,14 @@ def hidden_cap_note(caps: Iterable[HiddenCap]) -> str | None:
 
 
 
+def row_note(source: Source, repository: type[RowSource[PageRow]], key: object) -> str | None:
+    """The note on the hidden caps of the row of ``repository`` with this key, or this name; None where a page notes none."""
+    return hidden_cap_note(source.repo(HiddenCaps).of_row(repository.__name__, key))
+
+
 def cap_column(source: Source, repository: type[RowSource[PageRow]], key: object) -> dict[str, str]:
     """``capNote`` for the row of ``repository`` with this key, or this name; no column where a page notes no hidden cap of it."""
-    note = hidden_cap_note(source.repo(HiddenCaps).of_row(repository.__name__, key))
+    note = row_note(source, repository, key)
     return {} if note is None else {"capNote": note}
 
 

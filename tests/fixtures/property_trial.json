@@ -1,0 +1,127 @@
+{
+ "why": "Bonuses whose answer is known, for the property run: seven that do not do what their text says, and texts that are right. Which saved slot turns a bonus on is set here by hand; its text and rows do not give it. A figure is the row's own at the level set. A question is a named function of the game, a held value, or a player-info screen.",
+ "asks": {
+  "POW": {"function": "Spelunk", "arguments": ["POW", 0, 0]},
+  "research EXP": {"function": "ResearchStuff", "arguments": ["ResearchEXPmulti", 0, 0]},
+  "captain EXP": {"function": "Sailing", "arguments": ["CaptainEXPmulti", 0, 0]},
+  "drop rate": {"function": "TotalStats", "arguments": ["Drop_Rarity"]},
+  "gold ball": {"function": "ArcadeBonus", "arguments": [0]},
+  "armory 2": {"function": "RoyalG", "arguments": ["ArmoryUpgCost", 1, 0]},
+  "armory 3": {"function": "RoyalG", "arguments": ["ArmoryUpgCost", 2, 0]},
+  "armory 5": {"function": "RoyalG", "arguments": ["ArmoryUpgCost", 4, 0]},
+  "charge": {"function": "SkillStats", "arguments": ["WorshipChargeMax"]},
+  "stamp": {"function": "StampBonusOfTypeX", "arguments": ["WorshipMax"]},
+  "card": {"function": "CardBonusREAL", "arguments": [52]},
+  "talent": {"function": "GetTalentNumber", "arguments": [2, 475]},
+  "bubble": {"held": ["DNSM", "AlchBubbles", "maxCharge"]},
+  "worship screen": {"screen": 8}
+ },
+ "case": [
+  {
+   "name": "Arena rank 19",
+   "text": "1.30X TOTAL SPELUNKING POW",
+   "measured": ["POW"],
+   "without": {"set": [[["Menagerie", 2, 8], 1], [["OptionsListAccount", 628], 15]]},
+   "having": {"set": [[["Menagerie", 2, 8], 1], [["OptionsListAccount", 628], 20]]}
+  },
+  {
+   "name": "Arena rank 24",
+   "text": "1.50X TOTAL SPELUNKING POW",
+   "measured": ["POW"],
+   "without": {"set": [[["Menagerie", 2, 8], 1], [["OptionsListAccount", 628], 60]]},
+   "having": {"set": [[["Menagerie", 2, 8], 1], [["OptionsListAccount", 628], 70]]}
+  },
+  {
+   "name": "Arena rank 25",
+   "text": "35% RESEARCH EXP GAINS",
+   "measured": ["research EXP"],
+   "without": {"set": [[["Menagerie", 2, 8], 1], [["OptionsListAccount", 628], 70]]},
+   "having": {"set": [[["Menagerie", 2, 8], 1], [["OptionsListAccount", 628], 85]]}
+  },
+  {
+   "name": "Grand Captain",
+   "text": "20% Captain EXP for sailing",
+   "measured": ["captain EXP"],
+   "without": {"set": [[["AchieveReg", 310], 0], [["AchieveReg", 301], 0]]},
+   "having": {"set": [[["AchieveReg", 310], -1], [["AchieveReg", 301], 0]]},
+   "peer": {"set": [[["AchieveReg", 310], 0], [["AchieveReg", 301], -1]]},
+   "why": "The peer is True Naval Captain, whose text has the same words."
+  },
+  {
+   "name": "Mallay",
+   "text": "1.30x Drop Rate",
+   "measured": ["drop rate"],
+   "having": {"companions": ["26,0,0,0,0"]},
+   "right": true
+  },
+  {
+   "name": "Mallay, upgraded",
+   "text": "1.50x Drop Rate",
+   "measured": ["drop rate"],
+   "having": {"companions": ["26,0,0,0,1"]}
+  },
+  {
+   "name": "Spirit Reindeer",
+   "text": "2.00x Gold Ball Shop Bonuses",
+   "measured": ["gold ball"],
+   "without": {"set": [[["ArcadeUpg", 0], 50]]},
+   "having": {"set": [[["ArcadeUpg", 0], 50]], "companions": ["27,0,0,0,0"]},
+   "right": true
+  },
+  {
+   "name": "Spirit Reindeer, upgraded",
+   "text": "2.50x Gold Ball Shop Bonuses",
+   "measured": ["gold ball"],
+   "without": {"set": [[["ArcadeUpg", 0], 50]]},
+   "having": {"set": [[["ArcadeUpg", 0], 50]], "companions": ["27,0,0,0,1"]}
+  },
+  {
+   "name": "Demonicle",
+   "text": "The first 5 upgrades in the Royal Armory are 50% cheaper",
+   "measured": ["armory 2", "armory 3", "armory 5"],
+   "without": {"set": [[["Research", 7, 9], 11], [["RoyalG", 2, 46], 3], [["RoyalG", 2, 58], 1]]},
+   "having": {"set": [[["Research", 7, 9], 12], [["RoyalG", 2, 46], 3], [["RoyalG", 2, 58], 1]]},
+   "why": "The first and the fourth upgrade are free, so nothing is measured on them."
+  },
+  {
+   "name": "Prayday Stamp, level 100",
+   "text": "+100% Max Charge",
+   "measured": ["charge"],
+   "printed": "worship screen",
+   "shown": "stamp",
+   "without": {"set": [[["StampLevel", 1, 34], 0]]},
+   "having": {"set": [[["StampLevel", 1, 34], 100]]},
+   "right": true
+  },
+  {
+   "name": "Frigid Soul Card",
+   "text": "+7% Max Charge",
+   "measured": ["charge"],
+   "printed": "worship screen",
+   "shown": "card",
+   "without": {"set": [[["Cards", 0, "SoulCard4"], 0], [["Cards", 2, 2], "SoulCard4"]]},
+   "having": {"set": [[["Cards", 0, "SoulCard4"], 1000000000], [["Cards", 2, 2], "SoulCard4"]]},
+   "right": true
+  },
+  {
+   "name": "GOSPEL LEADER, bubble level 100, Worship level 10",
+   "text": "+46.1538% Max Charge",
+   "measured": ["charge"],
+   "printed": "worship screen",
+   "shown": "bubble",
+   "without": {"set": [[["CauldronInfo", 2, 12], 0], [["Lv0", 9], 10]]},
+   "having": {"set": [[["CauldronInfo", 2, 12], 100], [["Lv0", 9], 10]]},
+   "right": true
+  },
+  {
+   "name": "Charge Syphon, level 100",
+   "text": "+104000% Max Charge",
+   "measured": ["charge"],
+   "printed": "worship screen",
+   "shown": "talent",
+   "without": {"set": [[["SkillLevels", 475], 100]]},
+   "having": {"set": [[["SkillLevels", 475], 100]], "buffs": [475]},
+   "right": true
+  }
+ ]
+}

@@ -23,7 +23,8 @@ layout.items = {
             max = { field = 'max_level' },
             least = 1,
             body = {
-                { kind = 'text', field = 'text', fill = { ['{'] = { kind = 'perLevel', field = 'curve' } } },
+                { kind = 'text', field = 'text', fill = { ['{'] = { kind = 'perLevel', field = 'curve' } },
+                    under = { { kind = 'plain', field = 'capNote', small = true, italic = true } } },
                 {
                     kind = 'costs',
                     formula = { field = 'cost_formula' },

@@ -7,6 +7,8 @@ named by `__name__` whose prototype holds its handlers, and table reads through
 
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from idleonwikibot.core.extract.locate import parse
@@ -147,10 +149,9 @@ class TestTheWorkedChecks:
         # `len - 10 * (1 - d)`, not `(len - 10) * (1 - d)`.
         assert "len(CustomLists.ChipDesc) - 10 * (1 - this._DN5)" in formula
         # The last three-slot loop: the draws are one too, now counted.
-        correction = len(lines) - 1 - lines[::-1].index("for i in range(3):")
-        assert "this._GenINFO[102][i] = max(1, this._GenINFO[102][i] - 10)" in lines[
-            correction : correction + 6
-        ]
+        correction = max(at for at, line in enumerate(lines) if re.fullmatch(r"for \w+ in range\(3\):", line))
+        corrected = r"this\._GenINFO\[102\]\[(\w+)\] = max\(1, this\._GenINFO\[102\]\[\1\] - 10\)"
+        assert any(re.fullmatch(corrected, line) for line in lines[correction : correction + 6])
 
     def test_task_8s_columns_are_found_by_their_column(
         self, found: tuple[Decipherer, dict[str, Handler]]

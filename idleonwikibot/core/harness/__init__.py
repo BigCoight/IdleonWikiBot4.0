@@ -32,13 +32,13 @@ the parser rather than a pattern -- the compiler renames its modules every build
 and the seven objects carrying the rule functions are called ``x k Xe q v p m``
 in this one and something else in the next.
 
-**The engine is a stub, and that is the one thing to be careful about.**
-The game's ``Engine`` instance never exists here, so ``getGameAttribute`` is
-answered from a real save and from the extracted sections. A wrong stub could
-manufacture an agreement, which is why :mod:`core.tools.checks.harness_oracle` validates the
-whole arrangement against the 431 answers recorded from a live client before it
-is trusted on anything else. Ground truth checks the harness; the harness checks
-the corpus.
+**There are two ways to give a function its state.** :mod:`harness.run` answers
+``getGameAttribute`` from a save and the extracted sections, with every cache
+cold. :mod:`harness.loaded` starts the game on the save with the game's own
+loader, so the caches are filled as they are in play; it is the one held against
+the 431 answers recorded from a live client
+(:mod:`core.tools.checks.harness_oracle`). Ground truth checks the harness; the
+harness checks the corpus.
 
 **A call that had to invent a read is not a check.** Same rule as
 :mod:`core.tools.checks.oracle`. The stub records every attribute it could not supply, and

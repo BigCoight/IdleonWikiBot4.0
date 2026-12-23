@@ -331,6 +331,139 @@ key = "9"
 cap = 1
 level = true
 
+[[noted]]
+repository = "CompanionRepo"
+key = "Pet3"
+cap = 1.3
+limit = "times"
+unit = "x"
+
+[[noted]]
+repository = "CompanionRepo"
+key = "Pet10"
+cap = 4
+limit = "times"
+unit = "x"
+
+[[noted]]
+repository = "TalentRepo"
+key = "640"
+cap = 6
+limit = "cap"
+unit = "x"
+about = "A mega crit's damage"
+reach = "added to the crit damage the player has"
+
+[[noted]]
+repository = "TalentRepo"
+key = "641"
+cap = 1.75
+limit = "percent"
+about = "Below 175% Move Speed, the total"
+reach = "added to the Move Speed the player has"
+
+[[noted]]
+repository = "LabChipRepo"
+key = "Grounded Motherboard"
+cap = 1.75
+limit = "percent"
+about = "Below 175% Move Speed, the total"
+reach = "added to the Move Speed the player has"
+
+[[noted]]
+repository = "LabChipRepo"
+key = "Grounded Processor"
+cap = 5
+limit = "cap"
+unit = "x"
+about = "The total Drop Rate it raises"
+reach = "added to the Drop Rate the player has"
+
+[[noted]]
+repository = "FarmingCropScientistRepo"
+key = "6"
+cap = 20
+unit = ""
+
+[[noted]]
+repository = "SailingArtifactRepo"
+key = "Ender Pearl"
+cap = 6
+limit = "cap"
+reads = "Sailing[3][36]"
+
+[[noted]]
+repository = "DungeonItemRepo"
+key = "Armadillo"
+cap = 150
+limit = "cap"
+unit = ""
+about = "The Max HP it counts"
+reads = "DungeonStat(\"HP\")"
+
+[[noted]]
+repository = "CompassUpgrade"
+key = "Fire Weapon Drops"
+cap = 0.92
+about = "The Weapon Power it adds"
+reads = "TempestWeaponXtraPowerChance"
+
+[[noted]]
+repository = "CompassUpgrade"
+key = "Fire Weapon Drops"
+cap = 0.7
+about = "The Speed it adds"
+reads = "TempestWeaponXtraPowerChance"
+
+[[noted]]
+repository = "CompassUpgrade"
+key = "Grass Weapon Drops"
+cap = 0.92
+about = "The Weapon Power it adds"
+reads = "TempestWeaponXtraPowerChance"
+
+[[noted]]
+repository = "CompassUpgrade"
+key = "Grass Weapon Drops"
+cap = 0.7
+about = "The Speed it adds"
+reads = "TempestWeaponXtraPowerChance"
+
+[[noted]]
+repository = "CompassUpgrade"
+key = "Wind Weapon Drops"
+cap = 0.92
+about = "The Weapon Power it adds"
+reads = "TempestWeaponXtraPowerChance"
+
+[[noted]]
+repository = "CompassUpgrade"
+key = "Wind Weapon Drops"
+cap = 0.7
+about = "The Speed it adds"
+reads = "TempestWeaponXtraPowerChance"
+
+[[noted]]
+repository = "CompassUpgrade"
+key = "Ice Weapon Drops"
+cap = 0.92
+about = "The Weapon Power it adds"
+reads = "TempestWeaponXtraPowerChance"
+
+[[noted]]
+repository = "CompassUpgrade"
+key = "Ice Weapon Drops"
+cap = 0.7
+about = "The Speed it adds"
+reads = "TempestWeaponXtraPowerChance"
+
+[[noted]]
+repository = "CompanionRepo"
+key = "w7b12"
+cap = 0.2
+limit = "percent"
+about = "The discount on a price under {{Numdisplay|1000000000}}"
+
 [[left]]
 repository = "LabJewelRepo"
 key = "Pyrite Navette"
@@ -430,3 +563,33 @@ why = "the Prisma multiplier stops at 5x, and every bonus together reaches about
 repository = "ExoticMarketUpgradeRepo"
 key = "PRISMA PETAL"
 why = "the Prisma multiplier stops at 5x, and every bonus together reaches about 3.4x"
+
+[[left]]
+repository = "CompanionRepo"
+key = "w6b3"
+why = "the code adds the upgraded part after the limit: the text is right"
+
+[[left]]
+repository = "CompanionRepo"
+key = "w6a4"
+why = "the code adds the upgraded part after the limit: the text is right"
+
+[[left]]
+repository = "CompanionRepo"
+key = "w7b3b"
+why = "the code adds the upgraded part after the limit: the text is right"
+
+[[left]]
+repository = "CompanionRepo"
+key = "w7b2"
+why = "the code adds the upgraded part after the limit: the text is right"
+
+[[left]]
+repository = "CompanionRepo"
+key = "snakeR"
+why = "its text says 1.01x, upgraded or not"
+
+[[left]]
+repository = "CompanionRepo"
+key = "w7d1"
+why = "an AFK rate stops at 100%, the whole of the time away"

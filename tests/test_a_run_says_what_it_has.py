@@ -199,7 +199,7 @@ class TestAHalfExtractedBuildSkipsRatherThanFails:
         # The `is_dir()` check passed this, and every test naming the build then
         # ran against missing data.
         (tmp_path / "1.21").mkdir(parents=True)
-        monkeypatch.setattr(conftest, "SECTIONS_ROOT", tmp_path)
+        monkeypatch.setattr(conftest, "SECTIONS", tmp_path)
         with pytest.raises(BaseException, match="is not extracted in this checkout"):
             conftest.extracted.__wrapped__()("1.21")  # type: ignore[attr-defined]
 
@@ -221,7 +221,7 @@ class TestAHalfExtractedBuildSkipsRatherThanFails:
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         extracted_build(tmp_path, "1.21", whole=False)
-        monkeypatch.setattr(conftest, "SECTIONS_ROOT", tmp_path)
+        monkeypatch.setattr(conftest, "SECTIONS", tmp_path)
         with pytest.raises(BaseException, match="1.21 is half-extracted") as raised:
             conftest.extracted.__wrapped__()("1.21")  # type: ignore[attr-defined]
         assert "CardRepo" in str(raised.value)

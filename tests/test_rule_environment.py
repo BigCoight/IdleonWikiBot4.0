@@ -22,6 +22,7 @@ from idleonwikibot.core.logic.rule_environment import (
     Build,
     Environment,
     GameValue,
+    run_branch,
 )
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.core.wiki import rule_pricing
@@ -131,6 +132,15 @@ class TestRuns:
     def test_a_named_slot_is_read_by_the_rule_it_calls(self, shop: Rules, environment: Environment) -> None:
         discounted = environment.with_slots({("Shop", (3,)): 50})
         assert shop.rule("Cost").at(discounted, 1, L=2) == pytest.approx(6)
+
+    def test_a_save_list_is_as_long_as_its_last_named_slot(self, environment: Environment) -> None:
+        # A rule that returns early on an empty save goes on where the page names a slot in it.
+        guarded = Recorded("i", ("t", "i"), (
+            'if(0==a.engine.getGameAttribute("Shop").length||0==a.engine.getGameAttribute("Shop")[3][0|t])return 0;',))
+        assert run_branch(guarded, (1, 10), environment) == 0
+        assert run_branch(guarded, (1, 10), environment.with_slots({("Shop", (3, 1)): 1})) == 10
+        lengths = Recorded('a.engine.getGameAttribute("Shop")[3].length')
+        assert run_branch(lengths, (), environment.with_slots({("Shop", (3, 1)): 1, ("Shop", (5, 9)): 1})) == 2
 
     def test_the_scene_is_past_the_tutorial(self, shop: Rules, environment: Environment) -> None:
         assert shop.rule("Scene").at(environment) == 1

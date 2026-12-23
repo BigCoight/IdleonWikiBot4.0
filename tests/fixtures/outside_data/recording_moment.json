@@ -1,0 +1,9 @@
+{
+ "why": "The answers in oracle/ were recorded some hours before saves/latest.json was written. These entries of the save, set back, are what the account held at the recording; each was found by the answers it makes exact.",
+ "set": [
+  {"entry": "Tower", "path": [8], "value": 165, "makes_exact": "the five atom costs"},
+  {"entry": "Tower", "path": [18], "value": 283, "makes_exact": "the Dancing Coral bonus and the reef's daily gains"},
+  {"entry": "Spelunk", "path": [9, 35], "value": 10, "makes_exact": "palette bonus 35 and, with building 8, the atom costs"},
+  {"entry": "Lv0_0", "path": [8], "value": 1883, "makes_exact": "the build speeds, with the Construction mastery bonus one step lower"}
+ ]
+}

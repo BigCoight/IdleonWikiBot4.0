@@ -30,6 +30,7 @@ layout.talents = {
             },
             under = {
                 { kind = 'plain', field = 'dollar_note', small = true, italic = true },
+                { kind = 'plain', field = 'skills_note', small = true, italic = true },
                 -- Every source of the extra levels, each linked to where it is explained.
                 {
                     kind = 'list',

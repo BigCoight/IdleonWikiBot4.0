@@ -156,6 +156,15 @@ Compared with main's output for the same build. `Numdisplay` calls are written h
 - **Abomination Slayer XI:** Stops at 50%.
 - **Abomination Slayer XIV:** Multishot chance stops at 800%, counting Multishot, Tempest Accuracy III and Elemental Mayhem (Bonus 2).
 
+## Second round: cards, and caps the text check found
+
+- **Cards** (card tables, each card's box, the Drop Rate page's list): Domeo Magmus 10%, Gilded Efaunt 100, Glowfish 20%, Chizoar 50%, Biggie Hours 20%.
+- **Pets**, beside the upgraded text only: Mallay 1.3x, Cool Bird 5x, Dreadnaught Captain 80% off a price under 1 B.
+- **Talents:** Mega Crit 6x; Tiptoe Quickness 175% Move Speed, counting the others that add there.
+- **Lab chips:** Grounded Motherboard 175% Move Speed; Grounded Processor 5x Drop Rate.
+- **Compass:** the four Weapon Drops upgrades, Weapon Power at 240% and Speed at 180%.
+- **Ender Pearl** 6%; **Armadillo** counts Max HP to 150; **Crop Scientist** critters 20, which no page lists.
+
 ## To confirm
 
 - The stamp cost vials (Blue Flav, Venison Malt) and Bubonic Burp: notes found while settling the open limits.

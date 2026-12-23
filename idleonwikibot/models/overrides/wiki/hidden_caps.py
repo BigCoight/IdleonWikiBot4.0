@@ -17,6 +17,8 @@ class Limit(StrEnum):
     Cap = "cap"
     #: The cap as a percentage: the share the code holds, or what a floor leaves off the whole.
     Percent = "percent"
+    #: The multiplier it makes with the 1 the code adds (``1 + min(4, bonus)`` stops at 5x).
+    Times = "times"
 
 
 class HiddenCapNoted(OverrideRow):
@@ -38,6 +40,8 @@ class HiddenCapNoted(OverrideRow):
     raised_to: float | None = None
     #: How the bonus passes the cap, where the rows alone do not say it does.
     reach: str = ""
+    #: What the code reads there, where no row of the stats answers for it (``TempestWeaponXtraPowerChance``).
+    reads: str = ""
 
 
 class HiddenCapLeft(OverrideRow):

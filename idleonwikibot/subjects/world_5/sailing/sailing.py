@@ -47,6 +47,7 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.table_heads import blank_heads, first_row_values
+from idleonwikibot.core.wiki.upgrade_caps import row_note
 from idleonwikibot.overrides.constants import bot_parameter, pending
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_5.sailing.artifacts.sailing_artifact_repo import (
@@ -357,6 +358,8 @@ class SailingShips(Subject):
         by_name = {one["name"]: one for one in artifacts(self.source)}
         # Where the game's code applies less than an artifact's text says (core.bonuses.text_effect).
         notes = {found.key: mismatch_note(found) for found in capped(self.source.repo(SailingArtifactRepo).as_list)}
+        notes |= {name: note for island in islands(self.source) for name in island["artifacts"]
+                  if (note := row_note(self.source, SailingArtifactRepo, name)) is not None}
         out = []
         for island in islands(self.source):
             heading = (f"[[File:Sailing Treasure {island['treasures'][0]}.png|30px|link=]] {island['name']} "

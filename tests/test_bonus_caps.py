@@ -184,13 +184,19 @@ def test_a_row_holds_the_caps_named_for_it_with_the_games_figures(cut_build: Ver
     held = Loader.for_version(cut_build).get(HiddenCaps)
     said = {name: hidden_cap_note(held.of_row(repository, name)) for repository, name in (
         ("AlchemyBubbleRepo", "GIFTS ABOUND"), ("AlchemyBubbleRepo", "ANVILNOMICS"),
-        ("AlchemyBubbleRepo", "VENISON MALT"), ("ItemRepo", "Ball Timer Stamp"), ("MenagerieBoostRepo", "7"))}
+        ("AlchemyBubbleRepo", "VENISON MALT"), ("ItemRepo", "Ball Timer Stamp"), ("MenagerieBoostRepo", "7"),
+        ("CompanionRepo", "Cool Bird"), ("SailingArtifactRepo", "Ender Pearl"), ("CompassUpgrade", "Fire Weapon Drops"))}
     assert said == {
         "GIFTS ABOUND": "Stops at {{Numdisplay|35}}%.",
         "ANVILNOMICS": "Stops at {{Numdisplay|90}}%, which it reaches only as a Prisma Bubble.",
         "VENISON MALT": "Shares a limit of {{Numdisplay|90}}% with Blue Flav.",
         "Ball Timer Stamp": "Stops at {{Numdisplay|10}} hours, at level 150.",
         "7": "Stops at {{Numdisplay|50}}x, at level 49.",
+        # An upgraded pet's 6x, held to the 1 and at most 4 more.
+        "Cool Bird": "Stops at {{Numdisplay|5}}x.",
+        # Values the code reads by their own name, not through a stat's row.
+        "Ender Pearl": "Stops at {{Numdisplay|6}}%.",
+        "Fire Weapon Drops": "The Weapon Power it adds stops at {{Numdisplay|240}}%. The Speed it adds stops at {{Numdisplay|180}}%.",
     }
     meal, = held.of_row("TalentRepo", "Free Meal")
     assert (meal.limit, meal.raised_to, len(meal.shared)) == (90, 98, 5)

@@ -367,20 +367,29 @@ class Resolver:
                 else:
                     keys.extend(NORMALISE[source.normalise](value) for value, _ in values_at(via_rows[found], source.via_value))
         index = self._index(source.repository, source.match, source.normalise, source)
-        rows = self.repositories.get(source.repository, {})
         found_rows: list[BonusKey] = []
         for one in keys:
             for row_key, row_slot, matched in index.get(one, []):
                 chosen = row_slot if row_slot is not None else (
                     int(slot) if isinstance(slot, int | float) else None
                 )
-                model = self.models.get(source.repository, {}).get(row_key)
-                read = read_of(model, source.reading)
-                if read is not None and not source.text:
-                    text = at_slot(read.words, chosen)
-                elif isinstance(model, WordedTerm) and not source.text:
-                    text = model.term_text(chosen)
-                else:
-                    text = _text(source, rows[row_key], chosen, matched)
-                found_rows.append(BonusKey(source.repository, row_key, chosen, text))
+                found_rows.append(BonusKey(source.repository, row_key, chosen, self.words(source, row_key, chosen, matched)))
         return found_rows
+
+    def words(self, source: Source, row_key: str, slot: int | None = None, matched: JsonLike = None) -> str:
+        """The game's words for the effect ``source`` reads of a row: its model's, else the field the file names."""
+        model = self.models.get(source.repository, {}).get(row_key)
+        read = read_of(model, source.reading)
+        if read is not None and not source.text:
+            return at_slot(read.words, slot)
+        if isinstance(model, WordedTerm) and not source.text:
+            return model.term_text(slot)
+        return _text(source, self.repositories[source.repository][row_key], slot, matched)
+
+    def keys_of(self, source: Source) -> dict[str, list[str]]:
+        """Each row ``source`` finds, with the keys that find it."""
+        found: dict[str, list[str]] = {}
+        for key, rows in self._index(source.repository, source.match, source.normalise, source).items():
+            for row_key, _, _ in rows:
+                found.setdefault(row_key, []).append(key)
+        return found

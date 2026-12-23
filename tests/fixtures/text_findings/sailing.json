@@ -1,0 +1,50 @@
+{
+ "why": "Sailing speed, chests, artifacts and captains.",
+ "ask": {
+  "boat speed": {"function": "Sailing", "arguments": ["BoatSpeed", 0, 6]},
+  "artifact chance": {"function": "Sailing", "arguments": ["BoatArtiMulti", 0, 0]},
+  "least travel time": {"function": "Sailing", "arguments": ["Minimumtraveltime", 0, 0]},
+  "sailing bubble": {"held": ["DNSM", "AlchBubbles", "Y1"]},
+  "sailing vial": {"held": ["DNSM", "AlchVials", "SailSpd"]},
+  "sailing meal": {"function": "MealBonus", "arguments": ["Sailing"]},
+  "sailing stamp": {"function": "StampBonusOfTypeX", "arguments": ["SailSpd"]},
+  "sailing statue": {"function": "ArbitraryCode", "arguments": ["StatueBonusGiven24"]},
+  "sailing blessing": {"function": "Divinity", "arguments": ["BlesssBonus", 9, 0]},
+  "sailing vault": {"function": "Summoning", "arguments": ["VaultUpgBonus", 62, 0]},
+  "sailing tablet": {"function": "Sailing", "arguments": ["ArtifactBonus", 10, 0]},
+  "shiny travel time": {"function": "Breeding", "arguments": ["ShinyBonusS", "Nah", 18, -1]},
+  "sailing link": {"function": "Divinity", "arguments": ["Bonus_Minor", -1, 6]},
+  "sailing MSA": {"function": "GamingStatType", "arguments": ["MSA_Bonus", 2, 0]},
+  "rare chest odds": {"code": "(1+(_CaptBonusCalc(4,n($Boats[0|e][0]))+_Sailing(\"ArtifactBonus\",9,1))/200)", "given": {"e": 0}},
+  "boat speed, first factor": {"code": "(1+(_Divinity(\"Bonus_Minor\",-1,6)+(4*_RunCodeOfTypeXforThingY(\"CardLv\",\"w5c1\")+(6*_RunCodeOfTypeXforThingY(\"CardLv\",\"Boss5A\")+n($DNSM.h.AlchBubbles.h.Y1))))/125)"},
+  "boat speed, second factor": {"code": "(1+(_Divinity(\"BlesssBonus\",9,0)+(_Sailing(\"ArtifactBonus\",10,0)+(_StampBonusOfTypeX(\"SailSpd\")+(_ArbitraryCode(\"StatueBonusGiven24\")+(_MealBonus(\"Sailing\")+(n($DNSM.h.AlchVials.h.SailSpd)+(17*_RiftStuff(\"RiftSkillBonus,12\",1)+(_GamingStatType(\"MSA_Bonus\",2,0)+(n($DNSM.h.StarSigns.h[63])+_Summoning(\"VaultUpgBonus\",62,0))))))))))/125)"}
+ },
+ "fix": [
+  {"old": "n($DNSM.h.AlchBubbles.h.Y1))))/125)", "new": "n($DNSM.h.AlchBubbles.h.Y1))))/100)"},
+  {"old": "_Summoning(\"VaultUpgBonus\",62,0))))))))))/125)", "new": "_Summoning(\"VaultUpgBonus\",62,0))))))))))/100)"},
+  {"old": "17*_RiftStuff(\"RiftSkillBonus,12\",1)", "new": "15*_RiftStuff(\"RiftSkillBonus,12\",1)"},
+  {"old": "+_Sailing(\"ArtifactBonus\",9,1))/200)", "new": "+_Sailing(\"ArtifactBonus\",9,1))/100)"},
+  {"old": "120/(1+(n($DNSM.h.FamBonusQTYs.h[44])+(_Breeding(\"ShinyBonusS\",\"Nah\",18,-1)+_Thingies(\"LegendPTS_bonus\",11,0)))/100)", "new": "120*(1-(n($DNSM.h.FamBonusQTYs.h[44])+(_Breeding(\"ShinyBonusS\",\"Nah\",18,-1)+_Thingies(\"LegendPTS_bonus\",11,0)))/100)"},
+  {"old": "(1+(_Sailing(\"ArtifactBonus\",3,0)+(_CaptBonusCalc(3,n($Boats[0|i][0]))+(_Breeding(\"ShinyBonusS\",\"Nah\",21,-1)+(20*_RandomEvent(\"FractalIslandBonus\",3,999)+", "new": "(1+20*_RandomEvent(\"FractalIslandBonus\",3,999)/100)*(1+(_Sailing(\"ArtifactBonus\",3,0)+(_CaptBonusCalc(3,n($Boats[0|i][0]))+(_Breeding(\"ShinyBonusS\",\"Nah\",21,-1)+("}
+ ],
+ "case": [
+  {"ids": ["003-31"], "text": "+{% Sailing Speed for all boats", "slot": ["bubble 3 20 1000"], "measured": ["boat speed, first factor"], "shown": "sailing bubble", "rule": "CHANCE", "last": ["boat speed"]},
+  {"ids": ["005-32"], "text": "+{% Sailing Speed", "slot": ["bubble 4 57 13"], "measured": ["boat speed, second factor"], "shown": "sailing vial", "rule": "CHANCE", "last": ["boat speed"]},
+  {"ids": ["012-30"], "text": "+28% Sailing Speed (Passive), card level 7", "slot": ["card w5c1 1000000000"], "measured": ["boat speed, first factor"], "beside": ["rift 60", "spelunks 0 2 1", "option 155 none", "option 603 none"], "amount": 28, "rule": "CHANCE", "last": ["boat speed"]},
+  {"ids": ["013-38"], "text": "+42% Sailing Speed (Passive), card level 7", "slot": ["card Boss5A 1000000000"], "measured": ["boat speed, first factor"], "beside": ["rift 60", "spelunks 0 2 1"], "amount": 42, "rule": "CHANCE", "last": ["boat speed"]},
+  {"ids": ["018-29"], "text": "+{% Sailing Speed", "slot": ["meal 51 100"], "measured": ["boat speed, second factor"], "shown": "sailing meal", "rule": "CHANCE", "last": ["boat speed"]},
+  {"ids": ["019-38"], "text": "+{% Sailing Speed", "slot": ["bless 37 100"], "measured": ["boat speed, second factor"], "shown": "sailing blessing", "rule": "CHANCE", "last": ["boat speed"]},
+  {"ids": ["034-12"], "text": "+{% Sailing Speed", "slot": ["stamp 1 42 100"], "measured": ["boat speed, second factor"], "shown": "sailing stamp", "rule": "CHANCE", "last": ["boat speed"]},
+  {"ids": ["044-66"], "text": "+}% speed", "slot": ["artifact 10 7"], "measured": ["boat speed, second factor"], "shown": "sailing tablet", "rule": "CHANCE", "last": ["boat speed"]},
+  {"ids": ["048-53"], "text": "+20% Sailing SPD", "slot": ["star-sign 63"], "measured": ["boat speed, second factor"], "amount": 20, "rule": "CHANCE", "beside": ["level 18 -1"], "why": "The Seraph Cosmos raises every sign's figure by the Summoning level; the account has none.", "bare_only": true, "last": ["boat speed"]},
+  {"ids": ["049-65"], "text": "%@Sailing Spd", "slot": ["statue 24 200", "statues 24 200"], "measured": ["boat speed, second factor"], "shown": "sailing statue", "rule": "CHANCE", "last": ["boat speed"]},
+  {"ids": ["060-29"], "text": "+{% Faster Sailing speed for all boats!", "slot": ["vault 62 100"], "measured": ["boat speed, second factor"], "shown": "sailing vault", "rule": "CHANCE", "last": ["boat speed"]},
+  {"ids": ["044-14"], "text": "+15% BOAT SAILING SPEED", "slot": ["levels 13 60"], "measured": ["boat speed, second factor"], "beside": ["rift 60"], "amount": 15, "rule": "CHANCE", "last": ["boat speed"]},
+  {"ids": ["041-01"], "text": "MSA now gives +{% bonus Sailing Speed", "slot": ["superbits 3"], "measured": ["boat speed, second factor"], "shown": "sailing MSA", "rule": "CHANCE", "last": ["boat speed"]},
+  {"ids": ["045-43"], "text": "+40% Rare Chest Chance", "slot": ["captain 1 4", "captain 3 10", "captain 5 4"], "measured": ["rare chest odds"], "beside": ["boat 0 0", "captain 2 0"], "rule": "WHOLE", "amount": 40, "bare_only": true, "last_read": "The chest's random number is divided by it, and is then held against each rarity's own limit."},
+  {"ids": ["044-68"], "text": "2.50x higher chance to get rare chests!", "slot": ["artifact 9 7"], "measured": ["rare chest odds"], "rule": "TIMES", "amount": 2.5, "bare_only": true, "last_read": "The chest's random number is divided by it, and is then held against each rarity's own limit."},
+  {"ids": ["026-12"], "text": "1.20x Chance to find Sailing Artifacts", "slot": ["option 184 2500"], "measured": ["artifact chance"], "reading": "ADDED"},
+  {"ids": ["010-04"], "text": "20% Lower Minimum Travel Time for Sailing", "slot": ["shiny 25 5 100000000"], "measured": ["least travel time"], "beside": ["legend 11 0", "gem 8 0", "classes 1"], "rule": "CHEAPER", "shown": "shiny travel time", "bare_only": true, "reading": "DIVIDED"},
+  {"ids": ["019-55"], "text": "+{% Boat Sailing speed", "slot": ["god-link 13 6"], "measured": ["boat speed, first factor"], "shown": "sailing link", "rule": "CHANCE", "last": ["boat speed"]}
+ ]
+}

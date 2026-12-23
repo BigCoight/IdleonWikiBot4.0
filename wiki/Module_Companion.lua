@@ -70,14 +70,14 @@ local NOTES = 'Data:Companion Notes'
 -- The row colour of each rarity band (band 0 the rarest); band 4, the commons,
 -- is uncoloured. A note's colour by name, or as a CSS value.
 local BAND = {
-    [0] = 'rgba(108, 200, 254, 0.5)',
-    [1] = 'rgba(254, 222, 113, 0.5)',
-    [2] = 'rgba(248, 192, 254, 0.5)',
-    [3] = 'rgba(100, 242, 94, 0.5)',
+    [0] = 'rgba(140, 196, 255, 0.98)',
+    [1] = 'rgba(255, 200, 63, 0.7)',
+    [2] = 'rgba(251, 193, 255, 0.7)',
+    [3] = 'rgba(100, 242, 94, 0.4)',
 }
 local COLOUR = { Blue = BAND[0], Yellow = BAND[1], Purple = BAND[2], Green = BAND[3] }
--- Banners given out rather than pulled carry no band; they show as Yellow.
-local GIVEN = { ['Exclusive Pets'] = BAND[1], ['Spectacular Pets'] = BAND[1] }
+-- Banners given out rather than pulled carry no band.
+local GIVEN = { ['Exclusive Pets'] = 'rgba(255, 159, 150, 0.75)', ['Spectacular Pets'] = 'rgba(241, 186, 72, 0.75)' }
 
 local function set(text) return text ~= nil and text ~= '' end
 
@@ -108,6 +108,8 @@ local function effect(c, note)
     if set(note.hasUpgrade) and set(upgraded) then
         out[#out + 1] = "<br/>'''Upgraded:''' " .. upgraded
     end
+    -- Where the game stops counting the bonus, which only an upgraded pet passes.
+    if set(note.hasUpgrade) and set(c.capNote) then out[#out + 1] = '<br/>' .. c.capNote end
     if set(note.note) then out[#out + 1] = '<br/><small>' .. note.note .. '</small>' end
     if set(note.source) then out[#out + 1] = "<br/><small>'''Source''': " .. note.source .. '</small>' end
     return table.concat(out)

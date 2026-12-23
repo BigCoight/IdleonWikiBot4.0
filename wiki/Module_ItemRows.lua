@@ -34,6 +34,7 @@
 
 local V = require('Module:Values')
 local PerLevel = require('Module:PerLevel')
+local Cards = require('Module:CardTable')
 local Sources = require('Module:ItemSources')
 
 local p = {}
@@ -217,8 +218,11 @@ function p.cards(frame)
         if per then
             effect = effect:gsub('{', function() return PerLevel.text({ kind = 'add', per = per, counter = 'tier' }) end)
         end
+        local name = mw.text.decode(row.Name or '')
+        local note = Cards.capNote(name)
+        if note then effect = effect .. '<br>' .. frame:preprocess(note) end
         out[#out + 1] = frame:expandTemplate { title = args.template, args = {
-            Name = mw.text.decode(row.Name or ''), effect = effect, bonus = row.Bonus or '',
+            Name = name, effect = effect, bonus = row.Bonus or '',
             reqtier = row.TierRequirement or '', dropchance = row.DropChance or '',
         } }
     end

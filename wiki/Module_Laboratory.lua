@@ -159,7 +159,10 @@ layout.chips = {
                 ['}'] = { kind = 'number', field = 'value', scale = 0.01, offset = 1 },
                 ['#'] = '',
             },
-            under = { { kind = 'plain', noted = { note = 'after' } } },
+            under = {
+                { kind = 'plain', noted = { note = 'after' } },
+                { kind = 'plain', field = 'capNote', small = true, italic = true },
+            },
         },
         {
             kind = 'choose',

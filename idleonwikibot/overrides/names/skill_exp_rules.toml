@@ -1,0 +1,21 @@
+# CHECKED BY: `repos.general.skills.skill_exp_multiplier_repo` on every build: each rule is one the build's stat formulas hold, and every rule reading the Skill EXP multiplier is some skill's.
+# WRITTEN BY CODE: no.
+#
+# The rule a skill's EXP is worked out by, where the code that grants the EXP does not name it: it
+# passes a number worked out earlier, or adds to the save itself. Every other skill's rules are read
+# from its grants (`skill_exp_grants`) and from `ExpMulti`, by the skill's number.
+
+[[skill]]
+number = 8
+rule = "WorkbenchStuff.ExtraConEXPmulti"
+evidence = "The construction screen adds this._GenINFO[8][cog].b times the hours to Exp0[8], and multiplies the board's EXP by WorkbenchStuff(\"ExtraConEXPmulti\", 0, 0)."
+
+[[skill]]
+number = 17
+rule = "Ninja.xp"
+evidence = "The Sneaking screen adds Ninja(\"xp\", t, 0) times the actions to Exp0[17]."
+
+[[skill]]
+number = 18
+rule = "Summoning.SummEXPgain"
+evidence = "The Summoning screen multiplies this._DN5 by Summoning(\"SummEXPgain\", 0, 0), then giveEXP(18, this._DN5)."

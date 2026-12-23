@@ -1,0 +1,493 @@
+# The settled bugs of issue 2, each as text, code and fault, and whether reading a bonus's text against its code
+# could show it. The measure of any reader of the evidence pages: `held_back` rows are the test set.
+#
+# NEVER GIVEN TO A READER: not this file, not issue 2, not issue-2-part-6.md or -7.md, not text_effect.toml.
+#
+# state: "open" the fault is in 1.27a; "fixed" it was and is not now; "agrees" a report the code did not bear out.
+#        Fixed and agreeing rows are the controls: a reader that calls one a disagreement is wrong.
+# shape: the fault's kind. caught: the check of core/bonuses that reports it, "" where none does.
+
+[[bug]]
+repository = "SushiStationUpgradeRepo"
+key = "Quickpay Fee"
+state = "open"
+shape = "another index"
+caught = "OTHER_INDEX"
+text = "instantly generates { minutes worth of Bucks"
+code = "NewSushiInstaMoney = round(UpgradeQTY(22) / 60); 35 is never read"
+fault = "its levels do nothing"
+held_back = false
+
+[[bug]]
+repository = "JellyUpgradeRepo"
+key = "Cell Metabolism"
+state = "open"
+shape = "step"
+caught = "WRONG_STEP"
+text = "+{% for every 10 combined LVs"
+code = "U32 * floor(CellLV_tot / 100) / 100"
+fault = "about a tenth of the total shown, 0 below 100 levels"
+held_back = true
+
+[[bug]]
+repository = "SpelunkingUpgradeRepo"
+key = "Amber Supply Swap"
+state = "open"
+shape = "unsaid effect"
+caught = ""
+text = "15x more but drops 10x less often"
+code = "AmberDropChance2nd also x 1/(1 + 19*U)"
+fault = "double amber 20x rarer, not said"
+held_back = false
+
+[[bug]]
+repository = "JellyObstructionRepo"
+key = "50"
+state = "open"
+shape = "scale"
+caught = ""
+text = "0.01x higher bonus (Exalted Stamps)"
+code = "StampDoubler = 100 + (... + bonus 50 / 100), applied / 100"
+fault = "0.0001x, a hundredth"
+held_back = true
+
+[[bug]]
+repository = "ItemRepo"
+key = "StampC24"
+state = "open"
+shape = "group"
+caught = "SHORT_GROUP"
+text = "more Resources from all Caverns"
+code = "not in Fount_CurrencyALLmulti"
+fault = "nothing at the Fountain"
+held_back = false
+
+[[bug]]
+repository = "GambitBonusRepo"
+key = "3"
+state = "open"
+shape = "group"
+caught = "SHORT_GROUP"
+text = "Resources from Caverns"
+code = "only BucketFillRate and HarpNoteProduced"
+fault = "nothing at the Jar or the Fountain"
+held_back = true
+
+[[bug]]
+repository = "ArmoryUpgradeRepo"
+key = "Parchment Doubleprint"
+state = "open"
+shape = "never rolled"
+caught = "NEVER_ROLLED"
+text = "$% chance to get DOUBLE"
+code = "floor(1 + level / 100)"
+fault = "nothing until level 100, then always"
+held_back = false
+
+[[bug]]
+repository = "ArmoryUpgradeRepo"
+key = "Perfect Purification"
+state = "open"
+shape = "number in the text"
+caught = ""
+text = "instead of the standard 2x bonus"
+code = "1 + (200 + bonus) / 100"
+fault = "the standard is 3x"
+held_back = true
+
+[[bug]]
+repository = "SailingArtifactRepo"
+key = "The Winz Lantern"
+state = "open"
+shape = "summed"
+caught = "WRITTEN"
+text = "All Winner Bonuses are 1.25x Bigger"
+code = "one term of WinBonus's percent sum; 20, 22, 24 and 31 get none"
+fault = "adds 25 to a sum, and four bonuses miss it"
+held_back = false
+
+[[bug]]
+repository = "SailingArtifactRepo"
+key = "Ender Pearl"
+state = "open"
+shape = "hidden cap"
+caught = ""
+text = "+1% a tier, seventupled at Verisimilitude"
+code = "min(6, tier)"
+fault = "6%, not 7%"
+held_back = true
+
+[[bug]]
+repository = "SailingArtifactRepo"
+key = "Emerald Relic"
+state = "open"
+shape = "tier values"
+caught = ""
+text = "1.30 to 5.00x gold bars"
+code = "+30, 60, 90, 90, 150, 150%"
+fault = "at most 2.5x"
+held_back = false
+
+[[bug]]
+repository = "SailingArtifactRepo"
+key = "Ashen Urn"
+state = "open"
+shape = "tier values"
+caught = ""
+text = "up to Lv 1600 at Verisimilitude"
+code = "200 + 200 * (tier - 1)"
+fault = "1400"
+held_back = false
+
+[[bug]]
+repository = "SailingArtifactRepo"
+key = "Arrowhead"
+state = "open"
+shape = "scale"
+caught = ""
+text = "1.25 to 2.50x chance of rare chests"
+code = "divided by 200 and summed with the captain's bonus"
+fault = "half the bonus"
+held_back = true
+
+[[bug]]
+repository = "SailingArtifactRepo"
+key = "Deathskull"
+state = "open"
+shape = "hidden cap"
+caught = ""
+text = "3 slots at Verisimilitude"
+code = "min(2, tier)"
+fault = "2 slots"
+held_back = false
+
+[[bug]]
+repository = "SailingArtifactRepo"
+key = "Dreamcatcher"
+state = "fixed"
+shape = "hidden cap"
+caught = ""
+text = "+{ more sailing chests, up to seventupled"
+code = "min(12, ArtifactBonus(19)); 4 before"
+fault = "the cap now allows sixtupled"
+held_back = true
+
+[[bug]]
+repository = "EquipmentSetRepo"
+key = "PREHISTORIC_SET"
+state = "open"
+shape = "hidden cap"
+caught = ""
+text = "}x EXP Gain in all World 7 Skills"
+code = "Research min(50, bonus) in a sum; Spelunking min(1, bonus / 100) alone"
+fault = "Research gets half, and as a term of a sum"
+held_back = false
+
+[[bug]]
+repository = "KillroySkullShopRepo"
+key = "17"
+state = "fixed"
+shape = "percentage"
+caught = ""
+text = "World 7 skills by {x"
+code = "max(1, KillroyBonuses(5)); 1 + v/100 before"
+fault = "agrees now"
+held_back = false
+
+[[bug]]
+repository = "KillroySkullShopRepo"
+key = "15"
+state = "open"
+shape = "hidden cap"
+caught = ""
+text = "chance for +1 Grade for your Gallery"
+code = "min(2, KillroyBonuses(3))"
+fault = "at most 2 grades count"
+held_back = true
+
+[[bug]]
+repository = "Sushi"
+key = "Tobiko Maki"
+state = "agrees"
+shape = "fixed number"
+caught = ""
+text = "{% chance it's 1 tier higher (10)"
+code = "bonus >= 1 && 0.1 > random"
+fault = "10% shown and 10% paid; the number is fixed in the code, so a change of the row alone would not reach it"
+held_back = false
+
+[[bug]]
+repository = "JadeEmporiumUpgrade"
+key = "True Godly Blessings"
+state = "open"
+shape = "group"
+caught = ""
+text = "All Divinity Gods give 1.05x higher Blessing"
+code = "only the branch of gods other than 2"
+fault = "nothing for Nobisect"
+held_back = true
+
+[[bug]]
+repository = "DivinityGodRepo"
+key = "Nobisect"
+state = "open"
+shape = "scaled"
+caught = "SCALED"
+text = "+{ All Skill Efficiency (50 a level)"
+code = "x min(1.8, max(0.1, ...))"
+fault = "5 a level for a grown character"
+held_back = false
+
+[[bug]]
+repository = "MenagerieBoostRepo"
+key = "Silver Jellyfish: Obol MISC"
+state = "open"
+shape = "group"
+caught = ""
+text = "Multiply the MISC bonuses of all obols"
+code = "ObolMISCmulti read for flat stats only"
+fault = "the text bonuses are not multiplied"
+held_back = false
+
+[[bug]]
+repository = "ItemRepo"
+key = "StampA44"
+state = "fixed"
+shape = "summed"
+caught = ""
+text = "+{}% Class EXP Multi"
+code = "its own 1 + v/100 factor now; summed before"
+fault = "agrees now"
+held_back = false
+
+[[bug]]
+repository = "CompanionRepo"
+key = "reindeer"
+state = "open"
+shape = "tested value"
+caught = ""
+text = "2.50x Gold Ball Shop Bonuses"
+code = "doubles only where Companions(27) == 1; upgraded gives 1.5"
+fault = "no bonus when upgraded"
+held_back = false
+
+[[bug]]
+repository = "ArcadeBonus"
+key = "Bonus 68"
+state = "open"
+shape = "group"
+caught = ""
+text = "}x Fountain Speed"
+code = "FountainBar_Speed(t): only t == 0"
+fault = "Marble and Rubber Ducky fill at speed 1"
+held_back = false
+
+[[bug]]
+repository = "RoyalStatueRepo"
+key = "0"
+state = "open"
+shape = "before a cap"
+caught = ""
+text = "}x TOTAL DAMAGE"
+code = "multiplied before the damage part's soft caps"
+fault = "3x is 1.23x at 1e12"
+held_back = true
+
+[[bug]]
+repository = "AlchemyBubbleRepo"
+key = "Kazam Cauldron: GIFTS ABOUND"
+state = "open"
+shape = "hidden cap"
+caught = ""
+text = "shows +39%"
+code = "the code stops at 35%"
+fault = "4% is lost"
+held_back = false
+
+[[bug]]
+repository = "TesseractUpgradeRepo"
+key = "Gambit Grandmaster"
+state = "open"
+shape = "summed"
+caught = "SUMMED"
+text = "}x higher total PTS"
+code = "one term of GambitPTSmulti's percent sum"
+fault = "adds to a sum of six others"
+held_back = false
+
+[[bug]]
+repository = "SpelunkingUpgradeRepo"
+key = "Uncanny Ability to Find Narrow Passages"
+state = "open"
+shape = "summed"
+caught = "SUMMED"
+text = "}x more likely to find the hole"
+code = "one term of HolesToNextFloor's percent sum"
+fault = "adds to a sum"
+held_back = false
+
+[[bug]]
+repository = "GamingPalette"
+key = "Lavendar"
+state = "open"
+shape = "read nowhere"
+caught = ""
+text = "a bonus from the colour"
+code = "nothing reads it"
+fault = "no effect"
+held_back = false
+
+[[bug]]
+repository = "ClamworksPromotionRepo"
+key = "2"
+state = "fixed"
+shape = "read nowhere"
+caught = ""
+text = "+10 LV/day for Kattlekruk bubbles"
+code = "KrukBubblesDaily adds 10 * ClamWorkBonus(2)"
+fault = "agrees now"
+held_back = false
+
+[[bug]]
+repository = "TalentRepo"
+key = "237"
+state = "fixed"
+shape = "per character"
+caught = ""
+text = "Works on all chars"
+code = "getbonus2(1, 237, -1); GetTalentNumber before"
+fault = "agrees now"
+held_back = true
+
+[[bug]]
+repository = "TalentRepo"
+key = "176"
+state = "agrees"
+shape = "all characters"
+caught = ""
+text = "Gaming EXP gain for all characters"
+code = "getbonus2(1, 176, -1), the highest level of any"
+fault = "reaches every character"
+held_back = false
+
+[[bug]]
+repository = "CosmoUpgradeRepo"
+key = "2:1"
+state = "agrees"
+shape = "value"
+caught = ""
+text = "Increase the forge capacity by {x"
+code = "floor(max(1, 3^level))"
+fault = "the shown value is the applied one"
+held_back = false
+
+[[bug]]
+repository = "CoveUpgradeRepo"
+key = "14"
+state = "agrees"
+shape = "group"
+caught = ""
+text = "}x more resources from all caverns"
+code = "read in all four resources"
+fault = "agrees"
+held_back = false
+
+[[bug]]
+repository = "HoleBuildingRepo"
+key = "Final Ballad of the Snail"
+state = "agrees"
+shape = "value"
+caught = ""
+text = "{x Snail success chance"
+code = "1 + B_UPG(53) / 100, as the screen shows"
+fault = "agrees"
+held_back = true
+
+# Out of reach: no bonus's text states what the code contradicts.
+[[out_of_reach]]
+name = "Skill Mastery's Research skills"
+why = "a screen's list"
+[[out_of_reach]]
+name = "Chip Repository rotation"
+why = "a random draw"
+[[out_of_reach]]
+name = "Average Mana Potion"
+why = "a drop table"
+[[out_of_reach]]
+name = "Land rank EXP bonuses"
+why = "fixed: LandRankEXPmulti returns PlotRankGain now"
+[[out_of_reach]]
+name = "TV Outpost mushrooms"
+why = "a picture"
+[[out_of_reach]]
+name = "Bubba's dice"
+why = "rounding in an event"
+[[out_of_reach]]
+name = "Dementia bucket"
+why = "a panel's list"
+[[out_of_reach]]
+name = "Cavern 15 and 18 respawn"
+why = "a write to the wrong monster in an event"
+[[out_of_reach]]
+name = "Coral Kid upgrade 4"
+why = "the screen's own sum"
+[[out_of_reach]]
+name = "Cape Vine stats"
+why = "fixed in 1.26"
+[[out_of_reach]]
+name = "Spirit Offering"
+why = "a drop chain"
+[[out_of_reach]]
+name = "Spelunking floor with no hole"
+why = "not settled"
+[[out_of_reach]]
+name = "Mining AFK Gains"
+why = "the text agrees"
+[[out_of_reach]]
+name = "Fountain Desire Multi"
+why = "a currency's value, no bonus's text"
+[[out_of_reach]]
+name = "Fountain bar"
+why = "a tick"
+[[out_of_reach]]
+name = "Specializational"
+why = "a quest test"
+[[out_of_reach]]
+name = "The New Sheriff"
+why = "a drop"
+[[out_of_reach]]
+name = "Tower Defense wave HP"
+why = "number precision"
+[[out_of_reach]]
+name = "Essence Transferral"
+why = "a crash"
+[[out_of_reach]]
+name = "Purity Rank box"
+why = "a box that leaves bonuses out"
+[[out_of_reach]]
+name = "Farmer Joe"
+why = "an event's order"
+[[out_of_reach]]
+name = "Full Sneaking Auto Trash"
+why = "an event's test"
+[[out_of_reach]]
+name = "Menu during a Killroy"
+why = "not settled"
+[[out_of_reach]]
+name = "Baby Boa and the other platforms"
+why = "a map"
+[[out_of_reach]]
+name = "Break All button"
+why = "drawing"
+[[out_of_reach]]
+name = "Refinery ninth salt"
+why = "storage"
+[[out_of_reach]]
+name = "Trasher and Eggshell in the Yard"
+why = "a screen refuses the pet"
+[[out_of_reach]]
+name = "All Quick"
+why = "a roll in an event"
+[[out_of_reach]]
+name = "Silver Ankh, Billcye Tri, Cloud Urn, Amberite"
+why = "three chances in one roll; a daily total's cap"

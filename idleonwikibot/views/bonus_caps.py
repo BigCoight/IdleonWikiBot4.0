@@ -30,6 +30,7 @@ from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonusGrant
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.registry import all_repositories
+from idleonwikibot.repos.account.pets.companion_repo import CompanionRepo
 from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.plumbing.bonus_index.bonus_cap_repo import BonusCapRepo
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
@@ -170,10 +171,18 @@ class Rows:
         row = None if held is None else held.get(grant.key)
         if held is None or row is None:
             return Reached(bonus, None)
+        pet = self.source.repo(CompanionRepo).get(grant.key) if grant.repository == CompanionRepo.__name__ else None
+        if pet is not None:
+            return Reached(bonus, pet.most_bonus if grant.term.startswith("Companions(") else None)
         levels = self._levels(held, grant)
         if grant.term.startswith("save.") or "'CardLv'" in grant.term:
             return Reached(bonus, levels)
         return Reached(bonus, _face_most(face_of(row, grant.slot, grant.text), grant.slot, levels), self._doubler(grant))
+
+    def name(self, repository: str, key: str) -> str | None:
+        """The name of a row by its repository's name and its key; None where the build has no such row."""
+        row = self.source.repo(self.classes[repository]).get(key) if repository in self.classes else None
+        return None if row is None else face_of(row, None, "").name or key
 
     def met(self, cap: BonusCap) -> MetCap:
         """``cap``, with how its bonuses stand to it."""

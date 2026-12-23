@@ -73,7 +73,7 @@ COMMANDS = (
     "update", "promote-overlay", "update-report",
     "not-yet-read",
     "facts-history",
-    "archive",
+    "archive", "bonus-evidence", "bonus-sweep", "try-rule",
     "changelog",
     "images",
     "sprites",
@@ -87,7 +87,7 @@ COMMANDS = (
 #: declared it at all, so the set is pinned rather than left to whoever edits a
 #: parser next.
 READS_THE_EXPORT = (
-    "export",
+    "export", "bonus-evidence", "bonus-sweep",
     "update-checklist",
     "validate",
     # All four wiki commands live under `exported/<version>/wikitext/`: one

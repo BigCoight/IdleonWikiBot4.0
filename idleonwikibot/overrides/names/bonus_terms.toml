@@ -788,7 +788,8 @@ evidence = "Spelunk(\"BigFishBonuses\", t): DNSM.BigFishBon[t], filled for each 
 call = "Spelunk"
 dispatch = "ElixirEffectQTY"
 repository = "SpelunkingElixirRepo"
-evidence = "Spelunk(\"ElixirEffectQTY\", t): CustomLists.Spelunky[17][t]."
+match = "#position"
+evidence = "Spelunk(\"ElixirEffectQTY\", t): CustomLists.Spelunky[17][t], t counted from 0 where the row's own index counts from 1: ShadowStrikeQTY reads 7, the eighth elixir (Shadow Strikes)."
 
 [[source]]
 call = "Spelunk"

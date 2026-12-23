@@ -8,6 +8,8 @@ from typing import Protocol
 
 from idleonwikibot.core.bonuses.branches import Bound, call_bindings
 from idleonwikibot.core.bonuses.terms import Term, code_terms
+from idleonwikibot.core.logic.rule_environment import Branch
+from idleonwikibot.facts._core.rules import RuleBranch
 from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import (
     StatFormulasRecord,
     StatRule,
@@ -79,6 +81,20 @@ class Formulas:
     def code(self, rule: str) -> str:
         """The rule's code, as one function body (`StatRule.code`)."""
         return self.rules[rule].code
+
+    def calls(self) -> dict[str, Branch]:
+        """Every formula that returns a value, by the name a call uses: ``<block>.<key>``, the block alone where it is
+        one rule, and a key a block hands on (`hands_on`) by the block asked."""
+        found: dict[str, Branch] = {}
+        for name, rule in self.rules.items():
+            block, _, key = name.partition(".")
+            if rule.expression is not None:
+                found[block if key == block else name] = RuleBranch(inputs=rule.inputs, statements=rule.statements, expression=rule.expression)
+        for block, other in self.hands_on.items():
+            for name in self.block(other):
+                if name in found:
+                    found.setdefault(f"{block}.{name.partition('.')[2]}", found[name])
+        return found
 
     def told(self, readings: Mapping[str, _Read]) -> None:
         """Take each stat's own terms, given by its code, as read already (:mod:`core.bonuses.rule_readings`)."""
