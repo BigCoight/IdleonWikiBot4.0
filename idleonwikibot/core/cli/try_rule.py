@@ -118,6 +118,7 @@ def run(args: argparse.Namespace) -> int:
         try:
             result = f"{run_trial(rule, name.partition('.')[2], arguments, built, Trial(rest, draw, calls, assumed), slots):g}"
         except RuleRefused as error:
+            # Probe: the refusal is printed as this value's result.
             result = f"not run: {error}"
         print(f"{value if varied else ''}\t{result}")
     if assumed:
