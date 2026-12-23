@@ -32,6 +32,10 @@ class SkillExpGrants(Model):
 class SkillExpMultiplier(Model):
     """A bonus multiplying Skill EXP: the skills whose EXP it raises, and the ones it leaves as they are."""
 
+    class Meta:
+        #: The bonus's key in its own repository.
+        hide = ("row",)
+
     #: The bonus's row: its repository and its key there.
     repository: str
     row: str
