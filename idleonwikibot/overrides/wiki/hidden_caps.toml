@@ -3,7 +3,7 @@
 # Which of the game's hidden caps a page notes, and how the note counts them.
 # The caps, the bonuses each counts and the most those reach are read from the game
 # (`BonusCapRepo`, `views/bonus_caps.py`); a person decides which a reader needs.
-# The five upgrade systems with doublers (`views/upgrade_caps.py`) note theirs without an entry.
+# The five upgrade systems with doublers (`views/upgrade_caps.py`) note theirs without an entry; one of their rows left here notes none.
 #
 # WRITTEN BY CODE: no. A person writes each entry; a regeneration cannot touch it.
 
@@ -420,3 +420,13 @@ why = "a penalty held off zero helps the player"
 repository = "WorshipPrayerRepo"
 key = "Balance of Proficiency"
 why = "a penalty held off zero helps the player"
+
+[[left]]
+repository = "GamingPalette"
+key = "Violet"
+why = "the Prisma multiplier stops at 5x, and every bonus together reaches about 3.4x"
+
+[[left]]
+repository = "ExoticMarketUpgradeRepo"
+key = "PRISMA PETAL"
+why = "the Prisma multiplier stops at 5x, and every bonus together reaches about 3.4x"

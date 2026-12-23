@@ -18,10 +18,15 @@ from typing import NamedTuple
 
 from idleonwikibot.core.logic.term_names import called_row
 from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models.overrides.wiki.hidden_caps import HiddenCapsFile
+from idleonwikibot.overrides.constants.world_7.jelly_operation import NO_LIMIT
+from idleonwikibot.repos._core.base import AnyRepository
+from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos.plumbing.bonus_index.bonus_cap_repo import BonusCapRepo
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.plumbing.rules.bonus_caps_facts import BonusCapsFacts
 from idleonwikibot.repos.plumbing.rules.organic_labels_facts import OrganicLabelsFacts
+from idleonwikibot.repos.world_5.gaming.gaming_palette.gaming_palette import GamingPalette
 from idleonwikibot.repos.world_5.gaming.gaming_palette.gaming_palette_repo import (
     GamingPaletteRepo,
 )
@@ -55,9 +60,13 @@ LEVELLED: dict[tuple[str, str], type[MineheadUpgradeRepo | SushiStationUpgradeRe
     ("JellyOperation", "UpgradeQTY"): JellyUpgradeRepo,
 }
 
-#: The repositories of the systems whose rows note their own caps (:func:`upgrade_caps`).
-SYSTEMS = frozenset({ExoticMarketUpgradeRepo.__name__, GamingPaletteRepo.__name__, "GamingPalette",
-                     *(one.__name__ for one in LEVELLED.values())})
+#: Each system whose rows note their own caps (:func:`upgrade_caps`): its rows, and the repository the bonus index reads them from.
+SOURCES: dict[tuple[str, str], tuple[type[AnyRepository], str]] = {
+    EXOTIC: (ExoticMarketUpgradeRepo, ExoticMarketUpgradeRepo.__name__),
+    PALETTE: (GamingPaletteRepo, GamingPalette.__name__),
+    **{system: (repository, repository.__name__) for system, repository in LEVELLED.items()},
+}
+SYSTEMS = frozenset(name for _rows, name in SOURCES.values())
 
 #: The block counting the doublers a player owns.
 MENAGERIE = "MenagerieStuff"
@@ -166,6 +175,7 @@ def upgrade_caps(source: Repositories, block: str, key: str, tops: Mapping[int, 
     doubled = doubling(source, block, key)
     times = 1.0 if doubled is None else doubled.times
     found: dict[int, dict[Cap, None]] = {}
+    left = {(one.repository, one.key) for one in override_file(HiddenCapsFile).left}
 
     def note(number: int, amount: float, shared: tuple[str, ...], others: int) -> None:
         top = None if shared or others else tops.get(number)
@@ -181,7 +191,8 @@ def upgrade_caps(source: Repositories, block: str, key: str, tops: Mapping[int, 
     for cap in source.repo(BonusCapRepo).as_list:
         for bonus in cap.bonuses:
             call = called_row(bonus.grant.term)
-            if call is None or (call.block, call.key) != (block, key) or bonus.counted is None:
+            if call is None or (call.block, call.key) != (block, key) or bonus.counted is None \
+                    or (bonus.grant.repository, bonus.grant.key) in left:
                 continue
             sharing: list[str] = [one.grant.name for one in cap.bonuses if one.grant.term != bonus.grant.term]
             note(call.number, bonus.counted, _once(sharing), len(cap.others))
@@ -190,6 +201,19 @@ def upgrade_caps(source: Repositories, block: str, key: str, tops: Mapping[int, 
             note(own.number, own.cap, (), 0)
     return Caps({number: tuple(sorted(held, key=_by_cap)) for number, held in sorted(found.items())},
                 capped_parts(source, block, key), read=True)
+
+
+
+def system_caps(source: Repositories) -> dict[str, tuple[Cap, ...]]:
+    """The caps of every system of :data:`SOURCES`, by ``<repository>|<key>`` as the bonus index names a row."""
+    found: dict[str, tuple[Cap, ...]] = {}
+    for system, (repository, name) in SOURCES.items():
+        # The Palette's page counts every cap: a colour's most is its own at any Black Stars.
+        tops = {} if system == PALETTE else row_tops(source, *system, NO_LIMIT)
+        caps, rows = upgrade_caps(source, *system, tops), source.repo(repository)
+        numbers = {id(row): number for number, row in enumerate(rows.as_list)}
+        found |= {f"{name}|{key}": held for key, row in rows.items() if (held := caps.of(numbers[id(row)]))}
+    return found
 
 
 def _once(names: list[str]) -> tuple[str, ...]:
