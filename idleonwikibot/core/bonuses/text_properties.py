@@ -24,11 +24,20 @@ from idleonwikibot.overrides.constants import bot_parameter
 #: How far a ratio may stray: the game rounds many of its totals down.
 CLOSE = bot_parameter(1e-3, why="the rounding a ratio of two of the game's totals may carry")
 
+#: How far a share of draws may stray: one draw of the two hundred a chance is asked with, and rounding.
+ONE_DRAW = bot_parameter(6e-3, why="one of the evenly spaced draws may fall on either side of the chance")
+
 
 class Kind(StrEnum):
     TIMES = "multiplies it by the figure"
     MORE = "raises it by the figure's percentage"
+    #: For a number whose sum holds nothing else on the account it is judged on.
+    WHOLE = "raises it by all of the figure's percentage"
     CHEAPER = "takes the figure's percentage off"
+    FLAT = "adds the figure to it"
+    CHANCE = "happens in the figure's percentage of the draws more"
+    GROWS = "is worth more than the level before"
+    SAME = "leaves it as it is"
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,11 +60,15 @@ class Property:
             rise = having - without
             near = abs(rise - self.amount) < 1 + CLOSE * self.amount
             return "" if near else f"{rise:.6g} points, where the text says {self.amount:.6g}"
+        if self.kind in _BY_DIFFERENCE:
+            return self._difference(having - without)
         if without == 0:
             return "" if having > 0 else "still 0"
         share = having / without
         if self.kind is Kind.TIMES:
             return _unless(share, self.amount)
+        if self.kind is Kind.WHOLE:
+            return _unless(share, 1 + self.amount / 100)
         if self.kind is Kind.CHEAPER:
             return _unless(share, 1 - self.amount / 100)
         if share <= 1:
@@ -66,6 +79,19 @@ class Property:
             part = (having - without) / (peer - without) if peer != without else 0
             return f"{part:.4g} of what another bonus with the same words adds"
         return ""
+
+    def _difference(self, rise: float) -> str:
+        if self.kind is Kind.GROWS:
+            return "" if rise > 0 else "adds nothing"
+        if self.kind is Kind.SAME:
+            return "" if rise == 0 else f"changes by {rise:.6g}, which the text does not say"
+        wanted = self.amount / 100 if self.kind is Kind.CHANCE else self.amount
+        near = abs(rise - wanted) <= max(CLOSE * abs(wanted), ONE_DRAW if self.kind is Kind.CHANCE else 0)
+        return "" if near else f"{rise:.6g} more, where the text says {wanted:.6g}"
+
+
+#: The kinds that are judged by what is added, not by the share.
+_BY_DIFFERENCE = frozenset({Kind.FLAT, Kind.CHANCE, Kind.GROWS, Kind.SAME})
 
 
 def _unless(found: float, wanted: float) -> str:

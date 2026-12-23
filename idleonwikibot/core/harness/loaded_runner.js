@@ -148,6 +148,28 @@ function plain(value) {
   return value;
 }
 
+// A piece of the game's code, run where the game's own names are in reach.
+function piece(code, given) {
+  const names = Object.keys(given).filter((name) => name !== "this");
+  const run = scope("(function(" + names.join() + "){return (" + code + ")})");
+  if (!run) throw new Error("not a piece of code that can be run alone");
+  const held = JSON.stringify(given);
+  context.__given = held;
+  const values = vm.runInContext("JSON.parse(__given)", context);
+  return run.apply(values.this, names.map((name) => values[name]));
+}
+
+// The average answer while the random number moves evenly through its range.
+function average(run, times) {
+  let sum = 0;
+  for (let at = 0; at < times; at++) {
+    drawn = (at + 0.5) / times;
+    sum += Number(run());
+  }
+  drawn = null;
+  return sum / times;
+}
+
 const answers = [];
 for (const call of job.calls) {
   // The two maps of finished totals, emptied so each total is worked out here.
@@ -160,12 +182,16 @@ for (const call of job.calls) {
   drawn = call.random === undefined ? null : call.random;
   const answer = { name: call.name };
   const owner = owners.get(call.function);
-  const run = call.held
+  const once = call.held
     ? () => loaded.held(call.held)
+    : call.code
+      ? () => piece(call.code, call.given)
     : call.screen !== undefined
       ? () => loaded.screen(call.screen)
       : owner && (() => owner[job.prefix + call.function](...call.args));
-  if (!run) answer.missing = true;
+  const run = once && call.draws ? () => average(once, call.draws) : once;
+  if (loaded.misplaced) answer.threw = loaded.misplaced;
+  else if (!run) answer.missing = true;
   else {
     try {
       answer.value = plain(run());

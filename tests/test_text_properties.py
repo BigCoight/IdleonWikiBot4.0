@@ -50,3 +50,20 @@ def test_half_price_is_half_the_cost_and_not_the_cost_over_one_and_a_half() -> N
     cheaper = Property(Kind.CHEAPER, 50)
     assert not cheaper.problem(100, 50)
     assert cheaper.problem(100, 100 / 1.5)
+
+
+@pytest.mark.parametrize(
+    ("states", "having", "right"),
+    [
+        (Property(Kind.FLAT, 20), 120, True),
+        (Property(Kind.FLAT, 20), 103, False),
+        (Property(Kind.CHANCE, 60), 100.6, True),
+        (Property(Kind.CHANCE, 60), 100, False),
+        (Property(Kind.GROWS, 0), 100, False),
+        (Property(Kind.SAME, 0), 101, False),
+        (Property(Kind.WHOLE, 25), 125, True),
+        (Property(Kind.WHOLE, 25), 120, False),
+    ],
+)
+def test_the_kinds_no_wording_gives(states: Property, having: float, right: bool) -> None:
+    assert (not states.problem(100, having)) == right

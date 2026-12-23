@@ -25,6 +25,7 @@ from pydantic import TypeAdapter
 
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.extract.written_code import Fix, Written
 from idleonwikibot.core.harness.inject import ACCESSOR, BLOCK, receivers, scope_offset
 from idleonwikibot.core.harness.run import TIMEOUT, TOLD, Broken, engine_holders, node
 from idleonwikibot.core.save.dating import GAME_VERSION, accepted_versions, taken_at
@@ -35,7 +36,7 @@ from idleonwikibot.repos._core.version import Version
 
 RUNNER = Path(__file__).resolve().parent / "loaded_runner.js"
 
-#: How many accounts are started at once. Each is one process and about 1 GB.
+#: How many accounts are started at once, unless a run says otherwise. Each is one process and about 1 GB.
 AT_ONCE = bot_parameter(4, why="how many games run at once, for a machine in use")
 
 #: The game counts time in thousandths of a second.
@@ -72,7 +73,7 @@ class Account:
 
 @dataclass(frozen=True, slots=True)
 class Ask:
-    """One question: a named function, the player-info screen of one skill, or a value the game holds."""
+    """One question: a named function, the player-info screen of one skill, a value the game holds, or a piece of its code."""
 
     name: str
     function: str = ""
@@ -80,8 +81,14 @@ class Ask:
     screen: int | None = None
     #: The place of a held value: an attribute, then the steps inside it.
     held: tuple[str | int, ...] = ()
+    #: A piece of the game's code, whole letters and all (:mod:`core.extract.written_code`), for what no named function answers.
+    code: str = ""
+    #: What the piece's own variables hold, by name; ``this`` among them.
+    given: dict[str, Json] = field(default_factory=dict)
     #: Every random number while it runs, or None for the fixed sequence.
     random: float | None = None
+    #: Ask this many times, the random number moving evenly from 0 to 1, and answer the average.
+    draws: int = 0
     #: Work finished totals out again instead of reading the map they are kept in.
     fresh: bool = False
     #: Bring back every named call the answer was made of, with its value.
@@ -99,8 +106,13 @@ class Ask:
             job["screen"] = self.screen
         if self.held:
             job["held"] = list(self.held)
+        if self.code:
+            job["code"] = self.code
+            job["given"] = self.given
         if self.random is not None:
             job["random"] = self.random
+        if self.draws:
+            job["draws"] = self.draws
         return job
 
 
@@ -136,6 +148,8 @@ class LoadedGame:
     """One build, ready to be started on any number of accounts."""
 
     def __init__(self, source: bytes, version: Version) -> None:
+        self._version = version
+        self.at_once = AT_ONCE
         tree = parse(source)
         self.source = source
         self.accepts = max(accepted_versions(tree))
@@ -149,6 +163,13 @@ class LoadedGame:
         }
         self.starts: Json = value_of(version, Shipped, "_gameattributes").values
         self.scenes: dict[str, Json] = {str(ID): name for ID, name in version.scene_names().items()}
+
+    def fixed(self, fixes: Sequence[Fix]) -> LoadedGame:
+        """The same build with pieces of its code replaced, to see what a proposed fix does."""
+        source = Written(self.source.decode("utf-8")).fixed(list(fixes))
+        found = LoadedGame(source.encode("utf-8"), self._version)
+        found.at_once = self.at_once
+        return found
 
     def ask(self, accounts: Sequence[Account], calls: Sequence[Ask]) -> list[dict[str, Loaded]]:
         """Every question on every account, each account a game started afresh.
@@ -171,7 +192,7 @@ class LoadedGame:
                 path.write_text(json.dumps(job), encoding="utf-8")
                 return _run(path)
 
-            with ThreadPoolExecutor(AT_ONCE) as pool:
+            with ThreadPoolExecutor(self.at_once) as pool:
                 return list(pool.map(one, range(len(accounts)), accounts))
 
     def _load(self, account: Account) -> dict[str, Json]:

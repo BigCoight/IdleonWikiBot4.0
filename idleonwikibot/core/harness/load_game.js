@@ -248,10 +248,29 @@ globalThis.__wikibotLoad = function (load, game) {
     if (at === undefined || at === null) throw new Error("no such place: " + path.join("."));
     return [at.h && !Array.isArray(at) ? at.h : at, path[path.length - 1]];
   }
-  for (const { path, value } of load.changes) {
-    const [holder, last] = place(path);
-    holder[last] = value;
+  // `@every` in a place is every character in turn, in the list the game fills on
+  // the first map. A place that is not there makes every answer unusable.
+  let misplaced = "";
+  function change(everyone) {
+    let placed = 0;
+    for (const { path, value } of load.changes) {
+      if (path.includes("@every") !== everyone) continue;
+      const listed = Object.keys(attributes.PlayerDATABASE.h);
+      for (const name of everyone ? listed : [""]) {
+        try {
+          const [holder, last] = place(path.map((step) => (step === "@every" ? name : step)));
+          holder[last] = value;
+          placed += 1;
+        } catch (error) {
+          // A character never played has no lists of its own yet.
+          if (!everyone) misplaced = String(error.message);
+        }
+      }
+    }
+    const wanted = load.changes.filter(({ path }) => path.includes("@every")).length;
+    if (everyone && wanted && !placed) misplaced = "no character has the place";
   }
+  change(false);
 
   // `CurrentMap` counts the game's list of maps; a scene script has the scene's id.
   const map = attributes.CustomLists.h.MapName[attributes.CurrentMap];
@@ -268,6 +287,7 @@ globalThis.__wikibotLoad = function (load, game) {
     const both = [sceneScript(shared.slice("scripts.".length)), sceneScript(attributes.SceneEvents_n)];
     for (const one of both) attempt("map", () => one.init());
     advance(12000);
+    if (arrival === 0) change(true);
   }
   // A formula that shows a popup makes no more actors.
   engine.getRecycledActorOfType = engine.createActorOfType = () => stub("actor");
@@ -299,5 +319,5 @@ globalThis.__wikibotLoad = function (load, game) {
     if (!(last in holder)) absent("place " + path.join("."));
     return holder[last];
   }
-  return { threw, unanswered: [...unanswered], screen, held };
+  return { threw, misplaced, unanswered: [...unanswered], screen, held };
 };

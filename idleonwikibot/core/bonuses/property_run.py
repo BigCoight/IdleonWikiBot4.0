@@ -14,7 +14,7 @@ import random
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
 
-from idleonwikibot.core.bonuses.text_properties import Property, property_of
+from idleonwikibot.core.bonuses.text_properties import Kind, Property, property_of
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.harness.loaded import (
     VALUE,
@@ -30,6 +30,10 @@ SYSTEMS = ["Spelunk", "Research", "Sushi", "Bubba", "Summon", "Holes", "Arcane",
 
 #: The place of a percent sign on the player-info screen's line for a number printed as a percentage.
 PERCENT = "%"
+
+
+class NoFigure(Exception):
+    """The game did not answer the figure a text shows."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -64,12 +68,17 @@ class Case:
     #: The question that answers the figure the game shows on this account, where
     #: other bonuses raise it; the text's own figure when empty.
     shown: str = ""
+    #: The property, where no wording gives it. Written from the text, never from the code.
+    states: Property | None = None
+    #: Judge it only on the account that keeps no system: elsewhere the sum it joins holds others.
+    bare_only: bool = False
 
 
 @dataclass(frozen=True, slots=True)
 class Finding:
+    """One case on one account: the two numbers, and what is wrong with them, empty where nothing is."""
+
     case: Case
-    #: The systems the account kept: the fewest of the accounts that broke it.
     kept: tuple[str, ...]
     measured: str
     without: float
@@ -113,6 +122,14 @@ def run(
     game: LoadedGame, account: Account, cases: Sequence[Case], asks: Sequence[Ask], kept: Sequence[tuple[str, ...]]
 ) -> tuple[list[Finding], list[str]]:
     """Every case on every account: what broke, smallest account first, and what could not be run."""
+    found, failed = measure(game, account, cases, asks, kept)
+    return [one for one in found if one.problem], failed
+
+
+def measure(
+    game: LoadedGame, account: Account, cases: Sequence[Case], asks: Sequence[Ask], kept: Sequence[tuple[str, ...]]
+) -> tuple[list[Finding], list[str]]:
+    """Every case on every account, right or wrong, smallest account first, and what could not be run."""
     decided = frozenset(
         one.split(",")[0] for case in cases for one in (*case.without.companions, *case.having.companions)
     )
@@ -127,6 +144,8 @@ def run(
         base = keeping(account, systems)
         answers = dict(zip(states, game.ask([state.to(base, decided) for state in states], asks), strict=True))
         for case in cases:
+            if case.bare_only and systems:
+                continue
             before, after = answers[case.without], answers[case.having]
             for name in case.measured:
                 without, having = _number(before[name]), _number(after[name])
@@ -134,25 +153,29 @@ def run(
                     failed.append(f"{case.name}, {len(systems)} systems, {name}: {_why(before[name], after[name])}")
                     continue
                 peer = _number(answers[case.peer][name]) if case.peer else None
-                problem = _stated(case, before, after).problem(
-                    without, having, peer=peer, printed_as_percent=_is_percent(after, case.printed)
-                )
-                if problem:
-                    found.append(Finding(case, systems, name, without, having, problem))
+                try:
+                    stated = _stated(case, before, after)
+                except NoFigure as reason:
+                    failed.append(f"{case.name}, {len(systems)} systems, {name}: {reason}")
+                    continue
+                percent = _is_percent(after, case.printed)
+                problem = stated.problem(without, having, peer=peer, printed_as_percent=percent)
+                found.append(Finding(case, systems, name, without, having, problem))
     return found, failed
 
 
 def _stated(case: Case, before: dict[str, Loaded], after: dict[str, Loaded]) -> Property:
-    found = property_of(case.text)
+    found = case.states or property_of(case.text)
     if found is None:
         raise ValueError(f"no wording fits {case.text!r}")
     if not case.shown:
         return found
-    others, figure = _number(before[case.shown]), _number(after[case.shown])
-    if figure is None or others is None:
-        raise ValueError(f"the figure of {case.name}: {_why(before[case.shown], after[case.shown])}")
-    # A figure may hold other bonuses' parts. One the case leaves as it is stands whole.
-    if figure != others:
+    # A figure the game keeps in a map is not there at all before the bonus is.
+    others, figure = _number(before[case.shown]) or 0, _number(after[case.shown])
+    if figure is None:
+        raise NoFigure(f"the figure of {case.name}: {_why(before[case.shown], after[case.shown])}")
+    # A figure may hold other bonuses' parts. One the case leaves as it is stands whole, and so does a multiplier.
+    if figure != others and found.kind is not Kind.TIMES:
         figure -= others
     return Property(found.kind, figure)
 
