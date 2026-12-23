@@ -858,7 +858,7 @@
     {
       "sha256": "0e47e87bbe36198cbecc41943ea3cd8949f51e9350a4c125d67e3b7de9771ba4",
       "directory": "0e47e87bbe36",
-      "manifest": null,
+      "manifest": "8270407355869506898",
       "stated": "1.25",
       "steamBuild": "26365625",
       "captured": "2026-11-02 14:10:53",
@@ -873,7 +873,7 @@
     {
       "sha256": "f523d810d22ba308b2c458150d9cfbdfc9f75897a64c2f34dfed697b3e0d3ade",
       "directory": "f523d810d22b",
-      "manifest": null,
+      "manifest": "1688364494280900869",
       "stated": "1.26",
       "steamBuild": "27363209",
       "captured": "2026-12-14 14:09:37",
@@ -888,7 +888,7 @@
     {
       "sha256": "1692c575e909f127ff92cbc9de417f7dcab06b3c62d588ff73e9f425ab468339",
       "directory": "1692c575e909",
-      "manifest": null,
+      "manifest": "3672446920312714322",
       "stated": "1.27",
       "steamBuild": "27513843",
       "captured": "2026-12-19 09:56:49",
@@ -903,7 +903,7 @@
     {
       "sha256": "3a1f87cee740cab8e956c1fa1c6be6a9fea21f75a523abde9c6abb48027e0e3a",
       "directory": "3a1f87cee740",
-      "manifest": null,
+      "manifest": "7035348944154185679",
       "stated": "1.27",
       "steamBuild": "27539087",
       "captured": "2026-12-20 13:27:38",
