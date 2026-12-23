@@ -25,6 +25,8 @@ and the numbers are held against that one too. A finding that fits it is listed 
 | `1.05x` beside another `1.05x` | 1.05 x 1.05 | they add up first: 1.10x | 38 |
 | `-50% cost`, `30% cheaper` | half the price | the price divided by 1.50 | 39 |
 
+- Settled by the maintainer as no fault: the 39 divisions (Lava uses "100% cheaper" for half off) and the Amethyst Rhinestone. That leaves 40 to settle:
+  the 38 multipliers that add up, Profoun-tain and RNG Oxidizing Layer. The table above counts all 80 by what the run found.
 - For a multiplier in a shared sum the check is that the bonus gives something, and no more than its figure. For a price it is the division itself, or less where another bonus shares the divisor.
 - The game cannot mean the first reading of "cheaper" everywhere: on the full save the Gold Coupon's figure adds up to 7,479%, and with the proposed
   fixes the sneaking upgrades' price and the ninja's knocked-out time fall below 0. Those fixes must not be proposed as they stand.
