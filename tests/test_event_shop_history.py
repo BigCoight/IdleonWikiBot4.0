@@ -45,7 +45,7 @@ def test_the_history_holds_both_series_twelve_editions(cut_build: Version) -> No
     history = EventShopHistoryRepo.load(cut_build)
     builds = {one.build for row in history.as_list for one in row.editions}
     assert builds == {
-        "O2.12b", "O2.24", "O2.28", "O2.34b", "O2.38",
+        "0.2.12b", "0.2.24", "0.2.28", "0.2.34b", "0.2.38",
         "1.00e", "1.04", "1.06", "1.09", "1.13", "1.19", "1.20c",
     }
 
@@ -54,8 +54,8 @@ def test_a_returning_upgrade_is_one_row_with_every_event(cut_build: Version) -> 
     history = EventShopHistoryRepo.load(cut_build)
     storage = history.require("10")
     assert [(one.build, one.event, one.price) for one in storage.editions] == [
-        ("O2.28", "ValOn", 10),
-        ("O2.38", "SummerFRlessgo", 15),
+        ("0.2.28", "ValOn", 10),
+        ("0.2.38", "SummerFRlessgo", 15),
         ("1.06", "LovelyDovey", 15),
         ("1.20c", "CropFun", 20),
     ]
@@ -66,7 +66,7 @@ def test_a_renamed_upgrade_keeps_its_old_name_in_its_old_edition(cut_build: Vers
     # upgrade: keyed by name, it would be two rows.
     page = EventShopHistoryRepo.load(cut_build).require("17")
     assert [(one.build, str(one.name), one.price) for one in page.editions] == [
-        ("O2.38", "Extra Page", 22),
+        ("0.2.38", "Extra Page", 22),
         ("1.13", "Another Page", 50),
     ]
 

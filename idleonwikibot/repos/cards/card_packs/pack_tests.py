@@ -72,6 +72,7 @@ class PackTests:
         except ReadsSave:
             return True
         except RuleRefused:
+            # Probe: a test refused for any other term is no player's state; its refusal is raised where it is run (`holds`).
             return False
         return False
 
@@ -99,6 +100,7 @@ class PackTests:
         try:
             return real(run_recorded(code, self.fresh, dict.fromkeys(local, requirement)))
         except (RuleRefused, TypeError, ValueError):
+            # Probe: an amount the environment cannot work out is published as its code.
             return None
 
     def passes_named(self, outcomes: list[RollOutcome]) -> int | None:
@@ -114,7 +116,8 @@ class PackTests:
             try:
                 values = [self.holds(test, at) for at in range(PASS_PROBE)]
             except RuleRefused:
-                continue  # reported where the outcome's path is run
+                # Probe: a test that cannot be run singles out no pass; its refusal is reported where the outcome's path is run.
+                continue
             if len(set(values)) < 2:  # noqa: PLR2004 -- a test that never moves singles out no pass
                 continue
             common = Counter(values).most_common(1)[0][0]

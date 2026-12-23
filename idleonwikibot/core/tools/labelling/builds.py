@@ -58,7 +58,8 @@ def build(labels: TableLabels) -> Build:
     if declared is not None:
         kind, arguments, body = declared
         made.declares = True
-        made.imports.append(f"from idleonwikibot.repos._core.declared_sections import {kind}")
+        home = "section" if kind == "Section" else "declared_sections"
+        made.imports.append(f"from idleonwikibot.repos._core.{home} import {kind}")
         if shape.element is not None:
             made.constants.append(f"ELEMENT = {shape.element}")
         made.attributes.append(f"    rows = {kind}({labels.name}, {json.dumps(labels.section)}{arguments})")

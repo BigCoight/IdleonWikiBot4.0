@@ -384,11 +384,14 @@ def _counted(run: Callable[[int], float]) -> list[int]:
     """0, 1, 2, ... up to the first value ``run`` refuses.
 
     Raises:
-        RuleRefused: If it answers past :data:`MOST_ANSWERS`.
+        RuleRefused: If it answers nothing, a read that broke and not a count, or answers past
+            :data:`MOST_ANSWERS`.
     """
     for count in range(MOST_ANSWERS):
         try:
             run(count)
         except RuleRefused:
+            if count == 0:
+                raise
             return list(range(count))
     raise RuleRefused(f"the rule answers past {MOST_ANSWERS} values")

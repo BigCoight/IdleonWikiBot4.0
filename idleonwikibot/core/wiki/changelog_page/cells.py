@@ -25,9 +25,10 @@ from idleonwikibot.views.picture_index import PictureIndex, RowPicture
 CHANCE_WORDS = re.compile(r"\b(chance|odds|probability|rate)\b", re.IGNORECASE)
 
 
-#: A game id: letters, a number, and any letters after it (``GemQ20``,
-#: ``EquipmentNametag13``, ``Ore1Bar``). One the item table does not hold stays as written.
-_ID = re.compile(r"^[A-Za-z]+\d+[A-Za-z]*$")
+#: A game id: letters, any number, and any letters after it (``GemQ20``,
+#: ``EquipmentNametag13``, ``Ore1Bar``, ``PremiumGem``). One the item table does
+#: not hold stays as written.
+_ID = re.compile(r"^[A-Za-z]+\d*[A-Za-z]*$")
 
 
 #: Phrases a screen fills from a save, cut from a text with the rest of their line.
