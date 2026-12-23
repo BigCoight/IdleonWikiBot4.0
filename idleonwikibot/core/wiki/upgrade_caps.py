@@ -5,11 +5,14 @@ note written under the upgrade.
 from __future__ import annotations
 
 import math
+from collections.abc import Iterable
 from typing import TypedDict
 
 from idleonwikibot.core.wiki.curves import curve, curve_text
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.part import shown_name
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.table import PageRow, RowSource
 from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.models._core.types import whole_or_float
 from idleonwikibot.models.overrides.wiki.upgrade_cap_parts import (
@@ -18,6 +21,7 @@ from idleonwikibot.models.overrides.wiki.upgrade_cap_parts import (
 )
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.overrides.files import override_file
+from idleonwikibot.views.plumbing.bonus_index.hidden_caps import HiddenCap, HiddenCaps
 from idleonwikibot.views.upgrade_cap_parts import Part
 from idleonwikibot.views.upgrade_caps import Cap
 
@@ -64,6 +68,40 @@ def _said(one: Cap) -> str:
     if one.spends:
         return "Stops at " + cap + ", so " + one.spends + " add nothing to it."
     return "Stops at " + cap + "."
+
+
+
+#: The most bonuses a note names; more are counted.
+NAMED = bot_parameter(5, why="a longer list of names hides the limit it is about")
+
+
+def _hidden(one: HiddenCap) -> str:
+    limit = "{{Numdisplay|" + figure(one.limit, FIGURES) + "}}" + one.unit
+    others = listed(map(shown_name, one.shared)) if len(one.shared) <= NAMED else f"{len(one.shared)} other bonuses"
+    said = f"{one.about or 'It'} stops at {limit}"
+    if one.shared:
+        said = f"{said}, counting {others}" if one.about else f"Shares a limit of {limit} with {others}"
+    elif not one.about:
+        said = f"Stops at {limit}"
+    if one.level is not None:
+        said += f", at level {one.level}"
+    if one.doubled_by:
+        said += f", which it reaches only as a {one.doubled_by}"
+    if one.raised_to is not None:
+        said += f". {listed(map(shown_name, one.raised_by))} raise the limit, to {figure(one.raised_to)}{one.unit} at most"
+    return said + "."
+
+
+def hidden_cap_note(caps: Iterable[HiddenCap]) -> str | None:
+    """The note under a bonus the game stops short of what it shows (``Stops at {{Numdisplay|35}}%.``); None for no cap."""
+    return " ".join(map(_hidden, caps)) or None
+
+
+
+def cap_column(source: Source, repository: type[RowSource[PageRow]], key: object) -> dict[str, str]:
+    """``capNote`` for the row of ``repository`` with this key, or this name; no column where a page notes no hidden cap of it."""
+    note = hidden_cap_note(source.repo(HiddenCaps).of_row(repository.__name__, key))
+    return {} if note is None else {"capNote": note}
 
 
 def cap_fields(caps: tuple[Cap, ...], lines: list[str] | None = None) -> CapFields:

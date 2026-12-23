@@ -283,6 +283,8 @@ def _text_effect(args: argparse.Namespace, found: update_day.Findings) -> None:
     from idleonwikibot.repos.world_5.sailing.artifacts.sailing_artifact_repo import (
         SailingArtifactRepo,
     )
+    from idleonwikibot.views.bonus_caps import met_caps
+    from idleonwikibot.views.plumbing.bonus_index.hidden_caps import Loaded, unjudged
 
     loader = Loader.for_version(_build(args, found.label))
     others = (text_effect.capped(loader.get(SailingArtifactRepo).as_list)
@@ -290,6 +292,7 @@ def _text_effect(args: argparse.Namespace, found: update_day.Findings) -> None:
     found_now = text_effect.review(loader.get(StatBonusRepo).as_list, others)
     found.text_effect = [one.render() for one in found_now.open]
     found.text_effect += [f"stale verdict: {one.repository} {one.key}" for one in found_now.stale]
+    found.text_effect += [f"hidden cap, judge in hidden_caps.toml: {one}" for one in unjudged(met_caps(Loaded(loader.version)))]
 
 
 def _animations(args: argparse.Namespace, found: update_day.Findings, wiki: Wiki) -> None:

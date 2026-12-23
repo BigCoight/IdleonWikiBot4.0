@@ -83,6 +83,7 @@ from idleonwikibot.core.wiki.table import (
     Table,
     Tabs,
 )
+from idleonwikibot.core.wiki.upgrade_caps import cap_column
 from idleonwikibot.models._core.field_reads import is_class, is_model, own_attributes
 from idleonwikibot.models._core.types import ItemId
 from idleonwikibot.repos._core.base import AnyRepository
@@ -245,6 +246,12 @@ class Subject(_Checks):
             made = [table.row.of(one, self.source) for one in rows]
             return [*made] if table.columns else [one.published(self.source.item_name) for one in made]
         return [*rows]
+
+    def _data_row(self, table: Table[PageRow], row: Drawn, position: int) -> dict[str, Json]:
+        """A data-only table's row, with its ``capNote`` (:func:`core.wiki.upgrade_caps.cap_column`) where the table
+        names its rows' repository in ``caps``."""
+        out: dict[str, Json] = super()._data_row(table, row, position)
+        return out if table.caps is None else {**out, **cap_column(self.source, table.caps[0], self.read(row, table.caps[1]))}
 
     def _method_rows(self, name: str) -> list[Drawn]:
         """The rows the subject's method of that name makes: models, or records of its own."""

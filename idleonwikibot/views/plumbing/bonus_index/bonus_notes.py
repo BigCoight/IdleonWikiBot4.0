@@ -31,6 +31,7 @@ from idleonwikibot.repos.items.worn_item_repo import WornItemRepo
 from idleonwikibot.repos.plumbing.bonus_index.bonus_entry_repo import BonusEntryRepo
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.world_4.cape_vine.cape_vine_rules_facts import CapeVineRulesFacts
+from idleonwikibot.views.plumbing.bonus_index.hidden_caps import HiddenCap, HiddenCaps
 
 #: The rules (``block.dispatch``) a worn stat's rule multiplies into one worn total alone, each with the
 #: total and what the page calls the rows it sums. `factor_read` checks a rule's code reads one.
@@ -70,6 +71,7 @@ class BonusNote(Model):
     summed: Mismatch | None = Field(default=None, exclude=True)
     multiplies: str | None = Field(default=None, exclude=True)
     last_only: LastOnly | None = Field(default=None, exclude=True)
+    hidden_caps: list[HiddenCap] = Field(default=[], exclude=True)
 
 
 class BonusNotes(View[BonusNote]):
@@ -83,13 +85,15 @@ class BonusNotes(View[BonusNote]):
     stats: StatBonusRepo
     worn: WornItemRepo
     set_anew: CapeVineRulesFacts
+    caps: HiddenCaps
 
     def build(self) -> None:
         stats = self.stats.as_list
         texts, factors, totals = summed(stats), factored(stats), self._last_only(stats)
         for one in self.entries.as_list:
             self.add(one.bonus.listed, BonusNote(summed=texts.get((one.repository, one.key)),
-                                                 multiplies=factors.get(one.bonus), last_only=totals.get(one.bonus)))
+                                                 multiplies=factors.get(one.bonus), last_only=totals.get(one.bonus),
+                                                 hidden_caps=self.caps.of_bonus(one.bonus)))
 
     def _last_only(self, stats: list[StatBonus]) -> dict[BonusKey, LastOnly]:
         """Each bonus of a total the game sets anew from each row.

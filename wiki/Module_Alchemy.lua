@@ -220,7 +220,7 @@ function p.vials(frame)
             item = one.itemName and ('{{ItemDisplay|' .. one.itemName .. '}}') or '',
             score = one.score and tostring(one.score) or '',
             liquid = one.liquid and ('{{ItemDisplay|' .. LIQUIDS[one.liquid] .. '}}') or '',
-            text = text .. ((note and note ~= '') and ('<br>' .. note) or ''),
+            text = text .. (one.capNote and ('<br>' .. one.capNote) or '') .. ((note and note ~= '') and ('<br>' .. note) or ''),
         } }
     end
     return T.draw(frame, { name = 'vials', notes = reader(), caption = frame.args.caption,
@@ -372,10 +372,8 @@ local function cards(wanted)
         -- The game's font draws ] as a superscript 2 (BUG] is Bug²).
         local values = { number = figure(one.number), name = (T.name(one.name):gsub('%]', '²')), bonus = bonus,
             x1 = figure(one.x1), x2 = figure(one.x2), func = one.func or '' }
-        -- The most the bonus counts for where the game reads it; a reduction it shares with its vial says so.
-        if one.cap then
-            values.notes = 'Counts up to ' .. T.amount(one.cap) .. '%' .. (one.capSharedWithVial and ', with its vial' or '')
-        end
+        -- Where the game stops counting the bonus.
+        values.notes = one.capNote
         local types, costs = {}, {}
         for at, need in ipairs(one.materials) do
             if at == 1 then

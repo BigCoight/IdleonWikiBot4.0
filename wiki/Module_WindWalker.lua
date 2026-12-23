@@ -71,7 +71,10 @@ layout.compass = {
                 ['}'] = { kind = 'perLevel', field = 'multi_curve', form = 'multi' },
                 ['$'] = { kind = 'perLevel', field = 'dollar_curve' },
             },
-            under = { { kind = 'plain', field = 'dollar_note', small = true, italic = true } },
+            under = {
+                { kind = 'plain', field = 'dollar_note', small = true, italic = true },
+                { kind = 'plain', field = 'capNote', small = true, italic = true },
+            },
         },
         {
             kind = 'picture',

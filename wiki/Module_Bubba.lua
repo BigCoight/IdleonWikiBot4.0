@@ -50,6 +50,7 @@ layout.upgrades = {
                     },
                 },
             },
+            under = { { kind = 'plain', field = 'capNote', small = true, italic = true } },
             costs = {
                 kind = 'costs',
                 formula = { field = 'cost_formula' },

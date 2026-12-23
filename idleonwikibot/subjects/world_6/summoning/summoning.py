@@ -106,7 +106,7 @@ class Summoning(Subject):
 
     place = Place("Summoning")
 
-    upgrades = Table("_upgrades_rows", key="position", notes=False)
+    upgrades = Table("_upgrades_rows", key="position", notes=False, caps=(SummoningUpgradeRepo, "name"))
     stones = Table("_stones_rows", key="stone", notes=False)
     battles = Table("_battles_rows", key="name", notes=False)
     max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")

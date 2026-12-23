@@ -34,6 +34,9 @@ from idleonwikibot.views.plumbing.bonus_index.bonus_wordings import (
 from idleonwikibot.views.plumbing.bonus_index.bonus_wordings import (
     BonusWordings as BonusWordings,
 )
+from idleonwikibot.views.plumbing.bonus_index.hidden_caps import HiddenCap as HiddenCap
+from idleonwikibot.views.plumbing.bonus_index.hidden_caps import HiddenCaps as HiddenCaps
+from idleonwikibot.views.plumbing.bonus_index.hidden_caps import RowCaps as RowCaps
 from idleonwikibot.views.plumbing.bonus_index.stat_feeds import StatFed as StatFed
 from idleonwikibot.views.plumbing.bonus_index.stat_feeds import StatFeed as StatFeed
 from idleonwikibot.views.plumbing.bonus_index.stat_feeds import StatFeeds as StatFeeds

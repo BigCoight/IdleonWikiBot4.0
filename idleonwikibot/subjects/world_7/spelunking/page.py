@@ -11,6 +11,9 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_7.spelunking.spelunking_misc_drop_repo import (
     SpelunkingMiscDropRepo,
 )
+from idleonwikibot.repos.world_7.spelunking.spelunking_shop.spelunking_upgrade_repo import (
+    SpelunkingUpgradeRepo,
+)
 from idleonwikibot.subjects.world_7.spelunking.auto import spelunking_auto_rows
 from idleonwikibot.subjects.world_7.spelunking.misc_drops import SpelunkingDropChance
 from idleonwikibot.subjects.world_7.spelunking.rocks import (
@@ -77,7 +80,7 @@ class Spelunking(Subject):
 
     rocks = Table("_rocks_rows", key="name", notes=False)
     tunnels = Table("_tunnels_rows", key="name", notes=False)
-    upgrades = Table("_upgrades_rows", key="name", notes=False)
+    upgrades = Table("_upgrades_rows", key="name", notes=False, caps=(SpelunkingUpgradeRepo, "name"))
     elixirs = Table("_elixirs_rows", key="position", notes=False)
     hauls = Table("_hauls_rows", key="name", notes=False)
     amber = Table("_amber_rows", key="tier", notes=False)

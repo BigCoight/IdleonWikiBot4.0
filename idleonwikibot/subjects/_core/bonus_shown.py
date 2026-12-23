@@ -12,6 +12,7 @@ from idleonwikibot.core.wiki import declare as d
 from idleonwikibot.core.wiki.effect_notes import summed_note, total_note
 from idleonwikibot.core.wiki.numbers import signed_amounts
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.upgrade_caps import hidden_cap_note
 from idleonwikibot.models._core.common.counted_curve import CountedCurve
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.views.plumbing.bonus_index import index as bonus_views
@@ -20,7 +21,7 @@ from idleonwikibot.views.plumbing.bonus_index import index as bonus_views
 HIDDEN = ("repository", "key", "slot", "grant_text", "worn")
 
 #: The joined columns a page draws from and does not carry.
-JOINED = ("listed_name", "base", "picture_item", "worn_item", "wiki_words", "summed", "multiplies", "last_only")
+JOINED = ("listed_name", "base", "picture_item", "worn_item", "wiki_words", "summed", "multiplies", "last_only", "hidden_caps")
 
 
 class BonusShown(d.Shown[bonus_views.BonusListingRow]):
@@ -46,7 +47,8 @@ class BonusShown(d.Shown[bonus_views.BonusListingRow]):
         shown = one.shown_curve
         return super().of(one, source, name=one.listed_name, text=text, curve=shown.curve, fixed=shown.fixed,
                           growth=one.growth, reads_save=one.reads_save or None,
-                          effect_note=summed_note(one.summed), note=total_note(one.multiplies, one.last_only))
+                          effect_note=summed_note(one.summed), note=" ".join(filter(None, (total_note(one.multiplies, one.last_only),
+                                                      hidden_cap_note(one.hidden_caps or [])))) or None)
 
 class FeedShown(d.Shown[bonus_views.BonusListingRow]):
     """A bonus feeding one stat: its system, family, words, page and picture, with the name it has among

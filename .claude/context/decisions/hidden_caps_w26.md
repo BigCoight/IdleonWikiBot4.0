@@ -1,6 +1,19 @@
 # Hidden caps in every bonus group (W26): the list for the pick
 
-Build 1.27a. **Awaiting the maintainer's pick; nothing is published.** The rulings of `hidden_caps_w14.md` still hold.
+Build 1.27a. The rulings of `hidden_caps_w14.md` still hold.
+
+## The maintainer's answers (2026-12-23)
+
+1. Every new note in the list below goes in, except Killroy's "+1 Grade" and the Prehistoric Set, whose text and code disagree: those two go to L4.
+2. A bubble that meets its cap only as a Prisma Bubble gets a note, worded "which it reaches only as a Prisma Bubble".
+3. A limit that helps the player (a penalty held off zero) gets no note.
+4. **The 12 limits first left open**, settled from the rows (1.27a):
+   - Two are met and give notes, **for the maintainer to confirm with the change list**: the stamp material vials (Blue Flav 19.5 and Venison Malt 26 at vial level 13, doubled in the Laboratory: 91 of 90%), and the Cog Inventory (23 + 80 + 4 + Bubonic Burp's 13 is exactly 120, so the vial's doubling is lost).
+   - Never met: Gallery slots (16 of 19), Trimmed Construction (about 7 of 8), Research shapes (9 of 10), Harp strings (11 of 15), Magnifiers (far below 80), boat travel (about 28 minutes of 15).
+   - The screen shows the capped number itself: Fountain stack and areas, Sprout Capacity.
+   - Still open: Ninja Log (90%). One log gives at most 34; how far gold charms take the sum is not worked out. No note.
+
+Corrected while building: Eagle Eye stops at level 295, not 196 (its second effect's own curve). Reroll Pls is worded by its result, 40%, since the code raises the sum to the power 0.9. Attacks On Simmer, Blood Marrow, Eagle Eye, Tenteyecle and Printer Go Brrr already showed "Bonus n at most x" on the talent pages; the note replaces that line. Bonuses no stat formula reads (GIFTS ABOUND, Jeweled Cards, Reroll Pls and others) are in no bonus list, so their note shows on the upgrade only.
 
 ## How it was read
 

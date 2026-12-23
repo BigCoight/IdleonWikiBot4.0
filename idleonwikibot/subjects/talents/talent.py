@@ -390,7 +390,7 @@ class Talent(Subject):
 
     place = Place("Talents")
 
-    talents = Table("_talents_rows", key="id", notes=False)
+    talents = Table("_talents_rows", key="id", notes=False, caps=(TalentRepo, "id"))
 
     built_by = _payload
 

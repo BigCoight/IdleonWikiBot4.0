@@ -32,17 +32,15 @@ from typing import Any
 
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.data_page import NOTICE
-from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.core.wiki.upgrade_caps import FIGURES
+from idleonwikibot.core.wiki.upgrade_caps import cap_column
 from idleonwikibot.models._core.common.level_curve import LevelCurve
-from idleonwikibot.models._core.types import spaced, whole_or_float
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.general.skills.skill_repo import SkillRepo
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
-from idleonwikibot.repos.plumbing.bonus_index.bonus_cap_repo import BonusCapRepo
 from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_fill_facts import (
     AlchemyBubbleFillFacts,
 )
@@ -90,9 +88,7 @@ def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
     """
     items = source.repo(ItemRepo)
     fills = {(one.cauldron, one.position): one for one in source.repo(AlchemyBubbleFillFacts).as_list}
-    caps = source.repo(BonusCapRepo).of_rows(AlchemyBubbleRepo.__name__)
     bubbles = source.repo(AlchemyBubbleRepo)
-    vials = [key for key, one in bubbles.items() if one.cauldron == bubbles.groups()[VIALS]]
     cauldrons = bubbles.groups()[:VIALS]
     found: dict[str, list[dict[str, Any]]] = {name: [] for name in cauldrons}
     for key, one in bubbles.items():
@@ -129,12 +125,8 @@ def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
         fill = fills.get((cauldrons.index(one.cauldron), int(one.index)))
         if fill is not None:
             row.update({"dollar": fill.text} if fill.text is not None else {"dollarReadsSave": True})
-        # The most its bonus counts for where the game uses it; a vial sharing it named.
-        cap = caps.get(key)
-        if cap is not None and all(other.key in vials for other in cap.sharing):
-            row["cap"] = whole_or_float(figure(cap.counted, FIGURES))
-            if cap.sharing:
-                row["capSharedWithVial"] = True
+        # Where the game stops counting its bonus.
+        row.update(cap_column(source, AlchemyBubbleRepo, key))
     return found
 
 
@@ -285,7 +277,7 @@ class Alchemy(Subject):
     place = Place("Alchemy")
 
     shop = Table("_shop_rows", key="index", notes=False)
-    vials = Table("_vials_rows", key="name", notes=False)
+    vials = Table("_vials_rows", key="name", notes=False, caps=(AlchemyBubbleRepo, "name"))
     vialLevels = Table("_vialLevels_rows", key="level", notes=False)  # noqa: N815 - the module's name for the table
     sigils = Table("_sigils_rows", key="name", notes=False)
     values = Table("_no_rows", key="key", notes=False, values="_page_values")

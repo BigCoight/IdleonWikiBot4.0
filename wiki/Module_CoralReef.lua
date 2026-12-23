@@ -46,6 +46,7 @@ layout.kid = {
             },
             under = {
                 { kind = 'plain', noted = { note = 'after' } },
+                { kind = 'plain', field = 'capNote', small = true, italic = true },
                 { kind = 'plain', field = 'withCompanion', before = "''With the ", after = " pet:''", empty = '' },
                 {
                     kind = 'text',

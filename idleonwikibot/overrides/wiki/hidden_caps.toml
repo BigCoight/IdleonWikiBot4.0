@@ -1,0 +1,422 @@
+# CHECKED BY: `views.plumbing.bonus_index.hidden_caps` on every build: an entry whose cap the build no longer holds, or whose bonuses no longer come near it, is a problem; `update-checklist` lists each cap a bonus passes that no entry here judges.
+#
+# Which of the game's hidden caps a page notes, and how the note counts them.
+# The caps, the bonuses each counts and the most those reach are read from the game
+# (`BonusCapRepo`, `views/bonus_caps.py`); a person decides which a reader needs.
+# The five upgrade systems with doublers (`views/upgrade_caps.py`) note theirs without an entry.
+#
+# WRITTEN BY CODE: no. A person writes each entry; a regeneration cannot touch it.
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "Kazam Cauldron: GIFTS ABOUND"
+cap = 0.35
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "High-IQ Cauldron: COOKIN ROADKILL"
+cap = 75
+about = "The extra time"
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "High-IQ Cauldron: COOKIN ROADKILL"
+cap = 0.2
+about = "The lower cooldown"
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "High-IQ Cauldron: ALL FOR KILL"
+cap = 25
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "Kazam Cauldron: NINJA LOOTER"
+cap = 100
+unit = "x"
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "Power Cauldron: ROYAL RICHES"
+cap = 50
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "Quicc Cauldron: ANVILNOMICS"
+cap = 0.1
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "Power Cauldron: ORANGE BARGAIN"
+cap = 0.05
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "Quicc Cauldron: GREEN BARGAIN"
+cap = 0.05
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "High-IQ Cauldron: PURPLE BARGAIN"
+cap = 0.05
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "Kazam Cauldron: YELLOW BARGAIN"
+cap = 0.05
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "Kazam Cauldron: STARTUE EXP"
+cap = 0.5
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "Kazam Cauldron: UNDEVELOPED COSTS"
+cap = 0.05
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "Vials: BARLEY BREW"
+cap = 0.05
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "Power Cauldron: DOUBLE PAGEY"
+cap = 100
+reach = "the Prisma multiplier also counts the Rift Hivemind, the World 6 trophy and the purple sigils, whose most no row says: about 3.4x with them"
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "Quicc Cauldron: AFK EXPEXP"
+cap = 90
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "Quicc Cauldron: LIL BIG DAMAGE"
+cap = 0.8
+limit = "percent"
+about = "Mastery"
+without = ["Blind Adrenaline"]
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "Kazam Cauldron: SAMPLE IT"
+cap = 0.9
+limit = "percent"
+about = "Printer sample size"
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "Kazam Cauldron: PROWESESSARY"
+cap = 0.1
+limit = "percent"
+about = "Skilling Prowess"
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "Vials: BLUE FLAV"
+cap = 0.1
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "Vials: VENISON MALT"
+cap = 0.1
+
+[[noted]]
+repository = "AlchemyBubbleRepo"
+key = "Vials: BUBONIC BURP"
+cap = 120
+unit = " slots"
+limit = "cap"
+about = "The Cog Inventory"
+
+[[noted]]
+repository = "ItemRepo"
+key = "StampC8"
+cap = 10
+unit = " hours"
+level = true
+
+[[noted]]
+repository = "SpelunkingUpgradeRepo"
+key = "Amber on the Rocks"
+cap = 0.8
+without = ["Amber Supply Swap"]
+
+[[noted]]
+repository = "SpelunkingUpgradeRepo"
+key = "Amber Be Here"
+cap = 0.8
+without = ["Amber Supply Swap"]
+
+[[noted]]
+repository = "TalentRepo"
+key = "624"
+cap = 25
+level = true
+
+[[noted]]
+repository = "TalentRepo"
+key = "59"
+cap = 1.012
+level = true
+
+[[noted]]
+repository = "TalentRepo"
+key = "325"
+cap = 1
+level = true
+
+[[noted]]
+repository = "TalentRepo"
+key = "122"
+cap = 0.05
+slot = 0
+level = true
+
+[[noted]]
+repository = "TalentRepo"
+key = "310"
+cap = 99
+slot = 1
+level = true
+
+[[noted]]
+repository = "TalentRepo"
+key = "483"
+cap = 4
+slot = 1
+unit = " seconds"
+level = true
+
+[[noted]]
+repository = "TalentRepo"
+key = "32"
+cap = 70
+slot = 1
+level = true
+
+[[noted]]
+repository = "TalentRepo"
+key = "27"
+cap = 40
+about = "The reroll chance"
+limit = "cap"
+
+[[noted]]
+repository = "TalentRepo"
+key = "458"
+cap = 90
+about = "The chance to not consume food"
+raised_to = 98.0
+
+[[noted]]
+repository = "GameClassRepo"
+key = "MAESTRO"
+cap = 5
+slot = 0
+
+[[noted]]
+repository = "MenagerieBoostRepo"
+key = "7"
+cap = 50
+limit = "cap"
+unit = "x"
+level = true
+
+[[noted]]
+repository = "MenagerieBoostRepo"
+key = "15"
+cap = 14400
+unit = " seconds"
+level = true
+
+[[noted]]
+repository = "CardRepo"
+key = "Z24"
+cap = 10
+limit = "cap"
+unit = "%"
+
+[[noted]]
+repository = "CardRepo"
+key = "Z15"
+cap = 100
+limit = "cap"
+unit = ""
+
+[[noted]]
+repository = "CardRepo"
+key = "J20"
+cap = 20
+limit = "cap"
+unit = "%"
+
+[[noted]]
+repository = "CardRepo"
+key = "Z8"
+cap = 50
+limit = "cap"
+unit = "%"
+
+[[noted]]
+repository = "CardRepo"
+key = "Z5"
+cap = 20
+limit = "cap"
+unit = "%"
+
+[[noted]]
+repository = "SummoningUpgradeRepo"
+key = "Jeweled Cards"
+cap = 0.15
+
+[[noted]]
+repository = "SummoningUpgradeRepo"
+key = "Vrumbi"
+cap = 0.8
+about = "A Vrumbi's dodge chance"
+
+[[noted]]
+repository = "SummoningUpgradeRepo"
+key = "Dodge Roll"
+cap = 0.8
+about = "A Vrumbi's dodge chance"
+
+[[noted]]
+repository = "SummoningUpgradeRepo"
+key = "I Frames"
+cap = 0.8
+about = "A Vrumbi's dodge chance"
+
+[[noted]]
+repository = "CompassUpgrade"
+key = "Abomination Slayer XI"
+cap = 0.7
+
+[[noted]]
+repository = "CompassUpgrade"
+key = "Multishot"
+cap = 800
+about = "Multishot chance"
+
+[[noted]]
+repository = "CompassUpgrade"
+key = "Tempest Accuracy III"
+cap = 800
+about = "Multishot chance"
+
+[[noted]]
+repository = "CompassUpgrade"
+key = "Abomination Slayer XIV"
+cap = 800
+about = "Multishot chance"
+
+[[noted]]
+repository = "GrimoireUpgradeRepo"
+key = "Ribbon Winning"
+cap = 0.65
+
+[[noted]]
+repository = "BubbaUpgradeRepo"
+key = "Uber Gifts"
+cap = 5
+limit = "cap"
+unit = "x"
+
+[[noted]]
+repository = "CoralKidUpgradeRepo"
+key = "9"
+cap = 1
+level = true
+
+[[left]]
+repository = "LabJewelRepo"
+key = "Pyrite Navette"
+why = "the most Free Meal's limit is raised to, which its note says"
+
+[[left]]
+repository = "KillroySkullShopRepo"
+key = "15"
+why = "its text and code disagree: judged with the texts, not the caps"
+
+[[left]]
+repository = "EquipmentSetRepo"
+key = "PREHISTORIC_SET"
+why = "its text and code disagree: judged with the texts, not the caps"
+
+[[left]]
+repository = "ArmoryUpgradeRepo"
+key = "Support Camps"
+why = "min(1, bonus) asks only whether the upgrade is owned"
+
+[[left]]
+repository = "ArmoryUpgradeRepo"
+key = "Savage Strongholds"
+why = "min(1, bonus) asks only whether the upgrade is owned"
+
+[[left]]
+repository = "ArmoryUpgradeRepo"
+key = "Trader Profession"
+why = "counts the professions owned"
+
+[[left]]
+repository = "BreedingUpgradeRepo"
+key = "Failsafe Restitution Cloud"
+why = "its first level unlocks, which its text says"
+
+[[left]]
+repository = "BubbaUpgradeRepo"
+key = "Buyer Grin"
+why = "its one capped read asks only whether the upgrade is owned"
+
+[[left]]
+repository = "MineheadOpponent"
+key = "8"
+why = "the first purchases it names in its text, once per opponent beaten"
+
+[[left]]
+repository = "LegendTalentRepo"
+key = "Inevitable Builder"
+why = "its text says 1 additional slot"
+
+[[left]]
+repository = "DungeonItemRepo"
+key = "Stone of the Bulwark"
+why = "the +30% block chance its text says"
+
+[[left]]
+repository = "TalentRepo"
+key = "373"
+why = "stops at 2.1x of 2.2x, past the levels a player has"
+
+[[left]]
+repository = "TaskShopUpgradeRepo"
+key = "5:2"
+why = "its text says the first 3 purchases"
+
+[[left]]
+repository = "SummoningUpgradeRepo"
+key = "Re-Draw"
+why = "counts the re-draws left, no bonus"
+
+[[left]]
+repository = "GemShopItemRepo"
+key = "Usables/Dailies N' Resets/1"
+why = "the teleports held at once, which the purchase raises with it"
+
+[[left]]
+repository = "WorshipPrayerRepo"
+key = "Balance of Precision"
+why = "a penalty held off zero helps the player"
+
+[[left]]
+repository = "WorshipPrayerRepo"
+key = "Beefy For Real"
+why = "a penalty held off zero helps the player"
+
+[[left]]
+repository = "WorshipPrayerRepo"
+key = "Balance of Proficiency"
+why = "a penalty held off zero helps the player"

@@ -41,6 +41,7 @@ layout.family = {
                     },
                 },
             },
+            under = { { kind = 'plain', field = 'capNote', small = true, italic = true } },
         },
         { kind = 'number', head = 'Counts From Lv', id = 'from', field = 'from', format = '%d' },
     },

@@ -84,7 +84,7 @@ class Bubba(Subject):
 
     place = Place("Bubba")
 
-    upgrades = Table("upgrade_rows", key="name", files={"image_file": "BubbaUpgrade{number}.png"})
+    upgrades = Table("upgrade_rows", key="name", caps=(BubbaUpgradeRepo, "name"), files={"image_file": "BubbaUpgrade{number}.png"})
     gifts = Table(
         BubbaGiftRepo,
         key="name",

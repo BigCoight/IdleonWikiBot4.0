@@ -21,7 +21,7 @@ names its doubler (``doubledBy``).
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, NamedTuple, Protocol, TypedDict, runtime_checkable
+from typing import Any, NamedTuple, TypedDict
 
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.term_names import called_row
@@ -46,11 +46,9 @@ from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_max_levels_facts i
     MenagerieMaxLevelsFacts,
 )
 from idleonwikibot.subjects._core.bonus_shown import FeedShown
+from idleonwikibot.views.most_levels import most_levels
 from idleonwikibot.views.plumbing.bonus_index import index as bonus_views
 from idleonwikibot.views.upgrade_caps import doubled_most, doubling
-
-#: The fields a row holds its most levels in, as the export writes them.
-MOST_FIELDS = ("maxLevel", "max_level", "bonus.most", "most")
 
 #: The calls that answer 1 when the player owns the thing and 0 otherwise, by block and key.
 OWNED = frozenset({
@@ -67,35 +65,10 @@ UNNAMED = {
 }
 
 
-def _field(row: dict[str, Any], path: str) -> Any:
-    held: Any = row
-    for part in path.split("."):
-        held = held.get(part) if isinstance(held, dict) else None
-    return held
-
-
-@runtime_checkable
-class RaisesLevels(Protocol):
-    """A repository whose rows' most levels other things raise (`LegendTalentRepo`)."""
-
-    def raised_levels(self, key: str) -> int: ...
-
-
 def _most_levels(source: Source, repository: str, key: str) -> int | None:
     """The most levels the source's row can reach, or None where it names none."""
     by_name = {one.__name__: one for one in all_repositories()}
-    if repository not in by_name:
-        return None
-    held = source.repo(by_name[repository])
-    row = held.get(key)
-    if row is None:
-        return None
-    dumped = row.model_dump(by_alias=True, mode="json")
-    for path in MOST_FIELDS:
-        value = _field(dumped, path)
-        if isinstance(value, int | float) and not isinstance(value, bool) and value > 0:
-            return int(value) + (held.raised_levels(key) if isinstance(held, RaisesLevels) else 0)
-    return None
+    return most_levels(source.repo(by_name[repository]), key) if repository in by_name else None
 
 
 def _drawn(source: Source, entry: dict[str, Any], times: int, owned: bool) -> dict[str, Any]:

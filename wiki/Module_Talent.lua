@@ -382,9 +382,13 @@ local TOTALS = {
 local function rules(T, t)
     local lines = {}
     for _, one in ipairs(t.bounds or {}) do
-        lines[#lines + 1] = 'Bonus ' .. one.bonus .. (one.most and (' at most ' .. amount(one.most))
-            or (' at least ' .. amount(one.least)))
+        -- The bot's own note on a limit says more than the bound: both would say it twice.
+        if not (one.most and t.capNote) then
+            lines[#lines + 1] = 'Bonus ' .. one.bonus .. (one.most and (' at most ' .. amount(one.most))
+                or (' at least ' .. amount(one.least)))
+        end
     end
+    lines[#lines + 1] = t.capNote
     local buff = t.buff
     if buff and buff.seconds then
         lines[#lines + 1] = 'Lasts ' .. duration(buff.seconds) .. (buff.raisedBy and

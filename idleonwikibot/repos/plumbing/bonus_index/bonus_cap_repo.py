@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import NamedTuple
-
 from idleonwikibot.core.bonuses.caps import CappedExpression, Read
 from idleonwikibot.core.bonuses.resolve import Resolver
 from idleonwikibot.core.logic.canonical import canonical, text
@@ -19,13 +17,6 @@ from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.plumbing.rules.bonus_caps_facts import BonusCapsFacts
-
-
-class RowCap(NamedTuple):
-    """The most of one row's bonus that counts, and the bonuses sharing its cap."""
-
-    counted: float
-    sharing: tuple[StatBonusGrant, ...]
 
 
 class BonusCapRepo(Repository[BonusCap]):
@@ -54,17 +45,6 @@ class BonusCapRepo(Repository[BonusCap]):
                 continue
             if cap is not None and cap.render() not in self.by_key:
                 self.add(cap.render(), cap)
-
-    def of_rows(self, repository: str) -> dict[str, RowCap]:
-        """Where each row of ``repository`` stops counting first, by the row's key; a test of whether the row is held stops nothing."""
-        lowest: dict[str, RowCap] = {}
-        for cap in (one for one in self.as_list if not one.asks_only):
-            for bonus in cap.bonuses:
-                if bonus.grant.repository == repository and bonus.counted is not None \
-                        and (bonus.grant.key not in lowest or bonus.counted < lowest[bonus.grant.key].counted):
-                    sharing = tuple(one.grant for one in cap.bonuses if one.grant.term != bonus.grant.term)
-                    lowest[bonus.grant.key] = RowCap(bonus.counted, sharing)
-        return lowest
 
     def _cap(self, one: CappedCode, resolver: Resolver) -> BonusCap | None:
         """The cap with its bonuses; None where it reads no row or holds none back."""

@@ -55,6 +55,10 @@ LEVELLED: dict[tuple[str, str], type[MineheadUpgradeRepo | SushiStationUpgradeRe
     ("JellyOperation", "UpgradeQTY"): JellyUpgradeRepo,
 }
 
+#: The repositories of the systems whose rows note their own caps (:func:`upgrade_caps`).
+SYSTEMS = frozenset({ExoticMarketUpgradeRepo.__name__, GamingPaletteRepo.__name__, "GamingPalette",
+                     *(one.__name__ for one in LEVELLED.values())})
+
 #: The block counting the doublers a player owns.
 MENAGERIE = "MenagerieStuff"
 

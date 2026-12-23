@@ -9,11 +9,19 @@ import pytest
 from idleonwikibot.core.bonuses.caps import CappedExpression, amount_at
 from idleonwikibot.core.extract.facts import Record
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.wiki.upgrade_caps import cap_fields, cap_lines
+from idleonwikibot.core.wiki.upgrade_caps import cap_fields, cap_lines, hidden_cap_note
 from idleonwikibot.facts.plumbing.rules.bonus_caps import BONUS_CAPS
 from idleonwikibot.facts.shapes.values import rows, table
+from idleonwikibot.models.plumbing.bonus_index.bonus_cap import (
+    BonusCap,
+    CapHolds,
+    CappedBonus,
+)
+from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonusGrant
+from idleonwikibot.views.bonus_caps import Meets, MetCap, Reached
+from idleonwikibot.views.plumbing.bonus_index.hidden_caps import HiddenCap
 from idleonwikibot.views.upgrade_cap_parts import Part, shaped
-from idleonwikibot.views.upgrade_caps import Cap
+from idleonwikibot.views.upgrade_caps import Cap, Doubling
 
 G = "a.engine.getGameAttribute"
 
@@ -137,3 +145,30 @@ def test_each_capped_place_is_a_line_in_the_wiki_words_with_its_per_level_formul
         cap_lines("Bettah Numbahs", (*parts, Part("min", 7, 70, 0, per=.1)), 10)
     with pytest.raises(ValueError, match="caps no place"):
         cap_lines("Bettah Numbahs", (start, flat), 10)
+
+
+def _met(*reached: tuple[float | None, float | None, float]) -> MetCap:
+    """A cap whose bonuses each fill it at ``counted``, reach ``most`` and are doubled ``times``."""
+    held = [Reached(CappedBonus(grant=StatBonusGrant(repository="R", key=str(at), name=str(at), term="t"), counted=counted),
+                    most, Doubling("Prisma Bubble", times)) for at, (counted, most, times) in enumerate(reached)]
+    return MetCap(BonusCap(bound="min", cap=1, code="x", holds=CapHolds.Sum, bonuses=[one.bonus for one in held]), tuple(held))
+
+
+def test_a_cap_is_met_alone_together_only_doubled_or_not_at_all() -> None:
+    assert _met((35, 40, 1)).meets is Meets.Met
+    assert _met((90, 60, 1), (90, 40, 1)).meets is Meets.Met
+    assert _met((50, 25, 2)).meets is Meets.Matched
+    assert _met((50, 20, 2)).meets is Meets.Short
+    assert _met((50, None, 2)).meets is Meets.Open
+    assert _met((95, 40, 3)).needs_doubler
+    assert not _met((35, 40, 3)).needs_doubler
+
+
+def test_the_note_on_a_hidden_cap() -> None:
+    assert hidden_cap_note([]) is None
+    assert hidden_cap_note([HiddenCap(limit=35, unit="%", level=7)]) == "Stops at {{Numdisplay|35}}%, at level 7."
+    assert hidden_cap_note([HiddenCap(limit=95, unit="%", doubled_by="Prisma Bubble")]) == (
+        "Stops at {{Numdisplay|95}}%, which it reaches only as a Prisma Bubble.")
+    assert hidden_cap_note([HiddenCap(limit=80, unit="%", about="Mastery", shared=list("abcdef"))]) == (
+        "Mastery stops at {{Numdisplay|80}}%, counting 6 other bonuses.")
+    assert hidden_cap_note([HiddenCap(limit=80, unit="%", shared=["ANGELPIN"])]) == "Shares a limit of {{Numdisplay|80}}% with Angelpin."

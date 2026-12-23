@@ -171,6 +171,7 @@ class WindWalker(Subject):
     compass = Table(
         "compass_rows",
         key="name",
+        caps=(CompassUpgrade, "name"),
         filters=("group",),
         files={"picture_file": _compass_picture, "shared_picture_file": _compass_picture, "cost_file": lambda row: f"{row['dust']}.png" if row["dust"] else None},
         optional_pictures=("shared_picture_file",),

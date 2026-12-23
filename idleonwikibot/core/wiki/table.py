@@ -212,6 +212,7 @@ class Table[R: PageRow = Mapping[str, Json]]:
         pictures: For a data-only table: further fields naming a file on the
             wiki (a mapping row's own), which the bot checks before it publishes;
             ``optional_pictures`` those drawn only where the file exists.
+        caps: Its rows' repository and the field holding a row's key (or name) there: each carries its `HiddenCaps` note as ``capNote``.
         values: The table's own values, published once: a formula of the
             build's numbers, a heading the game writes. The name of a subject
             method returning them all, or each by its name: a function of the
@@ -228,8 +229,7 @@ class Table[R: PageRow = Mapping[str, Json]]:
         form: ``table``, ``upgrade`` or ``numbers`` where the content chooses wrongly;
             ``text`` for paragraphs, each row its columns' text.
         collapsible, collapsed, sortable: The table folds, starts folded, sorts.
-        max_level, min_level: Fields bounding a row's level box.
-        level: False draws no level boxes.
+        max_level, min_level, level: Fields bounding a row's level box; ``level`` False draws none.
         digits, placeholder: A level box's width and its empty text.
         title: The id of the column naming a row, or False for none.
         per_row: Entries drawn side by side.
@@ -263,8 +263,7 @@ class Table[R: PageRow = Mapping[str, Json]]:
         classes: Further classes on the table (``Building``).
         class_name: The table's classes as written, in place of those the
             options give (a converted table keeping its live order).
-        highlight: Each row's attributes, by a field's value (`Highlight`).
-        across, wide, style, attrs: As ``T.draw`` takes them.
+        highlight: Each row's attributes, by a field's value (`Highlight`); across, wide, style, attrs: as ``T.draw`` takes them.
 
     Reads:
         A repository or view (or a `Sampled`, or a method's rows), and how the page draws it.
@@ -294,6 +293,7 @@ class Table[R: PageRow = Mapping[str, Json]]:
     records: Mapping[str, Sequence[str]] = dataclasses.field(default_factory=dict)
     pictures: Sequence[str] = ()
     optional_pictures: Sequence[str] = ()
+    caps: tuple[type[RowSource[PageRow]], str] | None = None
     values: str | Mapping[str, str | Callable[[Sequence[R]], JsonLike]] | None = None
     caption: str = ""
     caption_anchor: bool = False
