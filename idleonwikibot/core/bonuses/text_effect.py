@@ -113,20 +113,51 @@ class Mismatch:
     def render(self) -> str:
         if self.kind in (ALL_STATS, SUMMED):
             where = f"reaches {', '.join(self.reaches) or 'none of them'}"
-        elif self.kind in (CAPPED, SCALED, PART, EXTRA, MISROUTED):
+        elif self.reaches:
+            where = f"read in {', '.join(self.stats)}, against {', '.join(self.reaches)}"
+        elif self.values:
             where = f"read as {', '.join(f'{one:g}' for one in self.values)}"
         else:
             where = f"read in {', '.join(self.stats)}"
         return f"{self.repository} {self.key} ({self.kind}): {self.text!r}, {where}"
 
 
-def _name(stat: StatBonus) -> str:
+def stat_name(stat: StatBonus) -> str:
     return stat.name or stat.id
 
 
-def _reach(stats: list[StatBonus]) -> dict[str, set[str]]:
+@dataclass(frozen=True, slots=True)
+class BonusRow:
+    """One row the stats read, with every grant that reads it."""
+
+    repository: str
+    key: str
+    name: str
+    text: str
+    #: Each stat that reads it, with the grant.
+    uses: tuple[tuple[StatBonus, StatBonusGrant], ...]
+
+    @property
+    def named(self) -> tuple[str, str, str, str, tuple[str, ...]]:
+        """What a :class:`Mismatch` says of the row: its repository, key, name, text and stats."""
+        return (self.repository, self.key, self.name, self.text, tuple({stat_name(stat): None for stat, _ in self.uses}))
+
+
+def rows_of(stats: Iterable[StatBonus]) -> list[BonusRow]:
+    """Each effect with words of each row the stats read, by repository, key and words."""
+    held: dict[tuple[str, str, str], list[tuple[StatBonus, StatBonusGrant]]] = defaultdict(list)
+    for stat in stats:
+        for grant in stat.grants:
+            if grant.text:
+                held[(grant.repository, grant.key, grant.text)].append((stat, grant))
+    return [BonusRow(repository, key, uses[0][1].name, text, tuple(uses))
+            for (repository, key, text), uses in sorted(held.items())]
+
+
+def reach_of(stats: Iterable[StatBonus]) -> dict[str, set[str]]:
     """Each stat's id, with the ids of every stat reading it through ``includes``, itself among them."""
-    named = {_name(one): one.id for one in stats}
+    stats = list(stats)
+    named = {stat_name(one): one.id for one in stats}
     readers: dict[str, set[str]] = defaultdict(set)
     for one in stats:
         for held in one.includes:
@@ -150,15 +181,15 @@ def mismatches(stats: Iterable[StatBonus]) -> list[Mismatch]:
     for stat in listed:
         for at, grant in enumerate(stat.grants):
             by_row[(grant.repository, grant.key)].append((stat, at))
-    reach = _reach(listed)
-    four = {one.id: _name(one) for one in listed if _name(one) in FOUR}
+    reach = reach_of(listed)
+    four = {one.id: stat_name(one) for one in listed if stat_name(one) in FOUR}
     found: list[Mismatch] = []
     for (repository, key), uses in sorted(by_row.items()):
         grants = [stat.grants[at] for stat, at in uses]
         text = next((one.text for one in grants if one.text), "")
         if not text:
             continue
-        names = tuple(dict.fromkeys(_name(stat) for stat, _ in uses))
+        names = tuple(dict.fromkeys(stat_name(stat) for stat, _ in uses))
         row = (repository, key, grants[0].name, text, names)
         kinds = {kind for one in grants for kind in one.stacks}
         if RAW_MULTIPLIER.search(text) and kinds and kinds <= PERCENT_KINDS:
@@ -169,13 +200,13 @@ def mismatches(stats: Iterable[StatBonus]) -> list[Mismatch]:
                 found.append(Mismatch(ALL_STATS, *row, reaches=tuple(four[one] for one in sorted(reached))))
         if SAYS_ALL_CHARACTERS.search(text) and all(one.term.startswith(OWN_TALENT) for one in grants):
             found.append(Mismatch(ALL_CHARACTERS, *row))
-        mates = [_mates(stat, stat.grants[at]) for stat, at in uses]
+        mates = [mates_of(stat, stat.grants[at]) for stat, at in uses]
         if SAYS_TIMES.search(text) and kinds == {"percent group"} and all(mates):
             found.append(Mismatch(SUMMED, *row, reaches=tuple({one: None for many in mates for one in many})))
     return found
 
 
-def _mates(stat: StatBonus, grant: StatBonusGrant) -> list[str]:
+def mates_of(stat: StatBonus, grant: StatBonusGrant) -> list[str]:
     """The names of the other rows ``grant`` is summed with in ``stat``, each once."""
     return list({one.name: None for one in stat.grants if grant.group and one.group == grant.group
                  and (one.repository, one.key) != (grant.repository, grant.key)})

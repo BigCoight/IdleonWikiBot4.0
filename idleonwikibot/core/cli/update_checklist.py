@@ -277,6 +277,8 @@ def _unread(args: argparse.Namespace, found: update_day.Findings) -> None:
 def _text_effect(args: argparse.Namespace, found: update_day.Findings) -> None:
     """Part 3d: the bonus rows whose text and effect disagree that no one has judged, and the verdicts that
     no longer fit."""
+    from idleonwikibot.core.bonuses import code_checks
+    from idleonwikibot.core.bonuses.game_code import GameCode
     from idleonwikibot.repos._core.loader import Loader
     from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
     from idleonwikibot.repos.world_5.divinity.divinity_god_repo import DivinityGodRepo
@@ -287,7 +289,15 @@ def _text_effect(args: argparse.Namespace, found: update_day.Findings) -> None:
     loader = Loader.for_version(_build(args, found.label))
     others = (text_effect.capped(loader.get(SailingArtifactRepo).as_list)
               + text_effect.scaled(loader.get(DivinityGodRepo).as_list))
-    found_now = text_effect.review(loader.get(StatBonusRepo).as_list, others)
+    stats = loader.get(StatBonusRepo).as_list
+    archive_root: Path = args.archive_root
+    exported: Path = args.exported_root
+    resolved = bundle_for(Archive(archive_root), found.label)
+    assert resolved.source is not None
+    unnamed = unread_rows.unread_rows(resolved.source.data, loader.version).unnamed
+    others += code_checks.code_mismatches(stats, GameCode.load(found.label, exported), unnamed,
+                                          code_checks.text_groups())
+    found_now = text_effect.review(stats, others)
     found.text_effect = [one.render() for one in found_now.open]
     found.text_effect += [f"stale verdict: {one.repository} {one.key}" for one in found_now.stale]
 

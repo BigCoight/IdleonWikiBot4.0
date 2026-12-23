@@ -59,6 +59,7 @@ import argparse
 from idleonwikibot.core.cli import (
     app,
     archive,
+    bonus_evidence,
     changelog,
     check,
     commands,
@@ -179,6 +180,7 @@ COMMAND_MODULES = (
     not_yet_read,
     facts_history,
     archive,
+    bonus_evidence,
     changelog,
     images,
     sprites,

@@ -12,6 +12,13 @@ from typing import Any, Self
 
 from pydantic import BaseModel
 
+from idleonwikibot.core.bonuses.code_checks import (
+    NEVER_ROLLED,
+    OTHER_INDEX,
+    SHORT_GROUP,
+    WRITTEN,
+    WRONG_STEP,
+)
 from idleonwikibot.core.bonuses.text_effect import (
     ALL_CHARACTERS,
     ALL_STATS,
@@ -74,6 +81,18 @@ def mismatch_note(found: Mismatch | MismatchRow) -> str:
         steps = [f"{more:g} more a level past level {past:g}" for more, past in zip(found.values[::2], found.values[1::2],
                                                                                    strict=True)]
         return f"The game's text gives one amount a level; its code also adds {listed(steps)}."
+    if found.kind == WRITTEN:
+        return (f"The game's text gives this as a multiplier of its own; its code adds it to one percentage sum with "
+                f"{_others(found.reaches)}.")
+    if found.kind == NEVER_ROLLED:
+        return "The game's code never rolls this chance: it does nothing until the chance is 100%, then it always works."
+    if found.kind == WRONG_STEP:
+        said, applied = found.values
+        return f"The game's text pays for every {said:g}; its code pays for every {applied:g}."
+    if found.kind == SHORT_GROUP:
+        return f"The game's code does not apply this to {listed(found.reaches)}."
+    if found.kind == OTHER_INDEX:
+        return f"Nothing in the game's code reads this bonus: it reads {listed(found.reaches)} in its place."
     if found.kind == MISROUTED:
         at, length = found.values
         return (f"The game's code never applies this upgrade: it reads the Spelunking shop's upgrade {at:g} in its "

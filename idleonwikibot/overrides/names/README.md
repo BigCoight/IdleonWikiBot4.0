@@ -2,7 +2,7 @@
 
 A file here claims *this thing is identified as X*, and the identification needs evidence.
 
-29 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
+30 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
 
 | File | What it controls | Read by | Written by code | Check |
 | --- | --- | --- | --- | --- |
@@ -33,5 +33,6 @@ A file here claims *this thing is identified as X*, and the identification needs
 | `section_indexes/` | What each entry of a ragged section holds | `core/naming/store.py`, `core/naming/subjects/section_indexes.py`, `core/tools/reports/index_atlas.py`, `core/tools/reports/question_finders.py`, `repos/_core/overrides/sections.py` | -- | CHECKED BY: `core.wiki.override_claims.index_claims` on every update: each entry a repository reads by name is still where its `first` says; an entry a rule names is claimed only on the builds whose code names the rule. |
 | `stat_names.toml` | What a player calls each stat the game computes. | `repos/plumbing/bonus_index/stat_lists.py` | no | CHECKED BY: `StatBonusRepo` on every run: a named rule that is not a stat of the build, or a store rule not read, is reported. |
 | `text_effect.toml` | Rows `core.bonuses.text_effect` reports whose text and effect a person has judged. | `core/bonuses/text_effect.py` | no | CHECKED BY: `core.bonuses.text_effect`: a judgement holds only while the row's key and text match, so a build that changes the row lists it again on `update-checklist`. |
+| `text_groups.toml` | The groups a bonus's text names ("all caverns", "all skills"), and the stats each stands for. | `core/bonuses/code_checks.py` | no | CHECKED BY: `core.bonuses.code_checks.short_groups` on `update-checklist`: every member is a stat of the build, or the check refuses by name. |
 | `unread_bonuses.toml` | Bonus rows the game shows whose number no call in its code asks for, judged. | `core/bonuses/unread_rows.py` | no | CHECKED BY: `core.bonuses.unread_rows`: a judgement holds only while the row's text matches, so a build that changes the row lists it again on `update-checklist`. |
 | `worship_totem_names.toml` | The Worship totems whose name the game's totem list leaves as a placeholder. | `repos/world_3/worship/worship_totem_repo.py` | no | CHECKED BY: `WorshipTotemRepo`: the name is taken only while the achievement description holds it. |

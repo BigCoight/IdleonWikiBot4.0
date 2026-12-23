@@ -853,6 +853,18 @@ on a build as part 3b.
 python -m idleonwikibot unread-bonuses --version 1.23
 ```
 
+### `bonus-evidence`
+
+Writes, for every bonus the stat formulas read, its words, its values, the
+stats it reaches and the code around each read: one page a repository under
+`evidence/` in the build's export, with the bonuses that have no words or no
+code found listed apart. It is what a reader judges a bonus's text against.
+Needs the build's `export` and `logic`.
+
+```bash
+python -m idleonwikibot bonus-evidence --version 1.23
+```
+
 ### `wiki-sailing-map`
 
 Draws the Sailing map from a build's own pictures, numbered, into the export.
