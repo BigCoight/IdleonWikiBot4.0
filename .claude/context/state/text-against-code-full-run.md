@@ -3,15 +3,16 @@
 4,220 bonuses were read against the game's code: 3,528 agree, 314 could not be settled and 378 were called wrong. Of those, 28 were judged already in
 `text_effect.toml`, 30 were found by the pilot and the re-test, and 15 were faults of our own evidence. The other 305 went to a second reader who tried
 to disprove each one with the rule tool: 262 stood, 22 were refuted and 21 stayed unproven. A check against the game's own code then
-dropped 4, settled 2 of the unproven ones as real, joined 1 pair and added 1.
+dropped 8, settled 2 of the unproven ones as real, joined 1 pair and added 1.
 
-**262 findings are listed here.** None is posted, on the wiki, or in `text_effect.toml`. The fixes are proposals; none was run in the game.
+**258 findings are listed here.** None is posted, on the wiki, or in `text_effect.toml`. The fixes are proposals; none was run in the game.
 
-- **high** (144): the figure, the target or the limit is plainly another than the text's.
+- **high** (139): the figure, the target or the limit is plainly another than the text's.
 - **medium** (100): the text's wording decides it. A percentage off that is divided, a multiplier that is added to others, or an effect the text leaves out.
-- **low** (18): the difference shows only at levels few reach, or the text can be read both ways.
+- **low** (19): the difference shows only at levels few reach, or the text can be read both ways.
 
-"Read in the game's code" marks a finding also checked in the game's own file. The others rest on the evidence and, where a rule can be run, on the
+"Read in the game's code" marks a finding also checked in the game's own file. Findings whose size depends on a unit (a missing `/100`, points against percent) were
+followed to where the number is used. The others rest on the evidence and, where a rule can be run, on the
 rule tool; a script matched the quoted code against the evidence, apart from a few findings that
 quote more than one rule and carry a remark. "Applied" figures that depend on other bonuses name the ones assumed.
 
@@ -289,14 +290,14 @@ right: cache.DNSM.StarSigns.TimeCandy = 15 + cache.DNSM.StarSigns.TimeCandy
 
 **What the code gives.** The code adds 2 plain critters to the base number a trap gives, before the multipliers. That base starts at 10, so a player with no other base bonus does get 12 instead of 10, which is 20%. Seven other terms, among them a vial, a Post Office box and shiny pets, are part of the same base. Once they bring it to 30 (an example figure), the sign takes it from 30 to 32, which is 6.7%, and the share shrinks further as the base grows.
 
-Shown: +20% (30 to 36). Applied: +6.7% (30 to 32) with a base of 30; +20% only at the bare base of 10. Confidence: high; read in the game's code.
+Shown: +20% (30 to 36). Applied: +6.7% (30 to 32) with a base of 30; +20% only at the bare base of 10. Confidence: low; read in the game's code.
 
 ```
 wrong: return floor(…7 other terms… + cache.DNSM.StarSigns.pctCritter)
 right: return floor((…7 other terms…) * (1 + cache.DNSM.StarSigns.pctCritter / 100)) (with the sign setting 20 instead of 2)
 ```
 
-### World 2/Alchemy/Alchemy Bubbles (16)
+### World 2/Alchemy/Alchemy Bubbles (15)
 
 #### ALL FOR KILL
 
@@ -322,19 +323,6 @@ Shown: 112.1% longer at level 1000. Applied: 75% longer. Confidence: high.
 ```
 wrong: (1 + min(cache.DNSM.AlchBubbles.AlchemyACTIVE, 75) / 100)
 right: (1 + cache.DNSM.AlchBubbles.AlchemyACTIVE / 100)
-```
-
-#### GOSPEL LEADER
-
-**What it says.** The bubble GOSPEL LEADER says it gives +{% Max Charge per 10 Worship levels. With a bubble figure of 30 and Worship level 100, that reads as 10 times +30%, so +300% Max Charge.
-
-**What the code gives.** The code multiplies the bubble's figure by the number of full 10 Worship levels and adds the result as plain charge points, like the Worship stamp does. With a figure of 30 and Worship level 100 it adds 300 charge, whatever the Max Charge was. A player with 500 Max Charge from elsewhere gets 800, while +300% would give 2000. It pays less than the text when the rest of the Max Charge is over 100, and more when it is under 100.
-
-Shown: 2000 Max Charge (500 with +300%). Applied: 800 Max Charge (500 + 300). Confidence: high.
-
-```
-wrong: (StampBonus("WorshipMax") + cache.DNSM.AlchBubbles.maxCharge * floor(save.Lv0[9] / 10))
-right: StampBonus("WorshipMax"), with the whole sum inside max(50, …) multiplied by (1 + cache.DNSM.AlchBubbles.maxCharge * floor(save.Lv0[9] / 10) / 100)
 ```
 
 #### MAGE IS BEST
@@ -2633,20 +2621,7 @@ wrong: cache.DNSM.CauldStatDNzz += Summoning("VaultUpgBonus", 42, 0)
 right: (1 + cache.DNSM.CauldStatDNzz / 100) * (1 + Summoning("VaultUpgBonus", 42, 0) / 100)   (with the += line removed)
 ```
 
-### Cards (7)
-
-#### Frigid Soul Card
-
-**What it says.** The Frigid Soul Card (and the Oozie Soul Card with the same words) says +7% Max Charge per card level, so +49% at card level 7.
-
-**What the code gives.** The game adds the card's number to the worship charge capacity as plain charge, 7 per card level, not as a percentage of the capacity. At card level 7 a capacity of 200 becomes 249, which is +24.5% instead of +49%, and a capacity of 1,000 would become 1,049, which is +4.9%. The capacity is also never below 50, so while all charge bonuses together are under 50 the card changes nothing. Only at a capacity of exactly 100 is +49 the same as +49%.
-
-Shown: +49% at card level 7. Applied: +49 charge at card level 7 (+4.9% on a capacity of 1,000). Confidence: high.
-
-```
-wrong: floor(max(50, (CardBonus(52 = +{% Max Charge) + cache.DNSM.BoxRewards["18b"]) + (…)))
-right: floor(max(50, (1 + CardBonus(52 = +{% Max Charge) / 100) * (cache.DNSM.BoxRewards["18b"] + (…))))
-```
+### Cards (6)
 
 #### Glowfish Card
 
@@ -2741,20 +2716,7 @@ wrong: (5 * Summoning("EventShopOwned", 42, 0) + (1 + Talent(1, 26 = CMON OUT CR
 right: (1 + 0.5 * Summoning("EventShopOwned", 42, 0)) * (1 + Talent(1, 26 = CMON OUT CRYSTALS) / 100) * (…) * (1 + Talent(1, 619 = CRYSTALS 4 DAYYS) / 100) * (1 + StampBonus("CrySpawn") / 100) * (…) / 2000
 ```
 
-### Items (6)
-
-#### Prayday Stamp
-
-**What it says.** The Prayday Stamp says it gives +{% Max Charge, where { is the stamp's value, 1 per level. At level 100 a player with 200 max charge would expect 400.
-
-**What the code gives.** The code adds the stamp's value to max charge as plain points. At stamp level 100 a player with 200 max charge gets 300, a rise of 50% and not 100%. The higher the player's max charge is, the smaller the share the stamp adds. Max charge is also never below 50, so while all the sources together come to less than 50 the stamp changes nothing.
-
-Shown: 400 max charge (+100%) at stamp level 100, from 200. Applied: 300 max charge (+100 points) at stamp level 100, from 200. Confidence: high.
-
-```
-wrong: return floor(max(50, (…) + ((GetBuffBonuses(475, 2) + (StampBonus("WorshipMax") + cache.DNSM.AlchBubbles.maxCharge * floor(save.Lv0[9] / 10))) + …)))
-right: return floor(max(50, ((…) + ((GetBuffBonuses(475, 2) + (cache.DNSM.AlchBubbles.maxCharge * floor(save.Lv0[9] / 10))) + …)) * (1 + StampBonus("WorshipMax") / 100)))
-```
+### Items (5)
 
 #### Multitool Stamp
 
@@ -2862,7 +2824,7 @@ wrong: (1 + (GetSetBonus("SECRET_SET", "Bonus", 0, 0) + 50 * Companions(174)) / 
 right: (1 + GetSetBonus("SECRET_SET", "Bonus", 0, 0) / 100) * (1 + 50 * Companions(174) / 100)
 ```
 
-### Talents (19)
+### Talents (18)
 
 #### Blind Adrenaline
 
@@ -2966,19 +2928,6 @@ Shown: +14.3% AFK gains for every specialized skill at level 100. Applied: +14.3
 ```
 wrong: cache.DNSM.AFKgainzzDNz = (0.5 + (…8 other terms… + Talent(1, 449 = ACTIVE AFK'ER)) / 100) * cache.DNSM.AFKgainzzALLmulti
 right: the same term, + Talent(1, 449 = ACTIVE AFK'ER), added to the sum of each other specialized skill's AFK rate (AFKgainrates.Laboratory and so on), whose code is not in the evidence
-```
-
-#### Charge Syphon
-
-**What it says.** The second value of Charge Syphon is given as a percentage of Max Charge for 1 minute. The talent's row works it out as 4,000 + 1,000 per level, so at level 100 the text reads +104,000% Max Charge.
-
-**What the code gives.** While the buff is on, the code adds the talent's second value to Max Charge as plain points, in the same sum as the other flat bonuses. A player with 480 Max Charge at talent level 100 goes to 104,480, where +104,000% of 480 would give 499,680. The two agree only for a player whose Max Charge is 100; above that the player gets less than the text says, below it more.
-
-Shown: 499,680 Max Charge (480 raised by 104,000%, level 100). Applied: 104,480 Max Charge. Confidence: high.
-
-```
-wrong: (GetBuffBonuses(475, 2) + (…)) + round(…) * max(cache.DNSM.AlchBubbles.worshipACTIVE, 1)
-right: ((…) + round(…) * max(cache.DNSM.AlchBubbles.worshipACTIVE, 1)) * (1 + GetBuffBonuses(475, 2) / 100)
 ```
 
 #### Attacks On Simmer
@@ -3149,6 +3098,10 @@ right: max(cache.DNSM.FamBonusQTYs[66], 1) * (1 + (…) / 100)
 - All Food Effect (card set): it also reaches boost foods, not health food alone.
 - Rift Hivemind: it pays 5 Prisma Bubbles when owned and 2 more when upgraded, 7 in all.
 - Billcye Tri: the chance for an extra box is rolled when an order is completed.
+- Gospel Leader: Worship charge is itself shown as a percentage ("current / max %" on the skill page), so adding the figure to the maximum is what "+X% Max Charge" says.
+- Frigid Soul Card (Max Charge): the same.
+- Prayday Stamp (Max Charge): the same.
+- Charge Syphon (Max Charge): the same.
 
 ### Refuted by the second reader
 
