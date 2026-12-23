@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 
 import pytest
 
@@ -12,14 +13,19 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.upgrade_caps import cap_fields, cap_lines, hidden_cap_note
 from idleonwikibot.facts.plumbing.rules.bonus_caps import BONUS_CAPS
 from idleonwikibot.facts.shapes.values import rows, table
+from idleonwikibot.models.overrides.wiki.hidden_caps import HiddenCapsFile
 from idleonwikibot.models.plumbing.bonus_index.bonus_cap import (
     BonusCap,
     CapHolds,
     CappedBonus,
 )
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonusGrant
+from idleonwikibot.repos._core.loader import Loader
+from idleonwikibot.repos._core.overrides.files import override_file
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.plumbing.bonus_index.bonus_cap_repo import BonusCapRepo
 from idleonwikibot.views.bonus_caps import Meets, MetCap, Reached
-from idleonwikibot.views.plumbing.bonus_index.hidden_caps import HiddenCap
+from idleonwikibot.views.plumbing.bonus_index.hidden_caps import HiddenCap, HiddenCaps
 from idleonwikibot.views.upgrade_cap_parts import Part, shaped
 from idleonwikibot.views.upgrade_caps import Cap, Doubling
 
@@ -172,3 +178,30 @@ def test_the_note_on_a_hidden_cap() -> None:
     assert hidden_cap_note([HiddenCap(limit=80, unit="%", about="Mastery", shared=list("abcdef"))]) == (
         "Mastery stops at {{Numdisplay|80}}%, counting 6 other bonuses.")
     assert hidden_cap_note([HiddenCap(limit=80, unit="%", shared=["ANGELPIN"])]) == "Shares a limit of {{Numdisplay|80}}% with Angelpin."
+
+
+def test_a_row_holds_the_caps_named_for_it_with_the_games_figures(cut_build: Version) -> None:
+    held = Loader.for_version(cut_build).get(HiddenCaps)
+    said = {name: hidden_cap_note(held.of_row(repository, name)) for repository, name in (
+        ("AlchemyBubbleRepo", "GIFTS ABOUND"), ("AlchemyBubbleRepo", "ANVILNOMICS"),
+        ("AlchemyBubbleRepo", "VENISON MALT"), ("ItemRepo", "Ball Timer Stamp"), ("MenagerieBoostRepo", "7"))}
+    assert said == {
+        "GIFTS ABOUND": "Stops at {{Numdisplay|35}}%.",
+        "ANVILNOMICS": "Stops at {{Numdisplay|90}}%, which it reaches only as a Prisma Bubble.",
+        "VENISON MALT": "Shares a limit of {{Numdisplay|90}}% with Blue Flav.",
+        "Ball Timer Stamp": "Stops at {{Numdisplay|10}} hours, at level 150.",
+        "7": "Stops at {{Numdisplay|50}}x, at level 49.",
+    }
+    meal, = held.of_row("TalentRepo", "Free Meal")
+    assert (meal.limit, meal.raised_to, len(meal.shared)) == (90, 98, 5)
+    assert held.of_row("TalentRepo", "No Such Talent") == []
+
+
+def test_every_cap_the_file_names_is_one_the_newest_build_holds(newest: Callable[[], Version]) -> None:
+    version = newest()
+    loader = Loader.for_version(version)
+    if not loader.get(BonusCapRepo).as_list:
+        pytest.skip("the newest build's facts were read before `bonus_caps` was one: extract --facts-only")
+    held = {key for key, _ in loader.get(HiddenCaps).items()}
+    assert held == {f"{one.repository}|{one.key}" for one in override_file(HiddenCapsFile).noted}
+    assert "HiddenCaps" not in version.problems_by_repository()
