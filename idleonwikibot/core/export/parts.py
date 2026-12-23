@@ -45,6 +45,9 @@ class RepoResult:
     failed: str | None = None
     #: True when the problems are already in the caller's ``Version``.
     recorded: bool = False
+    #: Problems its dependencies recorded where they built beside it, by repository: a worker's,
+    #: which the caller's ``Version`` never saw.
+    beside: dict[str, list[str]] = field(default_factory=dict)
 
 
 def model_names(models: tuple[type[Model], ...]) -> list[tuple[str, str]]:
@@ -118,6 +121,8 @@ def start_worker(label: str, sections_root: str, strict: bool) -> None:
 
 
 def work(name: str, root: str, typescript: bool, tolerant: bool) -> RepoResult:
-    result = build_one(_worker["version"], by_name(name), Path(root), typescript, tolerant)
+    version: Version = _worker["version"]
+    result = build_one(version, by_name(name), Path(root), typescript, tolerant)
     result.recorded = False
+    result.beside = {one: found for one, found in version.problems_by_repository().items() if one not in (name, "")}
     return result
