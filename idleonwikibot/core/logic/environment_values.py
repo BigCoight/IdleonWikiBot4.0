@@ -34,6 +34,14 @@ def entry_of(held: Mapping[str, GameValue] | Mapping[int, GameValue], step: int 
     return 0
 
 
+def entries_set(slots: Mapping[tuple[str, Path], GameValue], slot: Fresh) -> int:
+    """The entries the save list ``slot`` holds at least: up to the last one ``slots`` sets in it."""
+    depth = len(slot.path)
+    steps = [path[depth] for attribute, path in slots
+             if attribute == slot.attribute and len(path) > depth and path[:depth] == slot.path]
+    return max((one + 1 for one in steps if isinstance(one, int)), default=0)
+
+
 class Sections(dict[str, GameValue]):
     """The build's sections as ``CustomLists.h`` holds them, each read when a rule first reads it."""
 

@@ -38,6 +38,7 @@ from idleonwikibot.core.logic.environment_values import (
     GameValue,
     Path,
     Sections,
+    entries_set,
     entry_of,
 )
 from idleonwikibot.core.logic.run_rule import (
@@ -258,7 +259,7 @@ class EnvironmentRunner(RuleRunner):
     def _member(self, node: Node, target: GameValue, key: GameValue) -> GameValue:
         if isinstance(target, Fresh):
             if key == "length":
-                return len(self._as_list(target))
+                return max(len(self._as_list(target)), entries_set(self.environment.slots, target))
             return self._ended(target.at(key), node)
         found: GameValue = super()._member(node, target, key)
         return found
