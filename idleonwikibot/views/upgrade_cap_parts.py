@@ -86,7 +86,7 @@ def capped_parts(source: Repositories, block: str, key: str) -> Mapping[int, tup
         try:
             part = shaped(partial(cap.at, cap.reads[0]), cap.bound, cap.cap, cap.counted(cap.reads[0]))
         except RuleRefused as error:
-            source.version.problem(f"upgrade cap part {cap.reads[0].term}: {error}")
+            source.repo(BonusCapsFacts).refused(f"upgrade cap part {cap.reads[0].term}", error)
             continue
         if part.reached is not None or part.per is not None or part.most is not None:
             found.setdefault(call.number, []).append(part)

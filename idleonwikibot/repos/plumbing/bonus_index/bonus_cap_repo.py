@@ -41,7 +41,7 @@ class BonusCapRepo(Repository[BonusCap]):
             try:
                 cap = self._cap(one, resolver)
             except RuleRefused as error:
-                self.version.problem(f"BonusCapRepo: {one.bound}({one.cap}, {one.rule.expression[:80]}): {error}")
+                self.refused(f"{one.bound}({one.cap}, {one.rule.expression[:80]})", error)
                 continue
             if cap is not None and cap.render() not in self.by_key:
                 self.add(cap.render(), cap)
