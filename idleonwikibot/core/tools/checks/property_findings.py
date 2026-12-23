@@ -48,10 +48,10 @@ class Told:
         now, fixed = _judged(self.now), _judged(self.fixed)
         if not any(one.problem for one in now):
             return "holds"
-        if all(one.without == one.having for one in (*self.now, *self.fixed)):
-            return "moves nothing, so the case or the bonus is not on"
         if self.row.text_fix:
             return "breaks, the text is to change"
+        if all(one.without == one.having for one in (*self.now, *self.fixed)):
+            return "moves nothing, so the case or the bonus is not on"
         return "breaks, holds with the fix" if not any(one.problem for one in fixed) else "breaks, and with the fix"
 
 

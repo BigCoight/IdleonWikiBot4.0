@@ -4,10 +4,17 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.core.bonuses.finding_cases import CaseRow, Slots, read_cases
+from idleonwikibot.core.bonuses.finding_cases import (
+    AskRow,
+    CaseFile,
+    CaseRow,
+    Slots,
+    questions,
+    read_cases,
+)
 from idleonwikibot.core.bonuses.text_properties import Kind, Property
 from idleonwikibot.core.extract.written_code import Fix, Written
-from idleonwikibot.core.harness.loaded import Change
+from idleonwikibot.core.harness.loaded import SERVER, Change
 from idleonwikibot.core.tools.checks.property_findings import CASES
 from idleonwikibot.models.overrides.names.bonus_slots import (
     BonusSlot,
@@ -71,3 +78,15 @@ def test_every_case_names_a_question_and_fills_its_slots() -> None:
     for row in file.case:
         assert {name for name in (*row.measured, row.shown) if name} <= set(file.ask), row.ids
         slots.case(row)
+
+
+def test_a_question_keeps_the_finished_totals_only_where_it_says_so() -> None:
+    file = CaseFile(ask={"again": AskRow(code="n($Rift[0])/125"), "kept": AskRow(code="n($Rift[0])/125", kept=True)})
+    kept, again = questions(file, ["again", "kept"], Written(SOURCE))
+    assert again.fresh
+    assert not kept.fresh
+
+
+def test_a_change_to_the_servers_own_list_names_the_variable_and_the_place() -> None:
+    assert Change((SERVER, "voteCat2", 0), 27).server_place == ("voteCat2", 0)
+    assert Change(("Rift", 0), 60).server_place is None

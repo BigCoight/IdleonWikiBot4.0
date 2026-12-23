@@ -240,20 +240,33 @@ globalThis.__wikibotLoad = function (load, game) {
   waiting = [];
 
   // A place among the attributes: the map or list that holds it, and its last step.
+  // A map that started empty is a list with a map's face (`startValues`), so a name is
+  // looked for on that face.
   function place(path) {
-    let at = attributes;
+    const holder = (at, step) =>
+      at && at.h && !(Array.isArray(at) && typeof step === "number") ? at.h : at;
+    // A script by its name, in place of an attribute: what the game keeps on a screen.
+    const actor = (attributes.PixelHelperActor || []).find(
+      (one) => one && one.behaviors && one.behaviors.getBehavior(path[0]));
+    let at = actor ? { [path[0]]: actor.behaviors.getBehavior(path[0]) } : attributes;
     for (const step of path.slice(0, -1)) {
-      at = at && at.h && !Array.isArray(at) ? at.h[step] : at && at[step];
+      const within = holder(at, step);
+      at = within && within[step];
     }
     if (at === undefined || at === null) throw new Error("no such place: " + path.join("."));
-    return [at.h && !Array.isArray(at) ? at.h : at, path[path.length - 1]];
+    const last = path[path.length - 1];
+    return [holder(at, last), last];
   }
-  // `@every` in a place is every character in turn, in the list the game fills on
-  // the first map. A place that is not there makes every answer unusable.
+  // `@every` in a place is every character in turn. The first map writes the standing
+  // character back to the list, so those are set before it and again after it. A place
+  // that is not there makes every answer unusable.
   let misplaced = "";
+  // `@then` before a place sets it once the last map stands, for what the maps work out.
+  const early = load.changes.filter(({ path }) => path[0] !== "@then");
+  const late = load.changes.filter(({ path }) => path[0] === "@then");
   function change(everyone) {
     let placed = 0;
-    for (const { path, value } of load.changes) {
+    for (const { path, value } of early) {
       if (path.includes("@every") !== everyone) continue;
       const listed = Object.keys(attributes.PlayerDATABASE.h);
       for (const name of everyone ? listed : [""]) {
@@ -267,10 +280,11 @@ globalThis.__wikibotLoad = function (load, game) {
         }
       }
     }
-    const wanted = load.changes.filter(({ path }) => path.includes("@every")).length;
+    const wanted = early.filter(({ path }) => path.includes("@every")).length;
     if (everyone && wanted && !placed) misplaced = "no character has the place";
   }
   change(false);
+  change(true);
 
   // `CurrentMap` counts the game's list of maps; a scene script has the scene's id.
   const map = attributes.CustomLists.h.MapName[attributes.CurrentMap];
@@ -288,6 +302,14 @@ globalThis.__wikibotLoad = function (load, game) {
     for (const one of both) attempt("map", () => one.init());
     advance(12000);
     if (arrival === 0) change(true);
+  }
+  for (const { path, value } of late) {
+    try {
+      const [holder, last] = place(path.slice(1));
+      holder[last] = value;
+    } catch (error) {
+      misplaced = String(error.message);
+    }
   }
   // A formula that shows a popup makes no more actors.
   engine.getRecycledActorOfType = engine.createActorOfType = () => stub("actor");

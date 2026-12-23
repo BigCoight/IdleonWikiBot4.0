@@ -55,7 +55,7 @@ evidence = "TowerInfo: a building's level"
 [[slot]]
 name = "option"
 path = ["OptionsListAccount", "#"]
-evidence = "OptionsListAccount holds many rows' counts: the pet arena's waves (89, and 628 for the Crucible), Meritocracy (453), the Emperor (369), the Killroy skulls (228 on)"
+evidence = "OptionsListAccount holds many rows' counts: the pet arena's waves (89, and 628 for the Crucible), the Emperor (369), the Killroy skulls (228 on)"
 
 [[slot]]
 name = "menagerie-unlock"
@@ -333,6 +333,86 @@ name = "statue"
 repositories = ["Statue"]
 path = ["StatueLevels", "#", 0]
 evidence = "ArbitraryCode StatueBonusGiven"
+
+[[slot]]
+name = "statues"
+path = ["PlayerDATABASE", "@every", "StatueLevels", "#", 0]
+evidence = "A golden statue's level is the best of all characters', worked out again on every map: set it beside `statue`"
+
+[[slot]]
+name = "then"
+path = ["@then", "DNSM", "#", "##"]
+evidence = "DNSM: what the maps have worked out, set once they stand"
+
+[[slot]]
+name = "lab-on"
+path = ["@then", "ActorEvents_548", "_GenINFO", 92, "#"]
+on = 1
+evidence = "MainframeBonus: the lab bonuses a connection reaches, then the jewels from the length of the bonuses on"
+
+[[slot]]
+name = "breeding-screen"
+path = ["@then", "ActorEvents_548", "_GenINFO", "#"]
+evidence = "ActorEvents_548 _GenINFO: 44 the world the breeding screen shows"
+
+[[slot]]
+name = "egg"
+path = ["Breeding", 0, "#"]
+evidence = "Breeding 0: the rarity of each egg"
+
+[[slot]]
+name = "fountain"
+repositories = ["FountainUpgradeRepo"]
+path = ["Holes", 31, "#", "##"]
+evidence = "Holes2 Fountain_BonTOT: the row of the fountain, then the upgrade"
+
+[[slot]]
+name = "then-one"
+path = ["@then", "DNSM", "#"]
+evidence = "DNSM: one number the game counts up, set once the maps stand"
+
+[[slot]]
+name = "speed"
+path = ["@then", "DummyNumbersStatManager", "PlayerSpeedBonusDN"]
+evidence = "PlayerSpeedBonus: the speed before the last bonuses are added, 1 for 100%"
+
+[[slot]]
+name = "salt-lick"
+path = ["SaltLick", "#"]
+evidence = "SaltLick: a row's level"
+
+[[slot]]
+name = "breeding-multi"
+path = ["@then", "ActorEvents_548", "_GenINFO", 53, "#"]
+on = 1
+evidence = "ActorEvents_548 _GenINFO 53: the breeding multipliers unlocked"
+
+[[slot]]
+name = "breeding-mobs"
+path = ["Breeding", 1, "#"]
+evidence = "Breeding 1: how many mobs of a world are discovered"
+
+[[slot]]
+name = "cook-master"
+path = ["CookMaster", 1, "#"]
+evidence = "CookMaster 1: the mastery level, then its EXP"
+
+[[slot]]
+name = "shrine"
+path = ["ShrineInfo", "#", "##"]
+evidence = "ShrineInfo: 0 the map a shrine stands on, 3 its level"
+
+[[slot]]
+name = "royal-map"
+path = ["RoyalMaps", "#", "##"]
+evidence = "RoyalMaps: an outpost's points and, from 3 on, its EXP; 12 is a sign of its own"
+
+[[slot]]
+name = "vote"
+repositories = ["MeritocracyBonusRepo"]
+path = ["servervars", "voteCat2", 0]
+off = -1
+evidence = "ActorEvents_670 writes the server's vote into OptionsListAccount 453 on every map; Summoning2 MeritocBonusz reads it there"
 
 [[slot]]
 name = "summoning"

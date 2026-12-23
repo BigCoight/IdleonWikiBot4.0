@@ -46,12 +46,24 @@ MILLISECONDS = bot_parameter(1000, why="JavaScript's clock, against the save's s
 BROWSER = ["document", "navigator", "location", "screen", "history", "localStorage", "sessionStorage", "indexedDB", "performance", "Image", "Audio", "XMLHttpRequest", "WebSocket", "fetch", "firebase", "Howl", "Howler", "HowlerGlobal", "Sound", "pako", "openfl", "saveAs", "steam", "requestAnimationFrame", "cancelAnimationFrame", "addEventListener", "removeEventListener", "alert", "AudioContext", "WebGLRenderingContext", "HTMLElement", "Element", "Node", "Event", "CustomEvent", "URL", "Blob", "FileReader", "getComputedStyle", "matchMedia", "devicePixelRatio", "innerWidth", "innerHeight", "$jscomp"]
 
 
+#: The first step of a change to a server variable, which the game reads again on every map.
+SERVER = "servervars"
+
+
 @dataclass(frozen=True, slots=True)
 class Change:
     """One value of the loaded account set by hand: ``("Research", 7, 9)`` to 12."""
 
     path: tuple[str | int, ...]
     value: Json
+
+    @property
+    def server_place(self) -> tuple[str, int] | None:
+        """The server variable and the place in its list, for a path that starts at :data:`SERVER`."""
+        if self.path[0] != SERVER:
+            return None
+        _, name, at = self.path
+        return str(name), int(at)
 
 
 @dataclass(frozen=True, slots=True)
@@ -201,6 +213,13 @@ class LoadedGame:
             raise Broken("the save does not say when it was taken")
         served = account.save.get("servervars") or {}
         held = ENTRIES.validate_json(served if isinstance(served, str) else json.dumps(served))
+        for change in account.changes:
+            if change.server_place is not None:
+                name, at = change.server_place
+                listed = held[name]
+                if not isinstance(listed, list):
+                    raise Broken(f"the server variable {name} is no list")
+                held[name] = [*listed[:at], change.value, *listed[at + 1 :]]
         return {
             "save": account.save,
             "server": {**account.server, **held, GAME_VERSION: self.accepts},
@@ -208,7 +227,7 @@ class LoadedGame:
             "scenes": self.scenes,
             "now": moment.timestamp() * MILLISECONDS,
             "who": account.who,
-            "changes": [{"path": list(one.path), "value": one.value} for one in account.changes],
+            "changes": [{"path": list(one.path), "value": one.value} for one in account.changes if one.server_place is None],
             "buffs": list(account.buffs),
         }
 

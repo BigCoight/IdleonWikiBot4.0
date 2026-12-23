@@ -48,8 +48,8 @@ FUNCTIONS = frozenset(
 #: else the harness needs is done from outside, so that what runs inside the
 #: game's own scope is as close to nothing as it can be.
 ACCESSOR = (
-    "globalThis.__wikibotScope=function(n){"
-    "try{return eval(n)}catch(e){return undefined}};"
+    "globalThis.__wikibotScope=function(__asked){"
+    "try{return eval(__asked)}catch(__failed){return undefined}};"
 )
 
 

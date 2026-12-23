@@ -59,10 +59,10 @@
  "case": [
   {"ids": ["002-64"], "text": "Attack Talents give +{% higher bonuses to Offline Gains", "slot": ["bubble 2 9 1000"], "measured": ["attack talents"], "shown": "attack talents, shown", "rule": "FLAT"},
   {"ids": ["002-45"], "text": "5% Total Multikill on all monsters", "slot": ["achieve 148"], "measured": ["Too Cute To Live"], "amount": 5, "rule": "FLAT"},
-  {"ids": ["012-57"], "text": "+21% Research EXP (Passive), card level 7", "slot": ["card w7b8 1000000000"], "measured": ["Glowfish"], "beside": ["rift 60", "spelunks 0 2 1"], "amount": 21, "rule": "FLAT"},
+  {"ids": ["012-57"], "text": "+21% Research EXP (Passive), card level 7", "slot": ["card w7b8 1000000000000000"], "measured": ["Glowfish"], "beside": ["rift 60", "spelunks 0 2 1", "option 155 none", "option 603 none"], "amount": 21, "rule": "FLAT"},
   {"ids": ["013-37"], "text": "+105 Star Talent Pts (Passive), card level 7", "slot": ["card Boss2C 1000000000"], "measured": ["Gilded Efaunt"], "beside": ["rift 60", "spelunks 0 2 1"], "amount": 105, "rule": "FLAT"},
   {"ids": ["013-39"], "text": "+10.5% Total Drop Rate (Passive), card level 7", "slot": ["card mini5a 1000000000"], "measured": ["Domeo Magmus"], "beside": ["rift 60", "spelunks 0 2 1"], "amount": 10.5, "rule": "FLAT"},
-  {"ids": ["013-42"], "text": "+56% Cog Build Spd (Passive), card level 7", "slot": ["card Boss3A 1000000000"], "measured": ["Chizoar"], "beside": ["rift 60", "spelunks 0 2 1"], "amount": 56, "rule": "FLAT"},
+  {"ids": ["013-42"], "text": "+56% Cog Build Spd (Passive), card level 7", "slot": ["card Boss3A 1000000000"], "measured": ["Chizoar"], "beside": ["rift 60", "spelunks 0 2 1", "option 155 none", "option 603 none"], "amount": 56, "rule": "FLAT"},
   {"ids": ["026-41"], "text": "+{% PRINTER SAMPLE SIZE (MAESTRO)", "slot": ["classes 3"], "measured": ["Maestro"], "beside": ["levels 0 2000"], "shown": "Maestro, shown", "rule": "FLAT"},
   {"ids": ["034-55"], "text": "+{hr Arcade Ball claim max time", "slot": ["stamp 2 7 500"], "measured": ["ball time"], "shown": "ball time, shown", "rule": "FLAT"},
   {"ids": ["039-15"], "text": "Slow Roast Wiz starts at { sec every wave", "slot": ["boost 15 30"], "measured": ["Slow Roast Wiz"], "shown": "Slow Roast Wiz, shown", "rule": "FLAT"},

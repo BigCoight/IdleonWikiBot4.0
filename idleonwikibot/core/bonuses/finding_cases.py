@@ -36,6 +36,8 @@ class AskRow(_Row):
     formula: str = ""
     given: dict[str, Json] = Field(default_factory=dict)
     draws: int = 0
+    #: Read the finished totals as the case left them, instead of having them worked out again.
+    kept: bool = False
 
 
 class FixRow(_Row):
@@ -104,9 +106,11 @@ def questions(file: CaseFile, names: Sequence[str], written: Written, fixes: Seq
         for one in fixes if row.code else ():
             code = code.replace(written.expand(one.old), written.expand(one.new))
         found.append(
-            Ask(name, row.function, row.arguments, held=row.held, code=code, given=row.given, draws=row.draws, fresh=True)
+            Ask(name, row.function, row.arguments, held=row.held, code=code, given=row.given, draws=row.draws,
+                fresh=not row.kept)
         )
-    return found
+    # The first question that works the totals out again empties what a case left there.
+    return [*(one for one in found if not one.fresh), *(one for one in found if one.fresh)]
 
 
 class Slots:

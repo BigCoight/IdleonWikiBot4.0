@@ -181,7 +181,8 @@ def _stated(case: Case, before: dict[str, Loaded], after: dict[str, Loaded]) -> 
 
 
 def _number(answer: Loaded) -> float | None:
-    if not answer.usable or isinstance(answer.value, bool) or not isinstance(answer.value, int | float):
+    # A question the game answers with yes or no counts as 1 or 0.
+    if not answer.usable or not isinstance(answer.value, int | float):
         return None
     return float(answer.value)
 
