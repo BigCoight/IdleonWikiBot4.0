@@ -13,7 +13,8 @@ whole History does not fit its article.
 the ones the History index names (written by ``wiki-changes``). An entity's kind
 is the index's, and its article carries that kind's infobox (:data:`INFOBOXES`;
 a class's article has none). An article that is both a system's and an entity's
-takes the entity's call where it carries that infobox. An item and a monster
+takes the entity's call where it carries that infobox (a class's article, which
+has none, the class's), and the footer draws both. An item and a monster
 sharing a name are two entities and one article: the one whose infobox it
 carries. A redirect gets no call. Every page left is listed with why.
 
@@ -125,10 +126,10 @@ def decided(index: Mapping[str, Collection[str]], title: str, text: str) -> tupl
     entity = entity_kind(text)
     if title in index.get(entity, ()):
         return entity, ""
-    if title in index.get(SYSTEM, ()):
-        return SYSTEM, ""
     if title in index.get(CLASS, ()) and not entity:
         return CLASS, ""
+    if title in index.get(SYSTEM, ()):
+        return SYSTEM, ""
     return "", f"the article is another kind's ({entity})" if entity else "no infobox"
 
 
@@ -159,7 +160,7 @@ def run_wiki_history_calls(args: argparse.Namespace) -> int:
     try:
         live = wiki.revisions(sorted({title for titles in index.values() for title in titles}))
         batch = plan(index, live, args.kind)
-        subpages = [subpage_title(title) for title, wanted in batch.edits.items() if wanted == call(SYSTEM)]
+        subpages = [subpage_title(title) for title in batch.edits if title in index.get(SYSTEM, ())]
         missing_subpages = [title for title, one in wiki.revisions(subpages).items() if one is None] if subpages else []
     except WikiError as error:
         return fail(error)

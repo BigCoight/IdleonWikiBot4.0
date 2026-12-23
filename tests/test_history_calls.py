@@ -41,3 +41,8 @@ def test_an_entity_page_needs_its_kinds_infobox() -> None:
     assert batch.edits == {"Node": "{{History|enemy}}", "Bellows": "{{History|npc}}", "Hunter": "{{History|class}}"}
     assert batch.left == {"the article is another kind's (item)": ["Copper Ore"], "no article": ["Gone"]}
     assert plan(index, live, "class").edits == {"Hunter": "{{History|class}}"}
+
+
+def test_a_classs_article_that_is_a_systems_too_takes_the_classs_call() -> None:
+    index = {"system": ["Wind Walker"], "class": ["Wind Walker"]}
+    assert plan(index, {"Wind Walker": Revision(1, "x", "Intro")}).edits == {"Wind Walker": "{{History|class}}"}

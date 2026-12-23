@@ -198,6 +198,9 @@ function p.tree(build, entity)
 	for _, one in ipairs(build.tables or {}) do
 		add_table(root, one, entity)
 	end
+	for _, one in ipairs(build.own or {}) do
+		add_table(root, one, false)
+	end
 	for _, one in ipairs(build.sources or {}) do
 		table.insert(at_path(root, { one.kind }).items,
 			{ kind = 'changed', label = one.name, before = one.before, after = one.after })
@@ -509,28 +512,81 @@ local function newest(builds)
 	return out, held
 end
 
+-- An entity's builds and those of the system drawn on its article, as one list, newest
+-- first: the system's tables are held apart, as the article's own.
+local function combined(entity_builds, system_builds)
+	local out, by = {}, {}
+	local function at(build)
+		local one = by[build.build]
+		if not one then
+			one = { build = build.build, date = build.date, tables = {}, own = {}, entries = {}, sources = {}, listed = {} }
+			by[build.build] = one
+			table.insert(out, one)
+		end
+		return one
+	end
+	local function add(into, list)
+		for _, value in ipairs(list or {}) do
+			table.insert(into, value)
+		end
+	end
+	for _, build in ipairs(entity_builds) do
+		local one = at(build)
+		add(one.tables, build.tables)
+		add(one.entries, build.entries)
+		add(one.sources, build.sources)
+		add(one.listed, build.listed)
+	end
+	for _, build in ipairs(system_builds) do
+		local one = at(build)
+		add(one.own, build.tables)
+		add(one.entries, build.entries)
+	end
+	table.sort(out, function(a, b)
+		return order(a.build) > order(b.build)
+	end)
+	return out
+end
+
+local function earlier(one, other)
+	if one and other then
+		return order(other.build) < order(one.build) and other or one
+	end
+	return one or other
+end
+
 -- An article's History as wikitext, or '' where it has none.
 function p.drawn(kind, title)
 	local entity, whole = kind ~= '', false
-	local history
+	local history, system
 	if entity then
 		local key = kind .. ':' .. title
 		history = mw.loadJsonData(DATA:format('pages/' .. mw.hash.hashValue('md5', key):sub(1, 2))).entities[key]
+		system = system_history(title)
 	else
-		history = system_history(title)
-		if not history then
+		system = system_history(title)
+		if not system then
 			title = title:gsub('/History$', '')
-			history, whole = system_history(title), true
+			system, whole = system_history(title), true
 		end
 	end
-	if not history then
+	if not history and not system then
 		return ''
 	end
-	local builds, held = history.builds, false
-	local last = builds[1]
-	if not entity and not whole then
-		builds, held = newest(builds)
+	local builds, held = history and history.builds or {}, false
+	if system then
+		local own = system.builds
+		if not whole then
+			own, held = newest(own)
+		end
+		builds = combined(builds, own)
+		history = {
+			builds = builds,
+			introduced = earlier(history and history.introduced, system.introduced),
+			limited = history and history.limited,
+		}
 	end
+	local last = builds[1]
 	if not last and not history.introduced then
 		return ''
 	end
