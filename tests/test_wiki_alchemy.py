@@ -27,8 +27,11 @@ def test_draws_each_cauldron(cut: Callable[..., Version]) -> None:
 def test_draws_the_shop_vials_sigils_and_gift(cut: Callable[..., Version]) -> None:
     page = alchemy._payload(Source.for_version(build := cut()), build.version)
     # The fifth bubble needs 20 (the game's own), the sixth the formula's 88.06.
-    assert page["charge"][:5] == [0.01, 0.15, 0.75, 5.0, 20.0]
-    assert round(page["charge"][5], 2) == 88.06
+    charge: list[float] = page["charge"]
+    assert charge[:5] == [0.01, 0.15, 0.75, 5.0, 20.0]
+    assert round(charge[5], 2) == 88.06
+    # A slot the game keeps under a filler name counts: the fullest cauldron has 35.
+    assert len(charge) == 35
     shop = {one["name"]: one for one in page["shop"]}
     assert len(page["shop"]) == 18
     assert shop["MEDIOCRE OBOLS"]["costs"] == [{"liquid": 1, "base": 10}]

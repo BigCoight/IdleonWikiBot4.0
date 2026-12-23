@@ -91,7 +91,7 @@ def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
     bubbles = source.repo(AlchemyBubbleRepo)
     cauldrons = bubbles.groups()[:VIALS]
     found: dict[str, list[dict[str, Any]]] = {name: [] for name in cauldrons}
-    for key, one in bubbles.items():
+    for one in bubbles.as_list:
         if one.cauldron not in found:
             continue
         scaling = one.scaling
@@ -126,7 +126,7 @@ def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
         if fill is not None:
             row.update({"dollar": fill.text} if fill.text is not None else {"dollarReadsSave": True})
         # Where the game stops counting its bonus.
-        row.update(cap_column(source, AlchemyBubbleRepo, key))
+        row.update(cap_column(source, AlchemyBubbleRepo, one.name))
     return found
 
 
