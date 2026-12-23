@@ -61,11 +61,8 @@ class RowCaps(Model):
     repository: str
     name: str
     caps: list[HiddenCap]
-
-    @property
-    def of_card(self) -> bool:
-        """Whether the row is a card."""
-        return self.repository == CardRepo.__name__
+    #: Whether the row is a card.
+    of_card: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -118,7 +115,8 @@ class HiddenCaps(View[RowCaps]):
     def _hold(self, entry: HiddenCapNoted, name: str, noted: HiddenCap) -> None:
         row = self.get(f"{entry.repository}|{entry.key}")
         if row is None:
-            self.add(f"{entry.repository}|{entry.key}", RowCaps(repository=entry.repository, name=name, caps=[noted]))
+            self.add(f"{entry.repository}|{entry.key}", RowCaps(
+                repository=entry.repository, of_card=entry.repository == CardRepo.__name__, name=name, caps=[noted]))
         else:
             row.caps.append(noted)
 

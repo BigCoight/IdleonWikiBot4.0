@@ -53,5 +53,5 @@ class Cards(Subject):
 
     set_tiers = Table(CardSetTierRepo, key="tier", row=SetTierShown, filters=("set",),
                       hidden=("skills",), files={"star_file": "Star{stars}.png"})
-    capped = Table(HiddenCaps, key="name", row=CardCapShown, where="of_card", hidden=("caps", "repository"))
+    capped = Table(HiddenCaps, key="name", row=CardCapShown, where="of_card", hidden=("caps", "repository", "of_card"))
     cardDrop = Values(CardDropRulesRepo, row=CardDropCalculator)  # noqa: N815 - the module's name for the table
