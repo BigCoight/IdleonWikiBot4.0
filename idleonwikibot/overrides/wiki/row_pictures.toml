@@ -95,7 +95,9 @@ asset = "CookingM{#i}"
 picture = "{name}.png"
 
 [repository.ResearchGridBonusRepo]
-picture = "{name}.png"
+# The game draws no picture for a square. One that gives a lens is shown by that lens's picture; the bare name
+# would match another thing's file (Sharp Eye.png is a dungeon item's).
+picture = "Research Lens {name}.png"
 
 [repository.Sushi]
 picture = "Sushi Station Sushi {index+1}.png"
