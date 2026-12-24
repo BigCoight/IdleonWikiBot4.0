@@ -74,7 +74,7 @@ class AtRepo(Declared[RuleTested]):
     def build(self) -> None:
         declared = self.declared
         rule = self.rule(declared.fact, declared.rule)
-        if rule is None:
+        if rule is None or self.lacks_input(rule):
             return
         built, rows = environment(self), dict(self.over.items())
 
@@ -82,7 +82,7 @@ class AtRepo(Declared[RuleTested]):
             level = 0 if declared.field is None else Declared.fields(rows[key], (declared.field,))[0]
             if not isinstance(level, int | float):
                 raise RuleRefused(f"the row's {declared.field} is {level!r}, not a number")
-            page = {**declared.page, **({} if declared.field is None else {declared.page_input: level})}
+            page = {**self.page_of(rows[key]), **({} if declared.field is None else {declared.page_input: level})}
             value = rule.at(built, *arguments, *declared.arguments, **page)
             self.add(key, RuleTested(level=int(level), value=MATH[declared.shown](value) if declared.shown else value))
 

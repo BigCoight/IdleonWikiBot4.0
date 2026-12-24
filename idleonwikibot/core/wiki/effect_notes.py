@@ -24,6 +24,7 @@ from idleonwikibot.core.bonuses.text_effect import (
     ALL_STATS,
     CAPPED,
     EXTRA,
+    LOST,
     MISROUTED,
     MULTIPLIER,
     PART,
@@ -97,6 +98,11 @@ def mismatch_note(found: Mismatch | MismatchRow) -> str:
         at, length = found.values
         return (f"The game's code never applies this upgrade: it reads the Spelunking shop's upgrade {at:g} in its "
                 f"place, and the shop has only {length:g}, so the read is always 0.")
+    if found.kind == LOST:
+        owned, upgraded = found.values
+        return (f"The game's text for this companion upgraded says {found.text.replace('{', '+')!r}; its code applies the "
+                f"bonus only while the companion's value is {owned:g}, and upgrading makes it {upgraded:g}, so upgraded "
+                "it gives no bonus.")
     raise ValueError(f"no note for a {found.kind!r} mismatch")
 
 
