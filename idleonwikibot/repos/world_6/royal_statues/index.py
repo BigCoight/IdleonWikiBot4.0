@@ -5,11 +5,17 @@ from __future__ import annotations
 from idleonwikibot.models.world_6.royal_statues.royal_listing import (
     RoyalStatueListing as RoyalStatueListing,
 )
+from idleonwikibot.models.world_6.royal_statues.royal_listing import (
+    RoyalStatueOdds as RoyalStatueOdds,
+)
 from idleonwikibot.models.world_6.royal_statues.royal_statue import (
     RoyalStatue as RoyalStatue,
 )
 from idleonwikibot.repos.world_6.royal_statues.royal_listing_repo import (
     RoyalStatueListingRepo as RoyalStatueListingRepo,
+)
+from idleonwikibot.repos.world_6.royal_statues.royal_listing_repo import (
+    RoyalStatueShop as RoyalStatueShop,
 )
 from idleonwikibot.repos.world_6.royal_statues.royal_statue_repo import (
     RoyalStatueRepo as RoyalStatueRepo,

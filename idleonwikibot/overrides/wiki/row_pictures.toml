@@ -47,6 +47,10 @@ item = "{displayName}"
 [repository.CardRepo]
 item = "{displayName}"
 
+[repository.DailyGiftPlushieRepo]
+asset = "DG_Plushie{#i}"
+picture = "{name} Plushie.png"
+
 [repository.TalentRepo]
 picture = "{name}.png"
 case = "title"

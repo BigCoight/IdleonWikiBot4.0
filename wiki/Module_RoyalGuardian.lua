@@ -14,6 +14,8 @@ local layout = {}
 
 layout.statues = {
     caption = 'Royal Statues',
+    -- The bonus and the enchant's chance start at level 1: a restore takes the statue there.
+    min_level = 1,
     columns = {
         { kind = 'plain', head = 'Statue', id = 'name', field = 'shown_name' },
         {
@@ -40,17 +42,24 @@ layout.statues = {
             quantity = { kind = 'amount', field = 'per_try' },
         },
         {
-            kind = 'chance',
+            -- The chance of the next enchant at the level typed, as tries.
+            kind = 'costs',
             head = 'Enchant Chance',
             id = 'enchantChance',
-            field = 'enchant_chance',
             chip = 'big',
-            ['then'] = {
-                {
-                    kind = 'plain',
-                    field = 'enchant_line',
-                    before = ' at level 1<br><small>At level L: ',
-                    after = '</small>',
+            formula = { field = 'enchant_tries' },
+            prefix = '1 in ',
+            lines = { { 'At this level', 'next' } },
+            today = {
+                kind = 'chance',
+                field = 'enchant_chance',
+                ['then'] = {
+                    {
+                        kind = 'plain',
+                        field = 'enchant_line',
+                        before = ' at level 1<br><small>At level L: ',
+                        after = '</small>',
+                    },
                 },
             },
         },

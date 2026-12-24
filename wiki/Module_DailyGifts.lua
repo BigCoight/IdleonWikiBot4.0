@@ -205,25 +205,33 @@ local function levelText(plushie, level)
     })
 end
 
--- Every plushie, with each level's bonus and the copies it needs.
+-- Every plushie, with each level's bonus and the copies it needs: its picture over its name, in one
+-- cell beside all its levels.
 function p.plushies(frame)
     local d = data()
     local rows = {}
     for at, plushie in ipairs(d.plushies) do
-        for _, level in ipairs(d.levels[at] or {}) do
+        local levels = 0
+        for _ in ipairs(d.levels[at] or {}) do levels = levels + 1 end
+        local named = T.drawPart({ kind = 'picture', field = 'picture_file', size = 80,
+            under = { { kind = 'name', field = 'name' } } }, plushie)
+        for n, level in ipairs(d.levels[at] or {}) do
             rows[#rows + 1] = {
                 key = plushie.plushie .. ':' .. level.level,
                 cells = {
-                    plushie = level.level == 0 and T.name(plushie.name) or '',
+                    plushie = n == 1 and named,
                     level = T.amount(level.level + 1),
                     copies = T.amount(level.copies),
                     bonus = levelText(plushie, level),
                 },
+                attrs = n == 1 and { plushie = 'rowspan="' .. levels .. '" align="center"' } or nil,
             }
         end
     end
     return T.draw(frame, {
         name = 'plushies',
+        form = 'table',
+        view = 'table only',
         columns = {
             { id = 'plushie', head = 'Plushie' },
             { id = 'level', head = 'Level', align = 'right' },
