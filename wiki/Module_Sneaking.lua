@@ -138,7 +138,7 @@ function p.floors(frame)
             door = figure('doorHp', at, same), coins = figure('coins', at, same), exp = figure('exp', at, same),
         } }
     end
-    return T.draw(frame, { name = 'floors', notes = reader(), class = 'wikitable stickyHeader mw-collapsible mw-collapsed',
+    return T.draw(frame, { name = 'floors', notes = reader(), class = 'wikitable mw-collapsible mw-collapsed',
         head = false, columns = { { id = 'floor' }, { id = 'boss' }, { id = 'loot' }, { id = 'stealth' },
             { id = 'door' }, { id = 'coins' }, { id = 'exp' } }, rows = rows })
 end
