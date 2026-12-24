@@ -1,6 +1,6 @@
 # Issue 2, Part 8: what the game's code does
 
-One write-up per open box of [issue 2](https://github.com/BigCoight/IdleonWikiBot4.0/issues/2), Part 8. Build read: 1.27a. Everything was read from the code; nothing was tried in the running game. Not posted.
+One write-up per open box of [issue 2](https://github.com/BigCoight/IdleonWikiBot4.0/issues/2), Part 8. Build read: 1.27a. Everything was read from the code; nothing was tried in the running game. Posted to the issue on 2026-12-25, one comment for each item.
 
 Settled only in part: "QuadillionQuadillion" (the letter's font was not found) and the daylight saving hour (one half is on the server). Whether the wiki notes each mismatch is in the table at the end.
 
