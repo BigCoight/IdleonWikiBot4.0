@@ -1,0 +1,50 @@
+{{TableNotes|Arcade}}
+{{FeatureInfobox
+|world   = Yum-Yum Desert
+|unlock  = The [[Clown|Juggling clown]] in the Yum-Yum Desert town, or Quick Ref
+|summary = A Pachinko-style minigame that can give various rewards.
+}}
+'''Arcade is a Pachinko-style minigame''' that can give various rewards. The Arcade can be accessed via the  [[Clown|Juggling clown NPC]] in the [[Worlds|Yum Yum Desert Town]], as well as Quick Ref.
+__TOC__
+== How does Pachinko work? ==
+Pachinko is a game where you launch iron balls which then fall down by bouncing on pins before landing in a reward bucket that is very popular in Japan. In IdleOn the basic concept is the same with the addition of the possibility of a bucket sending your ball to a portal at the top of a specific color. Balls to play Pachinko are earned over time and have a limit that can be stored before being collected (Your specific numbers can be seen by hitting the small info button on the left of the window). Collected ones have no limit, and your rate of collection can be increased with [[Achievements]], [[Tasks/Yum_Yum_Desert#Merit_Shop|A world 2 merit]], [[Stamps#Misc|Stamps]], a [[Bribes|Bribe]] and an [[Vials#Ball_Pickle_Jar|Alchemy Vial]].
+
+== Enough with the details. Gimme the rewards! ==
+There are a few 'buckets' balls can fall into indicated by their color which give rewards at a set rate. Among those rewards you can get "Shop" balls which can be spent in the Arcade Shop for a rotating stock of of bonuses. These bonuses will change occasionally, but any that you invest in you keep even if they aren't currently available to upgrade.
+=== Bucket Rewards by Color ===
+{{#invoke:Arcade|buckets}}
+* <sup>1</sup> Money amount is a random number between 10 and 100 times your Character's Level.
+* <sup>2</sup> The "Red Dice" item is actually a small popup of a Red Dice on top of the bucket. Tap it to start it spinning, tap again to stop. If it lands on a 6 then you get the bonus "Lava's Ballpit of Fire and Fury" level where you can earn bonus Balls.
+
+=== Rare Reward Odds ===
+{{#invoke:Arcade|odds}}
+
+=== Lava's Ballpit of Fire and Fury ===
+'''Lava's Ballpit of Fire and Fury''' is a smaller Pachinko layout where you can get bonus Pachinko balls.
+
+Start off by selecting one of the three tilt options. The better the tilt for the red ball to go right, the less red balls you start with. As balls fall down into the buckets below, they either give regular Pachinko balls or red balls, meaning the game continues for a longer period of time. The amount of balls given as reward rises significantly with each bucket going to the right. 
+
+The game ends once you run out of red balls on the screen. All regular Pachinko balls won are then added to your account.
+
+'''Note:''' The dev (LavaFlame2) has said on stream that '''Right Tilt''' is the most beneficial option.
+
+==Gold Ball Shop==
+Here you can spend gold balls earned from the Arcade (via the "Shop" rewards) or other sources, such as [[events]], on various stat boosts. Nine bonuses are available at a time to upgrade. Purchased levels are permanent and always provide their effect, even when they aren't in the shop. Bonuses are bought with gold balls up to level 100, then with Cosmic and Omega Arcade Balls up to 102. Level 101 doubles a bonus, and level 102 multiplies it by 6, or by 7 with the [[Pets#Spectacular|Guppy]] pet. The [[Pets#Exclusive|Spirit Reindeer]] pet doubles the result, for a total of 14x at level 102.<br><small>'''Note:''' By the game's code an upgraded Guppy would multiply by 8 at level 102. Its upgrade is not released, so no value here counts it.</small><br> Bonuses often rotate shortly after a new game update.
+
+===Gold Ball Gain===
+Each Gold Ball reward from Pachinko is the reward's own balls plus the Slime companion's, raised by the sources below and by the server's event bonus.
+{{BonusModifiers|title=Gold Ball Gain|stat=Gold Ball Gain|notes=Data:Skilling Bonus Notes}}
+
+===Bonus Cost===
+Some bonuses have different costs. You can also reduce the cost of upgrading bonuses via the [[Gold Ball Stamp]], up to a maximum of 40% reduced cost.<br>
+
+{{#invoke:Arcade|costs}}
+
+===Bonus Rotation===
+The following table includes all Arcade Shop bonuses. Each bonus is listed at levels 100, 101 and 102, without and with the pets that raise it. [[Arcade/Gold_Ball_Shop_Rotations|Shop rotations]] do not change at any fixed intervals, though often occur with major updates.
+{{ArcadeShopTable|purchasable=75,32,61,76,50,24,60,55,68|caption=Rotation 77}}
+
+===Cosmic Balls===
+Spending 5 [[File:Cosmic Ball.png|24px]] Cosmic Balls allows you to double the bonus of any '''maxed-out''' bonus in the arcade shop. Cosmic balls are occasionally available from [[events]].
+
+{{#invoke:Arcade|beyond}}

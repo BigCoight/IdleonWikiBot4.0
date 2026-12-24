@@ -56,6 +56,7 @@ from idleonwikibot.models._core.field_reads import (
     field_value,
 )
 from idleonwikibot.repos._core.base import AnyRepository, Repository
+from idleonwikibot.repos._core.declared import Declared
 from idleonwikibot.repos._core.join import Join, file_joins, position_of
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.override_joins import JoinOverride, named_in
@@ -258,7 +259,7 @@ class Combined[R: Model](Repository[R], AnyCombined):
         """The source's keys under the primary's keys, its strays reported."""
         name = type(self).__name__
         if source is None or not len(source):
-            if len(self.built_sources()[self.primary]):
+            if len(self.built_sources()[self.primary]) and not (isinstance(source, Declared) and source.lacks_optional):
                 self.version.problem(f"{name}: {one.repo.__name__} has no rows on this build; its fields are empty")
             return {}
         if one.on is not None:

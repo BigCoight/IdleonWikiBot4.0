@@ -58,6 +58,7 @@ import re
 from collections import defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+from typing import Protocol
 
 from idleonwikibot.core.bonuses.scales import term_scales
 from idleonwikibot.core.bonuses.stacking import term_stacking
@@ -81,6 +82,7 @@ UNREAD = "read nowhere"
 PART = "read at a part of its value"
 EXTRA = "more a level past some levels"
 MISROUTED = "read through another list"
+LOST = "upgraded value missed by the code's test"
 #: The value shown as its own ``1 + v/100`` multiplier.
 SAYS_TIMES = re.compile(r"\}\s?x")
 #: The value shown as a multiplier; not ``}x`` and not ``1.{x``.
@@ -305,6 +307,33 @@ def scaled(gods: Iterable[DivinityGod]) -> list[Mismatch]:
         for one in gods
         if one.blessing_scale_low is not None and one.blessing_scale_high is not None
     ]
+
+
+class CompanionEffect(Protocol):
+    """A companion with what a rule applies with it owned and upgraded (multipliers), and its upgraded text."""
+
+    @property
+    def name(self) -> str: ...
+    @property
+    def bonus(self) -> float: ...
+    @property
+    def upgraded(self) -> float | None: ...
+    @property
+    def text_upgraded(self) -> str | None: ...
+    @property
+    def applied(self) -> float | None: ...
+    @property
+    def applied_upgraded(self) -> float | None: ...
+
+
+def lost_on_upgrade(companion: CompanionEffect) -> list[Mismatch]:
+    """The companion the arcade bonus rule applies owned but not upgraded: its code tests for the value before the
+    upgrade, so the upgraded text promises what the code never gives."""
+    text, upgraded = companion.text_upgraded, companion.upgraded
+    if text is None or upgraded is None or companion.applied in (None, 1) or companion.applied_upgraded != 1:
+        return []
+    return [Mismatch(LOST, "CompanionRepo", companion.name, companion.name, text, (),
+                     values=(float(companion.bonus), float(upgraded)))]
 
 
 #: What a judged row can be.

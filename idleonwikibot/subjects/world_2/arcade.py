@@ -7,12 +7,15 @@ from typing import Self
 
 from pydantic import BaseModel
 
+from idleonwikibot.core.bonuses.text_effect import lost_on_upgrade
 from idleonwikibot.core.wiki import declare as d
+from idleonwikibot.core.wiki.effect_notes import mismatch_note
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.text_marks import Unit
 from idleonwikibot.models.overrides.wiki.arcade_rotations import ArcadeRotationsFile
 from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos.world_2.arcade import index as arcade
+from idleonwikibot.repos.world_2.arcade.arcade_companions import ArcadeCompanionRepoRow
 
 
 class Rewording(d.Shown):
@@ -38,6 +41,18 @@ class ShopBonus(d.Shown):
     history: list[Rewording] = []
 
 
+class CompanionRow(d.Shown[ArcadeCompanionRepoRow]):
+    """A companion the bonus rule reads, with the generated note where its upgraded text promises what the code never
+    applies (`lost_on_upgrade`)."""
+
+    note: str | None = None
+
+    @classmethod
+    def of(cls, one: ArcadeCompanionRepoRow, source: Source, **given: object) -> CompanionRow:
+        notes = [mismatch_note(found) for found in lost_on_upgrade(one)]
+        return super().of(one, source, note=next(iter(notes), None), **given)
+
+
 class Arcade(d.Subject):
     """``Module:Arcade/data.json``'s tables, data only: ``Module:Arcade`` draws them itself."""
 
@@ -48,3 +63,5 @@ class Arcade(d.Subject):
     buckets = d.Table(arcade.ArcadeBucketRepo, key="tier")
     odds = d.Table(arcade.ArcadeOddsTotalRepo, key="id", order="-per_launch", names={"reward": "id"})
     beyond = d.Table(arcade.ArcadeLevelStepRepo, key="level")
+    companions = d.Table(arcade.ArcadeCompanionRepo, key="input", row=CompanionRow,
+                         hidden=("order", "key", "level", "companion", "alone", "owned_value", "upgraded_value"))

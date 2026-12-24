@@ -90,6 +90,6 @@ def test_the_formula_writes_out_the_called_rule_reading_the_input(book: Rules, e
         assert math.isclose(at(formula, quantity), points.at(environment, 1, L=quantity, level=10))
 
 
-def test_only_a_priced_rule_sets_an_input_from_its_row() -> None:
+def test_only_a_priced_or_at_rule_sets_an_input_from_its_row() -> None:
     with pytest.raises(TypeError, match="page_from"):
-        Rule(BOOK, "Points", over=object, mode=Mode.AT, page_from={"level": "opens_at"})
+        Rule(BOOK, "Points", over=object, field="opens_at", mode=Mode.SUMMED, page_from={"level": "opens_at"})

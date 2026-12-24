@@ -27,6 +27,7 @@ from functools import partial
 from typing import ClassVar, Protocol
 
 from idleonwikibot.core.extract.facts import Fact
+from idleonwikibot.core.extract.rule_expressions import optional_inputs
 from idleonwikibot.core.logic.rule_environment import Environment
 from idleonwikibot.core.logic.rule_math import MATH
 from idleonwikibot.core.logic.run_rule import RuleRefused, exact_levels
@@ -141,6 +142,8 @@ class Declared[T: Model](Repository[T]):
     declared: ClassVar[Rule]
     #: The mode this kind builds; None for a kind that runs no `Rule` (`AnsweredRepo`).
     mode: ClassVar[Mode | None] = None
+    #: Set where the build's rule reads no page input the declaration sets as optional: no rows, and none owed.
+    lacks_optional: bool = False
 
     def __init_subclass__(cls) -> None:
         super().__init_subclass__()
@@ -172,6 +175,31 @@ class Declared[T: Model](Repository[T]):
         return found
 
     over: Rows
+
+    def lacks_input(self, rule: GameRule) -> bool:
+        """Whether the rule sets a page input its fact declares optional and this build's rule does not read:
+        the repository then holds no row, rather than the rule run without it."""
+        declared = self.declared
+        named = optional_inputs(declared.fact, declared.rule) & {*declared.page, *declared.page_from}
+        self.lacks_optional = bool(named - set(rule.page_inputs))
+        return self.lacks_optional
+
+    def page_of(self, row: Model) -> dict[str, float]:
+        """The declared page inputs, with those ``page_from`` and ``page_by`` set from the row's own fields.
+
+        Raises:
+            RuleRefused: If a field ``page_from`` or ``page_by`` names holds no number (or ``page_by``'s first no name).
+        """
+        declared = self.declared
+        own = dict(zip(declared.page_from, Declared.fields(row, tuple(declared.page_from.values())), strict=True))
+        if declared.page_by is not None:
+            name, value = Declared.fields(row, declared.page_by)
+            if not isinstance(name, str):
+                raise RuleRefused(f"the row's {declared.page_by[0]} is {name!r}, not a page input's name")
+            own[name] = value
+        if any(isinstance(value, str) for value in own.values()):
+            raise RuleRefused(f"a page input set from the row is not a number: {own}")
+        return {**declared.page, **{name: float(value) for name, value in own.items()}}
 
     def called(self) -> Mapping[str, RuleBranch]:
         """The branches the build's rules call (``facts/plumbing/rules/rule_calls.py``)."""
@@ -219,18 +247,15 @@ class PricedRepo(Declared[RulePrice]):
     def build(self) -> None:
         declared = self.declared
         rule = self.rule(declared.fact, declared.rule)
-        if rule is None:
+        if rule is None or self.lacks_input(rule):
             return
 
         rows = dict(self.over.items()) if declared.page_from else {}
 
         def add(key: str, arguments: list[float | str]) -> None:
-            own = Declared.fields(rows[key], tuple(declared.page_from.values())) if declared.page_from else []
-            page = {**declared.page, **dict(zip(declared.page_from, own, strict=True))}
-            if any(isinstance(value, str) for value in page.values()):
-                raise RuleRefused(f"a page input set from the row is not a number: {page}")
+            page = self.page_of(rows[key]) if declared.page_from else dict(declared.page)
             self.add(key, RulePrice(fact=declared.fact.name, rule=declared.rule, arguments=[*arguments, *declared.arguments],
-                                    input=declared.page_input, page={name: float(value) for name, value in page.items()}))
+                                    input=declared.page_input, page=page))
 
         self.each(rule, declared.args, True, add)
 
