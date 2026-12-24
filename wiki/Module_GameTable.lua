@@ -826,7 +826,9 @@ local function drawTable(frame, spec, role, title, filled, cards)
             local attrs = row.attrs or {}
             for at, column in ipairs(spec.columns) do
                 local cell = cells[column.id]
-                cell = cell == nil and '' or tostring(cell)
+                -- A cell the one above spans (its attrs a rowspan) is false: none is drawn.
+                local spanned = cell == false
+                cell = (cell == nil or spanned) and '' or tostring(cell)
                 if level and (column.id == title or (not title and at == 1)) then
                     cell = titled(cell, level, row)
                 end
@@ -847,7 +849,7 @@ local function drawTable(frame, spec, role, title, filled, cards)
                         '<span class="gt-cell-value' .. (cell:find("'''", 1, true) and ' gt-marked' or '') .. '">' ..
                         cell .. '</span>'
                 end
-                waiting[#waiting + 1] = (attr and (attr .. ' |') or '') .. cell
+                if not spanned then waiting[#waiting + 1] = (attr and (attr .. ' |') or '') .. cell end
             end
             count = count + 1
             if count == perRow then flush() end

@@ -6846,6 +6846,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Research/sandbox/sources",
+  "revid": 109539,
+  "summary": "Sandbox draft: plushie, Royal Statue and lens tables",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:ResourceFund",
   "revid": 108230,
   "summary": "New module: the Resource Fund tables",
@@ -9358,6 +9364,12 @@
   "revid": 99569,
   "summary": "W19: phone rule for tables, TemplateStyles copy for testing",
   "how": "named in .claude/context/state/look-mobile-css.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Plushies Statues Lenses",
+  "revid": 109540,
+  "summary": "Sandbox draft: plushie, Royal Statue and lens tables",
+  "how": "created by the bot"
  },
  {
   "title": "User:BigCoight/sandbox/Post Office",

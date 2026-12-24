@@ -10,7 +10,7 @@ numbers the module's calendar draws each day from.
 - **Rewards** (`DailyGiftRewardChances`): each set's rewards with their chances in a box.
 - **Boxes** (`DailyGiftBoxQuantities`): each box type the calendar draws, with how many rewards it gives.
 - **Plushies** (`DailyGiftPlushieRepo`) and **plushie levels** (`DailyGiftPlushieLevelsCopies`): each
-  plushie's set, and each level's bonus with the copies it needs.
+  plushie's set and picture, and each level's bonus with the copies it needs.
 - **Misc** (`DailyGiftMiscRewardRepo`): what the ``Misc`` reward gives: one item at a chance, else the
   other, each with the fewest and most it gives.
 - **Codes** (`DailyGiftCodeHistoryRepo`): every code the code screen has held, with its text and the
@@ -68,7 +68,8 @@ class DailyGifts(Subject):
     sets = Values(DailyGiftSetRepo, key="set")
     rewards = Values(DailyGiftRewardChances, group="set")
     boxes = Values(DailyGiftBoxQuantities, key="box")
-    plushies = Table(DailyGiftPlushieRepo, key="plushie", fields=("set", "name", "rarity"))
+    plushies = Table(DailyGiftPlushieRepo, key="plushie", fields=("set", "name", "rarity"),
+                     files={"picture_file": "{name} Plushie.png"})
     plushie_levels = Values(DailyGiftPlushieLevelsCopies, group="plushie")
     codes = Table(DailyGiftCodeHistoryRepo, key="code", row=CodeShown, notes=False,
                   hidden=("first", "last", "published", "ended", "current"))

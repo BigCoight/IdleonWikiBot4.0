@@ -11,6 +11,9 @@ from idleonwikibot.models.world_7.research.research_grid_bonus import (
 from idleonwikibot.models.world_7.research.research_grid_fills import (
     ResearchGridFills as ResearchGridFills,
 )
+from idleonwikibot.models.world_7.research.research_lens_count import (
+    ResearchLensSources as ResearchLensSources,
+)
 from idleonwikibot.models.world_7.research.research_lens_fill import (
     ResearchLensFill as ResearchLensFill,
 )
@@ -34,6 +37,9 @@ from idleonwikibot.repos.world_7.research.research_grid_fills_facts import (
 )
 from idleonwikibot.repos.world_7.research.research_lens_fill_repo import (
     ResearchLensFillRepo as ResearchLensFillRepo,
+)
+from idleonwikibot.repos.world_7.research.research_lens_source_repo import (
+    ResearchLensSourceRepo as ResearchLensSourceRepo,
 )
 from idleonwikibot.repos.world_7.research.research_magnifier_repo import (
     ResearchMagnifierRepo as ResearchMagnifierRepo,
