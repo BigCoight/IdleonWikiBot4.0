@@ -1,0 +1,15 @@
+Drafts of three tables, each drawn by a sandbox module; no live page reads it.
+
+== Changes ==
+* '''Plushies''' ([[Daily Gifts#Plushies]]): one cell for each plushie, its picture over its name, beside all its levels. The cell spans as many rows as the plushie has levels.
+* '''Royal Statues''' ([[Royal Guardian#Royal Statues]]): a level typed in a statue's box now also gives its Enchant Chance at that level. The box starts at level 1. The Restore Chance does not depend on the level.
+* '''Lenses''' ([[Research#Observations]]): under each lens's text, a closed table of everything that gives the lens, the most each gives, and the most a player can hold.
+
+== Plushies ==
+{{#invoke:Research/sandbox/sources|plushies}}
+
+== Royal Statues ==
+{{#invoke:Research/sandbox/sources|statues}}
+
+== Lenses ==
+{{#invoke:Research/sandbox/sources|lenses}}
