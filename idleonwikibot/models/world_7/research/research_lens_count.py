@@ -83,6 +83,7 @@ class ResearchLensSources(Model):
         match_on = "index"
         title = "lens"
         hide = ("index",)
+        show = ("sources",)
 
     def render(self) -> str:
         return f"{self.lens}: {self.total}"
