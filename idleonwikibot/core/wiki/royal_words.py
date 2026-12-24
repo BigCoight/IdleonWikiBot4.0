@@ -4,8 +4,12 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
+from idleonwikibot.core.wiki.cost_formula import one_over
 from idleonwikibot.core.wiki.curves import PerLevel, curve
 from idleonwikibot.core.wiki.numbers import to_places
+from idleonwikibot.core.wiki.rule_pricing import written
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.units import Percent
 from idleonwikibot.overrides.constants import bot_parameter
 
@@ -27,6 +31,12 @@ def statue_curve(base: float, per: float) -> PerLevel:
 def enchant_line(rule: str, index: int) -> str:
     """An enchant's chance as the game writes it, with the statue's ``n``."""
     return f"{rule}, n = {index}"
+
+
+def enchant_tries(odds: RulePrice | None, source: Source) -> str | None:
+    """How many tries an enchant takes at level ``L``, one over its chance, as a calculator formula; None on a
+    build without the rule."""
+    return None if odds is None else one_over(written(odds, source))
 
 
 def glory_price_note(shown: float | None, price: float | None) -> str | None:

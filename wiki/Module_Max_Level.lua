@@ -7,6 +7,7 @@
 --   {{#invoke:Max Level|applies|subject=CoralReef|name=coral}}   -> what the cap reaches, where only some: "Pillar Coral"
 --   {{#invoke:Max Level|table|...|applies=Coral Type}}   -> the table names what the cap reaches in a column of that head
 --   {{#invoke:Max Level|table|...|total=Total}}   -> the last row's name, for a sum that is no max level
+--   MaxLevel.folded(subject, name, caption, total)   -> the table, closed, for another module's cell
 --
 -- The subject publishes `max_levels` values, one entry per max level (`name`): its base, its
 -- most (empty where a source has no cap) and each source with its system, its page, the
@@ -29,7 +30,7 @@ end
 
 --- What one source adds, in the wiki's per-level notation; `short` leaves out how far it
 --- goes (a table shows that in a column of its own).
-local function adds(one, short)
+local function own(one, short)
     if one.fixed then
         return "+" .. number(one.fixed)
     elseif one.perLevel and one.per then
@@ -47,6 +48,15 @@ local function adds(one, short)
         return "grows with " .. one.grows
     end
     return ""
+end
+
+--- What one source adds, and what it reaches with the doubler that multiplies it, where one does.
+local function adds(one, short)
+    local text = own(one, short)
+    if one.doubledBy and one.most then
+        text = text .. " (+" .. number(one.most) .. " with " .. one.doubledBy .. ")"
+    end
+    return text
 end
 
 --- The source's name, linked to its page, with the game's text as a tooltip,
@@ -107,7 +117,8 @@ function p.table(frame)
         local picture = one.picture and ("[[File:" .. one.picture .. "|28px|link=]] ") or ""
         rows[#rows + 1] = { key = tostring(at), cells = {
             source = picture .. named(one), applies = applies, system = one.system or "", adds = adds(one, true),
-            most = one.most and ("+" .. number(one.most)) or "no cap" } }
+            most = one.reached == false and "not obtainable yet"
+                or one.most and ("+" .. number(one.most)) or "no cap" } }
     end
     -- A rule whose rows each hold their own base (a market's upgrades) shows what it adds to it.
     local base, most
@@ -137,6 +148,12 @@ function p.table(frame)
     return frame:preprocess(T.draw(frame, { name = frame.args.name or "max", form = "table", class = "wikitable mw-collapsible",
         caption = (caption and caption ~= "") and caption or "Max Level", level = false,
         columns = columns, rows = rows }))
+end
+
+--- The table of one entry, closed until a reader opens it, inside another module's cell.
+function p.folded(subject, name, caption, total)
+    return p.table(mw.getCurrentFrame():newChild { title = "Module:Max Level", args = {
+        subject = subject, name = name, caption = caption, total = total, collapsed = "yes" } })
 end
 
 function p.base(frame)

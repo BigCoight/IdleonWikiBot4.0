@@ -16,13 +16,17 @@
 - **Lenses** (`ResearchMagnifierRepo`, `ResearchLensFillRepo`): each lens's name
   and text, and ``lens_fill``, the figure the screen writes for its ``{`` where
   it has one (the Kaleidoscope's, with other systems' shares held at none).
+- **max_levels** (`ResearchLensSourceRepo`): what gives each lens, the most each gives and the most
+  a player can hold, by the lens's name, as ``Module:Max Level`` draws it.
 """
 
 from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.wiki import declare as d
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
+from idleonwikibot.core.wiki.lens_words import LensShown
 from idleonwikibot.core.wiki.readouts import without_phrases
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -45,6 +49,9 @@ from idleonwikibot.repos.world_7.research.research_grid_fills_facts import (
 )
 from idleonwikibot.repos.world_7.research.research_lens_fill_repo import (
     ResearchLensFillRepo,
+)
+from idleonwikibot.repos.world_7.research.research_lens_source_repo import (
+    ResearchLensSourceRepo,
 )
 from idleonwikibot.repos.world_7.research.research_magnifier_repo import (
     ResearchMagnifierRepo,
@@ -153,6 +160,7 @@ class Research(Subject):
         fields=("description", "lens_fill"),
         files={"lens_file": "Research Lens {name}.png"},
     )
+    max_levels = d.Values(ResearchLensSourceRepo, table="max_levels", key="lens", row=LensShown, hidden=("index", "total"))
 
     def found_on(self, one: Any) -> str | None:
         """The map an observation is found on."""
