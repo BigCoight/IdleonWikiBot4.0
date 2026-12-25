@@ -69,7 +69,7 @@ class Companion(Model, WordsInDesc):
     #: What the companion is worth in a pet tournament. The game's own name:
     #: `_customBlock_Stuff2("PetTournyPOW", row, upgraded)` reads this column
     #: when its second argument is anything but 1.
-    tournament_power: Count = column(7)
+    tournament_power: Count | None = column(7, late=True, default=None)
     #: What upgrading this companion to its `+` copy costs at Pet Mart+.
     #: Nothing in the bundle reads this column by index, so it is named from
     #: the game itself: five prices read off the shop agree exactly --

@@ -33,13 +33,12 @@ class TrappingCritter(Model):
     #: A fraction, not the percentage point the game writes. `0.05`, not `5`:
     #: the column is only ever used in arithmetic, and a consumer multiplying by
     #: the game's own number is a hundred times out with nothing to say so.
-    base_shiny_rate: Fraction = at(6)
+    base_shiny_rate: Fraction | None = at(6, late=True, default=None)
 
     #: The critter's shipped name -- `Critter1` is `Fly`.
     display_name: ShippedName = None
 
     class Meta:
-        width = 7
         match_on = "internal_name"
         hide = ("internal_name", "map_index")
 

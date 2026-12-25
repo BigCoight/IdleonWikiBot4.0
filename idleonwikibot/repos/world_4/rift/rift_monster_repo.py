@@ -41,7 +41,7 @@ class RiftMonsterRepo(Repository[RiftMonster]):
             self.version.problem(f"RiftStuff has no list {HUES}; the ladder is lists {MONSTERS} and {HUES}")
             return
         monsters, hues = held_monsters.values, held_hues.values
-        if len(monsters) != len(hues):
+        if len(monsters) < len(hues):
             self.version.problem(
                 f"RiftStuff has {len(monsters)} rift monster(s) against "
                 f"{len(hues)} hue(s); the two are read side by side"
@@ -50,7 +50,7 @@ class RiftMonsterRepo(Repository[RiftMonster]):
         seen: set[str] = set()
         for index, monster in enumerate(monsters):
             key = str(monster)
-            rung = RiftMonster(index=index, monster=key, hue=whole_of(hues[index]))
+            rung = RiftMonster(index=index, monster=key, hue=whole_of(hues[index]) if index < len(hues) else None)
             if key in seen:
                 self.append_named(key, rung)
                 continue

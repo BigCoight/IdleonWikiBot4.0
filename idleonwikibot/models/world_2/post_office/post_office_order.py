@@ -43,10 +43,9 @@ class PostOfficeExtra(Model):
     #: Deliveries it takes to put one more order on offer.
     deliveries_per_order: Numeric = at(3)
     #: Half the deliveries it takes to put one more reward on offer.
-    deliveries_per_reward: Numeric = at(4)
+    deliveries_per_reward: Numeric | None = at(4, late=True, default=None)
 
     class Meta:
-        width = 5
         show = ("boxes_per_order", "deliveries_per_order")
 
     def render(self) -> str:

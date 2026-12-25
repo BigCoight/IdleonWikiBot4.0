@@ -38,7 +38,7 @@ class OwlUpgrade(Model):
     description: DisplayText = column(5)
     #: What each level adds: Poppy's panel writes `level * this` where the description
     #: has `{`. Orion's rows hold `0`.
-    bonus_per_level: Numeric = column(6)
+    bonus_per_level: Numeric | None = column(6, late=True, default=None)
 
     class Meta:
         match_on = "name"

@@ -34,6 +34,9 @@ class TalentLibraryVipRepo(Repository[TalentLibraryVip]):
     place = Place("Talent Book Library")
 
     def build(self) -> None:
+        if self.randolist.get(THRESHOLDS) is None:
+            self.version.problem(f"RandoListRepo has no entry {THRESHOLDS}: no VIP books on this build")
+            return
         thresholds = self.randolist.elements(THRESHOLDS)
         order = self.talent_order.values
         names = self.icon_names.values

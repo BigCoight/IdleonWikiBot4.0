@@ -37,7 +37,7 @@ class SailingArtifact(Model, WordsInBonus):
     main_cap: Numeric | None = None
 
     class Meta:
-        width = 15
+        width = 7
         match_on = "name"
 
     def render(self) -> str:
