@@ -16,6 +16,7 @@ from idleonwikibot.core.diff.data import (
     RepoDiff,
     RowChange,
 )
+from idleonwikibot.core.diff.stored_names import renamed_rows
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.changelog_page.fills import filled
 from idleonwikibot.core.wiki.changelog_page.held import Unread, without_unread
@@ -401,3 +402,13 @@ def test_a_table_the_older_build_could_not_parse_has_no_new_rows() -> None:
     found, unread = changelog_page_held(["CardRepo"], {"CardRepo": [short]}, {}, {}, {"CardRepo": 9}, "0.2.1", "0.2.1a")
     diff = ExportDiff("0.2.1", "0.2.1a", [RepoDiff(name="CardRepo", added=["a"])])
     assert not found and without_unread(diff, unread)[0].repos[0].added == []
+
+
+def test_a_row_removed_and_added_under_another_name_is_one_row_renamed() -> None:
+    held: dict[str, Json] = {"rank": 1, "bonus": "a", "cost": 2, "level": 3}
+    diff = RepoDiff(name="CardRepo", added=["New", "Other"], removed=["Old"], order=["New", "Other", "Old"],
+                    rows={"New": {"name": "New", **held}, "Old": {"name": "Old", **held},
+                          "Other": {"name": "Other", **held, "rank": 2}})
+    out = renamed_rows(diff)
+    assert (out.added, out.removed, list(out.rows)) == (["Other"], [], ["New", "Other"])
+    assert out.changed == [RowChange("New", (FieldChange("name", "Old", "New"),))]
