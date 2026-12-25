@@ -83,9 +83,9 @@ def subpage_title(title: str) -> str:
     return f"{title}/History"
 
 
-def subpage_text(title: str) -> str:
-    """What that page holds: the call for its article."""
-    return f"{{{{History|page={title}}}}}\n"
+def subpage_text() -> str:
+    """What that page holds: the footer's call, which reads the article from the title."""
+    return "{{History}}\n"
 
 
 def call(kind: str) -> str:
@@ -167,7 +167,7 @@ def run_wiki_history_calls(args: argparse.Namespace) -> int:
     for title, wanted in batch.edits.items():
         print(f"  {title}: {wanted}")
     for title in missing_subpages:
-        print(f"  create {title}: {subpage_text(title.rpartition('/')[0]).strip()}")
+        print(f"  create {title}: {subpage_text().strip()}")
     for why, titles in sorted(batch.left.items()):
         print(f"left, {why}: {len(titles)}")
         for title in titles:
@@ -190,7 +190,7 @@ def run_wiki_history_calls(args: argparse.Namespace) -> int:
 def _send(wiki: Wiki, batch: Plan, live: Mapping[str, Revision | None], subpages: list[str]) -> int:
     saved, moved = 0, []
     for title in subpages:
-        wiki.edit(title, subpage_text(title.rpartition("/")[0]), SUMMARY)
+        wiki.edit(title, subpage_text(), SUMMARY)
         saved += 1
     for title, wanted in batch.edits.items():
         base = live[title]

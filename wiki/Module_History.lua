@@ -624,9 +624,11 @@ function p.expanded(frame, drawn)
 end
 
 function p.history(frame)
+	local current = mw.title.getCurrentTitle().prefixedText
 	local title = mw.text.trim(frame.args.page or '')
-	if title == '' then
-		title = mw.title.getCurrentTitle().prefixedText
+	-- A /History page draws every build, whether or not its call names the article.
+	if title == '' or current == title .. '/History' then
+		title = current
 	end
 	local drawn = p.drawn(mw.text.trim(frame.args[1] or ''), title)
 	if drawn == '' then
