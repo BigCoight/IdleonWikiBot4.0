@@ -5520,6 +5520,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:HiddenCaps/sandbox/caps",
+  "revid": 113201,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:HiddenCaps/sandbox/caps/data.json",
+  "revid": 113199,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:History",
   "revid": 105724,
   "summary": "History: draws a page's changes over every build from the bot's history data",
@@ -8900,6 +8912,12 @@
  {
   "title": "User:BigCoight/sandbox/Hidden Caps/Alchemy",
   "revid": 109460,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/All",
+  "revid": 113202,
   "summary": "Sandbox draft: notes on where a bonus stops",
   "how": "created by the bot"
  },
