@@ -47,6 +47,9 @@ class HistorySubject:
     claims: ClassVar[Mapping[str, Claim]] = {}
     #: Repositories keyed by this kind of entity whose rows are not about it.
     not_about: ClassVar[frozenset[str]] = frozenset()
+    #: By repository, a list whose members are this kind's entities, by the name drawn: each one's article
+    #: says when it left, and when it joined where that was after its own arrival.
+    lists: ClassVar[Mapping[str, str]] = {}
 
 
 @remembered
@@ -73,6 +76,12 @@ def claimed(repository: str, key: str, row: Entry) -> Page | None:
 def not_about() -> frozenset[str]:
     """Repositories keyed by an entity whose rows are not about it."""
     return frozenset(repo for one in history_subjects() for repo in one.not_about)
+
+
+@remembered
+def listings() -> Mapping[str, tuple[str, str]]:
+    """Each list's kind of member and its name, by repository."""
+    return {repo: (one.kind, name) for one in history_subjects() for repo, name in one.lists.items()}
 
 
 @remembered

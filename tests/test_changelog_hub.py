@@ -7,10 +7,13 @@ from idleonwikibot.core.wiki.changelog_page import hub
 from idleonwikibot.core.wiki.changelog_page.titles import (
     area_text,
     data_title,
+    former_name,
     page_text,
     split_text,
 )
 from idleonwikibot.core.wiki.client import INCLUDE_CAP
+from idleonwikibot.models.overrides.archive.former_labels import FormerLabelsFile
+from idleonwikibot.repos._core.overrides.files import override_file
 
 
 def _live(call: str) -> str:
@@ -35,6 +38,15 @@ def test_a_page_already_drawing_the_call_or_not_ours_is_left_to_the_plan() -> No
     assert hub.switch_plan(title, split_text("1.26"), page_text("1.26"), "1.26") is None
     assert hub.switch_plan(title, split_text("1.26"), None, "1.26") is None
     assert hub.switch_plan("Changelog/1.26/Areas/World 1", split_text("1.26"), _live(page_text("1.26")), "1.26") is None
+
+
+def test_a_moved_page_takes_the_call_under_the_builds_new_name() -> None:
+    build = next(iter(override_file(FormerLabelsFile).labels))
+    was, title = former_name(build), changes.hub_title(build)
+    for old, new in ((page_text(was), page_text(build)), (split_text(was), page_text(build))):
+        plan = hub.switch_plan(title, new, _live(old), build)
+        assert plan is not None and new.strip() in plan.text
+        assert old.strip() not in plan.text and "An editor's note." in plan.text
 
 
 def test_the_build_page_is_created_once_and_json_is_data() -> None:

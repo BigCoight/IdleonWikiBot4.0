@@ -71,6 +71,8 @@ def _entities() -> dict[str, Json]:
 def _drawn(kind: str, title: str, data: dict[str, Json] | None = None) -> str:
     if data is None:
         data = {f"Module:History/pages/{bucket(kind, title)}/data.json": {"entities": _entities()}}
+    # Every published History has the systems' index; an entity's article asks it for its own.
+    data.setdefault("Module:History/systems/data.json", {"articles": {}})
     return lua_modules.invoke("History", "history", {}, first=kind, title=title, data=data)
 
 
@@ -279,3 +281,22 @@ def test_an_entry_on_an_article_of_several_data_pages_is_drawn() -> None:
     data["Module:History/systems/data.json"] = {"articles": {"Spelunking": ["World 7/Spelunking", "World 7/Caves"]}}
     data["Module:History/World 7/Caves/data.json"] = {"history": {"builds": [{"build": "1.23", "tables": [], "entries": [_entry("Limit")]}]}}
     assert _drawn("", "Spelunking", data).count("hs-tag") == 1
+
+
+def test_a_listing_is_one_row_on_its_side_of_the_build() -> None:
+    joined: Json = {"build": "1.23", "tables": [], "listed": [{"name": "The Slab", "after": "Added"}]}
+    left: Json = {"build": "1.23", "tables": [], "listed": [{"name": "The Slab", "before": "Removed"}]}
+    for build, said in ((joined, "new The Slab"), (left, "removed The Slab")):
+        assert lua_modules.invoke("Probe", "slim", {}, first="item", data={"build": build}).splitlines() == [said]
+
+
+def test_an_entitys_article_draws_the_system_on_it_as_well() -> None:
+    held: Json = {"entities": {"item:Santa Hat": {"builds": [{"build": "1.22", "tables": [], "sources": [
+        {"kind": "Vendor", "name": "Shop", "after": "1x"}]}]}}}
+    data = _system([_build("1.23", 2, "Lore"), _build("1.22", 2), _build("1.21", 2)])
+    data["Module:History/systems/data.json"] = {"articles": {"Santa Hat": ["World 7/Spelunking"]}}
+    data[f"Module:History/pages/{bucket('item', 'Santa Hat')}/data.json"] = held
+    drawn = _drawn("item", "Santa Hat", data)
+    assert _builds(drawn) == ["1.23", "1.22"]
+    assert "Vendor: Shop" in drawn and "Lore" in drawn
+    assert "[[Santa Hat/History|Every build]]" in drawn
