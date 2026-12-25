@@ -13,6 +13,7 @@ from idleonwikibot.facts.world_7.research.research_lens_rules import RESEARCH_LE
 from idleonwikibot.facts.world_7.research.research_lens_sources import (
     RESEARCH_LENS_SOURCES,
 )
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_7.research.research_lens_count import (
     LensGiver,
     LensSource,
@@ -89,6 +90,12 @@ def test_a_source_no_player_can_have_yet_is_named_and_adds_nothing() -> None:
     assert (held["adds"], held["most"]) == (1, 2)
     assert held["sources"] == [{"name": "Pet", "fixed": 2, "most": 2, "reached": False},
                                {"name": "Shop", "fixed": 1, "most": 1}]
+
+
+def test_every_square_giving_a_lens_says_how_many(newest: Callable[[], Version]) -> None:
+    squares = [one for lens in _held(newest()).as_list for one in lens.sources if one.giver is LensGiver.GRID]
+    assert squares
+    assert all(one.words is not None and lenses_given(spaced(one.words)).count("{") == 1 for one in squares)
 
 
 def test_a_squares_words_count_its_lenses_and_leave_out_its_other_bonus() -> None:
