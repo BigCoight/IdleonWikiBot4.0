@@ -615,7 +615,7 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
     # `MonumentRepo`, `WorshipTrialRepo` and the repositories read from several
     # entries of one ragged list (`ResearchMagnifierRepo`, `BubbaCharismaRepo`,
     # `BubbaMegafleshRepo`, `SpelunkingToolRepo`) are keyed by the index the
-    # game reads them at, and each carries the name a player knows the row by.
+    # game reads them at, and each carries the name a player knows the row by; `ResearchLensSourceRepo` its lens.
     #
     # `MenagerieMissionRepo`, `MenagerieUnlockRepo` and `MenagerieBoostRepo` are
     # keyed by their place on the Luminous Menagerie's screen and have no name:
@@ -632,11 +632,11 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
         "MenagerieJellyRepo", "MenagerieMissionRepo", "MenagerieUnlockRepo", "MineheadOpponent",
         "MineheadOpponentRepo", "MonumentRepo", "NamedBonusRepo", "OreMunchFoodRepo",
         "OreMunchFoods", "OrionUpgradeRepo", "PoppyUpgradeRepo", "ResearchGridBonusRepo",
-        "ResearchMagnifierRepo", "ResourceFundInvestmentRepo", "SpelunkingToolRepo", "Statue",
+        "ResearchLensSourceRepo", "ResearchMagnifierRepo", "ResourceFundInvestmentRepo", "SpelunkingToolRepo", "Statue",
         "StatueRepo", "SuperTalent", "TalentDetailRepo", "TalentRepo", "WorshipTrialRepo",
     ]
     by_text = {"MenagerieBoostRepo", "MenagerieMissionRepo", "MenagerieUnlockRepo"}
-    headed = dict.fromkeys(by_text, "text") | {"MenagerieJellyRepo": "colour"}
+    headed = dict.fromkeys(by_text, "text") | {"MenagerieJellyRepo": "colour", "ResearchLensSourceRepo": "lens"}
     assert all(style.title_field == headed.get(name, "name")
                for name, style in styles().items() if name in declared)
 
