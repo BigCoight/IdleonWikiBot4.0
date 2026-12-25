@@ -35,6 +35,7 @@ from idleonwikibot.models.overrides.wiki.talent_names import TalentNamesFile
 from idleonwikibot.overrides.constants import Check
 from idleonwikibot.paths import ARCHIVE_ROOT
 from idleonwikibot.repos._core.declared_sections import groups_of, rows_of
+from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import section_index_names, wiki_names
 from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.version import Version
@@ -193,13 +194,19 @@ def rotation_claims(version: Version) -> list[str]:
 
 
 def rename_claims(version: Version) -> list[str]:
-    """Each ``[wiki_names]`` rename that parenthesises a name the build no longer gives two things."""
+    """Each ``[wiki_names]`` rename the build no longer needs: its name is held by nothing else.
+
+    An item is renamed only to part it from another of its name, whatever the new title. Any other
+    kind may be renamed to spell its name out (``D. Coral``), so there only a title that
+    parenthesises the game's name claims that the name is shared.
+    """
     names = Source.for_version(version).repo(DisplayNameRepo)
     said = {key: str(row.display_name) for key, row in names.items()}
     held = Counter(said.values())
     return [f"item_tables wiki_names: {key} is titled {title!r} for {said[key]!r}, which nothing else is called"
             for key, title in wiki_names().items()
-            if key in said and title.startswith(f"{said[key]} (") and held[said[key]] < 2]
+            if key in said and held[said[key]] < 2
+            and (key.startswith(f"{NameSource.ITEM.value}:") or title.startswith(f"{said[key]} ("))]
 
 
 def claims(version: Version) -> list[str]:
