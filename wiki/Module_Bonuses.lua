@@ -198,6 +198,9 @@ local function textCell(bonus)
     return T.text(text, fill)
 end
 
+--- The two cells as another module's table of bonuses draws them (Module:HiddenCaps).
+p.nameCell, p.textCell = nameCell, textCell
+
 local function row(name, data)
     local bonus = data.bonuses[name]
     if not bonus then

@@ -14,13 +14,14 @@ from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.table import PageRow, RowSource
 from idleonwikibot.core.wiki.words import listed
-from idleonwikibot.models._core.types import whole_or_float
+from idleonwikibot.models._core.types import spaced, whole_or_float
 from idleonwikibot.models.overrides.wiki.upgrade_cap_parts import (
     UpgradeCapPartsFile,
     UpgradeCapPartsPart,
 )
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.overrides.files import override_file
+from idleonwikibot.views.plumbing.bonus_index.capped_bonuses import CappedListing
 from idleonwikibot.views.plumbing.bonus_index.hidden_caps import HiddenCap, HiddenCaps
 from idleonwikibot.views.upgrade_cap_parts import Part
 from idleonwikibot.views.upgrade_caps import Cap
@@ -170,3 +171,10 @@ def cap_lines(upgrade: str, parts: tuple[Part, ...] | None, per_level: float) ->
     if stale:
         raise ValueError(f"{upgrade}: the build caps no place at {stale}; drop it from upgrade_cap_parts.toml")
     return lines
+
+
+def capped_note(one: CappedListing) -> str:
+    """The note on a bonus's hidden caps, as its own page writes it, each capped place on a line of its own."""
+    held = one.upgrade_caps or ()
+    fields = cap_fields(held, cap_lines(spaced(one.key), one.cap_parts or (), one.per_level) if held else None)
+    return "<br>".join(fields["capLines"] or filter(None, (hidden_cap_note(one.hidden_caps or []), fields["capNote"])))

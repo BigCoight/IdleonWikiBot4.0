@@ -10,7 +10,12 @@ import pytest
 from idleonwikibot.core.bonuses.caps import CappedExpression, amount_at
 from idleonwikibot.core.extract.facts import Record
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.wiki.upgrade_caps import cap_fields, cap_lines, hidden_cap_note
+from idleonwikibot.core.wiki.upgrade_caps import (
+    cap_fields,
+    cap_lines,
+    capped_note,
+    hidden_cap_note,
+)
 from idleonwikibot.facts.plumbing.rules.bonus_caps import BONUS_CAPS
 from idleonwikibot.facts.shapes.values import rows, table
 from idleonwikibot.models.overrides.wiki.hidden_caps import HiddenCapsFile
@@ -25,6 +30,10 @@ from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.plumbing.bonus_index.bonus_cap_repo import BonusCapRepo
 from idleonwikibot.views.bonus_caps import Meets, MetCap, Reached
+from idleonwikibot.views.plumbing.bonus_index.capped_bonuses import (
+    CappedBonuses,
+    CappedListing,
+)
 from idleonwikibot.views.plumbing.bonus_index.hidden_caps import HiddenCap, HiddenCaps
 from idleonwikibot.views.upgrade_cap_parts import Part, shaped
 from idleonwikibot.views.upgrade_caps import Cap, Doubling
@@ -211,3 +220,22 @@ def test_every_cap_the_file_names_is_one_the_newest_build_holds(newest: Callable
     held = {key for key, _ in loader.get(HiddenCaps).items()}
     assert held == {f"{one.repository}|{one.key}" for one in override_file(HiddenCapsFile).noted}
     assert "HiddenCaps" not in version.problems_by_repository()
+
+
+def test_an_upgrades_capped_places_are_lines_and_another_rows_caps_a_sentence() -> None:
+    held = CappedListing(repository="AlchemyBubbleRepo", key="Kazam Cauldron: GIFTS ABOUND", hidden_caps=[HiddenCap(limit=35, unit="%")])
+    assert capped_note(held) == "Stops at {{Numdisplay|35}}%."
+    spent = CappedListing(repository="ExoticMarketUpgradeRepo", key="FREEXOTIC", hidden_caps=[], upgrade_caps=(Cap(50, "Organic Labels"),))
+    assert capped_note(spent) == "Stops at {{Numdisplay|50}}, which it reaches only with Organic Labels."
+
+
+def test_every_capped_row_is_listed_once_with_a_name_words_and_its_page(newest: Callable[[], Version]) -> None:
+    loader = Loader.for_version(newest())
+    if not loader.get(BonusCapRepo).as_list:
+        pytest.skip("the newest build's facts were read before `bonus_caps` was one: extract --facts-only")
+    listed = loader.get(CappedBonuses)
+    assert {key for key, _ in loader.get(HiddenCaps).items()} <= {key for key, _ in listed.items()}
+    names = [one.listed_name for one in listed.as_list]
+    assert len(set(names)) == len(names)
+    for one in listed.as_list:
+        assert one.listed_name and one.words and one.system and one.page and capped_note(one), one.key

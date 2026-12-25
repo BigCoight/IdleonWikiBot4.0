@@ -12,7 +12,7 @@ row names is counted.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import NamedTuple
 
@@ -203,17 +203,27 @@ def upgrade_caps(source: Repositories, block: str, key: str, tops: Mapping[int, 
                 capped_parts(source, block, key), read=True)
 
 
-
-def system_caps(source: Repositories) -> dict[str, tuple[Cap, ...]]:
-    """The caps of every system of :data:`SOURCES`, by ``<repository>|<key>`` as the bonus index names a row."""
-    found: dict[str, tuple[Cap, ...]] = {}
+def _by_row[T](source: Repositories, read: Callable[[Caps, int], T]) -> dict[str, T]:
+    """What ``read`` finds for each upgrade of every system of :data:`SOURCES`, by ``<repository>|<key>`` as the
+    bonus index names a row; the upgrades it finds nothing for left out."""
+    found: dict[str, T] = {}
     for system, (repository, name) in SOURCES.items():
         # The Palette's page counts every cap: a colour's most is its own at any Black Stars.
         tops = {} if system == PALETTE else row_tops(source, *system, NO_LIMIT)
         caps, rows = upgrade_caps(source, *system, tops), source.repo(repository)
         numbers = {id(row): number for number, row in enumerate(rows.as_list)}
-        found |= {f"{name}|{key}": held for key, row in rows.items() if (held := caps.of(numbers[id(row)]))}
+        found |= {f"{name}|{key}": held for key, row in rows.items() if (held := read(caps, numbers[id(row)]))}
     return found
+
+
+def system_caps(source: Repositories) -> dict[str, tuple[Cap, ...]]:
+    """The caps of every system of :data:`SOURCES`, by row."""
+    return _by_row(source, Caps.of)
+
+
+def system_parts(source: Repositories) -> dict[str, tuple[Part, ...]]:
+    """The capped places of every system of :data:`SOURCES`, by row."""
+    return _by_row(source, lambda caps, number: caps.parts_of(number) or ())
 
 
 def _once(names: list[str]) -> tuple[str, ...]:

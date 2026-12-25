@@ -84,7 +84,7 @@ class BonusRows(View[BonusName]):
     def build(self) -> None:
         wiki = override_file(BonusSystemsFile)
         told = self._told(wiki)
-        drawn = _Drawn(wiki, Loader.for_version(self.version), _families(wiki))
+        self._drawn = drawn = _Drawn(wiki, Loader.for_version(self.version), _families(wiki))
         #: The bonus each listed name stands for: of two told apart to one name, the later.
         self.under: dict[str, BonusEntry] = {}
         for one in self.entries.as_list:
@@ -101,6 +101,10 @@ class BonusRows(View[BonusName]):
         if found is None:
             raise KeyError(key)
         return found
+
+    def unlisted(self, entry: BonusEntry) -> BonusName:
+        """How the page would list a bonus the index holds none of, under its base name."""
+        return self._named(self._drawn, entry, self._base(self._drawn.wiki, entry))
 
     def _told(self, wiki: BonusSystemsFile) -> dict[BonusKey, str]:
         """Each bonus's name on the page: its base name, told apart where several share it."""
