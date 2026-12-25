@@ -300,3 +300,11 @@ def test_an_entitys_article_draws_the_system_on_it_as_well() -> None:
     assert _builds(drawn) == ["1.23", "1.22"]
     assert "Vendor: Shop" in drawn and "Lore" in drawn
     assert "[[Santa Hat/History|Every build]]" in drawn
+
+
+@pytest.mark.parametrize("page", ["", "Spelunking"])
+def test_a_history_page_draws_every_build_whether_or_not_its_call_names_the_article(page: str) -> None:
+    data = _system([_build("1.23", 2), _build("1.22", 2)])
+    drawn = lua_modules.invoke("History", "history", {"page": page}, title="Spelunking/History", data=data)
+    assert _builds(drawn) == ["1.23", "1.22"]
+    assert "Every build" not in drawn
