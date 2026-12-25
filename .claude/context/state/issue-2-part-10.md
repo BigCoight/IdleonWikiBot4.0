@@ -1,6 +1,6 @@
 # Issue 2, Part 10: what the game's code does
 
-One write-up per box of [issue 2](https://github.com/BigCoight/IdleonWikiBot4.0/issues/2), Part 10. Both are requests for a change, so each says what the code does now, the change, and what else it touches. Build read: 1.27a. Everything was read from the code; nothing was tried in the running game. Not posted yet.
+One write-up per box of [issue 2](https://github.com/BigCoight/IdleonWikiBot4.0/issues/2), Part 10. Both are requests for a change, so each says what the code does now, the change, and what else it touches. Build read: 1.27a. Everything was read from the code; nothing was tried in the running game. Posted to the issue on 2026-12-25, one comment for each item.
 
 Not settled: whether a character in Arcane Cultist form can win at Showdown 1 HP (its damage was not worked out), and whether that form should reach World 7 by beating the Emperor.
 
