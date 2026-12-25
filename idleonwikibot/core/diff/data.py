@@ -4,10 +4,9 @@ This is the changelog: not which sections exist, but which rows moved and which
 of their fields moved. A stamp's cost curve changing is one number in one field
 of one row, and finding it by eye across 4,700 rows is not realistic.
 
-Works on the keyed export, so rows are matched by name rather than by position.
-That matters because the game inserts rows mid-array: matching positionally
-would report every row after an insertion as changed, which is noise that hides
-the one row that really did.
+Works on the keyed export, so rows are matched by name rather than by position:
+the game inserts rows mid-array, and matching by position would report every row
+after an insertion as changed, noise that hides the one row that really did.
 """
 
 from __future__ import annotations
@@ -28,6 +27,7 @@ from idleonwikibot.repos._core.renamed import current_keyed
 type Rows = Mapping[str, ExportedRow]
 #: A merged keyed export: ``Category/RepoName -> rows``.
 type Keyed = Mapping[str, Rows]
+type Side = Json | _Missing
 
 
 class _Missing:

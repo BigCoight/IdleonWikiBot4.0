@@ -56,7 +56,7 @@ from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.fingerprint import code_digest
 from idleonwikibot.core.store.report import Changelog, Comparison
-from idleonwikibot.core.wiki.changelog_page.held import UNREAD_FACT
+from idleonwikibot.core.wiki.changelog_page.held import UNREAD_FACT, without_unread
 from idleonwikibot.core.wiki.changelog_page.held import held as changelog_page_held
 from idleonwikibot.core.wiki.changelog_page.page import (
     Built,
@@ -215,16 +215,18 @@ def store(report: Changelog, names: Names) -> Stored:
 def _drawn(
     stored: Stored, pictures: PictureIndex | None, names: Names, export: Mapping[str, Any]
 ) -> Built:
-    pages = build(stored.diff, None, stored.old, stored.new, limit=None, value_limit=None, names=names)
     touched = [one.name for one in stored.diff.repos]
     absent = frozenset(stored.absent_before)
-    held = changelog_page_held(
+    held, unread = changelog_page_held(
         touched, stored.problems_before or {}, stored.problems_after or {}, stored.rows_before,
         stored.rows_after, stored.old, stored.new, old_lacks=lambda fact: fact in absent,
     )
+    diff, unnamed = without_unread(stored.diff, unread)
+    held |= unnamed
+    pages = build(diff, None, stored.old, stored.new, limit=None, value_limit=None, names=names)
     arrived = frozenset(name for name in touched if not stored.rows_before.get(name))
     built = data_page(
-        pages, stored.diff, held, export, pictures, arrived, names,
+        pages, diff, held, export, pictures, arrived, names,
         places_with_rows(stored.rows_before), {**stored.rows_before, **stored.rows_after},
     )
     built.unchecked = [

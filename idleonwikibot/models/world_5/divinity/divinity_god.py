@@ -51,7 +51,10 @@ class DivinityGod(BonusCurved):
     class Meta:
         width = 15
         match_on = "name"
-        hide = ("bonus_index",)
+        #: The row's own bonus columns are what the god at ``bonus_index`` grants; a change reads
+        #: under the god that grants it (``granted_*``).
+        hide = ("bonus_index", "major_bonus", "passive_bonus", "passive_max")
+        labels = {"granted_major": "Major bonus", "granted_passive": "Passive bonus", "granted_passive_max": "Passive max"}
 
     def render(self) -> str:
         return str(self.name)
