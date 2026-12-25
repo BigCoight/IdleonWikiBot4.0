@@ -7,6 +7,7 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.evaluated import Answer
+from idleonwikibot.core.wiki.lens_words import lenses_given
 from idleonwikibot.core.wiki.max_levels import Counted, counted_level
 from idleonwikibot.facts.world_7.research.research_lens_rules import RESEARCH_LENS_RULES
 from idleonwikibot.facts.world_7.research.research_lens_sources import (
@@ -88,3 +89,7 @@ def test_a_source_no_player_can_have_yet_is_named_and_adds_nothing() -> None:
     assert (held["adds"], held["most"]) == (1, 2)
     assert held["sources"] == [{"name": "Pet", "fixed": 2, "most": 2, "reached": False},
                                {"name": "Shop", "fixed": 1, "most": 1}]
+
+
+def test_a_squares_words_count_its_lenses_and_leave_out_its_other_bonus() -> None:
+    assert lenses_given("Gives +| Lenses to use! Also, +{% Lens effect!") == "Gives +{ Lenses to use!"

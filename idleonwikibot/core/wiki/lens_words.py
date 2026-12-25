@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping
 
 from idleonwikibot.core.wiki import declare as d
 from idleonwikibot.core.wiki.max_levels import Counted, counted_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import needs
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_7.research.research_lens_count import (
     LensGiver,
     LensSource,
@@ -26,6 +28,15 @@ LISTED_FROM = {
 LEVEL_NAMED = {"system": "Posty Notes", "page": "Research"}
 
 
+def lenses_given(text: str) -> str:
+    """The sentence of a grid square's text that counts the lenses it gives, its ``|`` (the square's level) as the
+    ``{`` a source's own amount fills. The square's own ``{`` is another bonus's figure, so its sentence is left out."""
+    sentences: list[str] = re.split(r"(?<=[.!?])\s+", text)
+    counting = next((one for one in sentences if "|" in one), None)
+    found: str = needs(counting, f"the lenses counted in {text!r}")
+    return found.replace("|", "{")
+
+
 def lens_source_named(one: LensSource, source: Source) -> Mapping[str, object]:
     """A source as the bonus pages list it: its system, page, words and picture, under its own name."""
     if one.giver not in LISTED_FROM:
@@ -33,7 +44,8 @@ def lens_source_named(one: LensSource, source: Source) -> Mapping[str, object]:
     row = (LISTED_FROM[one.giver], one.key)
     found = next((each for each in source.repo(bonus_views.BonusListing).as_list if (each.repository, each.key) == row), None)
     listed = BonusShown.of(needs(found, f"the bonus of {row}"), source)
-    return {"name": str(one.name), "system": listed.system, "page": listed.page, "text": listed.text, "picture": listed.picture}
+    text = listed.text if one.words is None else lenses_given(spaced(one.words))
+    return {"name": str(one.name), "system": listed.system, "page": listed.page, "text": text, "picture": listed.picture}
 
 
 class LensShown(d.Shown[ResearchLensSources]):
