@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world_6.royal_guardian_rules import ROYAL_GUARDIAN_RULES
+from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.types import ItemId
 from idleonwikibot.models.general.maps.map import Map
 from idleonwikibot.models.world_1.statues.statue_flair import StatueFlair
@@ -13,8 +15,11 @@ from idleonwikibot.models.world_6.royal_statues.royal_listing import (
     StatueFlairListing,
 )
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.overrides import is_placeholder
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 from idleonwikibot.repos.general.maps.map_repo import MapRepo
 from idleonwikibot.repos.items.item_block_repos import StatueEntryRepo
 from idleonwikibot.repos.world_1.statues.statue_flair_repo import StatueFlairRepo
@@ -38,6 +43,20 @@ class RoyalStatueListingRepo(Repository[RoyalStatueListing]):
             self.add(str(one.index), RoyalStatueListing.from_record(
                 one, text=str(one.description), restore_item=ItemId(one.restore_item),
                 enchant_item=ItemId(one.enchant_item), per_try=one.items_per_try))
+
+
+class RoyalStatueShopRow(RoyalStatueListing):
+    """A Royal Statue with ``StatueUpgOdds`` by its level ``L``: the chance of one enchant from level 1 up."""
+
+    odds: RulePrice | None = None
+
+
+class RoyalStatueShop(Combined[RoyalStatueShopRow]):
+    """Each statue of `RoyalStatueListingRepo` with its enchant's chance by level."""
+
+    primary = RoyalStatueListingRepo
+    joins = (Join(Rule(ROYAL_GUARDIAN_RULES, "StatueUpgOdds", over=RoyalStatueListingRepo, args=("index",),
+                       mode=Mode.PRICED), into="odds"),)
 
 
 class StatueFlairListingRepo(Repository[StatueFlairListing]):

@@ -1,8 +1,8 @@
 """``Module:RoyalGuardian/data.json``: the Royal Statues, the Orblet Shop, Statue Flairs and outposts.
 
-- **statues** (`RoyalStatueListingRepo`): each statue the game has written. The game's text keeps its marks:
+- **statues** (`RoyalStatueShop`): each statue the game has written. The game's text keeps its marks:
   ``}`` is the statue's multiplier, ``1 + bonus/100`` with the bonus growing from level 1, published as its
-  curve in the level.
+  curve in the level. An enchant's chance is published as its tries by level.
 - **orblets** (`OrbletShopListingRepo`): each upgrade with ``OrbletMarketCost`` as a formula on ``L`` and summed
   to its highest level; on Glorification's row, what a purchase takes and the texts the shop shows in its place.
 - **flairs** (`StatueFlairListingRepo`): named by the statue's item; a statue whose marble drops nowhere the
@@ -17,6 +17,7 @@ from idleonwikibot.core.wiki import declare as d
 from idleonwikibot.core.wiki.curves import PerLevel
 from idleonwikibot.core.wiki.royal_words import (
     enchant_line,
+    enchant_tries,
     flair_intro,
     glory_price_note,
     statue_curve,
@@ -32,19 +33,21 @@ from idleonwikibot.repos.world_6.royal_armory import index as armory
 from idleonwikibot.repos.world_6.royal_statues import index as royal
 
 
-class StatueShown(d.Shown[royal.RoyalStatueListing]):
-    """A statue's number from 1, its name, its multiplier as a curve, and its enchant chance's rule."""
+class StatueShown(d.Shown[royal.RoyalStatueShopRow]):
+    """A statue's number from 1, its name, its multiplier as a curve, and its enchant chance's rule and tries by level."""
 
     number: str
     shown_name: str
     curve: PerLevel
     enchant_line: str
+    enchant_tries: str | None
 
     @classmethod
-    def of(cls, one: royal.RoyalStatueListing, source: Source, **given: object) -> StatueShown:
+    def of(cls, one: royal.RoyalStatueShopRow, source: Source, **given: object) -> StatueShown:
         return super().of(one, source, number=label(one.index + 1), shown_name=statue_name(one.name, one.index),
                           curve=statue_curve(one.base_bonus, one.bonus_per_level),
-                          enchant_line=enchant_line(one.enchant_rule, one.index))
+                          enchant_line=enchant_line(one.enchant_rule, one.index),
+                          enchant_tries=enchant_tries(one.odds, source))
 
 
 class OrbletShown(d.Shown[orblet_repos.OrbletOfferRow]):
@@ -90,11 +93,12 @@ class RoyalGuardian(d.Subject):
     table_notes = False
 
     # A statue's } is 1 + bonus / 100, the bonus growing from level 1.
-    statues = d.Table(royal.RoyalStatueListingRepo, key="number", row=StatueShown,
-                      hidden=("index", "name", "base_bonus", "bonus_per_level", "enchant_rule"),
+    statues = d.Table(royal.RoyalStatueShop, key="number", row=StatueShown,
+                      hidden=("index", "name", "base_bonus", "bonus_per_level", "enchant_rule", "odds"),
                       names={"shown_name": "shown_name", "restore_item": "restore_item",
                              "restore_chance": "restore_chance", "enchant_item": "enchant_item",
-                             "enchant_chance": "enchant_chance", "per_try": "per_try", "enchant_line": "enchant_line"})
+                             "enchant_chance": "enchant_chance", "per_try": "per_try", "enchant_line": "enchant_line",
+                             "enchant_tries": "enchant_tries"})
     # Glorification's row: what every purchase takes, and the three texts the shop shows in place of its description.
     orblets = d.Table(orblet_repos.OrbletShopListingRepo, key="position", row=OrbletShown, hidden=ORBLET_HIDDEN,
                       written=("max_level", "level_box", "cost", "cost_to_max", "offer", "glorified", "no_outpost",

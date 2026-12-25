@@ -9,6 +9,7 @@
 -- An article draws a table with {{#invoke:Research|<table>}}. The tables: observations, observationColours, postyNotes, shapes, grid, lenses.
 
 local T = require('Module:GameTable')
+local MaxLevel = require('Module:Max Level')
 
 local layout = {}
 
@@ -107,6 +108,10 @@ layout.lenses = {
             id = 'effect',
             field = 'description',
             fill = { ['{'] = { kind = 'number', field = 'lens_fill' } },
+            -- What gives the lens, folded under its text.
+            under = { { kind = 'plain', field = 'name', draw = function(row)
+                return MaxLevel.folded('Research', row.name, row.name .. ' Sources', 'Total')
+            end } },
         },
     },
 }

@@ -198,11 +198,13 @@ class CountedLevel(TypedDict):
 class Counted(NamedTuple):
     """A source of a max level a subject counts itself: what it adds each time, the most times
     (None: no top), and what a time is: empty for its own level, or the word for it
-    (``purchase``, an artifact's ``tier``)."""
+    (``purchase``, an artifact's ``tier``); ``reached`` false for a source a player cannot have yet,
+    listed and added to no total."""
 
     each: float
     times: int | None
     by: str = ""
+    reached: bool = True
 
 
 def grant_names(source: Source, rule: str, drawn_by: Mapping[str, str]) -> dict[str, Mapping[str, object]]:
@@ -236,6 +238,9 @@ def counted_level(named: Mapping[str, Mapping[str, object]], base: float, counte
                 row["per"] = one.by
         row["most"] = top
         sources.append(row)
-        tops.append(top)
+        if one.reached:
+            tops.append(top)
+        else:
+            row["reached"] = False
     adds = None if None in tops else sum(top for top in tops if top is not None)
     return {"base": base, "adds": adds, "most": None if adds is None else total, "sources": sources}

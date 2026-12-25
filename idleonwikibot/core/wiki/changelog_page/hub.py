@@ -15,6 +15,7 @@ from idleonwikibot.core.wiki import changes, upload
 from idleonwikibot.core.wiki.changelog_page.titles import (
     MODULE,
     data_title,
+    former_name,
     page_text,
     split_text,
 )
@@ -33,9 +34,13 @@ def ownership(title: str, label: str) -> upload.Ownership:
 
 def switched(current: str, label: str, text: str) -> str | None:
     """``current`` with its whole or split call replaced by ``text``'s, everything else
-    kept; None where it holds neither call once, or already ``text``'s."""
+    kept; None where it holds neither call once, or already ``text``'s. A page moved
+    to its build's name still holds the call under the build's former one."""
     wanted = text.strip()
-    for other in (page_text(label).strip(), split_text(label).strip()):
+    calls = [page_text(label), split_text(label)]
+    if was := former_name(label):
+        calls += [page_text(was), split_text(was)]
+    for other in (one.strip() for one in calls):
         if other != wanted and current.count(other) == 1 and wanted not in current:
             return current.replace(other, wanted)
     return None

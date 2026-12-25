@@ -7,6 +7,9 @@ from idleonwikibot.models._core.rule_price import RuleTested as RuleTested
 from idleonwikibot.models.world_2.arcade.arcade_bucket_draw import (
     ArcadeDraw as ArcadeDraw,
 )
+from idleonwikibot.models.world_2.arcade.arcade_companion import (
+    ArcadeCompanion as ArcadeCompanion,
+)
 from idleonwikibot.models.world_2.arcade.arcade_grant import ArcadeGrant as ArcadeGrant
 from idleonwikibot.models.world_2.arcade.arcade_level_step import (
     ArcadeLevelCounter as ArcadeLevelCounter,
@@ -37,6 +40,12 @@ from idleonwikibot.repos.world_2.arcade.arcade_buckets import (
 )
 from idleonwikibot.repos.world_2.arcade.arcade_buckets import (
     ArcadeDrawRepo as ArcadeDrawRepo,
+)
+from idleonwikibot.repos.world_2.arcade.arcade_companions import (
+    ArcadeCompanionInputRepo as ArcadeCompanionInputRepo,
+)
+from idleonwikibot.repos.world_2.arcade.arcade_companions import (
+    ArcadeCompanionRepo as ArcadeCompanionRepo,
 )
 from idleonwikibot.repos.world_2.arcade.arcade_grant_facts import (
     ArcadeGrantFacts as ArcadeGrantFacts,

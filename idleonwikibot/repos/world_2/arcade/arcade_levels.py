@@ -24,7 +24,7 @@ from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 
 #: The bonus the shared levels are read on: the rules test the level alone, alike for every bonus.
 FIRST = bot_parameter(0, why="the bonus row ArcadeBonus's shared level tests run on; they test the level alone, so any row answers alike")
-#: The companion the bonus rule doubles a bonus for, owned.
+#: A companion the bonus rule reads, owned (`ArcadeCompanionInputRepo` checks it against ``CompanionDB``).
 OWNED = bot_parameter(1, why="a page input the bot sets: the companion the rule tests, owned")
 
 

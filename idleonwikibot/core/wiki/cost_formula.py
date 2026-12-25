@@ -189,6 +189,15 @@ def folded(formula: str) -> str:
     return ast.unparse(_fold(ast.parse(formula, mode="eval").body))
 
 
+def one_over(formula: str) -> str:
+    """One over ``formula``: a chance written as its tries. ``1 / x`` gives ``x`` itself, so no rounding is
+    added by dividing twice."""
+    node = ast.parse(folded(formula), mode="eval").body
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div) and _known(node.left) == 1:
+        return ast.unparse(node.right)
+    return folded(f"1 / ({formula})")
+
+
 def _constant(value: float) -> ast.expr:
     """A number as a node that unparses the way the gadget reads it (:func:`number`)."""
     return ast.Name(id=number(value), ctx=ast.Load())

@@ -11,6 +11,9 @@ from idleonwikibot.models.world_6.royal_statues.royal_statue import (
 from idleonwikibot.repos.world_6.royal_statues.royal_listing_repo import (
     RoyalStatueListingRepo as RoyalStatueListingRepo,
 )
+from idleonwikibot.repos.world_6.royal_statues.royal_listing_repo import (
+    RoyalStatueShop as RoyalStatueShop,
+)
 from idleonwikibot.repos.world_6.royal_statues.royal_statue_repo import (
     RoyalStatueRepo as RoyalStatueRepo,
 )

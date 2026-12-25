@@ -41,7 +41,7 @@ COMMANDS = (
     "wiki-pages",
     "wiki-edit-once",
     "wiki-item-migrate",
-    "wiki-history-calls",
+    "wiki-build-names", "wiki-history-calls",
     "wiki-files",
     "wiki-pictures",
     "wiki-animations",

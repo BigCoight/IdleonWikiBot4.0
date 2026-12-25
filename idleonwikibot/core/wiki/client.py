@@ -27,7 +27,9 @@ import urllib.request
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from http.cookiejar import CookieJar
-from typing import Any
+from typing import Any, NotRequired, TypedDict
+
+from pydantic import TypeAdapter, ValidationError
 
 from idleonwikibot.core.extract.game_values import Json
 
@@ -117,6 +119,30 @@ class Wiki(WriteCalls, RenderCalls, FileCalls, SandboxCalls):
                 return found
             params = {**params, **more}
 
+    def move(self, title: str, to: str, reason: str) -> int:
+        """Move a page with its subpages and talk pages, each leaving a redirect.
+
+        Returns:
+            How many pages moved, subpages included.
+
+        Raises:
+            WikiError: If the wiki refuses the page or any subpage, or nobody has logged in.
+        """
+        if self._token is None:
+            raise WikiError("not logged in")
+        asked = {
+            "action": "move", "from": title, "to": to, "reason": reason,
+            "movetalk": "1", "movesubpages": "1", "token": self._token,
+        }
+        try:
+            answer = _MOVED.validate_python(self._call(asked, post=True))["move"]
+        except ValidationError as error:
+            raise WikiError(f"move refused for {title}: {error}") from error
+        subpages = answer.get("subpages", [])
+        if refused := [one for one in subpages if "errors" in one]:
+            raise WikiError(f"{title} moved, subpages refused: {refused}")
+        return 1 + len(subpages)
+
     def _call(
         self,
         data: dict[str, str],
@@ -174,6 +200,21 @@ class Wiki(WriteCalls, RenderCalls, FileCalls, SandboxCalls):
         if refused is not None:
             raise WikiError(str(refused.get("info", refused) if isinstance(refused, dict) else refused))
         return body
+
+
+class _Subpage(TypedDict):
+    errors: NotRequired[object]
+
+
+#: The field is ``from``, so it is written in the functional form.
+_Move = TypedDict("_Move", {"from": str, "subpages": NotRequired[list[_Subpage]]})
+
+
+class _MoveAnswer(TypedDict):
+    move: _Move
+
+
+_MOVED = TypeAdapter(_MoveAnswer)
 
 
 def _listed_page(body: Mapping[str, Json], listed: str) -> tuple[list[Mapping[str, Json]], dict[str, str] | None]:

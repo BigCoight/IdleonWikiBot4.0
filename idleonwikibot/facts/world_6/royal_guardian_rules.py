@@ -23,5 +23,6 @@ ROYAL_GUARDIAN_RULES = rules_fact(
         "PassiveUnitsz",
     ),
     "the Royal Guardian's statue odds, flairs, outposts and Command Rank units",
+    page_inputs={"StatueUpgOdds": {"L": "RoyalG[0][t]"}},
     place=(Place("Royal Statues"), Place("Royal Armory")),
 )

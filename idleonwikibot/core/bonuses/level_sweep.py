@@ -149,6 +149,7 @@ class Sweeper:
             try:
                 out.runs.append(self._run(stat, terms, slot, out))
             except RuleRefused as error:
+                # Probe: the sweep lists the refusal beside the stats that ran.
                 out.refused.append(f"{stat}: {error}")
         out.flags = flags(out)
         return out
@@ -177,6 +178,7 @@ class Sweeper:
         try:
             run_trial(rule[0], rule[1], _padded(rule[0], rule[2]), self.environment, trial, {})
         except RuleRefused:
+            # Probe: a value rule that does not run shows no level slot.
             return None
         ends = {slot for slot in trial.read if slot[1] and slot[1][-1] in numbers[:1]}
         return next(iter(ends)) if len(ends) == 1 else None
@@ -189,6 +191,7 @@ class Sweeper:
             try:
                 found = run_trial(rule[0], rule[1], _padded(rule[0], rule[2]), self.environment, Trial(rest), {slot: level})
             except RuleRefused:
+                # Probe: a level whose value rule does not run is swept without a value.
                 return None
             if found:
                 return found

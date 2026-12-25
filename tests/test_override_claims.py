@@ -206,3 +206,11 @@ def test_a_rename_for_a_name_nothing_else_holds_is_reported(
     assert override_claims.rename_claims(version) == [
         f"item_tables wiki_names: {lone} is titled '{said} (Event)' for '{said}', which nothing else is called"
     ]
+
+    # Another title altogether is reported on an item, and is a spelled-out name on an NPC.
+    npc = next(key for key, row in names.items() if key.startswith("npc:")
+               and sum(1 for _, other in names.items() if other.display_name == row.display_name) == 1)
+    monkeypatch.setattr(override_claims, "wiki_names", lambda: {lone: "Another Name VI", npc: "A Longer Name"})
+    assert override_claims.rename_claims(version) == [
+        f"item_tables wiki_names: {lone} is titled 'Another Name VI' for '{said}', which nothing else is called"
+    ]

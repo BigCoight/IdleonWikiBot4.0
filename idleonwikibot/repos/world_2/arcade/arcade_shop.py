@@ -1,10 +1,15 @@
 """The gold ball shop: each bonus as the shop shows it, with ``ArcadeCost`` by level, the gold balls it costs
 to max (without the Gold Ball Stamp, and with it past the floor the rule holds it at), and ``ArcadeBonus`` at
-its last gold ball level and at each level past it, without and with the companion the rule doubles it for."""
+its last gold ball level and at each level past it, without and with the companion the rule doubles it for, and
+with the companion that raises the Omega level's multiplier where the build has one."""
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world_2.arcade.arcade_bonus_rule import ARCADE_BONUS
+from idleonwikibot.facts.world_2.arcade.arcade_bonus_rule import (
+    ARCADE_BONUS,
+    COMPANION,
+    OMEGA_COMPANION,
+)
 from idleonwikibot.facts.world_2.arcade.arcade_cost_rule import ARCADE_COST
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.level_curve import LevelCurve
@@ -90,10 +95,13 @@ class ArcadeShopStepLevelRepo(Repository[ArcadeShopStep]):
 
 
 class ArcadeShopStepRepoRow(ArcadeShopStep):
-    """A bonus at a level past its gold balls: ``ArcadeBonus`` there, without and with the companion owned."""
+    """A bonus at a level past its gold balls: ``ArcadeBonus`` there, without and with the companion owned, and
+    with the Omega level's companion owned, alone and with the first; None where the build has no such companion."""
 
     value: Numeric | None = None
     with_companion: Numeric | None = None
+    with_omega_companion: Numeric | None = None
+    with_both: Numeric | None = None
 
 
 class ArcadeShopStepRepo(Combined[ArcadeShopStepRepoRow]):
@@ -105,7 +113,12 @@ class ArcadeShopStepRepo(Combined[ArcadeShopStepRepoRow]):
         Join(Rule(ARCADE_BONUS, "ArcadeBonus", over=ArcadeShopStepLevelRepo, field="level", args=("index",), mode=Mode.AT),
              drop=("level",), rename={"value": "value"}),
         Join(Rule(ARCADE_BONUS, "ArcadeBonus", over=ArcadeShopStepLevelRepo, field="level", args=("index",),
-                  page={"companion": OWNED}, mode=Mode.AT), drop=("level",), rename={"value": "with_companion"}),
+                  page={COMPANION: OWNED}, mode=Mode.AT), drop=("level",), rename={"value": "with_companion"}),
+        Join(Rule(ARCADE_BONUS, "ArcadeBonus", over=ArcadeShopStepLevelRepo, field="level", args=("index",),
+                  page={OMEGA_COMPANION: OWNED}, mode=Mode.AT), drop=("level",), rename={"value": "with_omega_companion"}),
+        Join(Rule(ARCADE_BONUS, "ArcadeBonus", over=ArcadeShopStepLevelRepo, field="level", args=("index",),
+                  page={COMPANION: OWNED, OMEGA_COMPANION: OWNED}, mode=Mode.AT),
+             drop=("level",), rename={"value": "with_both"}),
     )
 
 
@@ -129,7 +142,8 @@ class ArcadeShopStepsRepo(GroupedRepo[ArcadeShopSteps]):
 class ArcadeShopRow(ArcadeShopBonus):
     """A bonus with its price by level (``ArcadeCost``), its gold balls to max without the Gold Ball
     Stamp and with it, and the bonus (``ArcadeBonus``) at its last gold ball level without and with the
-    companion, at each level past it (``steps``), and at the shop's top with the companion."""
+    companion, at each level past it (``steps``), and at the shop's top with the companion; with both companions
+    it is the last step's ``with_both``."""
 
     cost: RulePrice | None = None
     cost_to_max: Numeric | None = None
@@ -153,8 +167,8 @@ class ArcadeShop(Combined[ArcadeShopRow]):
         Join(Rule(ARCADE_BONUS, "ArcadeBonus", over=ArcadeShopBonusRepo, field="max_level", args=("index",), mode=Mode.AT), drop=("level",),
              rename={"value": "max_bonus"}),
         Join(Rule(ARCADE_BONUS, "ArcadeBonus", over=ArcadeShopBonusRepo, field="max_level", args=("index",),
-                  page={"companion": OWNED}, mode=Mode.AT), drop=("level",), rename={"value": "max_bonus_owned"}),
+                  page={COMPANION: OWNED}, mode=Mode.AT), drop=("level",), rename={"value": "max_bonus_owned"}),
         Join(Rule(ARCADE_BONUS, "ArcadeBonus", over=ArcadeShopBonusRepo, field="top_level", args=("index",),
-                page={"companion": OWNED}, mode=Mode.AT), drop=("level",), rename={"value": "top_bonus"}),
+                page={COMPANION: OWNED}, mode=Mode.AT), drop=("level",), rename={"value": "top_bonus"}),
         Join(ArcadeShopStepsRepo, drop=("index",)),
     )

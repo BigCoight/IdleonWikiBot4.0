@@ -1,0 +1,60 @@
+{{TableNotes|Arcade}}
+List of rotations for [[Arcade#Gold_Ball_Shop|Arcade Gold Ball Shop]]. Max Bonus is the bonus at level 102 with the [[Pets#Exclusive|Spirit Reindeer]] and [[Pets#Spectacular|Guppy]] pets.
+
+{{TOC|float=right}}
+
+==Rotation 77==
+December 18, 2026 &ndash; Current
+{{ArcadeShop|ids=75,32,61,76,50,24,60,55,68|rotation=77}}
+
+==Rotation 76==
+December 13, 2026 &ndash; December 18, 2026
+{{ArcadeShop|ids=77,74,57,73,69,72,52,70,54|rotation=76}}
+
+==Rotation 75==
+November 5, 2026 &ndash; December 13, 2026
+{{ArcadeShop|ids=28,29,32,35,38,41,64,13,9|rotation=75}}
+
+==Rotation 74==
+October 16, 2026 &ndash; November 5, 2026
+{{ArcadeShop|ids=74,72,26,40,61,33,6,8,62|rotation=74}}
+
+==Rotation 73==
+September 18, 2026 &ndash; October 16, 2026
+{{ArcadeShop|ids=64,37,13,9,73,63,59,71,47|rotation=73}}
+
+==Rotation 72==
+September 13 &ndash; 18, 2026
+{{ArcadeShop|ids=12,28,1,31,64,25,36,42,56|rotation=72}}
+
+==Rotation 71==
+August 25, 2026 &ndash; September 13, 2026
+{{ArcadeShop|ids=71,55,52,69,64,65,45,41,66|rotation=71}}
+
+==Rotation 70==
+June 15, 2026 &ndash; August 25, 2026
+{{ArcadeShop|ids=5,6,40,33,31,10,16,20,28|rotation=70}}
+
+==Rotation 62==
+March 17 &ndash; 29, 2026
+{{ArcadeShop|ids=1,2,8,9,13,14,15,16,30|rotation=62}}
+
+==Rotation 59==
+February 20 &ndash; 26, 2026
+{{ArcadeShop|ids=63,64,66,33,32,59,39,49,55|rotation=59}}
+
+==Rotation 58==
+November 29, 2025 &ndash; February 20, 2026
+{{ArcadeShop|ids=14,23,26,29,36,40,47,54,60|rotation=58}}
+
+==Rotation 57==
+November 23 &ndash; 29, 2025
+{{ArcadeShop|ids=43,58,45,1,34,54,49,32,28|rotation=57}}
+
+==Rotation 56==
+November 15 &ndash; 23, 2025
+{{ArcadeShop|ids=42,52,56,33,59,38,45,7,19|rotation=56}}
+
+==Rotation 55==
+November 6 &ndash; 15, 2025
+{{ArcadeShop|ids=48,51,55,40,28,61,46,62,8|rotation=55}}

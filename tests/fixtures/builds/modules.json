@@ -2,6 +2,10 @@
  "test_achievement_tasks": [
   "1.22"
  ],
+ "test_arcade_companions": [
+  "1.26",
+  "1.27"
+ ],
  "test_arcade_rotations": [
   "1.22",
   "1.23"
@@ -238,6 +242,9 @@
   "1.22"
  ],
  "test_royal_guardian": [
+  "1.22"
+ ],
+ "test_royal_statue_tries": [
   "1.22"
  ],
  "test_sailing_frame_heads": [
