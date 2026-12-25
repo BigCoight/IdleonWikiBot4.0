@@ -1,4 +1,4 @@
-# CHECKED BY: `views.plumbing.bonus_index.hidden_caps` on every build: an entry whose cap the build no longer holds, or whose bonuses no longer come near it, is a problem; `update-checklist` lists each cap a bonus passes that no entry here judges.
+# CHECKED BY: `views.plumbing.bonus_index.hidden_caps` on every build: an entry whose cap the build no longer holds, or whose bonuses no longer come near it, is a problem; `update-checklist` lists each cap a bonus passes that no entry here judges, and each noted cap the game has fixed or moved since the build before.
 #
 # Which of the game's hidden caps a page notes, and how the note counts them.
 # The caps, the bonuses each counts and the most those reach are read from the game

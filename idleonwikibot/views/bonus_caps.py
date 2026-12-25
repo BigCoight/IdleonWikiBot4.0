@@ -211,3 +211,12 @@ def met_caps(source: Repositories) -> list[MetCap]:
     """Every cap of the build, with how its bonuses stand to it."""
     rows = Rows(source)
     return [rows.met(cap) for cap in source.repo(BonusCapRepo).as_list]
+
+
+def caps_by_row(source: Repositories) -> dict[str, list[str]]:
+    """The caps the build's code puts on each bonus, met or not, by ``<repository>|<key>``."""
+    found: dict[str, dict[str, None]] = {}
+    for cap in source.repo(BonusCapRepo).as_list:
+        for one in cap.bonuses:
+            found.setdefault(f"{one.grant.repository}|{one.grant.key}", {})[cap.render()] = None
+    return {row: [*caps] for row, caps in found.items()}

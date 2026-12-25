@@ -72,7 +72,7 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/tools/scenes/map_diff.py": 493,
     "idleonwikibot/core/wiki/changes.py": 544,
     "idleonwikibot/core/wiki/columns.py": 440,
-    "idleonwikibot/core/wiki/update_day.py": 528,
+    "idleonwikibot/core/wiki/update_day.py": 527,
     "idleonwikibot/core/wiki/upload.py": 419,
     "idleonwikibot/facts/shapes/fills.py": 416,
     "idleonwikibot/facts/shapes/offer.py": 422,

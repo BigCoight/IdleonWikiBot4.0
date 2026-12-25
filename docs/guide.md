@@ -123,7 +123,8 @@ sections whose row width changed (with the models that read fewer columns than
 the section now holds); the facts that read on the previous build and fail on this
 one, with the code nearest to them and the pages that read each; every repository
 whose rows fall to zero, error or halve, and those whose section grew while their
-rows did not; each data page that would change, table by table, with flags for a
+rows did not; each hidden cap (`Module:HiddenCaps/data.json`) the game has fixed,
+moved, reworded or added since the build before; each data page that would change, table by table, with flags for a
 change nothing it reads explains; the rows the game renamed and the page moves
 they need; the pictures the changed rows name that the wiki lacks, matched to the
 build's sprites, with the `wiki-files` call for them; the notes that match no row

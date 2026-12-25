@@ -305,6 +305,14 @@ def _text_effect(args: argparse.Namespace, found: update_day.Findings) -> None:
     found.text_effect += [f"hidden cap, judge in hidden_caps.toml: {one}" for one in unjudged(met_caps(Loaded(loader.version)))]
 
 
+def _hidden_caps(args: argparse.Namespace, found: update_day.Findings) -> None:
+    """Part 3g: each hidden cap fixed, moved or new since the build before."""
+    from idleonwikibot.core.wiki import cap_changes
+
+    assert found.previous
+    found.hidden_caps, found.caps_checked = cap_changes.between(_build(args, found.previous), _build(args, found.label))
+
+
 def _animations(args: argparse.Namespace, found: update_day.Findings, wiki: Wiki) -> None:
     """Part 6b: the exported animations the wiki holds an older copy of, or has no file for (an NPC the game has added shows as a new file)."""
     if not generated_files.place(args.exported_root / found.label / "images" / "Npc" / "Sprites").is_dir():
@@ -343,6 +351,7 @@ BUILD_PARTS: tuple[tuple[str, Part], ...] = (
     ("2e. ported rules", _ported),
     ("3b. unread bonus rows", _unread),
     ("3d. bonus text against effect", _text_effect),
+    ("3g. hidden caps", _hidden_caps),
 )
 
 #: The parts that read what the update's other steps write.
