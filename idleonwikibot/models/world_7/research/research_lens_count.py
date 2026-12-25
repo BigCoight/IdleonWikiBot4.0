@@ -54,6 +54,8 @@ class LensSource(Model):
     times: Count
     #: Whether a player can have it yet.
     reached: bool
+    #: A grid square's own text, its marks kept: ``|`` the lenses it gives, ``{`` its other bonus.
+    words: DisplayText | None = None
 
     @property
     def most(self) -> int:
@@ -63,7 +65,7 @@ class LensSource(Model):
     class Meta:
         match_on = "name"
         title = "name"
-        hide = ("key", "giver")
+        hide = ("key", "giver", "words")
 
     def render(self) -> str:
         return f"{self.name}: {self.most}"

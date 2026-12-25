@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.facts.world_7.research.research_lens_sources import (
     RESEARCH_LENS_SOURCES,
 )
+from idleonwikibot.models._core.types import DisplayText
 from idleonwikibot.models.world_7.research.research_lens_count import (
     LensCount,
     LensGiver,
@@ -90,7 +91,8 @@ class ResearchLensSourceRepo(Repository[ResearchLensSources]):
         match term.giver:
             case LensGiver.GRID:
                 square = self.grid.get(str(number))
-                return None if square is None else self._given(term, str(square.square), str(square.name), 1, int(square.max_level))
+                return None if square is None else self._given(
+                    term, str(square.square), str(square.name), 1, int(square.max_level), words=square.bonus)
             case LensGiver.EVENT_SHOP:
                 item = next(((key, one) for key, one in self.shop.items() if one.index == number), None)
                 return None if item is None else self._given(term, item[0], str(item[1].name), had=str(number) in self.editions.by_key)
@@ -111,6 +113,7 @@ class ResearchLensSourceRepo(Repository[ResearchLensSources]):
                 return self._given(term, str(number), f"Research level {number}", had=number <= last)
 
     @staticmethod
-    def _given(term: LensTerm, key: str, name: str, each: int = 1, times: int = 1, *, had: bool = True) -> LensSource:
+    def _given(term: LensTerm, key: str, name: str, each: int = 1, times: int = 1, *, had: bool = True,
+               words: DisplayText | None = None) -> LensSource:
         return LensSource(giver=term.giver, key=key, name=name, level=term.number if term.giver is LensGiver.LEVEL else None,
-                          each=each, times=times, reached=had and not is_placeholder(name))
+                          each=each, times=times, reached=had and not is_placeholder(name), words=words)
