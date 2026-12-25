@@ -51,6 +51,14 @@ class EntryByHand(TypedDict):
     after: NotRequired[str]
 
 
+class Listing(TypedDict):
+    """An entity joining a list (``after`` alone) or leaving it (``before`` alone), in the words drawn."""
+
+    name: str
+    before: NotRequired[str]
+    after: NotRequired[str]
+
+
 class Build(TypedDict):
     """What one build changed: tables as its changelog page holds them, an item's sources, and editors' entries."""
 
@@ -59,6 +67,7 @@ class Build(TypedDict):
     arrived: NotRequired[bool]
     tables: list[Entry]
     sources: NotRequired[list[SourceChange]]
+    listed: NotRequired[list[Listing]]
     entries: NotRequired[list[EntryByHand]]
 
 

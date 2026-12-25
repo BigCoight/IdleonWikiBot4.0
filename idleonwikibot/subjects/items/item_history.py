@@ -11,5 +11,6 @@ class ItemHistory(HistorySubject):
     kind = "item"
     system = "Items"
     drawn = False
-    #: The Slab's own article says what it gained; a new item's article would say its arrival twice.
+    #: A place in The Slab is not the item's own change: its joining and leaving are its ``lists``.
     not_about = frozenset({"SlabItemOrderRepo"})
+    lists = {"SlabItemOrderRepo": "The Slab"}

@@ -4,7 +4,6 @@ outpost."""
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.types import Count, ItemId, Numeric
 
 
@@ -29,12 +28,6 @@ class RoyalStatueListing(Model):
 
     def render(self) -> str:
         return self.name or self.text
-
-
-class RoyalStatueOdds(RoyalStatueListing):
-    """A Royal Statue with ``StatueUpgOdds`` by its level ``L``: the chance of one enchant from level 1 up."""
-
-    odds: RulePrice | None = None
 
 
 class FlairCost(Model):

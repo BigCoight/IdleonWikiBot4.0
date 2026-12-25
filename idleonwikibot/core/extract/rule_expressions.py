@@ -131,6 +131,7 @@ def rules_fact(
     page_inputs: dict[str, dict[str, str]] | None = None,
     *,
     place: Place | tuple[Place, ...],
+    optional_inputs: dict[str, dict[str, str]] | None = None,
 ) -> Fact[Rules]:
     """A fact holding the branches ``keys`` of ``_customBlock_<block>``.
 
@@ -145,15 +146,25 @@ def rules_fact(
             the page's ``L``). A term may be one a branch of this fact the rule calls reads, in that
             branch's own names (``TomePTS`` reads ``DNSM.h.TomeQTY[t]`` through ``TomePCT``). A
             declared term no branch reaching it reads refuses the fact.
+        optional_inputs: Page inputs as ``page_inputs`` declares them, for terms only some builds read
+            (a companion a later build added): stored where the branch reads one, and never refused
+            where it does not. A rule run with one its build lacks gives no row (`optional_inputs`).
         place: The system whose code the branches are (:attr:`Fact.place`).
     """
 
-    declared = tuple(
-        (key, input_name, term)
-        for key, inputs in sorted((page_inputs or {}).items())
-        for input_name, term in sorted(inputs.items())
-    )
-    return Fact(name=name, about=about, at=Block(block), read=RulesRead(block, keys, declared), gives=Rules, place=place)
+    read = RulesRead(block, keys, _flat(page_inputs), _flat(optional_inputs))
+    return Fact(name=name, about=about, at=Block(block), read=read, gives=Rules, place=place)
+
+
+def _flat(inputs: dict[str, dict[str, str]] | None) -> tuple[tuple[str, str, str], ...]:
+    """``(key, page input, term)`` for each term declared per key."""
+    return tuple((key, name, term) for key, by_name in sorted((inputs or {}).items()) for name, term in sorted(by_name.items()))
+
+
+def optional_inputs(fact: Fact[Rules], key: str) -> frozenset[str]:
+    """The page inputs ``fact`` declares for its branch ``key`` that only some builds read."""
+    read = fact.read
+    return frozenset(name for at, name, _term in read.optional if at == key) if isinstance(read, RulesRead) else frozenset()
 
 
 @dataclass(frozen=True, slots=True)
@@ -165,6 +176,8 @@ class RulesRead:
     keys: tuple[str, ...]
     #: ``(key, page input, term)`` for each term a page sets.
     page_inputs: tuple[tuple[str, str, str], ...] = ()
+    #: ``(key, page input, term)`` for each term a page sets that only some builds read.
+    optional: tuple[tuple[str, str, str], ...] = ()
 
     def __call__(self, body: Node, source: bytes) -> Record:
         rules: dict[str, Json] = {}
@@ -194,10 +207,11 @@ class RulesRead:
 
     def set_by_page(self, key: str) -> set[str]:
         """The terms a page sets for the branch ``key``."""
-        return {term for at, _name, term in self.page_inputs if at == key}
+        return {term for at, _name, term in (*self.page_inputs, *self.optional) if at == key}
 
     def _check_inputs(self, key: str, terms: set[str], rule: dict[str, Json], params: frozenset[str]) -> None:
-        """Store the page inputs declared for ``key``, refusing one neither it nor a branch of this fact it calls reads.
+        """Store the page inputs declared for ``key``, refusing one neither it nor a branch of this fact it calls reads;
+        an optional one is stored only where it is read.
 
         A declared term is matched to the one the branch reads in this build's names for its inputs
         (:func:`as_read`): the minifier names a function's parameters afresh in each build.
@@ -206,6 +220,8 @@ class RulesRead:
         unread = sorted(term for term in inputs.values() if term not in terms)
         if unread:
             raise FactNotFound(f"branch {key!r} no longer reads its page input {', '.join(unread)}")
+        found = {name: as_read(term, terms, params) for at, name, term in self.optional if at == key}
+        inputs |= {name: term for name, term in found.items() if term in terms}
         if inputs:
             stored: dict[str, Json] = {**inputs}
             rule["page_inputs"] = stored

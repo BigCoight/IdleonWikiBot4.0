@@ -61,6 +61,8 @@ class Mode(Enum):
 #: The modes that run on the rows of ``over``, and the ones that need ``field``.
 _OVER = frozenset({Mode.PRICED, Mode.AT, Mode.SUMMED, Mode.HOLDS})
 _FIELD = frozenset({Mode.SUMMED})
+#: The modes that may set a page input from each row's own field (``page_from``).
+_FROM_ROW = frozenset({Mode.PRICED, Mode.AT})
 #: The modes that bind the terms a rule reads to a row's fields, run on a fresh account.
 _BOUND = frozenset({Mode.HOLDS, Mode.VALUED})
 
@@ -74,7 +76,8 @@ class Rule:
     field the mode reads (``AT``: the level; ``SUMMED``: the bound) or, for ``STEPPED``, the save slot by name, only
     where the rule reads several by number. ``input`` is the page input, where it is not the row's level ``L``;
     ``page`` sets the rule's other page inputs (a stamp past its floor); ``page_from`` sets one from each row's own
-    field, by input (``{"accountLevel": "unlock_level"}``: a Tome line priced at the level it unlocks at). ``offset`` moves a ``TESTED`` row's key;
+    field, by input (``{"accountLevel": "unlock_level"}``: a Tome line priced at the level it unlocks at); ``page_by``
+    one whose name a row field holds, with its value in another (each companion row setting its own input). ``offset`` moves a ``TESTED`` row's key;
     ``slot_by`` is the row field that picks a ``STEPPED`` row's own slot under one read at a worked-out index.
     ``terms`` binds each game term a ``HOLDS`` or ``VALUED`` rule reads to a row field (``("t", "id")``); a row with
     any of them empty has no answer and no row.
@@ -107,6 +110,8 @@ class Rule:
     input: str | None = None
     page: Mapping[str, float] = dataclasses.field(default_factory=dict[str, float])
     page_from: Mapping[str, str] = dataclasses.field(default_factory=dict[str, str])
+    #: The row field naming one page input, and the row field holding its value: each row sets its own input.
+    page_by: tuple[str, str] | None = None
     offset: int = 0
     slot_by: str | None = None
     terms: tuple[tuple[str, str], ...] = ()
@@ -116,8 +121,8 @@ class Rule:
             raise TypeError(f"{self.rule}: a {self.mode.name.lower()} rule runs on the rows of over=")
         if self.mode is Mode.TESTED and self.over is not None:
             raise TypeError(f"{self.rule}: a tested rule runs once, on no rows")
-        if self.page_from and self.mode is not Mode.PRICED:
-            raise TypeError(f"{self.rule}: only a priced rule sets a page input from its row (page_from=)")
+        if (self.page_from or self.page_by) and self.mode not in _FROM_ROW:
+            raise TypeError(f"{self.rule}: only a priced or at rule sets a page input from its row (page_from=)")
         if self.terms and self.mode not in _BOUND:
             raise TypeError(f"{self.rule}: only a holds or valued rule binds terms to its row (terms=)")
         if self.mode in _FIELD and self.field is None:

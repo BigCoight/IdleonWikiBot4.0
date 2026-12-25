@@ -138,17 +138,6 @@ EXP = "Experience"
 # plain name and the wiki's page already describes it: level 4, weapon power 10.
 # Revisit if any of the three ever needs a page.
 
-# The sixth tier of dungeon fisticuffs, shipped under the fifth tier's name.
-# `(Dungeon)` cannot separate these -- both tiers are dungeon weapons. The
-# numerals continue instead, because the power curve does: A-F run 4 to 50
-# rising by two, unbroken across the E/F seam, so the ten read as one run whose
-# numbering was restarted by mistake.
-"item:DungWeaponPunchF1" = "Eclectic Ordeal VI"
-"item:DungWeaponPunchF2" = "Eclectic Ordeal VII"
-"item:DungWeaponPunchF3" = "Eclectic Ordeal VIII"
-"item:DungWeaponPunchF4" = "Eclectic Ordeal IX"
-"item:DungWeaponPunchF5" = "Eclectic Ordeal X"
-
 # Two monsters are called Ghost and an item is as well. The card is of the
 # event one, which is what the wiki published before this table existed.
 "item:CardsY0" = "Ghost (Event) Card"

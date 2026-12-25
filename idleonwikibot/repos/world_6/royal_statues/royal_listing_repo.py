@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.world_6.royal_guardian_rules import ROYAL_GUARDIAN_RULES
+from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.types import ItemId
 from idleonwikibot.models.general.maps.map import Map
 from idleonwikibot.models.world_1.statues.statue_flair import StatueFlair
@@ -11,7 +12,6 @@ from idleonwikibot.models.world_6.royal_statues.royal_listing import (
     FlairScreenRow,
     OutpostListing,
     RoyalStatueListing,
-    RoyalStatueOdds,
     StatueFlairListing,
 )
 from idleonwikibot.repos._core.base import Repository
@@ -45,7 +45,13 @@ class RoyalStatueListingRepo(Repository[RoyalStatueListing]):
                 enchant_item=ItemId(one.enchant_item), per_try=one.items_per_try))
 
 
-class RoyalStatueShop(Combined[RoyalStatueOdds]):
+class RoyalStatueShopRow(RoyalStatueListing):
+    """A Royal Statue with ``StatueUpgOdds`` by its level ``L``: the chance of one enchant from level 1 up."""
+
+    odds: RulePrice | None = None
+
+
+class RoyalStatueShop(Combined[RoyalStatueShopRow]):
     """Each statue of `RoyalStatueListingRepo` with its enchant's chance by level."""
 
     primary = RoyalStatueListingRepo
