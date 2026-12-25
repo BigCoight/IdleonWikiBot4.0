@@ -28,6 +28,14 @@ from idleonwikibot.repos._core.combined_captures import holding_repositories
 BROKEN = re.compile(rf"is not in _customblocks|is not bound|{REFUSED}|{UNBUILT}")
 
 
+#: A row too short for its model: the table is there and its rows were not read.
+UNPARSED = "expects a row of at least"
+
+
+#: A read refused while rows were built: the rows after it are not there at all.
+ROWS_REFUSED = re.compile(rf"is not bound|{REFUSED}|{UNPARSED}")
+
+
 #: A code fact a build could not read, named in a repository's problem.
 UNREAD_FACT = re.compile(r"(\w+) is not in _customblocks")
 
@@ -38,6 +46,10 @@ class Unread:
 
     old: str = ""
     new: str = ""
+
+    def rows_unknown(self, side: str) -> bool:
+        """Whether the ``old`` or ``new`` build refused to read rows, so one missing there proves nothing."""
+        return bool(ROWS_REFUSED.search(self.old if side == "old" else self.new))
 
     def lost(self, before: Side, after: Side) -> bool:
         """Whether a value is empty on a build that could not read it."""
@@ -99,13 +111,13 @@ def held(
         sides = [("new", new_label, new_problems)]
         # A table the older build could not build at all has no rows there, and
         # is still not new: it is held, never drawn as arriving.
-        if old_rows.get(name) or any(
-            UNBUILT in one for repo in (name, *joined.get(name, ())) for one in old_problems.get(repo, ())
-        ):
+        said = [name, *joined.get(name, [])]
+        before = [one for repo in said for one in old_problems.get(repo, ())]
+        if old_rows.get(name) or any(UNBUILT in one for one in before):
             sides.insert(0, ("old", old_label, old_problems))
         broke: dict[str, str] = {}
         for side, label, problems in sides:
-            own = [*problems.get(name, ()), *(one for source in joined.get(name, ()) for one in problems.get(source, ()))]
+            own = [one for repo in said for one in problems.get(repo, ())]
             broken = [
                 one for one in own
                 if BROKEN.search(one)
@@ -116,6 +128,8 @@ def held(
                 break
             if broken:
                 broke[side] = f"{label}: {broken[0]}"
+        if not old_rows.get(name) and (short := next((one for one in before if UNPARSED in one), "")):
+            broke["old"] = f"{old_label}: {short}"
         if broke and name not in found:
             unread[name] = Unread(**broke)
     return found, unread
@@ -125,7 +139,8 @@ def without_unread(diff: ExportDiff, unread: Mapping[str, Unread]) -> tuple[Expo
     """``diff`` without the values a build could not read, and the tables that leaves unreadable.
 
     A value empty on a build that could not read it is dropped from both sides, so it never shows
-    as added, removed or changed. A table whose row names are among them is held whole.
+    as added, removed or changed; where a build refused to read rows, none is called new or
+    removed against it. A table whose row names are among the values not read is held whole.
     """
     found: dict[str, str] = {}
     repos: list[RepoDiff] = []
@@ -145,7 +160,10 @@ def without_unread(diff: ExportDiff, unread: Mapping[str, Unread]) -> tuple[Expo
                 changed.append(replace(row, fields=fields))
         if unnamed:
             found[repo.name] = f"row names not read: {one.old or one.new}"
-        repos.append(replace(repo, changed=changed))
+        repos.append(replace(
+            repo, changed=changed,
+            added=[] if one.rows_unknown("old") else repo.added,
+            removed=[] if one.rows_unknown("new") else repo.removed))
     return ExportDiff(diff.old_version, diff.new_version, repos), found
 
 

@@ -72,6 +72,12 @@ excluded = [
   # one of them on a row that arrived or vanished whole.
   "AssetRepo",
 
+  # A price table: one row for each purchase of each Liquid Shop item, twenty
+  # per item, run from the game's price rule. A price is on the item's own page
+  # as one of its sources (`ItemRepo.sources`), and a row here is not a thing a
+  # player would recognise.
+  "AlchemyLiquidShopCostRepo",
+
   # Carried whole by `ItemRepo.sources`, which publishes. All 1,971 rows: the
   # join is built from this repository, so there is no item with a source that
   # `Item` does not reach. It is the only per-item answer to "where does this

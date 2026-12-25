@@ -381,3 +381,23 @@ def test_a_row_left_with_no_read_change_is_not_drawn() -> None:
 def test_a_table_whose_row_names_were_not_read_is_held() -> None:
     _, held = without_unread(_diff(FieldChange("name", None, "Frog")), {"CardRepo": Unread(old="1.22: x")})
     assert held == {"CardRepo": "row names not read: 1.22: x"}
+
+
+@pytest.mark.parametrize(("unread", "added", "removed"), [
+    (Unread(old="1.22: cost_rule refused a read: `ze` is not bound"), [], ["b"]),
+    (Unread(new="1.23: cost_rule refused a read: `ze` is not bound"), ["a"], []),
+    (Unread(old="1.22: coral_rules is not in _customblocks"), ["a"], ["b"]),
+])
+def test_a_row_missing_where_rows_were_refused_is_not_new_or_removed(
+    unread: Unread, added: list[str], removed: list[str]
+) -> None:
+    diff = ExportDiff("1.22", "1.23", [RepoDiff(name="CardRepo", added=["a"], removed=["b"])])
+    kept, _ = without_unread(diff, {"CardRepo": unread})
+    assert (kept.repos[0].added, kept.repos[0].removed) == (added, removed)
+
+
+def test_a_table_the_older_build_could_not_parse_has_no_new_rows() -> None:
+    short = "Owlz row 0: OrionUpgrade expects a row of at least 7 column(s), got 6"
+    found, unread = changelog_page_held(["CardRepo"], {"CardRepo": [short]}, {}, {}, {"CardRepo": 9}, "0.2.1", "0.2.1a")
+    diff = ExportDiff("0.2.1", "0.2.1a", [RepoDiff(name="CardRepo", added=["a"])])
+    assert not found and without_unread(diff, unread)[0].repos[0].added == []
