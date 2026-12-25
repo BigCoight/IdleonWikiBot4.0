@@ -1,6 +1,6 @@
 # Issue 2, Part 9: what the game's code does
 
-One write-up per open box of [issue 2](https://github.com/BigCoight/IdleonWikiBot4.0/issues/2), Part 9. Build read: 1.27a; three items also compare older builds, named where they do. Everything was read from the code; nothing was tried in the running game. Not posted yet.
+One write-up per open box of [issue 2](https://github.com/BigCoight/IdleonWikiBot4.0/issues/2), Part 9. Build read: 1.27a; three items also compare older builds, named where they do. Everything was read from the code; nothing was tried in the running game. Posted to the issue on 2026-12-25, one comment for each item.
 
 Not settled: the rift freeze, and the Spelunking floor with no way down. Settled only in part: Wurm Highway, where one fault was found that fits, but not shown to be the one players meet.
 
