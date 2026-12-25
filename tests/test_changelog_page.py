@@ -34,6 +34,7 @@ from idleonwikibot.core.wiki.changelog_page.page import (
 from idleonwikibot.core.wiki.changelog_page.rows import (
     _marked_by,
     _named,
+    own_page,
     system,
     units_of,
 )
@@ -44,6 +45,7 @@ from idleonwikibot.core.wiki.changelog_page.titles import (
     split,
 )
 from idleonwikibot.core.wiki.history.shapes import objects, text
+from idleonwikibot.views.picture_index import PictureIndex
 
 CURVE: dict[str, Json] = {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
 
@@ -412,3 +414,9 @@ def test_a_row_removed_and_added_under_another_name_is_one_row_renamed() -> None
     out = renamed_rows(diff)
     assert (out.added, out.removed, list(out.rows)) == (["Other"], [], ["New", "Other"])
     assert out.changed == [RowChange("New", (FieldChange("name", "Old", "New"),))]
+
+
+@pytest.mark.parametrize(("said", "linked"), [("Old Glove", "New Sabre"), ("Old Mitt", "Old Mitt")])
+def test_a_row_never_links_the_item_that_now_holds_its_name(said: str, linked: str) -> None:
+    index = PictureIndex({"ItemRepo": {"E1": {"item": "Old Glove"}, "F1": {"item": "New Sabre"}}})
+    assert own_page(f"{{{{ItemDisplay|{said}}}}}", "ItemRepo", "F1", index) == f"{{{{ItemDisplay|{linked}}}}}"

@@ -190,10 +190,23 @@ def _heading(row: RowLine, page: Page, rule: Mapping[str, Json], whole: Json, ce
         name = with_breaks(filled(_marked_by(rule, name, whole, row.key), whole)).replace("<br>", " ")
         if _ID.match(name) and (item := cells.names.item_name(name)) != name:
             name = template.inline("ItemDisplay", item)
+    name = own_page(name, cells.repository, row.key, cells.pictures)
     drawn = cells.picture(row.key, whole, name)
     if drawn.item:
         return {"name": template.inline("ItemDisplay", drawn.item)}
     return {"name": name, "picture": drawn.file} if drawn.file else {"name": name}
+
+
+def own_page(name: str, repository: str, key: str, pictures: PictureIndex | None) -> str:
+    """``name``, or the row's own item where the name it went by on that build is now another item's.
+
+    Two items the game once named alike are told apart by the newest build's names, so an older
+    row never links the other item's page.
+    """
+    if pictures is None or not (said := _ITEM.fullmatch(name)):
+        return name
+    now = pictures.of(repository, key).item
+    return template.inline("ItemDisplay", now) if now and now != said[1] and said[1] in pictures.items else name
 
 
 def _refills(rows: dict[str, list[dict[str, Json]]], page: Page, repo: RepoDiff, cells: Cells) -> None:
