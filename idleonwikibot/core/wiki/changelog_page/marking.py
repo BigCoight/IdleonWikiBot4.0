@@ -23,6 +23,10 @@ from idleonwikibot.repos._core.registry import all_repositories
 # which repositories publish
 
 
+#: The number a list entry's label ends in.
+_LIST_ENTRY = re.compile(r" \d+$")
+
+
 @dataclass(frozen=True)
 class Marking:
     """The readability rules."""
@@ -62,10 +66,12 @@ class Marking:
         return rules.title if rules else ""
 
     def hides(self, repository: str, label: str) -> bool:
-        """Whether a field is left off every row of a system."""
+        """Whether a field is left off every row of a system, each entry of a
+        hidden list (``States 2``) with it."""
+        system = self.readable.get(repository, {}).get("hide", ())
         return (
             label in self.hidden
-            or label in self.readable.get(repository, {}).get("hide", ())
+            or _LIST_ENTRY.sub("", label) in system
             or any(one.match(label) for one in self.hidden_patterns)
         )
 

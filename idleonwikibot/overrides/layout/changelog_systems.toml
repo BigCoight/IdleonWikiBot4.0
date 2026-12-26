@@ -212,10 +212,13 @@ name = "{bonus}"
 [readable.EquinoxChallengeRepo]
 name = "{challenge}"
 
+# `hide`: why a box's table could not be read, which quotes the code.
 [readable.EventBoxIdleTableRepo]
+hide = ["Refused"]
 name = { from = "ItemRepo", key = "box", format = "{displayName}" }
 
 [readable.EventBoxTableRepo]
+hide = ["Refused"]
 name = { from = "ItemRepo", key = "box", format = "{displayName}" }
 
 [readable.EventShopLineupRepo]
@@ -257,7 +260,9 @@ name = "{text}"
 [readable.JarTypeRepo]
 name = "{description}"
 
+# `hide`: a case's reward as the code computes it.
 [readable.JusticeCases]
+hide = ["Value"]
 name = "{text}"
 
 [readable.KillroySkullShopRepo]

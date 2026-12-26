@@ -16,6 +16,11 @@ def test_the_code_of_a_card_packs_conditions_is_hidden() -> None:
     assert all(marking().hides("CardPackEntryRepo", label) for label in ("States", "Picks", "Item computed"))
 
 
+def test_each_entry_of_a_hidden_list_is_hidden() -> None:
+    assert marking().hides("CardPackEntryRepo", "States 2")
+    assert not marking().hides("ItemRepo", "States 2")
+
+
 def test_a_ranked_list_is_on_no_changelog() -> None:
     assert "PackMuleCraftRepo" not in gameplay()
     assert "PackMuleMaterialRepo" in gameplay()
