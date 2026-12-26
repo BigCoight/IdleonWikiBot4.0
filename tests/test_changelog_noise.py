@@ -19,3 +19,8 @@ def test_the_code_of_a_card_packs_conditions_is_hidden() -> None:
 def test_a_ranked_list_is_on_no_changelog() -> None:
     assert "PackMuleCraftRepo" not in gameplay()
     assert "PackMuleMaterialRepo" in gameplay()
+
+
+def test_a_recipe_worked_down_is_on_no_row() -> None:
+    assert marking().hides("AnvilRecipeRepo", "Detailed recipe")
+    assert not marking().hides("AnvilRecipeRepo", "Components")

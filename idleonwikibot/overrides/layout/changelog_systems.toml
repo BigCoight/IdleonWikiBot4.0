@@ -21,6 +21,9 @@ labels = [
   "Sprite offset x", "Sprite offset y", "Value marks", "Mark curves",
   # A rule's record: which rule the code runs, and what it is given.
   "Fact", "Rule", "Arguments", "Input",
+  # A recipe worked down to raw materials: it follows from the components, so one
+  # changed ingredient would read as a change on every item built from it.
+  "Detailed recipe",
 ]
 patterns = ['^Unread column [0-9]+$']
 
