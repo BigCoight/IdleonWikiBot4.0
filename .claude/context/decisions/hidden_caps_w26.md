@@ -44,7 +44,7 @@ Corrected while building: Eagle Eye stops at level 295, not 196 (its second effe
 | Gaming Palette | Balmy Red 300; Zesty Green 75 (Bog Log); Lemon Yellow 82; Pastel Yellow 100 | as today | live |
 | Minehead | Bettah Numbahs, Moar Moar Multi's, Always Adding, Crown Craze | as today | live |
 | Sushi Station | **Bottomless Shakers** | Shares a limit of 60 with Shakin' It and the station's Knowledge bonus | **new** |
-| | four Firelighters | as today | live |
+| | four Firelighters | none: no doubler can be put on them, so nothing passes their cap of 1 | removed |
 | Jelly Operator | eight Cultivation upgrades, 8 together | as today | live |
 | Stamps | Ball Timer Stamp | Stops at 10 hours (level 150, grows toward 12) | new |
 | Spelunking Shop | Amber on the Rocks, Amber Be Here | Share a limit of 80% | new |

@@ -36,6 +36,9 @@ from idleonwikibot.repos.world_6.farming.exotic_market.exotic_market_upgrade_rep
 from idleonwikibot.repos.world_7.jelly_operation.jelly_upgrade_repo import (
     JellyUpgradeRepo,
 )
+from idleonwikibot.repos.world_7.luminous_menagerie.doublable_upgrades_repo import (
+    DoublableUpgradesRepo,
+)
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_boost_repo import (
     MenagerieBoostRepo,
 )
@@ -143,8 +146,8 @@ def row_tops(source: Repositories, block: str, key: str, no_limit: float) -> dic
             for number, one in enumerate(source.repo(LEVELLED[(block, key)]).as_list)}
 
 
-def doubling(source: Repositories, block: str, key: str) -> Doubling | None:
-    """The doubler of the upgrades ``<block>("<key>", n)`` answers, or None where it has none."""
+def doubling(source: Repositories, block: str, key: str, number: int) -> Doubling | None:
+    """The doubler of the upgrade ``<block>("<key>", number)`` answers, or None where it has none or can hold none."""
     caps = source.repo(BonusCapsFacts)
     if (block, key) == EXOTIC:
         labels = source.repo(OrganicLabelsFacts).row()
@@ -154,7 +157,7 @@ def doubling(source: Repositories, block: str, key: str) -> Doubling | None:
         held = None if record is None else record.doublers.get(".".join((block, key)))
         times = None if held is None else held.times
     owned = OWNED.get((block, key))
-    if times is None or owned is None:
+    if times is None or owned is None or not source.repo(DoublableUpgradesRepo).takes(owned, number):
         return None
     stat = source.repo(StatBonusRepo).get(".".join((MENAGERIE, owned)))
     name = stat.name if stat is not None and stat.name else doubler_name(caps, source.repo(MenagerieBoostRepo), owned)
@@ -172,14 +175,13 @@ def upgrade_caps(source: Repositories, block: str, key: str, tops: Mapping[int, 
     record = source.repo(BonusCapsFacts).row()
     if record is None:
         return Caps()
-    doubled = doubling(source, block, key)
-    times = 1.0 if doubled is None else doubled.times
     found: dict[int, dict[Cap, None]] = {}
     left = {(one.repository, one.key) for one in override_file(HiddenCapsFile).left}
 
     def note(number: int, amount: float, shared: tuple[str, ...], others: int) -> None:
         top = None if shared or others else tops.get(number)
-        if top is not None and top * times < amount:
+        doubled = doubling(source, block, key, number)
+        if top is not None and (top <= amount if doubled is None else top * doubled.times < amount):
             return
         short = doubled is not None and top is not None and top < amount
         # Reached alone, a cap leaves the doubler nothing to add.

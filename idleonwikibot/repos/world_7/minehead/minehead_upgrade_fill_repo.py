@@ -34,10 +34,16 @@ from idleonwikibot.repos._core.screen_fill import (
     pieces,
 )
 from idleonwikibot.repos._core.section import Section
+from idleonwikibot.repos.world_7.luminous_menagerie.doublable_upgrades_repo import (
+    DoublableUpgradesRepo,
+)
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_boost_repo import (
     MenagerieBoostRepo,
 )
-from idleonwikibot.repos.world_7.menagerie_doublers import doubled_by, doubler_names
+from idleonwikibot.repos.world_7.menagerie_doublers import (
+    doubled_by,
+    doubler_names,
+)
 
 SECTION = "MineheadUPG"
 #: The game lists a fill picks an entry from by the level (the grid sizes).
@@ -73,6 +79,7 @@ class MineheadUpgradeFillRepo(Repository[MineheadUpgradeFill]):
     place = Place("Minehead", plumbing=True)
 
     boosts: MenagerieBoostRepo
+    doublable: DoublableUpgradesRepo
 
     def build(self) -> None:
         fills = self.fact(MINEHEAD_UPGRADE_FILLS)
@@ -116,7 +123,8 @@ class MineheadUpgradeFillRepo(Repository[MineheadUpgradeFill]):
             self.add(row, MineheadUpgradeFill(
                 row=number, curve=found, unit=unit if found else "",
                 shows=refusal.shows if isinstance(refusal, ReadsSave) else None,
-                doubled_by=doubled_by(tuple(filled), doublers or {}) if found else None,
+                doubled_by=doubled_by(tuple(filled), doublers or {})
+                if found and self.doublable.takes("MineheadDoublersOwned", number) else None,
             ))
 
     def _most(self, row: int) -> int:

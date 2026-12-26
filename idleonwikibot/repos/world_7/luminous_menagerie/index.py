@@ -5,6 +5,9 @@ from __future__ import annotations
 from idleonwikibot.models._core.max_level_rules import (
     MenagerieMaxLevels as MenagerieMaxLevels,
 )
+from idleonwikibot.models.world_7.luminous_menagerie.doublable_upgrades import (
+    DoublableUpgrades as DoublableUpgrades,
+)
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie import (
     MenagerieBoost as MenagerieBoost,
 )
@@ -28,6 +31,9 @@ from idleonwikibot.models.world_7.luminous_menagerie.menagerie_cost_growth impor
 )
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie_ladles import (
     MenagerieLadles as MenagerieLadles,
+)
+from idleonwikibot.repos.world_7.luminous_menagerie.doublable_upgrades_repo import (
+    DoublableUpgradesRepo as DoublableUpgradesRepo,
 )
 from idleonwikibot.repos.world_7.luminous_menagerie.luminous_menagerie_rules import (
     MenagerieRules as MenagerieRules,

@@ -162,7 +162,7 @@ class Rows:
             bubble = bubbles.get(grant.key)
             return self.prisma if bubble is not None and bubble.cauldron in bubbles.groups()[:VIALS] else None
         call = called_row(grant.term)
-        return None if call is None else doubling(self.source, call.block, call.key)
+        return None if call is None else doubling(self.source, call.block, call.key, call.number)
 
     def reached(self, bonus: CappedBonus) -> Reached:
         """The most ``bonus`` reaches, and the doubler that takes it further."""

@@ -25,18 +25,35 @@ from idleonwikibot.models.plumbing.bonus_index.bonus_cap import (
     CappedBonus,
 )
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonusGrant
+from idleonwikibot.overrides.constants.world_7.jelly_operation import NO_LIMIT
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.plumbing.bonus_index.bonus_cap_repo import BonusCapRepo
+from idleonwikibot.repos.plumbing.rules.bonus_caps_facts import BonusCapsFacts
+from idleonwikibot.repos.world_7.luminous_menagerie.doublable_upgrades_repo import (
+    DoublableUpgradesRepo,
+)
 from idleonwikibot.views.bonus_caps import Meets, MetCap, Reached
 from idleonwikibot.views.plumbing.bonus_index.capped_bonuses import (
     CappedBonuses,
     CappedListing,
 )
-from idleonwikibot.views.plumbing.bonus_index.hidden_caps import HiddenCap, HiddenCaps
+from idleonwikibot.views.plumbing.bonus_index.hidden_caps import (
+    HiddenCap,
+    HiddenCaps,
+    Loaded,
+)
 from idleonwikibot.views.upgrade_cap_parts import Part, shaped
-from idleonwikibot.views.upgrade_caps import Cap, Doubling
+from idleonwikibot.views.upgrade_caps import (
+    LEVELLED,
+    OWNED,
+    Cap,
+    Doubling,
+    doubling,
+    row_tops,
+    upgrade_caps,
+)
 
 G = "a.engine.getGameAttribute"
 
@@ -239,3 +256,19 @@ def test_every_capped_row_is_listed_once_with_a_name_words_and_its_page(newest: 
     assert len(set(names)) == len(names)
     for one in listed.as_list:
         assert one.listed_name and one.words and one.system and one.page and capped_note(one), one.key
+
+
+def test_an_upgrade_no_doubler_can_be_put_on_is_never_doubled(newest: Callable[[], Version]) -> None:
+    source = Loaded(newest())
+    if source.repo(BonusCapsFacts).row() is None:
+        pytest.skip("the newest build's facts were read before `bonus_caps` was one: extract --facts-only")
+    for (block, key), repository in LEVELLED.items():
+        listed = set(source.repo(DoublableUpgradesRepo).by_key[OWNED[(block, key)]].rows)
+        rows = range(len(source.repo(repository).as_list))
+        assert listed < set(rows)
+        assert {row for row in rows if doubling(source, block, key, row)} == listed
+        tops = row_tops(source, block, key, NO_LIMIT)
+        caps = upgrade_caps(source, block, key, tops)
+        for row in set(rows) - listed:
+            most = tops[row]
+            assert most is None or all(one.shared or one.others or one.cap < most for one in caps.of(row))

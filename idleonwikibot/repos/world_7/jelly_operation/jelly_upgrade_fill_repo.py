@@ -27,10 +27,16 @@ from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.screen_fill import FORMATTING, fitted, number_part
 from idleonwikibot.repos._core.section import Section
+from idleonwikibot.repos.world_7.luminous_menagerie.doublable_upgrades_repo import (
+    DoublableUpgradesRepo,
+)
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_boost_repo import (
     MenagerieBoostRepo,
 )
-from idleonwikibot.repos.world_7.menagerie_doublers import doubled_by, doubler_names
+from idleonwikibot.repos.world_7.menagerie_doublers import (
+    doubled_by,
+    doubler_names,
+)
 
 SECTION = "JellyUPG"
 
@@ -62,6 +68,7 @@ class JellyUpgradeFillRepo(Repository[JellyUpgradeFill]):
     place = Place("Jelly Operation", plumbing=True)
 
     boosts: MenagerieBoostRepo
+    doublable: DoublableUpgradesRepo
 
     def build(self) -> None:
         fills = self.fact(JELLY_UPGRADE_FILLS)
@@ -76,8 +83,10 @@ class JellyUpgradeFillRepo(Repository[JellyUpgradeFill]):
                 found[row] = fitted(self, f"row {row}", partial(_run, number_part(expression), rules, upgrades, count, int(row)))
         doublers = doubler_names(self, self.boosts) if any(one.filled for one in found.values()) else {}
         for row, one in found.items():
+            number = int(row)
             self.add(row, JellyUpgradeFill(
-                row=int(row), curve=one.curve, shows=one.shows, doubled_by=doubled_by(one.filled, doublers) if one.curve else None,
+                row=number, curve=one.curve, shows=one.shows, doubled_by=doubled_by(one.filled, doublers)
+                if one.curve and self.doublable.takes("JellyOpDoublersOwned", number) else None,
             ))
 
 
