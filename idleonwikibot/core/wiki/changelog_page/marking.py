@@ -56,6 +56,16 @@ class Marking:
             or any(one in said for one in self.sentinel_phrases)
         )
 
+    def monster(self, repository: str, label: str) -> bool:
+        """Whether a field names a monster by its id."""
+        entry = override_file(ChangelogSystemsFile).readable.get(repository)
+        return entry is not None and _LIST_ENTRY.sub("", label) in entry.monsters
+
+    def spelled(self, repository: str, label: str) -> bool:
+        """Whether a field's value is an identifier to write as words (``PctSTR``)."""
+        entry = override_file(ChangelogSystemsFile).readable.get(repository)
+        return entry is not None and _LIST_ENTRY.sub("", label) in entry.spelled
+
     def name_rule(self, repository: str) -> object:
         """What a system's rows are called (its ``name`` rule), or ``None``."""
         return self.readable.get(repository, {}).get("name")

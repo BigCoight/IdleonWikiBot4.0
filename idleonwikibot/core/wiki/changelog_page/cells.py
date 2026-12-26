@@ -44,7 +44,13 @@ _NUMBER = re.compile(r"^-?\d+(?:\.\d+)?(?:x10\^-?\d+)?$")
 
 
 #: A decimal carrying binary rounding digits (``0.35669999999999985``).
-_LONG_DECIMAL = re.compile(r"(?<![\d.])\d+\.\d{11,}(?![\d.])")
+_LONG_DECIMAL = re.compile(r"(?<![\d.])(\d+)\.\d{7,}(?![\d.])")
+
+
+def _short(found: re.Match[str]) -> str:
+    """A long decimal to four figures below one, and to four places above it."""
+    whole = found[1].lstrip("0")
+    return numbers.figure(found[0], len(whole) + 4)
 
 
 def _number(text: str) -> float | None:
@@ -124,9 +130,16 @@ class Cells:
             return RowPicture()
         return self.pictures.of(self.repository, key) or self.pictures.named(self.repository, name)
 
+    def _named_monster(self, internal: str) -> str:
+        """A monster's name on the newer build, or its id where that build has no such monster."""
+        rows = next((v for k, v in self.export.items() if k.rpartition("/")[2] == "EnemyRepo"), None)
+        row = rows.get(internal) if isinstance(rows, dict) else None
+        name = row.get("displayName") if isinstance(row, dict) else None
+        return name if isinstance(name, str) and name else internal
+
     def side(self, value: str, line: FieldLine, which: int, row: Json) -> str:
         """One side of a line as wikitext, or ``""`` for a side that does not exist."""
-        return _LONG_DECIMAL.sub(lambda found: numbers.figure(found[0]), self._written(value, line, which, row))
+        return _LONG_DECIMAL.sub(_short, self._written(value, line, which, row))
 
     def _written(self, value: str, line: FieldLine, which: int, row: Json) -> str:
         if value == ABSENT or value == "":
@@ -135,6 +148,11 @@ class Cells:
         # braces are not the game text's marks.
         if not (line.subject and line.subject[which] is not None):
             value = filled(value, row)
+        leaf = line.label.rpartition(PATH)[2] or line.label
+        if marking().monster(self.repository, leaf):
+            return self._named_monster(value)
+        if marking().spelled(self.repository, leaf):
+            return words(value)
         if _number(value) is None:
             item = self.names.item_name(value) if _ID.match(value) else value
             if item != value:
@@ -143,7 +161,6 @@ class Cells:
         shown = changes._shown(value, line.subject[which], self.repository, line.label)
         if shown != value or _number(value) is None:
             return shown
-        leaf = line.label.rpartition(PATH)[2] or line.label
         if (self.repository, leaf) in numbers.choices():
             return shown
         if CHANCE_WORDS.search(leaf):

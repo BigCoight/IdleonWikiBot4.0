@@ -145,6 +145,10 @@ def unnamed(export: Mapping[str, Json]) -> list[str]:
         and not any(real_name(name, key, row, export) for key, row in rows.items())
     )
 
+#: A row heading that is only a number: the game gives the row no name.
+_BARE = re.compile(r"-?\d+(?:[:._-]\d+)*")
+
+
 def _undefined(row: Json) -> bool:
     """Whether a row's model says the build does not define its thing yet: kept in
     the export, left off the page."""
@@ -162,6 +166,8 @@ def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, Js
     cells.changed = row.kind == "changed"
     heading = _heading(row, page, rule, whole, cells)
     name = heading["name"]
+    if _BARE.fullmatch(name):
+        return None
     cells.curve_shown = _marked(whole) and curve_of(whole) is not None
     fields: list[dict[str, Json]] = []
     for where, lines in row.groups:

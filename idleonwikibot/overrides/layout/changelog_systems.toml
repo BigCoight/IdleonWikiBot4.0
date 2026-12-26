@@ -84,6 +84,7 @@ name = "{shrine}"
 
 # A recipe's steps are its components' own recipes, each said on its own item.
 [readable.ItemRepo]
+spelled = ["Effect"]
 hide = ["Steps"]
 
 # What a dialogue line asks for is said by its quest.
@@ -215,10 +216,12 @@ name = "{challenge}"
 
 # `hide`: why a box's table could not be read, which quotes the code.
 [readable.EventBoxIdleTableRepo]
+monsters = ["Monster"]
 hide = ["Refused"]
 name = { from = "ItemRepo", key = "box", format = "{displayName}" }
 
 [readable.EventBoxTableRepo]
+monsters = ["Monster"]
 hide = ["Refused"]
 name = { from = "ItemRepo", key = "box", format = "{displayName}" }
 
@@ -263,7 +266,8 @@ name = "{description}"
 
 # `hide`: a case's reward as the code computes it.
 [readable.JusticeCases]
-hide = ["Value"]
+spelled = ["Mark"]
+hide = ["Value", "Chance"]
 name = "{text}"
 
 [readable.KillroySkullShopRepo]
@@ -297,6 +301,7 @@ name = "Level {level}"
 name = "{bonus}"
 
 [readable.RandomEventRewardRepo]
+monsters = ["Boss"]
 name = { from = "ItemRepo", key = "item", format = "{displayName}" }
 
 [readable.RefinerySaltRankRepo]
@@ -306,6 +311,7 @@ name = "Rank {rank}"
 name = "{description}"
 
 [readable.RiftLevelRepo]
+monsters = ["Monster"]
 name = "Level {level}"
 
 [readable.RiftTaskRepo]
@@ -349,6 +355,8 @@ name = "Constellation {name}"
 name = "{text}"
 
 [readable.TaskShopUpgradeRepo]
+rename = { "N" = "Monster" }
+monsters = ["Monster"]
 name = "{description1}"
 
 [readable.TomeBonusListingRepo]
@@ -380,3 +388,33 @@ name = "{desc}"
 
 [readable.WorldBossRepo]
 name = { from = "EnemyRepo", key = "id", format = "{displayName}" }
+
+[readable.WorshipTotemRepo]
+monsters = ["Monster"]
+
+[readable.WorshipTrialRepo]
+monsters = ["Monster"]
+
+[readable.RiftMonsterRepo]
+monsters = ["Monster"]
+
+[readable.ColosseumRepo]
+monsters = ["Monster"]
+
+[readable.CelestialSkullTaskRepo]
+monsters = ["Monster"]
+
+[readable.DungeonItemRepo]
+spelled = ["Bonus"]
+
+[readable.SneakingItemRepo]
+spelled = ["Kind"]
+
+[readable.TomeListingRepo]
+spelled = ["Scaling"]
+
+[readable.BribeRepo]
+hide = ["Int name"]
+
+[readable.TaskRepo]
+hide = ["N"]

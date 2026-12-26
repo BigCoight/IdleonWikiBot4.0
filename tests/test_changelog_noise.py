@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.core.diff.changelog.pages import FieldLine
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.changelog_page.cells import Cells
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay, marking
 
@@ -19,6 +20,21 @@ def test_the_code_of_a_card_packs_conditions_is_hidden() -> None:
 def test_each_entry_of_a_hidden_list_is_hidden() -> None:
     assert marking().hides("CardPackEntryRepo", "States 2")
     assert not marking().hides("ItemRepo", "States 2")
+
+
+def test_a_stat_id_is_written_in_words() -> None:
+    assert Cells("ItemRepo").side("PctSTR", FieldLine("Effect", "", ""), 1, None) == "Pct STR"
+
+
+def test_a_monster_id_is_written_as_its_name() -> None:
+    export: dict[str, Json] = {"Enemies/EnemyRepo": {"sheepB": {"displayName": "Bloque"}}}
+    cell = Cells("EventBoxTableRepo", export=export).side("sheepB", FieldLine("Monster", "", ""), 1, None)
+    assert cell == "Bloque"
+
+
+def test_a_long_decimal_is_shortened() -> None:
+    cell = Cells("EventBoxTableRepo").side("0.4749057239", FieldLine("Chance", "", ""), 1, None)
+    assert cell == "0.4749"
 
 
 def test_a_ranked_list_is_on_no_changelog() -> None:
