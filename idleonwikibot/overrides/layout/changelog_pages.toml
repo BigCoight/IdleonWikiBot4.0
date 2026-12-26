@@ -56,6 +56,12 @@ excluded = [
   # stand's stats, which their own pages compare.
   "WornItemRepo",
 
+  # The Pet Mart's recorded shop days and what is counted from them: a log of
+  # the server's offers, which no build holds.
+  "PetMartOfferRepo",
+  "PetMartPoolRepo",
+  "PetMartStatRepo",
+
   # Not about the game. Stencyl's own behaviour table -- an id, a class name
   # like `SceneEvents_160`, whether a block repeats, whether it is enabled.
   # It is the engine's wiring, and the game a reader came for is what the

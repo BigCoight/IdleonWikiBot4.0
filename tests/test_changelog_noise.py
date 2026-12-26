@@ -26,6 +26,10 @@ def test_a_ranked_list_is_on_no_changelog() -> None:
     assert "PackMuleMaterialRepo" in gameplay()
 
 
+def test_a_log_of_the_servers_shop_is_on_no_changelog() -> None:
+    assert not {"PetMartOfferRepo", "PetMartPoolRepo", "PetMartStatRepo"} & set(gameplay())
+
+
 def test_a_summing_helper_is_on_no_changelog() -> None:
     assert "WornItemRepo" not in gameplay()
 
