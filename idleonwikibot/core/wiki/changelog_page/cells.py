@@ -109,13 +109,41 @@ def _power(head: str, row: Json) -> str:
 
 
 @cache
-def _newest_monsters() -> Mapping[str, str]:
-    """Monster names by id from the newest export: a comparison keeps only the rows it read."""
+def _newest_names(repository: str) -> Mapping[str, str]:
+    """Names by id from the newest export: a comparison keeps only the rows it read."""
     found: dict[str, str] = {}
-    for path in LATEST_ROOT.glob("repo/*/EnemyRepo.json"):
+    for path in LATEST_ROOT.glob(f"repo/*/{repository}.json"):
         rows = json.loads(path.read_text(encoding="utf-8"))
         found |= {key: row["displayName"] for key, row in rows.items() if row.get("displayName")}
     return found
+
+
+#: An item drawn by the id a comparison could not name.
+_ITEM_ID = re.compile(r"(?<=\{\{ItemDisplay\|)\w+(?=[|}])")
+
+
+def _known_item(said: re.Match[str]) -> str:
+    return _newest_names("ItemRepo").get(said[0], said[0])
+
+
+def _spelled_out(value: object) -> str:
+    """A structured value in words, leaving out what it does not hold."""
+    if isinstance(value, dict):
+        named = ((words(str(key)).lower(), _spelled_out(one)) for key, one in value.items())
+        return ", ".join(f"{key} {one}" if one[0] != "(" else f"{key}: {one}" for key, one in named if one)
+    if isinstance(value, list):
+        return "; ".join(f"({one})" for one in map(_spelled_out, value) if one)
+    return "" if value is None else str(value)
+
+
+def structured(value: str) -> str | None:
+    """``value`` in words where it is a structured value's JSON, else ``None``."""
+    if not value.startswith(('{"', '[{', "[]", "{}")):
+        return None
+    try:
+        return _spelled_out(json.loads(value))
+    except json.JSONDecodeError:
+        return None
 
 
 @dataclass
@@ -148,11 +176,13 @@ class Cells:
         rows = next((v for k, v in self.export.items() if k.rpartition("/")[2] == "EnemyRepo"), None)
         row = rows.get(internal) if isinstance(rows, dict) else None
         name = row.get("displayName") if isinstance(row, dict) else None
-        return name if isinstance(name, str) and name else _newest_monsters().get(internal, internal)
+        return name if isinstance(name, str) and name else _newest_names("EnemyRepo").get(internal, internal)
 
     def side(self, value: str, line: FieldLine, which: int, row: Json) -> str:
         """One side of a line as wikitext, or ``""`` for a side that does not exist."""
-        return _LONG_DECIMAL.sub(_short, self._written(value, line, which, row))
+        said_whole = structured(value)
+        written = self._written(value, line, which, row) if said_whole is None else said_whole
+        return _ITEM_ID.sub(_known_item, _LONG_DECIMAL.sub(_short, written))
 
     def _written(self, value: str, line: FieldLine, which: int, row: Json) -> str:
         if value == ABSENT or value == "":

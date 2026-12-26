@@ -148,6 +148,9 @@ def unnamed(export: Mapping[str, Json]) -> list[str]:
 #: A row heading that is only a number: the game gives the row no name.
 _BARE = re.compile(r"-?\d+(?:[:._-]\d+)*")
 
+#: A row the game holds a place with: named for a filler, ``Error``, or nothing.
+_HELD_PLACE = re.compile(r"(?i).*filler.*|\s*|error")
+
 
 def _undefined(row: Json) -> bool:
     """Whether a row's model says the build does not define its thing yet: kept in
@@ -166,7 +169,7 @@ def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, Js
     cells.changed = row.kind == "changed"
     heading = _heading(row, page, rule, whole, cells)
     name = heading["name"]
-    if _BARE.fullmatch(name):
+    if _BARE.fullmatch(name) or _HELD_PLACE.fullmatch(name):
         return None
     cells.curve_shown = _marked(whole) and curve_of(whole) is not None
     fields: list[dict[str, Json]] = []

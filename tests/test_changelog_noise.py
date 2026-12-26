@@ -53,3 +53,17 @@ def test_a_summing_helper_is_on_no_changelog() -> None:
 def test_a_recipe_worked_down_is_on_no_row() -> None:
     assert marking().hides("AnvilRecipeRepo", "Detailed recipe")
     assert not marking().hides("AnvilRecipeRepo", "Components")
+
+
+def test_astructured_value_is_said_in_words() -> None:
+    from idleonwikibot.core.wiki.changelog_page.cells import structured
+
+    assert structured('{"damage": 32, "defence0": null}') == "damage 32"
+    assert structured('{"chance": null}') == "" and structured("[]") == ""
+    assert structured('{"counts": [{"start": 1, "to": 9}]}') == "counts: (start 1, to 9)"
+    assert structured("plain words") is None
+
+
+def test_a_filler_is_nothing() -> None:
+    assert all(marking().empty(one) for one in ("filler", "1 0 Filler", "Blank"))
+    assert not marking().empty("Filler Paste")

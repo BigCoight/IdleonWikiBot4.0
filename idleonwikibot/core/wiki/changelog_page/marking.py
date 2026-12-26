@@ -26,6 +26,9 @@ from idleonwikibot.repos._core.registry import all_repositories
 #: The number a list entry's label ends in.
 _LIST_ENTRY = re.compile(r" \d+$")
 
+#: A filler's text, with the numbers some carry before it (``1 0 filler``).
+_FILLER = re.compile(r"[\d ]*filler")
+
 
 @dataclass(frozen=True)
 class Marking:
@@ -42,8 +45,9 @@ class Marking:
     empties: frozenset[str] = frozenset()
 
     def empty(self, value: str) -> bool:
-        """Whether a side is the game's text for nothing."""
-        return value.strip().lower() in self.empties
+        """Whether a side is the game's text for nothing, a filler among them."""
+        said = value.strip().lower()
+        return said in self.empties or _FILLER.fullmatch(said) is not None
 
     def sentinel(self, value: str) -> bool:
         """Whether a side is the game's placeholder rather than a value."""

@@ -25,7 +25,7 @@ labels = [
   # changed ingredient would read as a change on every item built from it.
   "Detailed recipe",
 ]
-patterns = ['^Unread column [0-9]+$']
+patterns = ['^Unread (column|value) [0-9]+$']
 
 # Texts the game ships where a value is still to come. An old value that is one
 # of `texts`, holds one of `phrases`, is a name in placeholders.toml or says
@@ -34,7 +34,7 @@ patterns = ['^Unread column [0-9]+$']
 texts = ["fillername", "desc", "name"]
 phrases = ["who knows", "not officially in the game"]
 # The game's text for an empty one: left off on either side.
-empty = ["blank420q", "PetNA"]
+empty = ["blank420q", "PetNA", "blank"]
 
 # How one system's rows read. Every key is optional.
 #   name    What a row is called where its key is an index: a format over the
@@ -52,6 +52,13 @@ empty = ["blank420q", "PetNA"]
 #           fills the place: another thing there is drawn as one that came and
 #           one that left.
 #   hide    Fields of this system only that a reader has no use for.
+# Which upgrade lists the row most: the bot's own index.
+[readable.VaultCappedRepo]
+hide = ["Most listed"]
+
+[readable.VaultTradedRepo]
+hide = ["Most listed"]
+
 [readable.AlchemyBubbleRepo]
 hide = ["Index", "Bonus key"]
 
