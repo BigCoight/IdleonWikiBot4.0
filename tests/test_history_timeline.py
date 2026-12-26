@@ -186,12 +186,12 @@ def _build(name: str, changes: int, table: str = "Upgrade") -> Json:
     return {"build": name, "date": "2026-10-16", "tables": [_table(table, changed=rows)]}
 
 
-def test_a_systems_article_draws_each_tables_newest_change_and_its_history_page_every_build() -> None:
-    data = _system([_build("1.23", 2), _build("1.22", 2, "Lore"), _build("1.21", 2)])
+def test_a_systems_article_draws_its_three_newest_builds_and_its_history_page_every_build() -> None:
+    data = _system([_build("1.23", 2), _build("1.22", 2), _build("1.21", 2), _build("1.20", 2)])
     article, whole = _drawn("", "Spelunking", data), _drawn("", "Spelunking/History", data)
-    assert _builds(article) == ["1.23", "1.22"]
+    assert _builds(article) == ["1.23", "1.22", "1.21"]
     assert "[[Spelunking/History|Every build]]" in article
-    assert _builds(whole) == ["1.23", "1.22", "1.21"]
+    assert _builds(whole) == ["1.23", "1.22", "1.21", "1.20"]
     assert "Every build" not in whole
 
 
@@ -222,7 +222,7 @@ def test_a_new_table_is_one_row_with_its_names_in_a_fold() -> None:
 def test_a_long_history_draws_its_items_without_hover_cards() -> None:
     def page(rows: int) -> str:
         changed: Json = [_changed("{{ItemDisplay|Gem}}", "Cost") for _ in range(rows)]
-        return _drawn("", "Spelunking", _system([{"build": "1.23", "tables": [_table("Upgrade", changed=changed)]}]))
+        return _drawn("", "Spelunking/History", _system([{"build": "1.23", "tables": [_table("Upgrade", changed=changed)]}]))
 
     assert "{{ItemDisplay|Gem}}" in page(200) and "notext" not in page(200)
     assert "{{ItemDisplay|Gem}}" not in page(201) and "{{ItemDisplay|Gem|notext=1}}[[Gem]]" in page(201)
@@ -267,13 +267,11 @@ def test_an_entry_is_tagged_counted_and_drawn_on_its_side() -> None:
     assert "<small>1 new, 2 changed</small>" in drawn
 
 
-def test_a_systems_article_draws_an_entry_until_a_newer_build_changes_its_table() -> None:
-    def article(newer: str) -> str:
-        older: Json = {"build": "1.22", "tables": [], "entries": [_entry("Limit", "Upgrade")]}
-        return _drawn("", "Spelunking", _system([_build("1.23", 2, newer), older]))
-
-    assert _builds(article("Lore")) == ["1.23", "1.22"]
-    assert _builds(article("Upgrade")) == ["1.23"] and "Every build" in article("Upgrade")
+def test_a_systems_article_cuts_a_long_build_short_and_says_how_many_it_left() -> None:
+    data = _system([_build("1.23", 25)])
+    article, whole = _drawn("", "Spelunking", data), _drawn("", "Spelunking/History", data)
+    assert "5 more in [[Changelog/1.23|1.23]]" in article and "[[Spelunking/History|Every build]]" in article
+    assert "25 changed" in article and "more in" not in whole
 
 
 def test_an_entry_on_an_article_of_several_data_pages_is_drawn() -> None:
@@ -293,11 +291,11 @@ def test_a_listing_is_one_row_on_its_side_of_the_build() -> None:
 def test_an_entitys_article_draws_the_system_on_it_as_well() -> None:
     held: Json = {"entities": {"item:Santa Hat": {"builds": [{"build": "1.22", "tables": [], "sources": [
         {"kind": "Vendor", "name": "Shop", "after": "1x"}]}]}}}
-    data = _system([_build("1.23", 2, "Lore"), _build("1.22", 2), _build("1.21", 2)])
+    data = _system([_build("1.23", 2, "Lore"), _build("1.22", 2), _build("1.21", 2), _build("1.20", 2)])
     data["Module:History/systems/data.json"] = {"articles": {"Santa Hat": ["World 7/Spelunking"]}}
     data[f"Module:History/pages/{bucket('item', 'Santa Hat')}/data.json"] = held
     drawn = _drawn("item", "Santa Hat", data)
-    assert _builds(drawn) == ["1.23", "1.22"]
+    assert _builds(drawn) == ["1.23", "1.22", "1.21"]
     assert "Vendor: Shop" in drawn and "Lore" in drawn
     assert "[[Santa Hat/History|Every build]]" in drawn
 

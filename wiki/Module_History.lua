@@ -8,7 +8,8 @@
 --     page the first two hex digits of that text's MD5 name;
 --   * Module:History/systems/data.json: a system's article -> its data pages;
 --   * Module:History/<area>/<system>/data.json: one system's builds.
--- A system's article draws each table's newest change, its /History page every build.
+-- A system's article draws the system's newest builds, a long one cut short, its /History
+-- page every build.
 --
 -- A build's changes are a tree: tables, subtables, and an entity's nested fields.
 -- p.slim keeps a heading only where it holds more than one thing. A cell is wikitext
@@ -30,6 +31,9 @@ local MONTHS = { 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 
 
 -- The newest builds drawn open, and the builds shown before "Show more".
 local OPEN_BUILDS, SHOWN_BUILDS = 3, 5
+
+-- The builds of its system a system's article draws, and the changes drawn of each.
+local ARTICLE_BUILDS, ARTICLE_CHANGES = 3, 20
 
 -- A page naming items more often than this draws them without their hover cards: a card is
 -- about 0.8 KB each time and a query of its own, and a long history passes the page's limits.
@@ -371,18 +375,44 @@ local function day(date)
 	return year and tonumber(number) .. ' ' .. MONTHS[tonumber(month)] .. ' ' .. year or ''
 end
 
-local function draw_build(parent, at, build, tree)
+-- Cuts a tree to its first ``left`` changes, and returns what is left of the allowance.
+local function cut(tree, left)
+	for _, list in ipairs({ tree.items, tree.entries }) do
+		while #list > left do
+			table.remove(list)
+		end
+		left = left - #list
+	end
+	local kids = {}
+	for _, kid in ipairs(tree.kids) do
+		if left > 0 then
+			table.insert(kids, kid)
+			left = cut(kid, left)
+		end
+	end
+	tree.kids = kids
+	return left
+end
+
+local function draw_build(parent, at, build, tree, most)
 	local head, content = fold(parent, 'hs-build', at > OPEN_BUILDS)
 	local when = head:tag('div'):addClass('hs-when')
 	when:tag('b'):wikitext(build_link(build.build))
 	when:tag('small'):wikitext(day(build.date))
 	head:tag('div'):addClass('hs-sum'):wikitext(counted(tree))
+	local over = most and counts(tree).all - most or 0
+	if over > 0 then
+		cut(tree, most)
+	end
 	draw_tree(content, p.slim(tree), 1)
+	if over > 0 then
+		content:tag('div'):addClass('hs-foot'):wikitext(over .. ' more in ' .. build_link(build.build))
+	end
 end
 
 -- The builds, those past SHOWN_BUILDS in a closed fold with its button below them. The
 -- button holds both of its names, and the styles show the one its fold is in.
-local function draw_builds(root, builds, entity)
+local function draw_builds(root, builds, entity, most)
 	-- mw.loadJsonData's lists have no length of their own.
 	local parent, held = root, 0
 	for _ in ipairs(builds) do
@@ -395,7 +425,7 @@ local function draw_builds(root, builds, entity)
 			head:tag('span'):addClass('hs-hide'):wikitext('Show fewer')
 			parent = content
 		end
-		draw_build(parent, at, build, p.tree(build, entity))
+		draw_build(parent, at, build, p.tree(build, entity), most)
 	end
 end
 
@@ -476,38 +506,15 @@ local function system_history(title)
 	return out
 end
 
--- The builds with each table's newest change only, and whether any was left out. An entry
--- is drawn until a newer build changes the table it is under, or adds an entry there.
+-- The first ``ARTICLE_BUILDS`` builds, and whether any was left out.
 local function newest(builds)
-	local seen, headed, out, held = {}, {}, {}, false
-	for _, build in ipairs(builds) do
-		local kept, entries, under = {}, {}, {}
-		for _, one in ipairs(build.entries or {}) do
-			local heading = mw.ustring.lower(table.concat(copied(one.path), '|'))
-			under[heading] = true
-			if headed[heading] then
-				held = true
-			else
-				table.insert(entries, one)
-			end
+	local out, held = {}, false
+	for at, build in ipairs(builds) do
+		if at > ARTICLE_BUILDS then
+			held = true
+			break
 		end
-		for _, one in ipairs(build.tables) do
-			local heading = table.concat(table_path(one), '|')
-			local key = heading .. '|' .. one.table
-			under[mw.ustring.lower(heading)] = true
-			if seen[key] then
-				held = true
-			else
-				seen[key] = true
-				table.insert(kept, one)
-			end
-		end
-		for heading in pairs(under) do
-			headed[heading] = true
-		end
-		if #kept + #entries > 0 then
-			table.insert(out, { build = build.build, date = build.date, tables = kept, entries = entries })
-		end
+		table.insert(out, build)
 	end
 	return out, held
 end
@@ -574,10 +581,19 @@ function p.drawn(kind, title)
 		return ''
 	end
 	local builds, held = history and history.builds or {}, false
+	local most
 	if system then
 		local own = system.builds
 		if not whole then
 			own, held = newest(own)
+			most = ARTICLE_CHANGES
+			for _, build in ipairs(own) do
+				local found = 0
+				for _, one in ipairs(build.tables) do
+					found = found + counts(p.tree({ tables = { one } }, false)).all
+				end
+				held = held or found > most
+			end
 		end
 		builds = combined(builds, own)
 		history = {
@@ -599,7 +615,7 @@ function p.drawn(kind, title)
 		for _, name in ipairs({ 'What', 'Before', 'After' }) do
 			columns:tag('div'):wikitext(name)
 		end
-		draw_builds(root, builds, entity)
+		draw_builds(root, builds, entity, most)
 	end
 	if history.limited then
 		draw_limited(root, history.limited)

@@ -11,7 +11,7 @@ The newest three builds start open, and those past the fifth are behind a button
 
 The call takes no rows: the kind and the page's title say what it is about. An item and an enemy sharing a name are two histories. It draws its own heading, and nothing where the game's files hold nothing about the page.
 
-A system's page shows the newest change of each of its tables; its <code>/History</code> page shows every build.
+A system's page shows its three newest builds, a long one cut short; its <code>/History</code> page shows every build.
 
 An entry added by hand carries an ''Editor'' tag. It is written on the notes page of its build's year with {{tl|Changelog}}, and shows here after the bot's next update.
 
