@@ -70,8 +70,10 @@ def oversized(wiki: Wiki, label: str, pages: Sequence[tuple[str, str]]) -> list[
         if call not in text:
             continue
         size = wiki.include_size(title, text, data_title(label), data, "json")
-        failed = "scribunto-error" in wiki.rendered_with(title, text, data_title(label), data, "json")
-        if size > INCLUDE_CAP or failed:
+        html = wiki.rendered_with(title, text, data_title(label), data, "json")
+        failed = "scribunto-error" in html
+        # The parser stops expanding at the cap, so an overrun reads as exactly the cap or as a template left out.
+        if size >= INCLUDE_CAP or "template omitted" in html or failed:
             said = f"{size:,} bytes post-expand" + (", with a Lua error" if failed else "")
             refused.append(f"{title}: {said}")
     return refused
