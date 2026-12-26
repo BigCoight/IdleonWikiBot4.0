@@ -34,7 +34,7 @@ patterns = ['^Unread column [0-9]+$']
 texts = ["fillername", "desc", "name"]
 phrases = ["who knows", "not officially in the game"]
 # The game's text for an empty one: left off on either side.
-empty = ["blank420q"]
+empty = ["blank420q", "PetNA"]
 
 # How one system's rows read. Every key is optional.
 #   name    What a row is called where its key is an index: a format over the
