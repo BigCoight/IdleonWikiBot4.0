@@ -24,6 +24,25 @@ GOAL (the maintainer, 2026-12-22): the code's bad practices, loose typing and re
 
 `Any` counts overlap between the lists, and one untyped source makes many errors downstream, so the counts fall in steps, not one by one.
 
+## What each layer looks like when it is done (the maintainer, 2026-12-26)
+
+**Go given 2026-12-26: starts when W30 is merged, with as many agents as the areas allow.**
+
+| Layer | Done when |
+| --- | --- |
+| A model | Fields, their types and a line on each that needs one. No reading, joining or wiki words; a property only for what follows from the row's own fields. |
+| A repository | Declared: its section or its parts, its key, its columns, its joins and rules (`Combined`, `Join`, `Rule`). No `build` body where a declaration can say it. |
+| A subject | A list of `Table`s over repositories, with `Shown` columns for display alone. No loops, casts, regexes or rows made of strings. |
+| A fact | A shape with named holes, a model and a place: added from `new-fact`, and one more value is one more line. A hand reader only where no shape can read it. |
+
+Where several files need the same thing and no declaration says it, the declaration is built once in the machinery with a test, and then used by all of them.
+
+**One example first.** Before the areas start, one system is taken through all four layers and shown to the maintainer; every agent is given it as the pattern. The hardest page (Construction) is tried next, so that what the machinery lacks is found before the agents need it.
+
+**Subjects and repositories go by area, one agent each** (hand code and shortcuts in subjects, 2026-12-26): World 7 (888, 542; two agents), World 6 (539, 364), World 5 (462, 256), World 4 (418, 277), World 2 (391, 257), World 3 (387, 275), World 1 (350, 235), Talents (299, 165), and the rest together (Events, General, NPCs, Items, Account). Repositories left with shortcuts: 113 files, most of them untyped reads (84) and joins or rules by hand (76); each goes with its area's agent. A change to the machinery goes to one agent that owns it, never made in an area's branch.
+
+**The last test:** someone who has not seen the code adds a new system from the guides alone. Where they stop is fixed.
+
 ## Order
 
 **0. Clear the way.** T6 and C1 merged; the C1 and W115b leftovers settled; W26 merged or paused. The old branches (W121, W121-scope, W137, W94, W115) are each decided: carried over or closed. After this nobody else writes code until wave 2 is merged, because files move.
