@@ -97,6 +97,8 @@ def absorb(found: Findings, part: Findings) -> None:
     found.animations += part.animations
     found.unread += part.unread
     found.text_effect += part.text_effect
+    found.hidden_caps += part.hidden_caps
+    found.caps_checked += part.caps_checked
     found.notes += part.notes
     found.bonus_notes += part.bonus_notes
     found.undrawn_stats += part.undrawn_stats

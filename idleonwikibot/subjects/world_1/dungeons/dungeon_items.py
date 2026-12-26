@@ -69,7 +69,7 @@ class DungeonItems(Subject):
     # and what each level adds, counted from level 1, computed by its own level
     # box with its cost lines (the bot's formula), and the achievement that
     # unlocks it with its world (none for an item the dungeons start with).
-    items = Table("item_rows", key="name", filters=("rarity",))
+    items = Table("item_rows", key="name", filters=("rarity",), caps=(DungeonItemRepo, "name"))
 
     def item_rows(self) -> list[dict[str, Any]]:
         return [

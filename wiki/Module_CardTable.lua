@@ -72,6 +72,18 @@ local function filled(text, bonus)
     return T.text((text:gsub('@', ' ')), { ['{'] = PerLevel.text(curve), ['}'] = PerLevel.text(curve, 'multi') })
 end
 
+--- The note on a card whose bonus the game stops counting short of its seventh
+--- tier (the bot's, `capped` of Module:Cards/data.json); nil for any other card.
+--- Shared with `Module:ItemRows` and `Module:ItemBox`, which draw the same cards.
+local capped
+function p.capNote(name)
+    if not capped then
+        capped = {}
+        for _, one in ipairs(T.rows('Cards', 'capped')) do capped[one.name] = one.capNote end
+    end
+    return capped[name]
+end
+
 --- The list.
 --
 -- @param category one or more `CardData.Category` values, separated by commas
@@ -129,7 +141,7 @@ function p.render(frame)
         local name = row.Name or ''
         local bonus = tonumber(row.Bonus)
         local cells = { name = '[[' .. name .. ']]', img = '[[File:' .. name .. '.png|center|50px|link=]]',
-            effect = filled(row.Effect, bonus) }
+            effect = filled(row.Effect, bonus) .. (p.capNote(name) and ('<br>' .. p.capNote(name)) or '') }
         -- Base, then what the card is worth at each star: the bonus once more
         -- for every star it carries.
         for at = 0, STARS do

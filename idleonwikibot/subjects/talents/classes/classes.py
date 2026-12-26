@@ -105,7 +105,7 @@ class Classes(Subject):
 
     place = Place("Classes")
 
-    family = Table("family_rows", key="class")
+    family = Table("family_rows", key="class", caps=(GameClassRepo, "class"))
     breakpoints = Table("breakpoint_rows", key="points", filters=["class"])
     # Any kill count, past the listed steps too, from the formula.
     arcaneCrystal = Table("crystal_rows", key="kills", values={"bonus": ARCANE_CRYSTAL_FORMULA})

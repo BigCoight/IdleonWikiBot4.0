@@ -18,7 +18,7 @@ from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record, read_fa
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.shapes.values import dug, table
-from idleonwikibot.facts.world_2.alchemy.alchemy_bubbles.alchemy_bubble_fills import (
+from idleonwikibot.facts.world_2.alchemy.alchemy_bubble_fills import (
     ALCHEMY_BUBBLE_FILLS,
 )
 from idleonwikibot.facts.world_7.sushi_station.sushi_upgrade_fills import (

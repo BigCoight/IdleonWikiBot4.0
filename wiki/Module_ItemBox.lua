@@ -288,7 +288,8 @@ function p.render(frame)
     -- as when they were separate.
     local extra = {}
     if card then
-        group(out, 'Card Bonus', rows_of({ { 'Effect', unmarked(card.Effect) } }))
+        group(out, 'Card Bonus', rows_of({ { 'Effect', unmarked(card.Effect) },
+            { 'Limit', Cards.capNote(name) or '' } }))
         out[#out + 1] = stars(card.Bonus, 7)
         local costs = tier_costs(card.TierRequirement, name, 6)
         if costs ~= '' then

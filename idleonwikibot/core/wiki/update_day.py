@@ -143,6 +143,9 @@ class Findings:
     unread: list[str] = field(default_factory=list)
     #: Each bonus row whose text and effect disagree that no one has judged, and each stale verdict.
     text_effect: list[str] = field(default_factory=list)
+    #: Each hidden cap the game fixed, moved or added (:mod:`core.wiki.cap_changes`), and how many were compared.
+    hidden_caps: list[str] = field(default_factory=list)
+    caps_checked: int = 0
     notes: list[str] = field(default_factory=list)
     #: Each note row on a bonus list's notes page that repeats a bonus the game's data draws.
     bonus_notes: list[str] = field(default_factory=list)
@@ -461,6 +464,8 @@ def render(found: Findings) -> str:
         "3f. Save reads taken at a new account's value: confirm each in core/logic/new_account.py",
         [f"- {one}" for one in found.new_account_reads],
     )
+    section("3g. Hidden caps fixed, moved or new: an entry of hidden_caps.toml goes with its cap", [f"- {one}" for one in found.hidden_caps],
+            f"{found.caps_checked} compared with the build before: each stops where it did")
     lines = [f"- REFUSED {title}: {why}" for title, why in found.refused.items()]
     for page in found.pages:
         lines.append(f"- {page.title} ({page.state})")
@@ -469,14 +474,8 @@ def render(found: Findings) -> str:
     section("4. Pages that would change", lines)
     out.append(f"{found.unchanged} pages are unchanged.")
     out.append("")
-    section(
-        "5. Renamed rows and the page moves they need",
-        [f"- {r.page}: {r.id}: move `{r.old}` -> `{r.new}`" for r in found.renames],
-    )
-    section(
-        "6. Pictures the wiki lacks",
-        [f"- {p.name}: {p.asset} (on {p.page})" for p in found.pictures],
-    )
+    section("5. Renamed rows and the page moves they need", [f"- {r.page}: {r.id}: move `{r.old}` -> `{r.new}`" for r in found.renames])
+    section("6. Pictures the wiki lacks", [f"- {p.name}: {p.asset} (on {p.page})" for p in found.pictures])
     if found.pictures:
         ready = [p.name for p in found.pictures if not p.asset.startswith("no ")]
         if ready:

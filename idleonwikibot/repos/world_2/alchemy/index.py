@@ -8,9 +8,6 @@ from idleonwikibot.models.world_2.alchemy.alchemy_bubbles.alchemy_bubble import 
 from idleonwikibot.models.world_2.alchemy.alchemy_bubbles.alchemy_bubble_fill import (
     AlchemyBubbleFill as AlchemyBubbleFill,
 )
-from idleonwikibot.models.world_2.alchemy.alchemy_bubbles.bubble_cap import (
-    BubbleCap as BubbleCap,
-)
 from idleonwikibot.models.world_2.alchemy.alchemy_liquid_shop_cost import (
     AlchemyLiquidShopCost as AlchemyLiquidShopCost,
 )
@@ -32,9 +29,6 @@ from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_fill_fac
 )
 from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo import (
     AlchemyBubbleRepo as AlchemyBubbleRepo,
-)
-from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.bubble_cap_facts import (
-    BubbleCapFacts as BubbleCapFacts,
 )
 from idleonwikibot.repos.world_2.alchemy.alchemy_level_up_gift_facts import (
     AlchemyLevelUpGiftFacts as AlchemyLevelUpGiftFacts,

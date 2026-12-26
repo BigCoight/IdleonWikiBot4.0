@@ -93,6 +93,8 @@ layout.kid = {
 -- Singularity Mode's upgrades: the Divinity upgrades' columns, paid in Singularity Spirals.
 layout.singularity = mw.clone(layout.kid)
 layout.singularity.caption = 'Singularity Mode Upgrades'
+-- Where the game stops counting the bonus: only these upgrades have one.
+table.insert(layout.singularity.columns[2].under, 2, { kind = 'plain', field = 'capNote', small = true, italic = true })
 table.insert(layout.singularity.columns[4].today['then'], 1, { kind = 'plain', field = 'cost_unit', before = ' ' })
 
 layout.dancing = {

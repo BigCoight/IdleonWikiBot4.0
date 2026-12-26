@@ -28,6 +28,8 @@ from idleonwikibot.views.plumbing.bonus_index.bonus_wordings import (
     BonusWording,
     BonusWordings,
 )
+from idleonwikibot.views.plumbing.bonus_index.hidden_caps import HiddenCap
+from idleonwikibot.views.upgrade_caps import Cap
 
 #: The words after a worn item's amounts where ``TotalStats`` skips its slot once a system's ``Gallery``
 #: switch is on (`WornSlots.gated`), by the switch; a switch a build reads without words fails the page.
@@ -88,6 +90,8 @@ class BonusListingRow(BonusEntry):
     summed: Mismatch | None = Field(default=None, exclude=True)
     multiplies: str | None = Field(default=None, exclude=True)
     last_only: LastOnly | None = Field(default=None, exclude=True)
+    hidden_caps: list[HiddenCap] | None = Field(default=None, exclude=True)
+    upgrade_caps: tuple[Cap, ...] | None = Field(default=None, exclude=True)
 
     class Meta(BonusEntry.Meta):
         # What the code reads, not what the bonus gives.

@@ -24,6 +24,8 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.extract.errors import SectionNotFound
+from idleonwikibot.core.extract.game_values import mapped
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.repos._core.version import Version
 
 #: Every cut: one folder per build, shared by the modules that read it, and
@@ -186,14 +188,14 @@ def write(recorder: Recorder, sections_root: Path) -> list[Path]:
             _write(target / f"{AVAILABLE}.json.gz", Version(label, sections_root).available_sections())
         for name in sorted(reads.sections | {MANIFEST}):
             held = source / f"{name}.json"
-            if not held.is_file():
+            if not generated_files.exists(held):
                 continue
-            value = json.loads(held.read_text(encoding="utf-8"))
+            value = generated_files.read_json(held)
             kept = target / f"{name}.json.gz"
             if name == _facts_section():
                 # Every fact, whichever the run asked for: a fact asked through a
                 # cached repository is not seen asked, and the section is small.
-                value = _facts(label, value)
+                value = _facts(label, mapped(value, name))
             _write(kept, value)
         written.append(target)
     for label, asked in sorted(recorder.pictures.items()):

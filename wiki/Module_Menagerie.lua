@@ -130,6 +130,7 @@ layout.boosts = {
                 ['{'] = { kind = 'perLevel', field = 'per_level' },
                 ['}'] = { kind = 'perLevel', field = 'per_level', form = 'multi' },
             },
+            under = { { kind = 'plain', field = 'capNote', small = true, italic = true } },
         },
         { kind = 'amount', head = 'Lumi Rank', id = 'rank', field = 'rank' },
         -- The editors' note on a boost (Data:Menagerie Notes, note=), a line under its text.

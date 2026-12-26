@@ -1,32 +1,32 @@
 """The caps the game puts on an upgrade's amount, solved back to the amount, and each upgrade system's doubler.
 
-The ``upgrade_caps`` code fact holds every ``min(cap, expression)`` and ``max(cap,
-expression)`` whose expression reads an upgrade's amount (``Minehead("UpgradeQTY", 3,
-0)``), and the caps a branch puts on one upgrade's own amount. Each capped expression is
-run at amounts of the upgrade (:mod:`views.upgrade_cap_parts`) for the amount its cap is met at. An
-expression that is at its cap with no amount, never reaches it or reaches it by a jump caps
-nothing; one the environment cannot run is reported.
+Each cap and how much of an upgrade it lets count are `BonusCapRepo`'s; the caps a branch puts on
+one upgrade's own amount, and each system's doubler, are the ``bonus_caps`` code fact's.
 
 A cap the upgrade's amount meets alone is kept only where the amount reaches it: at its
 most (:func:`row_tops`, None where it grows without a top), or with its doubler
 (:func:`doubling`), when it names the doubler. The other bonuses an expression reads share
-its cap, which is kept whatever the upgrade's most: they are named by the upgrade systems'
-own rows and the bonus flow, and the rest are counted.
+its cap, which is kept whatever the upgrade's most: the game's rows are named, and what no
+row names is counted.
 """
 
 from __future__ import annotations
 
-import re
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import NamedTuple
 
-from idleonwikibot.core.logic.run_rule import RuleRefused
+from idleonwikibot.core.logic.term_names import called_row
 from idleonwikibot.models._core.common.level_curve import LevelCurve
-from idleonwikibot.models.plumbing.rules.upgrade_caps import CappedCall
+from idleonwikibot.models.overrides.wiki.hidden_caps import HiddenCapsFile
+from idleonwikibot.overrides.constants.world_7.jelly_operation import NO_LIMIT
+from idleonwikibot.repos._core.base import AnyRepository
+from idleonwikibot.repos._core.overrides.files import override_file
+from idleonwikibot.repos.plumbing.bonus_index.bonus_cap_repo import BonusCapRepo
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.plumbing.rules.bonus_caps_facts import BonusCapsFacts
 from idleonwikibot.repos.plumbing.rules.organic_labels_facts import OrganicLabelsFacts
-from idleonwikibot.repos.plumbing.rules.upgrade_caps_facts import UpgradeCapsFacts
+from idleonwikibot.repos.world_5.gaming.gaming_palette.gaming_palette import GamingPalette
 from idleonwikibot.repos.world_5.gaming.gaming_palette.gaming_palette_repo import (
     GamingPaletteRepo,
 )
@@ -48,8 +48,6 @@ from idleonwikibot.views.upgrade_cap_parts import (
     Part,
     Repositories,
     capped_parts,
-    capped_run,
-    solved,
 )
 
 #: The branch answering an Exotic Market upgrade's amount, and a Palette colour's.
@@ -61,6 +59,14 @@ LEVELLED: dict[tuple[str, str], type[MineheadUpgradeRepo | SushiStationUpgradeRe
     ("SushiStuff", "UpgradeQTY"): SushiStationUpgradeRepo,
     ("JellyOperation", "UpgradeQTY"): JellyUpgradeRepo,
 }
+
+#: Each system whose rows note their own caps (:func:`upgrade_caps`): its rows, and the repository the bonus index reads them from.
+SOURCES: dict[tuple[str, str], tuple[type[AnyRepository], str]] = {
+    EXOTIC: (ExoticMarketUpgradeRepo, ExoticMarketUpgradeRepo.__name__),
+    PALETTE: (GamingPaletteRepo, GamingPalette.__name__),
+    **{system: (repository, repository.__name__) for system, repository in LEVELLED.items()},
+}
+SYSTEMS = frozenset(name for _rows, name in SOURCES.values())
 
 #: The block counting the doublers a player owns.
 MENAGERIE = "MenagerieStuff"
@@ -74,9 +80,6 @@ OWNED = {
     ("SushiStuff", "UpgradeQTY"): "SushiDoublersOwned",
     ("JellyOperation", "UpgradeQTY"): "JellyOpDoublersOwned",
 }
-
-#: ``Block('key', number, ...)``: a grant's term, as the bonus flow writes it.
-TERM = re.compile(r"^(?P<block>\w+)\('(?P<key>[^']*)', (?P<number>\d+)")
 
 class Doubling(NamedTuple):
     """An upgrade system's doubler: its name in the game, and what it multiplies an amount by at most."""
@@ -142,7 +145,7 @@ def row_tops(source: Repositories, block: str, key: str, no_limit: float) -> dic
 
 def doubling(source: Repositories, block: str, key: str) -> Doubling | None:
     """The doubler of the upgrades ``<block>("<key>", n)`` answers, or None where it has none."""
-    caps = source.repo(UpgradeCapsFacts)
+    caps = source.repo(BonusCapsFacts)
     if (block, key) == EXOTIC:
         labels = source.repo(OrganicLabelsFacts).row()
         times = None if labels is None else labels.bonus
@@ -163,41 +166,16 @@ def doubled_most(most: float | None, doubled: Doubling | None) -> float | None:
     return None if most is None else most * (1.0 if doubled is None else doubled.times)
 
 
-def _namer(source: Repositories) -> Callable[[CappedCall], str | None]:
-    """A call's name: its upgrade system's row, else the bonus flow's grant by its term."""
-    granted: dict[tuple[str, str, int], str] = {}
-    for stat in source.repo(StatBonusRepo).as_list:
-        for grant in stat.grants:
-            found = TERM.match(grant.term)
-            if found:
-                granted.setdefault((found["block"], found["key"], int(found["number"])), grant.name)
-    names: dict[tuple[str, str], list[str]] = {
-        EXOTIC: [str(one.name) for one in source.repo(ExoticMarketUpgradeRepo).as_list],
-        PALETTE: [str(one.name) for one in source.repo(GamingPaletteRepo).as_list],
-        **{system: [str(one.name) for one in source.repo(repository).as_list] for system, repository in LEVELLED.items()},
-    }
-
-    def named(call: CappedCall) -> str | None:
-        if call.number is None:
-            return None
-        rows = names.get((call.block, call.key))
-        if rows is not None:
-            return rows[call.number] if 0 <= call.number < len(rows) else None
-        return granted.get((call.block, call.key, call.number))
-
-    return named
-
-
 def upgrade_caps(source: Repositories, block: str, key: str, tops: Mapping[int, float | None]) -> Caps:
     """Each upgrade's caps, for the system ``<block>("<key>", n)`` answers; ``tops`` holds each
     upgrade's most, undoubled (:func:`row_tops`; none where its most is not known)."""
-    record = source.repo(UpgradeCapsFacts).row()
+    record = source.repo(BonusCapsFacts).row()
     if record is None:
         return Caps()
     doubled = doubling(source, block, key)
     times = 1.0 if doubled is None else doubled.times
-    named = _namer(source)
     found: dict[int, dict[Cap, None]] = {}
+    left = {(one.repository, one.key) for one in override_file(HiddenCapsFile).left}
 
     def note(number: int, amount: float, shared: tuple[str, ...], others: int) -> None:
         top = None if shared or others else tops.get(number)
@@ -210,24 +188,42 @@ def upgrade_caps(source: Repositories, block: str, key: str, tops: Mapping[int, 
                    doubled.name if doubled is not None and spent else None)
         found.setdefault(number, {})[held] = None
 
-    for cap in record.caps:
-        for call in cap.calls:
-            if (call.block, call.key) != (block, key) or call.number is None:
+    for cap in source.repo(BonusCapRepo).as_list:
+        for bonus in cap.bonuses:
+            call = called_row(bonus.grant.term)
+            if call is None or (call.block, call.key) != (block, key) or bonus.counted is None \
+                    or (bonus.grant.repository, bonus.grant.key) in left:
                 continue
-            try:
-                amount = solved(capped_run(source, cap, call), cap)
-            except RuleRefused as error:
-                source.version.problem("upgrade cap " + _term_text(call) + ": " + str(error))
-                continue
-            if amount is not None:
-                sharing = [one for one in (*cap.calls, *cap.others) if one != call]
-                names = [name for one in sharing if (name := named(one)) is not None]
-                note(call.number, amount, _once(names), len(sharing) - len(names))
+            sharing: list[str] = [one.grant.name for one in cap.bonuses if one.grant.term != bonus.grant.term]
+            note(call.number, bonus.counted, _once(sharing), len(cap.others))
     for own in record.own:
         if (own.block, own.key) == (block, key):
             note(own.number, own.cap, (), 0)
     return Caps({number: tuple(sorted(held, key=_by_cap)) for number, held in sorted(found.items())},
                 capped_parts(source, block, key), read=True)
+
+
+def _by_row[T](source: Repositories, read: Callable[[Caps, int], T]) -> dict[str, T]:
+    """What ``read`` finds for each upgrade of every system of :data:`SOURCES`, by ``<repository>|<key>`` as the
+    bonus index names a row; the upgrades it finds nothing for left out."""
+    found: dict[str, T] = {}
+    for system, (repository, name) in SOURCES.items():
+        # The Palette's page counts every cap: a colour's most is its own at any Black Stars.
+        tops = {} if system == PALETTE else row_tops(source, *system, NO_LIMIT)
+        caps, rows = upgrade_caps(source, *system, tops), source.repo(repository)
+        numbers = {id(row): number for number, row in enumerate(rows.as_list)}
+        found |= {f"{name}|{key}": held for key, row in rows.items() if (held := read(caps, numbers[id(row)]))}
+    return found
+
+
+def system_caps(source: Repositories) -> dict[str, tuple[Cap, ...]]:
+    """The caps of every system of :data:`SOURCES`, by row."""
+    return _by_row(source, Caps.of)
+
+
+def system_parts(source: Repositories) -> dict[str, tuple[Part, ...]]:
+    """The capped places of every system of :data:`SOURCES`, by row."""
+    return _by_row(source, lambda caps, number: caps.parts_of(number) or ())
 
 
 def _once(names: list[str]) -> tuple[str, ...]:
@@ -237,7 +233,3 @@ def _once(names: list[str]) -> tuple[str, ...]:
 
 def _by_cap(one: Cap) -> float:
     return one.cap
-
-
-def _term_text(call: CappedCall) -> str:
-    return call.block + "('" + call.key + "', " + str(call.number) + ")"

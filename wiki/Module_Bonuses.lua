@@ -160,6 +160,9 @@ end
 -- Hover text of the wiki's words.
 local WIKI_WORDING = "Wiki's words, not the game's"
 
+-- What `{` and `}` read where the value comes from the player's own save.
+local YOUR_VALUE = '(your value)'
+
 local function textCell(bonus)
     if not bonus.text or bonus.text == '' then return '&mdash;' end
     local fill = {}
@@ -184,6 +187,7 @@ local function textCell(bonus)
         fill['{'] = T.amount(bonus.fixed)
         fill['}'] = T.amount(bonus.fixedRaw and bonus.fixed or (1 + bonus.fixed / 100))
     end
+    if bonus.readsSave and not fill['{'] then fill['{'], fill['}'] = YOUR_VALUE, YOUR_VALUE end
     -- `$` is what the system's screen computes from the level, where it does.
     if bonus.dollarCurve then fill['$'] = PerLevel.text(bonus.dollarCurve) end
     -- A curve for each mark, where the row has one of its own for each (a Lamp wish).
@@ -197,6 +201,9 @@ local function textCell(bonus)
     end
     return T.text(text, fill)
 end
+
+--- The two cells as another module's table of bonuses draws them (Module:HiddenCaps).
+p.nameCell, p.textCell = nameCell, textCell
 
 local function row(name, data)
     local bonus = data.bonuses[name]
@@ -238,7 +245,7 @@ local function row(name, data)
             if note[column] and note[column] ~= '' then cells[column] = note[column] end
         end
     end
-    cells.note = bonus.note
+    cells.note = bonus.note and bonus.effectNote and (bonus.note .. '<br>' .. bonus.effectNote) or bonus.note or bonus.effectNote
     return { key = name, cells = cells }
 end
 
@@ -540,7 +547,7 @@ function p.list(frame)
         end
         -- A note the data carries: the game's text says more than the bonus does.
         for _, bonus in ipairs(listed) do
-            if (data.bonuses[bonus] or {}).note then noted = true break end
+            if (data.bonuses[bonus] or {}).note or (data.bonuses[bonus] or {}).effectNote then noted = true break end
         end
         if noted then columns[#columns + 1] = { id = 'note', head = 'Notes' } end
         if args.style == 'cards' then

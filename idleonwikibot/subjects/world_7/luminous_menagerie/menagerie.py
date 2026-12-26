@@ -100,7 +100,7 @@ class Menagerie(Subject):
         files={"picture_file": UNLOCK_PICTURE}, values="unlock_values",
     )
     boosts = Table(
-        MenagerieBoostRepo, key="number", fields=("text", "per_level", "rank", "cost_formula", "first_cost"),
+        MenagerieBoostRepo, key="number", caps=(MenagerieBoostRepo, "position"), fields=("text", "per_level", "rank", "cost_formula", "first_cost"),
         files={"picture_file": BOOST_PICTURE},
     )
     # The rank calculator, inside the table's box: until a rank is typed each line shows

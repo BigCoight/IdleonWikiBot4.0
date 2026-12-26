@@ -75,7 +75,7 @@ class Grimoire(Subject):
 
     place = Place("Grimoire")
 
-    upgrades = Table("upgrade_rows", key="name", files={"image_file": "GrimoireUpg{number}.png"})
+    upgrades = Table("upgrade_rows", key="name", caps=(GrimoireUpgradeRepo, "name"), files={"image_file": "GrimoireUpg{number}.png"})
 
     def upgrade_rows(self) -> list[dict[str, Any]]:
         out = []

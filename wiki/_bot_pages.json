@@ -4434,6 +4434,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Hidden Caps",
+  "revid": 113242,
+  "summary": "Hidden caps: every bonus that stops at a limit its text does not mention",
+  "how": "created by the bot"
+ },
+ {
   "title": "Hints/History",
   "revid": 110580,
   "summary": "History section from game data",
@@ -4515,6 +4521,18 @@
   "title": "Module:Alchemy/sandbox",
   "revid": 106784,
   "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Alchemy/sandbox/caps",
+  "revid": 108953,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Alchemy/sandbox/caps/data.json",
+  "revid": 108916,
+  "summary": "Sandbox draft: notes on where a bonus stops",
   "how": "created by the bot"
  },
  {
@@ -4626,6 +4644,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Bonuses/sandbox/caps",
+  "revid": 109034,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Bonuses/sandbox/caps/data.json",
+  "revid": 108927,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Bonuses/sandbox/draft",
   "revid": 108369,
   "summary": "Sandbox draft",
@@ -4692,6 +4722,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Bubba/sandbox/caps",
+  "revid": 108958,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Bubba/sandbox/caps/data.json",
+  "revid": 108917,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Button/doc",
   "revid": 103359,
   "summary": "What this module is, and where its help is",
@@ -4734,6 +4776,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:CardTable/sandbox/caps",
+  "revid": 109514,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:CardTable/sandbox/draft",
   "revid": 108371,
   "summary": "Sandbox draft",
@@ -4755,6 +4803,18 @@
   "title": "Module:Cards/sandbox",
   "revid": 108780,
   "summary": "Sandbox draft: skull bonuses, card set tiers, skills an EXP multiplier reaches",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Cards/sandbox/caps",
+  "revid": 109509,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Cards/sandbox/caps/data.json",
+  "revid": 109501,
+  "summary": "Sandbox draft: notes on where a bonus stops",
   "how": "created by the bot"
  },
  {
@@ -7230,6 +7290,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Classes/sandbox/caps",
+  "revid": 108961,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Classes/sandbox/caps/data.json",
+  "revid": 108918,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Colosseum/doc",
   "revid": 103458,
   "summary": "What this module is, and where its help is",
@@ -7245,6 +7317,18 @@
   "title": "Module:Companion/sandbox",
   "revid": 107496,
   "summary": "Draft: GameTable pictures keep their width in tables; the Pets list drawn through GameTable",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Companion/sandbox/caps",
+  "revid": 109510,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Companion/sandbox/caps/data.json",
+  "revid": 109502,
+  "summary": "Sandbox draft: notes on where a bonus stops",
   "how": "created by the bot"
  },
  {
@@ -7281,6 +7365,18 @@
   "title": "Module:CoralReef/sandbox",
   "revid": 106795,
   "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:CoralReef/sandbox/caps",
+  "revid": 108972,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:CoralReef/sandbox/caps/data.json",
+  "revid": 108919,
+  "summary": "Sandbox draft: notes on where a bonus stops",
   "how": "created by the bot"
  },
  {
@@ -7365,6 +7461,18 @@
   "title": "Module:DungeonItems/sandbox",
   "revid": 103998,
   "summary": "Draft of the next change: the achievement and world that unlock each item drawn from the data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:DungeonItems/sandbox/caps",
+  "revid": 109512,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:DungeonItems/sandbox/caps/data.json",
+  "revid": 109504,
+  "summary": "Sandbox draft: notes on where a bonus stops",
   "how": "created by the bot"
  },
  {
@@ -7530,6 +7638,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Gaming/sandbox/caps",
+  "revid": 109035,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Gaming/sandbox/caps/data.json",
+  "revid": 108928,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Gaming/sandbox/data.json",
   "revid": 107974,
   "summary": "Sandbox draft: upgrade caps and their notes",
@@ -7569,6 +7689,18 @@
   "title": "Module:Grimoire/doc",
   "revid": 103383,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Grimoire/sandbox/caps",
+  "revid": 108975,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Grimoire/sandbox/caps/data.json",
+  "revid": 108920,
+  "summary": "Sandbox draft: notes on where a bonus stops",
   "how": "created by the bot"
  },
  {
@@ -7623,6 +7755,30 @@
   "title": "Module:HatRack/sandbox/data.json",
   "revid": 107622,
   "summary": "Sandbox draft: the multiplier from the game's rule, drawn by GameTable",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:HiddenCaps",
+  "revid": 113241,
+  "summary": "Hidden caps: every bonus that stops at a limit its text does not mention",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:HiddenCaps/data.json",
+  "revid": 113240,
+  "summary": "Hidden caps: every bonus that stops at a limit its text does not mention",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:HiddenCaps/sandbox/caps",
+  "revid": 113201,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:HiddenCaps/sandbox/caps/data.json",
+  "revid": 113199,
+  "summary": "Sandbox draft: notes on where a bonus stops",
   "how": "created by the bot"
  },
  {
@@ -10224,6 +10380,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:ItemBox/sandbox/caps",
+  "revid": 109516,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:ItemBox/sandbox/draft",
   "revid": 108372,
   "summary": "Sandbox draft",
@@ -10257,6 +10419,12 @@
   "title": "Module:ItemRows/sandbox",
   "revid": 106807,
   "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ItemRows/sandbox/caps",
+  "revid": 109515,
+  "summary": "Sandbox draft: notes on where a bonus stops",
   "how": "created by the bot"
  },
  {
@@ -10398,6 +10566,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Laboratory/sandbox/caps",
+  "revid": 109511,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Laboratory/sandbox/caps/data.json",
+  "revid": 109503,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Laboratory/sandbox/data.json",
   "revid": 104295,
   "summary": "Sandbox: draft module and data for review",
@@ -10497,6 +10677,18 @@
   "title": "Module:Menagerie/sandbox",
   "revid": 107969,
   "summary": "Draft for review: mission bits display",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Menagerie/sandbox/caps",
+  "revid": 108978,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Menagerie/sandbox/caps/data.json",
+  "revid": 108921,
+  "summary": "Sandbox draft: notes on where a bonus stops",
   "how": "created by the bot"
  },
  {
@@ -10824,6 +11016,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:SailingShips/sandbox/caps",
+  "revid": 109513,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SailingShips/sandbox/caps/data.json",
+  "revid": 109505,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:SaltLick/doc",
   "revid": 103482,
   "summary": "What this module is, and where its help is",
@@ -10920,6 +11124,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Spelunking/sandbox/caps",
+  "revid": 108981,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Spelunking/sandbox/caps/data.json",
+  "revid": 108922,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Spelunking/sandbox/draft",
   "revid": 108366,
   "summary": "Sandbox draft",
@@ -10929,6 +11145,18 @@
   "title": "Module:Spelunking/sandbox/draft/data.json",
   "revid": 108374,
   "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Stamps/sandbox/caps",
+  "revid": 109004,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Stamps/sandbox/caps/data.json",
+  "revid": 108923,
+  "summary": "Sandbox draft: notes on where a bonus stops",
   "how": "created by the bot"
  },
  {
@@ -10947,6 +11175,18 @@
   "title": "Module:Summoning/sandbox",
   "revid": 106824,
   "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Summoning/sandbox/caps",
+  "revid": 109013,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Summoning/sandbox/caps/data.json",
+  "revid": 108924,
+  "summary": "Sandbox draft: notes on where a bonus stops",
   "how": "created by the bot"
  },
  {
@@ -10974,6 +11214,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:SushiStation/sandbox/caps",
+  "revid": 109046,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SushiStation/sandbox/caps/data.json",
+  "revid": 108950,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:SushiStation/sandbox/data.json",
   "revid": 107976,
   "summary": "Sandbox draft: upgrade caps and their notes",
@@ -10989,6 +11241,18 @@
   "title": "Module:Talent/sandbox",
   "revid": 104286,
   "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Talent/sandbox/caps",
+  "revid": 109014,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Talent/sandbox/caps/data.json",
+  "revid": 108925,
+  "summary": "Sandbox draft: notes on where a bonus stops",
   "how": "created by the bot"
  },
  {
@@ -11187,6 +11451,18 @@
   "title": "Module:WindWalker/sandbox",
   "revid": 107967,
   "summary": "Draft for review: Tempest weapons and rings table",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:WindWalker/sandbox/caps",
+  "revid": 109017,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:WindWalker/sandbox/caps/data.json",
+  "revid": 108926,
+  "summary": "Sandbox draft: notes on where a bonus stops",
   "how": "created by the bot"
  },
  {
@@ -12837,6 +13113,180 @@
   "title": "User:BigCoight/sandbox/Hidden Caps Changes",
   "revid": 107983,
   "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Alchemy",
+  "revid": 109460,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/All",
+  "revid": 113202,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Bonus Tables",
+  "revid": 109459,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Bubba",
+  "revid": 109462,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Cards",
+  "revid": 109522,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Changes",
+  "revid": 109491,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Classes",
+  "revid": 109461,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Coral Kid",
+  "revid": 109463,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Dungeon Items",
+  "revid": 109525,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Gaming",
+  "revid": 109466,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Grimoire",
+  "revid": 109464,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/High-IQ Cauldron",
+  "revid": 109492,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/High-IQ Cauldron (bubbles)",
+  "revid": 109474,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Kazam Cauldron",
+  "revid": 109493,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Kazam Cauldron (bubbles)",
+  "revid": 109475,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Laboratory",
+  "revid": 109524,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Menagerie",
+  "revid": 109467,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Pets",
+  "revid": 109523,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Power Cauldron",
+  "revid": 109494,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Power Cauldron (bubbles)",
+  "revid": 109476,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Quicc Cauldron",
+  "revid": 109495,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Quicc Cauldron (bubbles)",
+  "revid": 109477,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Sailing",
+  "revid": 109526,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Spelunking",
+  "revid": 109465,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Stamps",
+  "revid": 109468,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Summoning",
+  "revid": 109469,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Sushi Station",
+  "revid": 109472,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Talents",
+  "revid": 109471,
+  "summary": "Sandbox draft: notes on where a bonus stops",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps/Wind Walker",
+  "revid": 109470,
+  "summary": "Sandbox draft: notes on where a bonus stops",
   "how": "created by the bot"
  },
  {

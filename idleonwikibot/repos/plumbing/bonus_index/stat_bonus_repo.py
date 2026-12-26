@@ -120,6 +120,8 @@ class StatBonusRepo(Repository[StatBonus]):
     #: The formulas read, and each rule's own reads by rule: every rule of the formulas once built.
     formulas: Formulas
     own_reads: dict[str, OwnReads]
+    #: Finds the rows a term of the game's code reads; None on a build that holds no formulas.
+    reads_rows: Resolver | None = None
 
     def build(self) -> None:
         record = self.fact(STAT_FORMULAS)
@@ -133,8 +135,8 @@ class StatBonusRepo(Repository[StatBonus]):
         sources, unkeyed = keyed_from_code(sources, record, list_readers())
         for problem in unkeyed:
             self.version.problem(problem)
-        resolver = self.resolver({one.repository for one in sources} | {one.via_repository for one in sources}
-                                 | {ItemRepo.__name__}, sources, working)
+        self.reads_rows = resolver = self.resolver(
+            {ItemRepo.__name__, *(name for one in sources for name in (one.repository, one.via_repository))}, sources, working)
         self._check_worn(record)
         refused, display = stat_refusals(formulas)
         for rule, reason in sorted(refused.items()):

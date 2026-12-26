@@ -198,7 +198,7 @@ class Laboratory(Subject):
         key="name",
         values={"effect_head": first_row_line("Effect (Base/{node_for_jewels} Node)")},
     )
-    chips = Table("chip_rows", key="name")
+    chips = Table("chip_rows", key="name", caps=(LabChipRepo, "name"))
     board = Table("_no_rows", key="key", notes=False, values="board_values")
 
     def node_rows(self) -> list[dict[str, Any]]:

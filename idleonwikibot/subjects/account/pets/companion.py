@@ -28,6 +28,7 @@ class Companion(d.Subject):
     companions = d.Table(
         pets.CompanionRepo, key="name", row=CompanionShown, where="released", order="order", notes=False,
         names={"id": "internalName", "bonus2": "bonusUpgraded", "pool": "groupOrder"},
+        caps=(pets.CompanionRepo, "internalName"),
         hidden=("desc", "desc2", "sprite_offset_y", "large_sprite_offset_y", "sprite_offset_x", "display_name",
                 "released"),
         written=("bonus2", "tournament_power_plus", "upgrade_cost", "group", "pool", "band",

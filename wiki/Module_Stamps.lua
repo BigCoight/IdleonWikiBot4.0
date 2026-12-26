@@ -54,7 +54,7 @@ function p.list(frame)
         if group(one.internal, known or {}, seasonal or {}, dungeon or {}) == wanted then
             rows[#rows + 1] = { key = one.name, cells = {
                 name = '{{ItemDisplay|' .. one.name .. '}}',
-                bonus = bonus(one),
+                bonus = bonus(one) .. (one.capNote and ('<br>' .. one.capNote) or ''),
                 source = said[one.internal] or '',
             } }
         end

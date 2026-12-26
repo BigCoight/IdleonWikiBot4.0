@@ -129,7 +129,7 @@ function p.upgrades(frame)
                 name = one.name,
                 -- } is the bonus as a discount where the board draws it as one.
                 description = T.text(T.withoutTotals(one.text), { ['{'] = T.perLevel(one.perLevel),
-                    ['}'] = one.discount and ('100 × (1 − 1 ÷ (1 + ' .. T.perLevel(one.perLevel) .. ' ÷ 100))') or nil }),
+                    ['}'] = one.discount and ('100 × (1 − 1 ÷ (1 + ' .. T.perLevel(one.perLevel) .. ' ÷ 100))') or nil }) .. (one.capNote and ('<br>' .. one.capNote) or ''),
                 -- An upgrade with one level is bought once: its increment is never used.
                 cost = costs(one, "'''Base Cost:''' " .. T.amount(one.cost) .. (one.maxLevel == 1 and '' or
                     ("<br>'''Increment:''' " .. T.amount(one.costExponent) .. 'x'))),

@@ -28,6 +28,7 @@ layout.upgrades = {
                 ['{'] = { kind = 'perLevel', field = 'per_level' },
                 ['}'] = { kind = 'perLevel', field = 'per_level', before = '(1 + ', after = ')', scale = 0.01 },
             },
+            under = { { kind = 'plain', field = 'capNote', small = true, italic = true } },
         },
         {
             kind = 'costs',

@@ -1888,6 +1888,10 @@
   "title": "Module:HatRack"
  },
  {
+  "file": "Module_HiddenCaps.lua",
+  "title": "Module:HiddenCaps"
+ },
+ {
   "file": "Module_SuperTalents.lua",
   "title": "Module:SuperTalents"
  },

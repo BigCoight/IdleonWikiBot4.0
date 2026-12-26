@@ -335,7 +335,7 @@ function p.shop(frame)
             name = "'''" .. T.glyphs(row.Name, 'Spelunking Shop') .. "'''",
             -- Named 1=: a fill's span holds `=` in its attributes, which a bare
             -- argument would take for a parameter's name.
-            effect = '{{Autolink|1=' .. said .. '}}',
+            effect = '{{Autolink|1=' .. said .. '}}' .. (one.capNote and ('<br>' .. one.capNote) or ''),
             -- Typed a level, the amber it costs: the bot's formula, before discounts.
             cost = (function(today)
                 if not one.costFormula then return today end

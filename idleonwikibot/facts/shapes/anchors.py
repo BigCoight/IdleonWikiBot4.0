@@ -56,9 +56,12 @@ class Literal:
 
 @dataclass(frozen=True, slots=True)
 class Name:
-    """A name the compiler keeps: a block (``_customBlock_X``), a property."""
+    """A name the compiler keeps: a block (``_customBlock_X``), a property. With ``called``, each
+    call of that name is its own scope (``min(...)``), rather than the function holding it: for
+    code read wherever the bundle calls it, which would otherwise be most of the bundle."""
 
     name: str
+    called: bool = False
 
     def needles(self) -> tuple[bytes, ...]:
         return (self.name.encode(),)
@@ -204,6 +207,16 @@ def scope_of(node: Node, within: Node) -> Node:
     return within
 
 
+def _scope(node: Node, within: Node, anchor: Anchor) -> Node | None:
+    """The scope of one occurrence: the call it names where ``anchor`` is read ``called`` (None
+    where it is no call's name), else the function holding it."""
+    if not isinstance(anchor, Name) or not anchor.called:
+        return scope_of(node, within)
+    named = node.parent if node.parent is not None and node.parent.type == "member_expression" else node
+    call = named.parent
+    return call if call is not None and call.type == "call_expression" and call.child_by_field_name("function") == named else None
+
+
 def around(node: Node, limit: int) -> Node:
     """The largest expression holding ``node`` -- ``node`` itself at least -- no
     longer than ``limit`` bytes, without leaving the statement or function it is in."""
@@ -225,7 +238,8 @@ def scopes(within: Node, source: bytes, anchor: Anchor | None) -> list[Canon]:
     No anchor is ``within`` itself: a fact already pointed at its block or branch.
     An occurrence in no function smaller than :data:`LARGEST` gives no scope.
     """
-    nodes = [within] if anchor is None else [scope_of(one, within) for one in occurrences(within, source, anchor)]
+    nodes = [within] if anchor is None else [
+        scope for one in occurrences(within, source, anchor) if (scope := _scope(one, within, anchor)) is not None]
     if anchor is not None:
         # The bundle's own wrapper holds every statement outside a function;
         # built whole it is ten million nodes, and no piece is near it.

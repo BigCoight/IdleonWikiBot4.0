@@ -2,7 +2,7 @@
 
 A file here claims how the wiki writes something this project already holds; only the wiki can contradict it.
 
-23 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
+24 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
 
 | File | What it controls | Read by | Written by code | Check |
 | --- | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ A file here claims how the wiki writes something this project already holds; onl
 | `embargoes.toml` | Which extracted pictures the bot must not upload, and why. | `core/wiki/files.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `event_editions.toml` | Which event editions are drawn from the game, from which build, and how the wiki shows the account prizes an event minigame pays. | `core/store/event_shop.py`, `repos/events/event_shop_history_repo.py`, `repos/items/timely_source_repo.py`, `subjects/_core/boxes.py`, `subjects/_core/editions.py`, `subjects/account/pets/event_pets.py`, `subjects/items/skeleton_key.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `glyphs.toml` | How the wiki draws the characters the game's text writes as pictures. | `core/wiki/glyphs.py`, `views/plumbing/glyph_rules.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `hidden_caps.toml` | Which of the game's hidden caps a page notes, and how the note counts them. | `views/plumbing/bonus_index/hidden_caps.py`, `views/upgrade_caps.py` | no | CHECKED BY: `views.plumbing.bonus_index.hidden_caps` on every build: an entry whose cap the build no longer holds, or whose bonuses no longer come near it, is a problem; `update-checklist` lists each cap a bonus passes that no entry here judges, and each noted cap the game has fixed or moved since the build before. |
 | `limited_specials.toml` | What the wiki draws beside the gem shop's Limited Specials lineups (`Module:LimitedSpecials/data.json`). | `subjects/account/gem_shop/limited_specials.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `number_templates.toml` | Which of the wiki's number templates a changelog field's value is written through, and which are deliberately written through none. | `core/wiki/numbers.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `row_pictures.toml` | How each repository's rows are pictured on the wiki, under `[repository.<class name>]`. | `core/cli/wiki_files.py`, `core/wiki/picture_stamp.py`, `views/picture_index.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |

@@ -5,7 +5,9 @@ A name leaves out what the minifier renames on every build: :mod:`core.logic.run
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
+from typing import NamedTuple
 
 from tree_sitter import Node
 
@@ -30,6 +32,24 @@ BLOCK = "_customBlock_"
 #: The longest name the minifier gives a module: a call on one is named
 #: ``engine.<method>(...)``, whatever the module is called in this build.
 MODULE_ALIAS = 2
+
+
+#: ``Block('key', number, ...)``: a block called for one row, as the bonus flow writes the term.
+CALL_TERM = re.compile(r"^(?P<block>\w+)\('(?P<key>[^']*)', (?P<number>\d+)")
+
+
+class CalledRow(NamedTuple):
+    """A block's branch called for one row: ``Minehead('UpgradeQTY', 3, 0)`` is ``Minehead``, ``UpgradeQTY``, 3."""
+
+    block: str
+    key: str
+    number: int
+
+
+def called_row(term: str) -> CalledRow | None:
+    """The row ``term`` calls a block's branch for, or None where it is no such call."""
+    found = CALL_TERM.match(term)
+    return None if found is None else CalledRow(str(found["block"]), str(found["key"]), int(str(found["number"])))
 
 
 def _unquoted(node: Node) -> str | None:

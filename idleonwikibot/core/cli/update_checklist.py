@@ -285,6 +285,8 @@ def _text_effect(args: argparse.Namespace, found: update_day.Findings) -> None:
     from idleonwikibot.repos.world_5.sailing.artifacts.sailing_artifact_repo import (
         SailingArtifactRepo,
     )
+    from idleonwikibot.views.bonus_caps import met_caps
+    from idleonwikibot.views.plumbing.bonus_index.hidden_caps import Loaded, unjudged
 
     loader = Loader.for_version(_build(args, found.label))
     others = (text_effect.capped(loader.get(SailingArtifactRepo).as_list)
@@ -300,6 +302,15 @@ def _text_effect(args: argparse.Namespace, found: update_day.Findings) -> None:
     found_now = text_effect.review(stats, others)
     found.text_effect = [one.render() for one in found_now.open]
     found.text_effect += [f"stale verdict: {one.repository} {one.key}" for one in found_now.stale]
+    found.text_effect += [f"hidden cap, judge in hidden_caps.toml: {one}" for one in unjudged(met_caps(Loaded(loader.version)))]
+
+
+def _hidden_caps(args: argparse.Namespace, found: update_day.Findings) -> None:
+    """Part 3g: each hidden cap fixed, moved or new since the build before."""
+    from idleonwikibot.core.wiki import cap_changes
+
+    assert found.previous
+    found.hidden_caps, found.caps_checked = cap_changes.between(_build(args, found.previous), _build(args, found.label))
 
 
 def _animations(args: argparse.Namespace, found: update_day.Findings, wiki: Wiki) -> None:
@@ -340,6 +351,7 @@ BUILD_PARTS: tuple[tuple[str, Part], ...] = (
     ("2e. ported rules", _ported),
     ("3b. unread bonus rows", _unread),
     ("3d. bonus text against effect", _text_effect),
+    ("3g. hidden caps", _hidden_caps),
 )
 
 #: The parts that read what the update's other steps write.

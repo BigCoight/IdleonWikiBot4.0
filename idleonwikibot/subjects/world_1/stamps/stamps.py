@@ -16,6 +16,7 @@ from typing import Any
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject
+from idleonwikibot.core.wiki.upgrade_caps import cap_column
 from idleonwikibot.models.items.stamp_item import StampItem
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.items.item_repo import ItemRepo
@@ -42,6 +43,7 @@ def stamp_rows(source: Source) -> dict[str, list[dict[str, Any]]]:
             "name": name.replace("_", " "),
             "internal": internal,
             "text": str(stamp.bonus or "").replace("_", " "),
+            **cap_column(source, ItemRepo, internal),
         }
         drawn = fitted_curve(curve) if curve is not None else None
         if drawn is not None:

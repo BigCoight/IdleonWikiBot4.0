@@ -170,6 +170,11 @@ class Companion(Model, WordsInDesc):
         return str(self.id)
 
     @property
+    def most_bonus(self) -> float:
+        """The most its bonus is worth: the upgraded pet's where that is more."""
+        return self.bonus if self.bonus2 is None else max(self.bonus, self.bonus2)
+
+    @property
     def shown_name(self) -> str:
         """Its shipped name, else its internal name."""
         return str(self.display_name or self.id)

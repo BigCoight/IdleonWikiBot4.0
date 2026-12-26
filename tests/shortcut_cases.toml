@@ -216,7 +216,7 @@
 "untyped read" = 4
 
 ["subjects"."subjects/world_2/alchemy/alchemy.py"]
-"lookup" = 28
+"lookup" = 25
 "method" = 18
 "rounding" = 17
 "untyped read" = 5
@@ -786,9 +786,6 @@
 
 ["repositories"."repos/world_1/statues/statue_flair_repo.py"]
 "hand rule" = 1
-
-["repositories"."repos/world_2/alchemy/alchemy_bubbles/bubble_cap_facts.py"]
-"re-keyed rows" = 1
 
 ["repositories"."repos/world_2/alchemy/alchemy_liquid_shop_cost_repo.py"]
 "hand rule" = 1

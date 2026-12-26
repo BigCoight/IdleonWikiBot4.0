@@ -34,6 +34,25 @@ from idleonwikibot.views.plumbing.bonus_index.bonus_wordings import (
 from idleonwikibot.views.plumbing.bonus_index.bonus_wordings import (
     BonusWordings as BonusWordings,
 )
+from idleonwikibot.views.plumbing.bonus_index.capped_bonuses import (
+    CappedBonuses as CappedBonuses,
+)
+from idleonwikibot.views.plumbing.bonus_index.capped_bonuses import (
+    CappedEntries as CappedEntries,
+)
+from idleonwikibot.views.plumbing.bonus_index.capped_bonuses import (
+    CappedListing as CappedListing,
+)
+from idleonwikibot.views.plumbing.bonus_index.capped_bonuses import (
+    CappedNames as CappedNames,
+)
+from idleonwikibot.views.plumbing.bonus_index.capped_bonuses import HeldCaps as HeldCaps
+from idleonwikibot.views.plumbing.bonus_index.capped_bonuses import (
+    HeldCapsOfRow as HeldCapsOfRow,
+)
+from idleonwikibot.views.plumbing.bonus_index.hidden_caps import HiddenCap as HiddenCap
+from idleonwikibot.views.plumbing.bonus_index.hidden_caps import HiddenCaps as HiddenCaps
+from idleonwikibot.views.plumbing.bonus_index.hidden_caps import RowCaps as RowCaps
 from idleonwikibot.views.plumbing.bonus_index.stat_feeds import StatFed as StatFed
 from idleonwikibot.views.plumbing.bonus_index.stat_feeds import StatFeed as StatFeed
 from idleonwikibot.views.plumbing.bonus_index.stat_feeds import StatFeeds as StatFeeds

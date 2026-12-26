@@ -40,6 +40,7 @@ from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
+from idleonwikibot.core.wiki.upgrade_caps import cap_column
 from idleonwikibot.facts.plumbing.rules.game_math import GAME_MATH
 from idleonwikibot.facts.world_7.coral_reef.coral_kid.singularity_rules import (
     SINGULARITY_RULES,
@@ -343,6 +344,7 @@ class CoralReef(Subject):
                 "unlock_after": (f" Divinity PTS ({figure(100 * chance)}% chance)"
                                  if unlock == "cost" and chance is not None else None),
                 "cost": one.get("cost"), "cost_growth": one.get("costGrowth"), "cost_formula": one.get("costFormula"),
+                **cap_column(self.source, CoralKidUpgradeRepo, one["index"]),
                 "withCompanion": one.get("withCompanion"),
                 "textWithCompanion": _without_saved(one["textWithCompanion"]) if one.get("textWithCompanion") else None,
             })

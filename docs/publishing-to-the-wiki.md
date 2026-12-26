@@ -412,6 +412,7 @@ sends nothing.
 | `Module:Grimoire/data.json` | none: drawn from the JSON |
 | `Module:Guilds/data.json` | none: drawn from the JSON |
 | `Module:HatRack/data.json` | none: drawn from the JSON |
+| `Module:HiddenCaps/data.json` | none: drawn from the JSON |
 | `Module:Islands/data.json` | none: drawn from the JSON |
 | `Module:Item/data.json` | `ItemData` |
 | `Module:ItemExtras/data.json` | `CardData`, `FishingToolkits`, `GoldenFoods`, `ItemSets`, `StampData`, `StatueData`, `TrapBoxTiers` |

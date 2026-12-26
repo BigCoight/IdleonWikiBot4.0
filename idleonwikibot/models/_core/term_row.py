@@ -47,6 +47,11 @@ class WordedTerm(Protocol):
     def term_text(self, slot: int | None) -> str: ...
 
 
+def words_of(row: object, slot: int | None = None) -> str:
+    """``row``'s words for one of its effects where its model gives them (`WordedTerm`), else ""."""
+    return row.term_text(slot) if isinstance(row, WordedTerm) else ""
+
+
 # The common reads, one each: a model inherits the one naming its own field.
 
 

@@ -36,6 +36,7 @@ account's value, and the term is recorded for the repository to report.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Mapping, Sequence
 
 from tree_sitter import Node, Tree
@@ -414,3 +415,11 @@ def run_rule(
         return runner.evaluate(node)
     except (ExtractionError, KeyError, IndexError, TypeError, ZeroDivisionError) as error:
         raise RuleRefused(f"{type(error).__name__}: {error}") from error
+
+
+def run_supposing(expression: str, terms: Mapping[str, float]) -> float:
+    """What ``expression`` gives with every value it reads supposed; refused where one is not, or it gives no number."""
+    value = run_rule(expression, bindings=terms)
+    if isinstance(value, int | float) and not isinstance(value, bool) and not math.isnan(value):
+        return float(value)
+    raise RuleRefused(f"`{expression}` gives {value!r}, not a number")
