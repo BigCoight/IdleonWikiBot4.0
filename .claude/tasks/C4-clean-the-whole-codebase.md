@@ -41,6 +41,8 @@ Where several files need the same thing and no declaration says it, the declarat
 
 **Subjects and repositories go by area, one agent each** (hand code and shortcuts in subjects, 2026-12-26): World 7 (888, 542; two agents), World 6 (539, 364), World 5 (462, 256), World 4 (418, 277), World 2 (391, 257), World 3 (387, 275), World 1 (350, 235), Talents (299, 165), and the rest together (Events, General, NPCs, Items, Account). Repositories left with shortcuts: 113 files, most of them untyped reads (84) and joins or rules by hand (76); each goes with its area's agent. A change to the machinery goes to one agent that owns it, never made in an area's branch.
 
+**Caverns** also needs a wiki module for its page data's new shape (`.claude/handoff/W115b.md`): its page changes, so it is its own piece, with a sandbox pass and a go.
+
 **The last test:** someone who has not seen the code adds a new system from the guides alone. Where they stop is fixed.
 
 ## Order
