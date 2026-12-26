@@ -31,9 +31,12 @@ from idleonwikibot.repos.world_1.statues import index as flair_repos
 from idleonwikibot.repos.world_6.orblet_market import index as orblet_repos
 from idleonwikibot.repos.world_6.royal_armory import index as armory
 from idleonwikibot.repos.world_6.royal_statues import index as royal
+from idleonwikibot.repos.world_6.royal_statues.royal_listing_repo import (
+    RoyalStatueShopRow,
+)
 
 
-class StatueShown(d.Shown[royal.RoyalStatueShopRow]):
+class StatueShown(d.Shown[RoyalStatueShopRow]):
     """A statue's number from 1, its name, its multiplier as a curve, and its enchant chance's rule and tries by level."""
 
     number: str
@@ -43,7 +46,7 @@ class StatueShown(d.Shown[royal.RoyalStatueShopRow]):
     enchant_tries: str | None
 
     @classmethod
-    def of(cls, one: royal.RoyalStatueShopRow, source: Source, **given: object) -> StatueShown:
+    def of(cls, one: RoyalStatueShopRow, source: Source, **given: object) -> StatueShown:
         return super().of(one, source, number=label(one.index + 1), shown_name=statue_name(one.name, one.index),
                           curve=statue_curve(one.base_bonus, one.bonus_per_level),
                           enchant_line=enchant_line(one.enchant_rule, one.index),
