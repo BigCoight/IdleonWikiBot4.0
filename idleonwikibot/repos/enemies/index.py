@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.enemies.class_drop import ClassDrop as ClassDrop
 from idleonwikibot.models.enemies.class_drop import ClassRollDrops as ClassRollDrops
+from idleonwikibot.models.enemies.drop_average import DropAverage as DropAverage
 from idleonwikibot.models.enemies.drop_count import DropCount as DropCount
 from idleonwikibot.models.enemies.drop_table import DropTable as DropTable
 from idleonwikibot.models.enemies.drop_table_source import (
@@ -26,6 +27,9 @@ from idleonwikibot.models.enemies.tempest_gear import TempestGear as TempestGear
 from idleonwikibot.repos.enemies.class_drop_repo import ClassDropRepo as ClassDropRepo
 from idleonwikibot.repos.enemies.class_drop_repo import (
     ClassRollDropsRepo as ClassRollDropsRepo,
+)
+from idleonwikibot.repos.enemies.drop_average_repo import (
+    DropAverageRepo as DropAverageRepo,
 )
 from idleonwikibot.repos.enemies.drop_count_facts import DropCountFacts as DropCountFacts
 from idleonwikibot.repos.enemies.drop_table_repo import DropTableRepo as DropTableRepo

@@ -152,6 +152,10 @@ class Environment:
         """This environment with ``slots`` set as well (a page's step, a row's own level)."""
         return replace(self, slots={**self.slots, **slots})
 
+    def with_profile(self, held: Mapping[str, GameValue]) -> Environment:
+        """This environment with whole game attributes held as well (a map of characters by name), each read by its path."""
+        return replace(self, build=replace(self.build, profile={**self.build.profile, **held}))
+
     def runner(self, scope: Mapping[str, GameValue], scratch: dict[str, GameValue] | None,
                inputs: Mapping[str, GameValue] | None, passed: Mapping[str, GameValue] | None) -> EnvironmentRunner:
         """What runs a rule here; a trial account's own runner (:mod:`core.logic.run_trial`)."""

@@ -7,6 +7,7 @@
 -- option.
 --
 -- An article draws a table with {{#invoke:Mechanics|<table>}}. The tables: drops, giants, library, slots.
+-- {{#invoke:Mechanics|dropRate}} draws the calculator of the drops a kill gives at any drop rate.
 
 local T = require('Module:GameTable')
 
@@ -69,4 +70,13 @@ layout.slots = {
     },
 }
 
-return T.subject('Mechanics', layout)
+local p = T.subject('Mechanics', layout)
+
+-- The drops a kill gives on average at any drop rate, from a box for the rate (the data page's
+-- dropRate), each formula the bot's from the game's rule and in words.
+function p.dropRate(frame)
+    local one = T.values('Mechanics', 'values').dropRate[1]
+    return frame:preprocess(T.calculator({ name = 'dropRate', inputs = one.inputs, outputs = one.outputs, frame = frame }))
+end
+
+return p

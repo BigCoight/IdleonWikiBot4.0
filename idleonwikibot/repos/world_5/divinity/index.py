@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world_5.divinity.divinity_god import DivinityGod as DivinityGod
+from idleonwikibot.models.world_5.divinity.divinity_link_source import (
+    DivinityLinkSource as DivinityLinkSource,
+)
 from idleonwikibot.models.world_5.divinity.divinity_offering_cost import (
     DivinityOfferingCost as DivinityOfferingCost,
 )
@@ -13,6 +16,9 @@ from idleonwikibot.models.world_5.divinity.minor_link import MinorLink as MinorL
 from idleonwikibot.models.world_5.divinity.polytheism import Polytheism as Polytheism
 from idleonwikibot.repos.world_5.divinity.divinity_god_repo import (
     DivinityGodRepo as DivinityGodRepo,
+)
+from idleonwikibot.repos.world_5.divinity.divinity_link_source_repo import (
+    DivinityLinkSourceRepo as DivinityLinkSourceRepo,
 )
 from idleonwikibot.repos.world_5.divinity.divinity_offering_cost_repo import (
     DivinityOfferingCostRepo as DivinityOfferingCostRepo,

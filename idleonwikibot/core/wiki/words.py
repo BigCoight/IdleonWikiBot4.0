@@ -7,7 +7,7 @@ bot's own sentences.
 from __future__ import annotations
 
 import string
-from collections.abc import Iterable
+from collections.abc import Collection, Iterable, Sequence
 from typing import Protocol
 
 from idleonwikibot.core.text import continued
@@ -20,6 +20,14 @@ def listed(names: Iterable[str]) -> str:
     if len(items) < 2:  # noqa: PLR2004 -- one name stands alone
         return "".join(items)
     return ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def among(given: Collection[str], everyone: Sequence[str]) -> str:
+    """Which of ``everyone`` are ``given``, by the shorter list: ``All``, ``All but c and d``, ``a and b``; a lone one by its name."""
+    left = [one for one in everyone if one not in given]
+    if not left and len(everyone) > 1:
+        return "All"
+    return f"All but {listed(left)}" if 0 < len(left) < len(given) else listed(given)
 
 
 def name_key(name: str) -> str:
