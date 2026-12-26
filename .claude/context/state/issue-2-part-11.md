@@ -1,6 +1,6 @@
 # Issue 2, Part 11: what the game's code does
 
-One write-up per box added to [issue 2](https://github.com/BigCoight/IdleonWikiBot4.0/issues/2) on 2026-12-26, the older box on Spelunking's shadow strikes, and one fault that is not a box yet (the last). Build read: 1.27a. Everything was read from the code; nothing was tried in the running game. Not posted to the issue.
+One write-up per box added to [issue 2](https://github.com/BigCoight/IdleonWikiBot4.0/issues/2) on 2026-12-26, the older box on Spelunking's shadow strikes, and one fault that is not a box yet (the last). Build read: 1.27a. Everything was read from the code; nothing was tried in the running game. Posted to the issue on 2026-12-27.
 
 Settled only in part: the event pet, where the server's side cannot be read.
 
