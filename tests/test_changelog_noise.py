@@ -26,6 +26,10 @@ def test_a_ranked_list_is_on_no_changelog() -> None:
     assert "PackMuleMaterialRepo" in gameplay()
 
 
+def test_a_summing_helper_is_on_no_changelog() -> None:
+    assert "WornItemRepo" not in gameplay()
+
+
 def test_a_recipe_worked_down_is_on_no_row() -> None:
     assert marking().hides("AnvilRecipeRepo", "Detailed recipe")
     assert not marking().hides("AnvilRecipeRepo", "Components")

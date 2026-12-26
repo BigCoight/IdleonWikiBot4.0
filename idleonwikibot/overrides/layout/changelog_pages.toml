@@ -52,6 +52,10 @@ excluded = [
   # crafted and from what is on the anvil recipes' page.
   "PackMuleCraftRepo",
 
+  # A helper the worn stats are summed from: every row repeats an item's or a
+  # stand's stats, which their own pages compare.
+  "WornItemRepo",
+
   # Not about the game. Stencyl's own behaviour table -- an id, a class name
   # like `SceneEvents_160`, whether a block repeats, whether it is enabled.
   # It is the engine's wiring, and the game a reader came for is what the

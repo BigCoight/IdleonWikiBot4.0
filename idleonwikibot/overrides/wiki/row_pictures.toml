@@ -37,6 +37,9 @@
 # checked on every build: a row whose sprite the game lacks is a problem the index
 # reports.
 
+[repository.FarmingCropRepo]
+picture = "FarmCrop{cropId}.png"
+
 [repository.ItemRepo]
 item = "{displayName}"
 renamed = "item"

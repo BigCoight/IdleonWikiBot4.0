@@ -228,6 +228,12 @@ name = "{upgrade}"
 [readable.FarmingCropRepo]
 name = "Crop {cropId}"
 
+[readable.PetMartOfferRepo]
+name = "{name}, {mart} day {day}"
+
+[readable.PetMartStatRepo]
+name = "{name}, {mart}"
+
 [readable.FarmingSeedRepo]
 name = "{name} seed"
 
