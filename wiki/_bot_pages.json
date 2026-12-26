@@ -4434,6 +4434,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Hidden Caps",
+  "revid": 113242,
+  "summary": "Hidden caps: every bonus that stops at a limit its text does not mention",
+  "how": "created by the bot"
+ },
+ {
   "title": "Hints/History",
   "revid": 110580,
   "summary": "History section from game data",
@@ -7749,6 +7755,18 @@
   "title": "Module:HatRack/sandbox/data.json",
   "revid": 107622,
   "summary": "Sandbox draft: the multiplier from the game's rule, drawn by GameTable",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:HiddenCaps",
+  "revid": 113241,
+  "summary": "Hidden caps: every bonus that stops at a limit its text does not mention",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:HiddenCaps/data.json",
+  "revid": 113240,
+  "summary": "Hidden caps: every bonus that stops at a limit its text does not mention",
   "how": "created by the bot"
  },
  {
