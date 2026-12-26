@@ -22,3 +22,8 @@ def test_without_descriptions_every_declared_section_decides() -> None:
     assert held_by(rows, ["ShopList", "CostList"], b"ShopList:CostList:")
     assert not held_by(rows, ["ShopList", "CostList"], b"ShopList: CostListing")
     assert not held_by(rows, [], b"Old Thing")
+
+
+def test_the_places_a_row_names_are_no_evidence() -> None:
+    rows: list[JsonLike] = [{"map": f"Where The Branches End {n}", "world": "Over The Far Blunder Hills"} for n in range(4)]
+    assert not held_by(rows, [], b"Where The Branches End 0 1 2 3 Over The Far Blunder Hills")

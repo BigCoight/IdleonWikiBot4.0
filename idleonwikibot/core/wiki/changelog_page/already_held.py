@@ -18,8 +18,8 @@ from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.declared_sections import declared_sections
 from idleonwikibot.repos._core.registry import all_repositories
 
-#: A field holding a row's own name: a thing can be named before the system that uses it exists.
-_NAMES = frozenset({"name", "displayName", "internalName"})
+#: A field holding a row's own name or a place's: a thing is named before the system that uses it exists.
+_NAMES = frozenset({"name", "displayName", "internalName", "map", "world", "area"})
 #: The shortest text taken for a description, in characters and in spaces.
 _LENGTH, _SPACES = 18, 3
 #: The descriptions looked for, and how many it takes to judge a table by them.
