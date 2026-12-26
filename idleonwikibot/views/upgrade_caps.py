@@ -19,6 +19,7 @@ from typing import NamedTuple
 from idleonwikibot.core.logic.term_names import called_row
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models.overrides.wiki.hidden_caps import HiddenCapsFile
+from idleonwikibot.models.plumbing.bonus_index.bonus_cap import BonusCap
 from idleonwikibot.overrides.constants.world_7.jelly_operation import NO_LIMIT
 from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.overrides.files import override_file
@@ -35,6 +36,9 @@ from idleonwikibot.repos.world_6.farming.exotic_market.exotic_market_upgrade_rep
 )
 from idleonwikibot.repos.world_7.jelly_operation.jelly_upgrade_repo import (
     JellyUpgradeRepo,
+)
+from idleonwikibot.repos.world_7.luminous_menagerie.doublable_upgrades_repo import (
+    DoublableUpgradesRepo,
 )
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_boost_repo import (
     MenagerieBoostRepo,
@@ -143,8 +147,8 @@ def row_tops(source: Repositories, block: str, key: str, no_limit: float) -> dic
             for number, one in enumerate(source.repo(LEVELLED[(block, key)]).as_list)}
 
 
-def doubling(source: Repositories, block: str, key: str) -> Doubling | None:
-    """The doubler of the upgrades ``<block>("<key>", n)`` answers, or None where it has none."""
+def doubling(source: Repositories, block: str, key: str, number: int) -> Doubling | None:
+    """The doubler of the upgrade ``<block>("<key>", number)`` answers, or None where it has none or can hold none."""
     caps = source.repo(BonusCapsFacts)
     if (block, key) == EXOTIC:
         labels = source.repo(OrganicLabelsFacts).row()
@@ -154,7 +158,7 @@ def doubling(source: Repositories, block: str, key: str) -> Doubling | None:
         held = None if record is None else record.doublers.get(".".join((block, key)))
         times = None if held is None else held.times
     owned = OWNED.get((block, key))
-    if times is None or owned is None:
+    if times is None or owned is None or not source.repo(DoublableUpgradesRepo).takes(owned, number):
         return None
     stat = source.repo(StatBonusRepo).get(".".join((MENAGERIE, owned)))
     name = stat.name if stat is not None and stat.name else doubler_name(caps, source.repo(MenagerieBoostRepo), owned)
@@ -172,14 +176,13 @@ def upgrade_caps(source: Repositories, block: str, key: str, tops: Mapping[int, 
     record = source.repo(BonusCapsFacts).row()
     if record is None:
         return Caps()
-    doubled = doubling(source, block, key)
-    times = 1.0 if doubled is None else doubled.times
     found: dict[int, dict[Cap, None]] = {}
     left = {(one.repository, one.key) for one in override_file(HiddenCapsFile).left}
 
     def note(number: int, amount: float, shared: tuple[str, ...], others: int) -> None:
         top = None if shared or others else tops.get(number)
-        if top is not None and top * times < amount:
+        doubled = doubling(source, block, key, number)
+        if top is not None and (top <= amount if doubled is None else top * doubled.times < amount):
             return
         short = doubled is not None and top is not None and top < amount
         # Reached alone, a cap leaves the doubler nothing to add.
@@ -188,7 +191,22 @@ def upgrade_caps(source: Repositories, block: str, key: str, tops: Mapping[int, 
                    doubled.name if doubled is not None and spent else None)
         found.setdefault(number, {})[held] = None
 
+    def together(cap: BonusCap) -> float | None:
+        """The share of ``cap`` the upgrades it counts fill at their most; None where another value is counted, or a most is not known."""
+        filled = 0.0
+        for bonus in cap.bonuses:
+            call = called_row(bonus.grant.term)
+            top = tops.get(call.number) if call is not None and (call.block, call.key) == (block, key) else None
+            if call is None or top is None or bonus.counted is None:
+                return None
+            filled += (doubled_most(top, doubling(source, block, key, call.number)) or 0) / bonus.counted
+        return None if cap.others else filled
+
     for cap in source.repo(BonusCapRepo).as_list:
+        filled = together(cap)
+        if filled is not None and filled <= 1:
+            # Every upgrade it counts, at its most, counts whole: the cap takes nothing.
+            continue
         for bonus in cap.bonuses:
             call = called_row(bonus.grant.term)
             if call is None or (call.block, call.key) != (block, key) or bonus.counted is None \

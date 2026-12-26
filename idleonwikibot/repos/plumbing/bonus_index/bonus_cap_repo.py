@@ -68,7 +68,9 @@ class BonusCapRepo(Repository[BonusCap]):
             bound=one.bound, cap=at, code=text(canonical(parsed_expression(one.rule.expression)[1])),
             holds=CapHolds.One if alone else CapHolds.Sum if _summed(code) else CapHolds.Product,
             bonuses=[CappedBonus(grant=grant, counted=counted[read]) for read in named for grant in rows[read]],
-            raised_by=[] if raised is None else [CappedBonus(grant=grant) for read in raised.reads for grant in _rows(read, resolver)],
+            raised_by=[] if raised is None else [CappedBonus(grant=grant, counted=raised.reaches_most(read))
+                                                 for read in raised.reads for grant in _rows(read, resolver)],
+            raised_to=None if raised is None else raised.most,
             others=[str(read.term) for read in code.reads if not rows[read]],
         )
 

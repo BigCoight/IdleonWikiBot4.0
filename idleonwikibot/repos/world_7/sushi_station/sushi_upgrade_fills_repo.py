@@ -25,10 +25,16 @@ from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.screen_fill import fitted
+from idleonwikibot.repos.world_7.luminous_menagerie.doublable_upgrades_repo import (
+    DoublableUpgradesRepo,
+)
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_boost_repo import (
     MenagerieBoostRepo,
 )
-from idleonwikibot.repos.world_7.menagerie_doublers import doubled_by, doubler_names
+from idleonwikibot.repos.world_7.menagerie_doublers import (
+    doubled_by,
+    doubler_names,
+)
 
 SECTION = "SushiUPG"
 
@@ -67,6 +73,7 @@ class SushiUpgradeFillsRepo(Repository[SushiUpgradeFill]):
     place = Place("Sushi Station", plumbing=True)
 
     boosts: MenagerieBoostRepo
+    doublable: DoublableUpgradesRepo
 
     def build(self) -> None:
         fills = self.fact(SUSHI_UPGRADE_FILLS)
@@ -81,8 +88,10 @@ class SushiUpgradeFillsRepo(Repository[SushiUpgradeFill]):
             found[row] = fitted(self, f"row {row}", partial(_run, plain, rules, upgrades, int(row)))
         doublers = doubler_names(self, self.boosts) if any(one.filled for one in found.values()) else {}
         for row, one in found.items():
+            number = int(row)
             self.add(row, SushiUpgradeFill(
-                row=int(row), curve=one.curve, shows=one.shows, doubled_by=doubled_by(one.filled, doublers) if one.curve else None,
+                row=number, curve=one.curve, shows=one.shows, doubled_by=doubled_by(one.filled, doublers)
+                if one.curve and self.doublable.takes("SushiDoublersOwned", number) else None,
             ))
 
 

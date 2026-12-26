@@ -407,6 +407,30 @@ note = "read by menagerie_boost_repo"
 
 [[entry]]
 section = "Research"
+index = 59
+name = "MineheadDoublableUpgrades"
+evidence = "function"
+first = "0"
+note = "The Minehead's click puts a doubler on an upgrade, pushing its row onto `Spelunk[51]`, only where this list holds the row, and its screen draws a shut button on every other: the rows a doubler can be put on."
+
+[[entry]]
+section = "Research"
+index = 60
+name = "SushiDoublableUpgrades"
+evidence = "function"
+first = "1"
+note = "The Sushi Station's click puts a doubler on an upgrade, pushing its row onto `Spelunk[52]`, only where this list holds the row, and its screen draws a shut button on every other: the rows a doubler can be put on."
+
+[[entry]]
+section = "Research"
+index = 61
+name = "JellyDoublableUpgrades"
+evidence = "function"
+first = "10"
+note = "The Jelly Operator's click puts a doubler on an upgrade, pushing its row onto `Spelunk[53]`, only where this list holds the row, and its screen draws a shut button on every other: the rows a doubler can be put on."
+
+[[entry]]
+section = "Research"
 index = 62
 name = "MenagerieUnlockHovers"
 evidence = "content"

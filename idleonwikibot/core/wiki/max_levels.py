@@ -132,7 +132,7 @@ def drawn_calls(source: Source, rule: str, calls: list[Any]) -> tuple[list[dict[
             unread.append(f"{block}('{bonus}', {number})")
             continue
         drawn = _drawn(source, found_entry, _get(one, "times") or 1, (block, bonus) in OWNED)
-        doubled = doubling(source, block, bonus)
+        doubled = doubling(source, block, bonus, number)
         if doubled is not None:
             # An upgrade a doubler multiplies reaches the most only with it.
             drawn["doubledBy"], drawn["most"] = doubled.name, doubled_most(drawn["most"], doubled)
