@@ -43,6 +43,10 @@ _NUMBER = re.compile(r"^-?\d+(?:\.\d+)?(?:x10\^-?\d+)?$")
 # readable rows
 
 
+#: A decimal carrying binary rounding digits (``0.35669999999999985``).
+_LONG_DECIMAL = re.compile(r"(?<![\d.])\d+\.\d{11,}(?![\d.])")
+
+
 def _number(text: str) -> float | None:
     if not _NUMBER.match(text):
         return None
@@ -122,6 +126,9 @@ class Cells:
 
     def side(self, value: str, line: FieldLine, which: int, row: Json) -> str:
         """One side of a line as wikitext, or ``""`` for a side that does not exist."""
+        return _LONG_DECIMAL.sub(lambda found: numbers.figure(found[0]), self._written(value, line, which, row))
+
+    def _written(self, value: str, line: FieldLine, which: int, row: Json) -> str:
         if value == ABSENT or value == "":
             return ""
         # A value said whole (a curve's own sentence) is already notation: its

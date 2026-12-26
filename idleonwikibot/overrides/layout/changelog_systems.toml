@@ -168,7 +168,9 @@ name = "{description}"
 [readable.CardBonusRepo]
 name = "{bonus}"
 
+# `hide`: the outcomes' conditions and amounts as the game's code writes them.
 [readable.CardPackEntryRepo]
+hide = ["States", "Picks", "Item computed", "Quantity computed"]
 name = { from = "ItemRepo", key = "pack", format = "{displayName}" }
 
 [readable.CardSetBonusRepo]

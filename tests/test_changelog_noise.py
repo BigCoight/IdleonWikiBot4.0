@@ -1,0 +1,21 @@
+"""What a changelog leaves out: rounding digits, game code and ranked lists."""
+
+from __future__ import annotations
+
+from idleonwikibot.core.diff.changelog.pages import FieldLine
+from idleonwikibot.core.wiki.changelog_page.cells import Cells
+from idleonwikibot.core.wiki.changelog_page.marking import gameplay, marking
+
+
+def test_binary_rounding_digits_are_not_written() -> None:
+    cell = Cells("CardPackEntryRepo").side("0.35669999999999985", FieldLine("Chance", "", ""), 1, None)
+    assert cell == "0.3567"
+
+
+def test_the_code_of_a_card_packs_conditions_is_hidden() -> None:
+    assert all(marking().hides("CardPackEntryRepo", label) for label in ("States", "Picks", "Item computed"))
+
+
+def test_a_ranked_list_is_on_no_changelog() -> None:
+    assert "PackMuleCraftRepo" not in gameplay()
+    assert "PackMuleMaterialRepo" in gameplay()

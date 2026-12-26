@@ -47,6 +47,11 @@ excluded = [
   # which is a count in the tests rather than a page.
   "DisplayNameRepo",
 
+  # Each row is a place in a ranked list (``Fewest Materials|14``), so one new
+  # recipe moves every row under it and reads as that many changes. What is
+  # crafted and from what is on the anvil recipes' page.
+  "PackMuleCraftRepo",
+
   # Not about the game. Stencyl's own behaviour table -- an id, a class name
   # like `SceneEvents_160`, whether a block repeats, whether it is enabled.
   # It is the engine's wiring, and the game a reader came for is what the
