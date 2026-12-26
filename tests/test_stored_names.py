@@ -32,10 +32,10 @@ def _stored(tmp_path: Path, repos: dict[str, dict[str, ExportedRow]], changed: l
 
 
 def test_a_renamed_repository_keeps_the_rows_an_older_comparison_stored(tmp_path: Path) -> None:
-    found = _stored(tmp_path, {"GemShopRepo": {"1": {"item": "Pearl5", "x1": 3}}})
+    found = _stored(tmp_path, {"GemShopRepo": {"1": {"item": "Pearl5", "x1": 3, "shopName": "Pearl"}}})
     (repo,) = found.diff.repos
     assert (repo.name, repo.category, repo.added) == ("GemShopItemRepo", "Account/Gem Shop", ["1"])
-    assert repo.rows["1"] == {"item": "Pearl5", "purchaseIndex": 3}
+    assert repo.rows["1"] == {"item": "Pearl5", "purchaseIndex": 3, "shopName": "Pearl"}
     assert found.rows_after == {"GemShopItemRepo": 1}
     assert changelog_store.draw(found).tables == 1
 

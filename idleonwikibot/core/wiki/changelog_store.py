@@ -52,10 +52,12 @@ from idleonwikibot.core.diff.stored_change import (
     load,
 )
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
+from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.fingerprint import code_digest
 from idleonwikibot.core.store.report import Changelog, Comparison
+from idleonwikibot.core.wiki.changelog_page.already_held import already_held
 from idleonwikibot.core.wiki.changelog_page.held import UNREAD_FACT, without_unread
 from idleonwikibot.core.wiki.changelog_page.held import held as changelog_page_held
 from idleonwikibot.core.wiki.changelog_page.page import (
@@ -200,6 +202,7 @@ def store(report: Changelog, names: Names) -> Stored:
         problems_before=old,
         problems_after=new,
         absent_before=sorted(fact for fact in unread if bundle and absent_from(fact, bundle)),
+        existed_before=already_held(diff, row_counts(report.old), bundle) if bundle else None,
         rows_digests=rows,
         code_digests=fingerprints.code_of(rows),
     )
@@ -223,6 +226,7 @@ def _drawn(
     )
     diff, unnamed = without_unread(stored.diff, unread)
     held |= unnamed
+    held |= dict.fromkeys(stored.existed_before or (), "the older build already held its data")
     pages = build(diff, None, stored.old, stored.new, limit=None, value_limit=None, names=names)
     arrived = frozenset(name for name in touched if not stored.rows_before.get(name))
     built = data_page(
@@ -234,6 +238,17 @@ def _drawn(
         if found is None
     ]
     return built
+
+
+def with_older_checked(root: Path, stored: Stored, old: ArchivedVersion, archive: Archive) -> Stored:
+    """``stored`` saying which of its new tables the older build held, read from that build's bundle
+    and saved where it did not say yet. Unchanged where the bundle is not archived."""
+    if stored.existed_before is not None or not old.has_bundle:
+        return stored
+    bundle = (old.archive or archive).read_bundle(old.entry.sha256)
+    said = replace(stored, existed_before=already_held(stored.diff, stored.rows_before, bundle))
+    save(root, said)
+    return said
 
 
 def draw(stored: Stored, pictures: PictureIndex | None = None, later: Mapping[str, str] | None = None) -> Built:
@@ -264,6 +279,7 @@ def to_json(stored: Stored) -> dict[str, Any]:
         "problems_before": stored.problems_before,
         "problems_after": stored.problems_after,
         "absent_before": stored.absent_before,
+        "existed_before": stored.existed_before,
         "names": stored.names,
         "rows": stored.rows,
         "rows_digests": stored.rows_digests,
@@ -333,6 +349,7 @@ def compared_again(
             problems_before=merged(previous.problems_before or {}, stored.problems_before or {}),
             problems_after=merged(previous.problems_after or {}, stored.problems_after or {}),
             absent_before=sorted({*previous.absent_before, *stored.absent_before}),
+            existed_before=None,
             rows_digests=merged(previous.rows_digests, stored.rows_digests),
             code_digests=merged(previous.code_digests, stored.code_digests),
         )

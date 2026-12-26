@@ -20,6 +20,7 @@ from idleonwikibot.core.export.parts import UNBUILT
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.run_rule import REFUSED
 from idleonwikibot.core.wiki.changelog_page.marking import published_in
+from idleonwikibot.models._core.exported_data import ExportedRow
 from idleonwikibot.repos._core.combined_captures import holding_repositories
 
 #: A problem that means some of the repository's values are not the game's: a code fact
@@ -135,6 +136,12 @@ def held(
     return found, unread
 
 
+def rows_of(repo: RepoDiff, keys: Iterable[str]) -> list[ExportedRow]:
+    """The whole rows ``repo`` holds under ``keys``."""
+    rows: Mapping[str, ExportedRow] = repo.rows
+    return [rows[key] for key in keys if key in rows]
+
+
 def without_unread(diff: ExportDiff, unread: Mapping[str, Unread]) -> tuple[ExportDiff, dict[str, str]]:
     """``diff`` without the values a build could not read, and the tables that leaves unreadable.
 
@@ -149,11 +156,8 @@ def without_unread(diff: ExportDiff, unread: Mapping[str, Unread]) -> tuple[Expo
             repos.append(repo)
             continue
         changed: list[RowChange] = []
-        unnamed = any(
-            "name" in row and _empty(row["name"])
-            for key, row in repo.rows.items()
-            if (one.new and key in repo.added) or (one.old and key in repo.removed)
-        )
+        lost = [*(repo.added if one.new else []), *(repo.removed if one.old else [])]
+        unnamed = any("name" in row and _empty(row["name"]) for row in rows_of(repo, lost))
         for row in repo.changed:
             unnamed = unnamed or any(field.field == "name" and one.lost(field.before, field.after) for field in row.fields)
             if fields := tuple(kept for field in row.fields if (kept := _read_field(field, one)) is not None):
