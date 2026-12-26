@@ -7440,6 +7440,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Divinity/sandbox/data.json",
+  "revid": 113804,
+  "summary": "Sandbox draft: other sources of Divinity link bonuses, and a drop rate calculator",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Divinity/test2",
   "revid": 108139,
   "summary": "Sandbox copy: card layout cost labels",
@@ -10656,6 +10662,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Mechanics/sandbox",
+  "revid": 113807,
+  "summary": "Sandbox draft: other sources of Divinity link bonuses, and a drop rate calculator",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Mechanics/sandbox/data.json",
+  "revid": 113806,
+  "summary": "Sandbox draft: other sources of Divinity link bonuses, and a drop rate calculator",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Menagerie",
   "revid": 104698,
   "summary": "Luminous Menagerie tables",
@@ -12732,6 +12750,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Coins",
+  "revid": 113809,
+  "summary": "Sandbox draft: other sources of Divinity link bonuses, and a drop rate calculator",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Cooking",
   "revid": 99225,
   "summary": "W13 sandbox: Cooking's recipes and ribbons beside their drafts",
@@ -12775,8 +12799,14 @@
  },
  {
   "title": "User:BigCoight/sandbox/Divinity",
-  "revid": 102982,
-  "summary": "Preview of Divinity's declared tables",
+  "revid": 113808,
+  "summary": "Sandbox draft: other sources of Divinity link bonuses, and a drop rate calculator",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Divinity and Coins, changes",
+  "revid": 113810,
+  "summary": "Sandbox draft: other sources of Divinity link bonuses, and a drop rate calculator",
   "how": "created by the bot"
  },
  {

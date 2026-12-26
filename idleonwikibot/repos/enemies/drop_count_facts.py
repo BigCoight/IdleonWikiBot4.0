@@ -51,7 +51,7 @@ class DropCountFacts(Repository[DropCount]):
         rule = rules[RULE]
         for rate in DROP_RATES:
             try:
-                row = DropCount(drop_rate=rate, half=_average(rule, HALF, rate), whole=_average(rule, WHOLE, rate))
+                row = DropCount(drop_rate=rate, half=average_count(rule, HALF, rate), whole=average_count(rule, WHOLE, rate))
             except RuleRefused as error:
                 self.refused(f"{COIN_DROP.name}", error)
                 return
@@ -68,7 +68,7 @@ def _count(rule: GameRule, chance: float, rate: float, draw: float) -> float:
     return rule.run(KILLS, chance, bindings=bindings, with_statements=True)
 
 
-def _average(rule: GameRule, chance: float, rate: float) -> float:
+def average_count(rule: GameRule, chance: float, rate: float) -> float:
     """The count averaged over a uniform draw from ``[0, 1)``."""
     points = [one / SCAN for one in range(SCAN)] + [1.0 - 1e-12]
     counts = [_count(rule, chance, rate, one) for one in points]

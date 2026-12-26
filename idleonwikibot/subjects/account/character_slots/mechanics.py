@@ -1,7 +1,8 @@
 """``Module:Mechanics/data.json``: tables of the game's general rules.
 
 - **Drops a kill** (`DropCountFacts`): the drops one kill gives on average, by the drop rate, for
-  a drop of 50% and of 100% chance, from the game's ``DropOdds``.
+  a drop of 50% and of 100% chance, from the game's ``DropOdds``; and a calculator of the same
+  at any drop rate (`DropAverageRepo`).
 - **Giant monsters** (`GiantMonsterChanceRepo`): the chance a giant spawns, by the giants already
   spawned.
 - **The Talent Book Library** (`TalentLibraryVipRepo`): each VIP talent and the membership it needs.
@@ -21,6 +22,7 @@ from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos.account.character_slots import index as character_slots
 from idleonwikibot.repos.enemies import index as enemies
 from idleonwikibot.repos.talents.talent_book_library import index as library
+from idleonwikibot.subjects.enemies.drop_calculator import DropCalculator
 
 #: A drop rate's places below `RATE_WHOLE_FROM`, from which it is written whole with commas.
 RATE_PLACES, RATE_WHOLE_FROM = bot_parameter((2, 1000), why="how the page writes a drop rate, not a value of the game")
@@ -69,6 +71,7 @@ class Mechanics(d.Subject):
 
     drops = d.Table(enemies.DropCountFacts, key="drop_rate", row=DropShown, notes=False,
                      names={"drop_rate": "drop_rate"})
+    dropRate = d.Values(enemies.DropAverageRepo, row=DropCalculator)  # noqa: N815 - the module's name for the table
     giants = d.Table(enemies.GiantMonsterChanceRepo, key="spawned", range="spawned", notes=False)
     library = d.Table(library.TalentLibraryVipRepo, key="talent", row=TalentShown, notes=False,
                       names={"membership_required": "membership"}, hidden=("talent_name", "index", "talent_id"))

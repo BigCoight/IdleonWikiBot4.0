@@ -8,9 +8,15 @@ from __future__ import annotations
 
 import pytest
 
+from idleonwikibot.core.wiki.cost_formula import at
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.minigames.arcane_crystal_step_facts import (
     ArcaneCrystalStepFacts,
+)
+from idleonwikibot.repos.enemies.drop_average_repo import (
+    FORMULA,
+    DropAverageRepo,
+    average_at,
 )
 from idleonwikibot.repos.enemies.drop_count_facts import DropCountFacts
 from idleonwikibot.repos.enemies.giant_monster_chance_repo import GiantMonsterChanceRepo
@@ -83,6 +89,14 @@ def test_arcane_crystal_uses_the_games_own_logarithm(cut_build: Version) -> None
 def test_shiny_levels(cut_build: Version) -> None:
     levels = BreedingShinyLevelFacts.load(cut_build)
     assert [levels.require(str(n)).days_exceeded for n in (2, 3, 4, 5)] == [3, 11, 33, 85]
+
+
+def test_the_average_drops_formula_is_the_rule_s(cut_build: Version) -> None:
+    held = DropAverageRepo.load(cut_build).as_list
+    assert [(one.formula, one.half, one.whole) for one in held] == [(FORMULA, 0.5, 1)]
+    for rate in (0.5, 1.9, 2.0, 2.01, 2.5, 4.0, 4.01, 4.99, 5.0, 123.4, 2e6):
+        for chance in (0.5, 1.0):
+            assert at(FORMULA, 0, {"chance": chance, "dropRate": rate}) == average_at(chance, rate)
 
 
 def test_coin_drops_at_their_breakpoints(cut_build: Version) -> None:

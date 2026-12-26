@@ -6,7 +6,7 @@
 -- to change a table, with worked examples; Module:GameTable/doc lists every
 -- option.
 --
--- An article draws a table with {{#invoke:Divinity|<table>}}. The tables: styles, offerings, links, blessings, divines (each god's links and blessing in one card).
+-- An article draws a table with {{#invoke:Divinity|<table>}}. The tables: styles, offerings, links, blessings, divines (each god's links and blessing in one card), linkSources.
 -- {{#invoke:Divinity|godRanks}} draws the bonuses God Rank scales as a list.
 
 local T = require('Module:GameTable')
@@ -125,6 +125,27 @@ layout.divines = {
                 currency = { field = 'blessing_currency' },
             },
         },
+    },
+}
+
+-- What gives a Divine's link bonuses to characters not linked to it.
+layout.linkSources = {
+    caption = 'Other Sources of Link Bonuses',
+    wide = true,
+    columns = {
+        { kind = 'link', head = 'Source', card = 'head', id = 'source', field = 'title', to = { field = 'page' } },
+        { kind = 'plain', head = 'Divines', card = 'fields', id = 'divines', field = 'divines' },
+        { kind = 'plain', head = 'Major Link Bonus', card = 'fields', id = 'major', field = 'majorFrom' },
+        {
+            kind = 'plain',
+            head = 'Minor Link Bonus',
+            card = 'fields',
+            id = 'minor',
+            field = 'minorFrom',
+            under = { { kind = 'plain', field = 'note', small = true, italic = true } },
+        },
+        { kind = 'plain', head = 'Characters', card = 'fields', id = 'characters', field = 'characters' },
+        { kind = 'plain', head = 'How to Get It', card = 'fields', id = 'how', field = 'how' },
     },
 }
 

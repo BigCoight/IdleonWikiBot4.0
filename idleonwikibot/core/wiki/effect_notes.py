@@ -240,6 +240,13 @@ def shown_more_note(shown: str, applied: str, inputs: Sequence[str]) -> str | No
     return f"The game's screen shows {figure(gap)} more than the factor its code applies, which is the one used."
 
 
+def other_god_note(given: Mapping[str, str]) -> str | None:
+    """A link source's note where choosing one god gives another's minor link bonus (``given``, the other by
+    the chosen); None where each choice gives its own or none."""
+    return " ".join(f"Choosing {chosen} gives {other}'s Minor Link Bonus, which choosing {other} does not: the "
+                    "game's code compares the wrong god." for chosen, other in given.items()) or None
+
+
 def palette_note(read: bool | None) -> str | None:
     """A palette colour's generated note where no read of the code names it; None where one does, or
     the build has no record of the reads (``read`` None)."""

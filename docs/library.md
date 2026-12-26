@@ -52,6 +52,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `colour_code` (`core.wiki.numbers`): A colour as the page writes one: ``#959494`` for 149, 148, 148
 - `and_beyond` (`core.wiki.numbers`): A number (:func:`figure`), written ``26+`` where what it holds holds past it too
 - `listed` (`core.wiki.words`): ``a``, ``a and b``, ``a, b and c``
+- `among` (`core.wiki.words`): Which of ``everyone`` are ``given``, by the shorter list: ``All``, ``All but c and d``, ``a and b``; a lone one by its name
 - `name_key` (`core.wiki.words`): A name in a form a Cargo query can carry: its apostrophes removed, not escaped
 - `screen_text` (`core.wiki.words`): A text the screen cuts over two lines, as one text (:func:`core.text.continued`); None where it shows the text whole
 - class `Scored` (`core.wiki.words`): A player's place: their name and score

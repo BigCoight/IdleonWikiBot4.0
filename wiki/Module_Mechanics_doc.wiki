@@ -9,6 +9,8 @@ This module lays out the tables of [[Module:Mechanics/data.json]], which IdleonW
 |-
 | drops || <code><nowiki>{{#invoke:Mechanics|drops}}</nowiki></code>
 |-
+| dropRate || <code><nowiki>{{#invoke:Mechanics|dropRate}}</nowiki></code>: the drops a kill gives at any drop rate, as a calculator
+|-
 | giants || <code><nowiki>{{#invoke:Mechanics|giants}}</nowiki></code>
 |-
 | library || <code><nowiki>{{#invoke:Mechanics|library}}</nowiki></code>

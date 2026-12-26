@@ -15,6 +15,9 @@
   source with no top leaves the most, and the total, empty. A blessing the game
   scales by the character's own efficiency is drawn at the factor's low bound,
   with a generated note (``blessingNote``, :func:`core.bonuses.text_effect.scaled`).
+- **Link sources** (`DivinityLinkSourceRepo`): each source that gives a god's link bonuses
+  without the link: its gods, which of their major and minor bonuses the rules give from it, who
+  has them and how it is had, with a generated note where a choice gives another god's bonus.
 - **God Ranks** (`GodRankTermRepo`): every bonus a rule scales by God Rank, in
   the code's order. Each is named through the bonus flow (``StatFeeds``:
   its name, system, page and the game's text); one the flow names nowhere (a
@@ -49,6 +52,9 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_text import level_formula
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.world_5.divinity.divinity_god_repo import DivinityGodRepo
+from idleonwikibot.repos.world_5.divinity.divinity_link_source_repo import (
+    DivinityLinkSourceRepo,
+)
 from idleonwikibot.repos.world_5.divinity.divinity_offering_cost_repo import (
     DivinityOfferingCostRepo,
 )
@@ -61,6 +67,7 @@ from idleonwikibot.repos.world_5.divinity.god_rank_term_repo import (
 from idleonwikibot.repos.world_5.divinity.minor_link_repo import MinorLinkRepo
 from idleonwikibot.repos.world_5.divinity.polytheism_repo import PolytheismRepo
 from idleonwikibot.subjects._core.bonus_shown import FeedShown
+from idleonwikibot.subjects.world_5.divinity.link_source import LinkSourceShown
 from idleonwikibot.subjects.world_5.divinity.minor_link import MinorLinkCalculator
 from idleonwikibot.subjects.world_5.divinity.polytheism import PolytheismCalculator
 from idleonwikibot.views.plumbing.bonus_index import index as bonus_views
@@ -168,6 +175,9 @@ class Divinity(Subject):
 
     max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")
     godRanks = Table("_god_rank_rows", key="order", notes=False)  # noqa: N815 - the module's name for the table
+    linkSources = Table(DivinityLinkSourceRepo, key="title", row=LinkSourceShown,  # noqa: N815 - the module's name for the table
+                        hidden=("giver", "name", "pick", "gods", "at_once", "major", "minor", "minor_of_other",
+                                "account", "needs_link", "gems"))
     minorLink = Values(MinorLinkRepo, row=MinorLinkCalculator)  # noqa: N815 - the module's name for the table
     polytheism = Values(PolytheismRepo, row=PolytheismCalculator)
 
