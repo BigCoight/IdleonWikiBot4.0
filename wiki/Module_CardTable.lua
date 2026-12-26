@@ -131,9 +131,11 @@ function p.render(frame)
     }
     for at = 1, STARS do
         columns[#columns + 1] = { id = 'star' .. at, align = 'center',
-            head = 'style="width:10%;"|{{Icons|Star' .. at .. (at == 1 and '|16' or '') .. '}}' }
+            head = 'style="width:10%;"|{{Icons|Star' .. at .. (at == 1 and '|16' or '') .. '}}',
+            -- A phone's card labels each cell: in words, for the picture would be drawn again in every row.
+            cardLabel = at .. '★' }
     end
-    columns[#columns + 1] = { id = 'tiers', head = 'style="width:10%;"|Tier Requirements' }
+    columns[#columns + 1] = { id = 'tiers', head = 'style="width:10%;"|Tier Requirements', role = 'plain' }
     columns[#columns + 1] = { id = 'chance', head = 'style="width:10%;"|Dropchance' }
 
     local drawn = {}
@@ -147,11 +149,11 @@ function p.render(frame)
         for at = 0, STARS do
             cells['star' .. at] = bonus and figure(bonus * (at + 1)) or ''
         end
-        -- `{{Numdisplay}}` for the far end of the curve: a seventh star can
-        -- cost six figures, and the tooltip still carries the exact number.
+        -- As `{{Numdisplay}}` writes it: a seventh star can cost six figures, and
+        -- the tooltip still carries the exact number.
         local costs, said = p.costs(row.TierRequirement, name, STARS), {}
         for _, cost in ipairs(costs) do
-            said[#said + 1] = '{{Numdisplay|' .. figure(cost) .. '}}'
+            said[#said + 1] = T.amount(cost)
         end
         cells.tiers = table.concat(said, '/')
         -- A rate of zero is the game carrying none, and draws nothing rather
