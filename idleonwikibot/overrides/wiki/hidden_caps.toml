@@ -209,7 +209,6 @@ repository = "TalentRepo"
 key = "458"
 cap = 90
 about = "The chance to not consume food"
-raised_to = 98.0
 
 [[noted]]
 repository = "GameClassRepo"

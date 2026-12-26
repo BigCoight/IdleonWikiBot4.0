@@ -36,8 +36,6 @@ class HiddenCapNoted(OverrideRow):
     level: bool = False
     #: The bonuses the code reads there that add nothing toward the cap.
     without: list[str] = []
-    #: The most the limit is raised to, itself a cap of the build.
-    raised_to: float | None = None
     #: How the bonus passes the cap, where the rows alone do not say it does.
     reach: str = ""
     #: What the code reads there, where no row of the stats answers for it (``TempestWeaponXtraPowerChance``).

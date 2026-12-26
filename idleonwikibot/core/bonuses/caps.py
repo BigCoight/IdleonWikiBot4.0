@@ -126,6 +126,17 @@ class CappedExpression:
         """
         return amount_at(lambda amount: self.value({read.name: amount}, others), self.bound, self.cap, drawn=self.drawn)
 
+    @cached_property
+    def most(self) -> float | None:
+        """The most the expression comes to however large its reads grow; None where it keeps growing with them."""
+        far = self.value({}, others=LARGEST)
+        return far if near(far, self.value({}, others=LARGEST / GROWTH)) else None
+
+    def reaches_most(self, read: Read) -> float | None:
+        """How much of ``read`` takes the expression to its :attr:`most`, the other reads past what they add."""
+        most = self.most
+        return None if most is None else amount_at(lambda amount: self.value({read.name: amount}, LARGEST), "min", most)
+
     @property
     def drawn(self) -> bool:
         """Whether the expression holds a random draw."""

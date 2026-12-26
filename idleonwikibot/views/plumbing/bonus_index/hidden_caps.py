@@ -147,8 +147,10 @@ class HiddenCaps(View[RowCaps]):
 
     def _noted(self, entry: HiddenCapNoted, met: MetCap, own: Reached, rows: Rows) -> HiddenCap:
         cap, grant = met.cap, own.bonus.grant
-        if entry.raised_to is not None and not any(math.isclose(one.cap, entry.raised_to) and one.raised_by for one in self.caps.as_list):
-            self.version.problem(f"HiddenCaps: the build raises no limit to {entry.raised_to}")
+        for one in cap.raised_by if cap.raised_to is not None else []:
+            share = rows.reached(one).share(doubled=True)
+            if share is not None and share < 1:
+                self.version.problem(f"HiddenCaps: {one.grant.name} never takes the limit of {entry.key} to {cap.raised_to}")
         shared: dict[str, None] = dict.fromkeys((self._name(one.grant) for one in cap.bonuses
                                                  if one.grant.name != grant.name and one.grant.name not in entry.without), None)
         raised: dict[str, None] = dict.fromkeys((self._name(one.grant) for one in cap.raised_by), None)
@@ -157,7 +159,7 @@ class HiddenCaps(View[RowCaps]):
             level=rows.level(own) if entry.level else None,
             doubled_by=own.doubler.name if (met.needs_doubler or entry.reach) and own.doubler is not None else None,
             shared=[*shared], raised_by=[*raised],
-            raised_to=entry.raised_to, slot=entry.slot)
+            raised_to=cap.raised_to, slot=entry.slot)
 
     def _name(self, grant: StatBonusGrant) -> str:
         """What a page lists the bonus by; the game's name for one no stat reads."""

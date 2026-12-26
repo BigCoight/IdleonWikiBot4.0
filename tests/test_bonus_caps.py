@@ -115,6 +115,15 @@ def test_how_much_of_each_bonus_counts() -> None:
     assert _counted("max", 1, kept_off_a_floor) == {"Companions(45)": None}
 
 
+def test_a_raised_limit_goes_as_far_as_its_own_limit_lets_it() -> None:
+    raised = CappedExpression("Math.min(90+5*q._customBlock_MainframeBonus(108),98+Math.min("
+                              f'c.asNumber({G}("DNSM").h.AlchBubbles.h.nonFoodACTIVE),1))', (), "min", 0)
+    assert raised.most == 99
+    assert [raised.reaches_most(read) for read in raised.reads] == [pytest.approx(1.8), pytest.approx(1)]
+    unstopped = CappedExpression(f'100+160*c.asNumber({G}("GemItemsPurchased")[71])', (), "min", 0)
+    assert unstopped.most is None and unstopped.reaches_most(unstopped.reads[0]) is None
+
+
 def test_a_bonus_that_only_multiplies_is_no_part_of_a_sum() -> None:
     held = CappedExpression("m._customBlock_Companions(1)*m._customBlock_Companions(2)", (), "min", 100)
     first, second = held.reads
@@ -225,7 +234,7 @@ def test_a_row_holds_the_caps_named_for_it_with_the_games_figures(cut_build: Ver
         "Fire Weapon Drops": "The Weapon Power it adds stops at {{Numdisplay|240}}%. The Speed it adds stops at {{Numdisplay|180}}%.",
     }
     meal, = held.of_row("TalentRepo", "Free Meal")
-    assert (meal.limit, meal.raised_to, len(meal.shared)) == (90, 98, 5)
+    assert (meal.limit, meal.raised_to, len(meal.shared)) == (90, 99, 5)
     assert held.of_row("TalentRepo", "No Such Talent") == []
 
 
@@ -272,3 +281,17 @@ def test_an_upgrade_no_doubler_can_be_put_on_is_never_doubled(newest: Callable[[
         for row in set(rows) - listed:
             most = tops[row]
             assert most is None or all(one.shared or one.others or one.cap < most for one in caps.of(row))
+
+
+def test_a_shared_cap_its_upgrades_never_pass_is_no_note(newest: Callable[[], Version]) -> None:
+    source = Loaded(newest())
+    if source.repo(BonusCapsFacts).row() is None:
+        pytest.skip("the newest build's facts were read before `bonus_caps` was one: extract --facts-only")
+    for block, key in LEVELLED:
+        tops = row_tops(source, block, key, NO_LIMIT)
+        names = {str(one.name): row for row, one in enumerate(source.repo(LEVELLED[(block, key)]).as_list)}
+        for row, held in upgrade_caps(source, block, key, tops).by_number.items():
+            for cap in held:
+                if cap.shared and not cap.others and all(name in names for name in cap.shared):
+                    counted = [tops[one] for one in (row, *(names[name] for name in cap.shared))]
+                    assert None in counted or sum(2 * (most or 0) for most in counted) > cap.cap

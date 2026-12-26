@@ -19,6 +19,7 @@ from typing import NamedTuple
 from idleonwikibot.core.logic.term_names import called_row
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models.overrides.wiki.hidden_caps import HiddenCapsFile
+from idleonwikibot.models.plumbing.bonus_index.bonus_cap import BonusCap
 from idleonwikibot.overrides.constants.world_7.jelly_operation import NO_LIMIT
 from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.overrides.files import override_file
@@ -190,7 +191,22 @@ def upgrade_caps(source: Repositories, block: str, key: str, tops: Mapping[int, 
                    doubled.name if doubled is not None and spent else None)
         found.setdefault(number, {})[held] = None
 
+    def together(cap: BonusCap) -> float | None:
+        """The share of ``cap`` the upgrades it counts fill at their most; None where another value is counted, or a most is not known."""
+        filled = 0.0
+        for bonus in cap.bonuses:
+            call = called_row(bonus.grant.term)
+            top = tops.get(call.number) if call is not None and (call.block, call.key) == (block, key) else None
+            if call is None or top is None or bonus.counted is None:
+                return None
+            filled += (doubled_most(top, doubling(source, block, key, call.number)) or 0) / bonus.counted
+        return None if cap.others else filled
+
     for cap in source.repo(BonusCapRepo).as_list:
+        filled = together(cap)
+        if filled is not None and filled <= 1:
+            # Every upgrade it counts, at its most, counts whole: the cap takes nothing.
+            continue
         for bonus in cap.bonuses:
             call = called_row(bonus.grant.term)
             if call is None or (call.block, call.key) != (block, key) or bonus.counted is None \

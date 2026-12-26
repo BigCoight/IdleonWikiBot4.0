@@ -42,8 +42,10 @@ class BonusCap(Model):
     code: str
     holds: CapHolds
     bonuses: list[CappedBonus]
-    #: The bonuses that raise the cap.
+    #: The bonuses that raise the cap, each with how much of it takes the cap to ``raised_to``.
     raised_by: list[CappedBonus] = []
+    #: The most those raise it to, all together; None where nothing stops them.
+    raised_to: float | None = None
     #: What else the code counts toward the cap: the player's progress, or a value no row of the game's names.
     others: list[str] = []
 
