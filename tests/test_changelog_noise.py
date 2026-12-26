@@ -13,7 +13,7 @@ def test_binary_rounding_digits_are_not_written() -> None:
 
 
 def test_the_code_of_a_card_packs_conditions_is_hidden() -> None:
-    assert all(marking().hides("CardPackEntryRepo", label) for label in ("States", "Picks", "Item computed"))
+    assert all(marking().hides("CardPackEntryRepo", label) for label in ("States", "Picks", "Item computed", "Card tests", "Account tests 1"))
 
 
 def test_each_entry_of_a_hidden_list_is_hidden() -> None:
