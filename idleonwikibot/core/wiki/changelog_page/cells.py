@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
+from functools import cache
 
 from idleonwikibot.core.diff.changelog.common import ABSENT, PATH
 from idleonwikibot.core.diff.changelog.pages import FieldLine
@@ -19,6 +21,7 @@ from idleonwikibot.core.wiki.history.shapes import text
 from idleonwikibot.core.wiki.part import said, with_breaks
 from idleonwikibot.core.wiki.readouts import without_phrases
 from idleonwikibot.core.wiki.subject_drawings import is_drawn
+from idleonwikibot.paths import LATEST_ROOT
 from idleonwikibot.views.picture_index import PictureIndex, RowPicture
 
 #: A field name that says its value may be a probability.
@@ -105,6 +108,16 @@ def _power(head: str, row: Json) -> str:
     return f"{mantissa}x10^{int(exponent)}"
 
 
+@cache
+def _newest_monsters() -> Mapping[str, str]:
+    """Monster names by id from the newest export: a comparison keeps only the rows it read."""
+    found: dict[str, str] = {}
+    for path in LATEST_ROOT.glob("repo/*/EnemyRepo.json"):
+        rows = json.loads(path.read_text(encoding="utf-8"))
+        found |= {key: row["displayName"] for key, row in rows.items() if row.get("displayName")}
+    return found
+
+
 @dataclass
 class Cells:
     """How one repository's values are written, and the fields left undecided."""
@@ -131,11 +144,11 @@ class Cells:
         return self.pictures.of(self.repository, key) or self.pictures.named(self.repository, name)
 
     def _named_monster(self, internal: str) -> str:
-        """A monster's name on the newer build, or its id where that build has no such monster."""
+        """A monster's name on the newer build, else on the newest export, else its id."""
         rows = next((v for k, v in self.export.items() if k.rpartition("/")[2] == "EnemyRepo"), None)
         row = rows.get(internal) if isinstance(rows, dict) else None
         name = row.get("displayName") if isinstance(row, dict) else None
-        return name if isinstance(name, str) and name else internal
+        return name if isinstance(name, str) and name else _newest_monsters().get(internal, internal)
 
     def side(self, value: str, line: FieldLine, which: int, row: Json) -> str:
         """One side of a line as wikitext, or ``""`` for a side that does not exist."""
