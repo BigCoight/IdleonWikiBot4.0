@@ -57,7 +57,7 @@ from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.fingerprint import code_digest
 from idleonwikibot.core.store.report import Changelog, Comparison
-from idleonwikibot.core.wiki.changelog_page.already_held import already_held
+from idleonwikibot.core.wiki.changelog_page.already_held import already_held, without_held
 from idleonwikibot.core.wiki.changelog_page.held import UNREAD_FACT, without_unread
 from idleonwikibot.core.wiki.changelog_page.held import held as changelog_page_held
 from idleonwikibot.core.wiki.changelog_page.page import (
@@ -226,7 +226,8 @@ def _drawn(
     )
     diff, unnamed = without_unread(stored.diff, unread)
     held |= unnamed
-    held |= dict.fromkeys(stored.existed_before or (), "the older build already held its data")
+    diff, emptied = without_held(diff, stored.existed_before or {})
+    held |= dict.fromkeys(emptied, "the older build already held its data")
     pages = build(diff, None, stored.old, stored.new, limit=None, value_limit=None, names=names)
     arrived = frozenset(name for name in touched if not stored.rows_before.get(name))
     built = data_page(
@@ -279,7 +280,7 @@ def to_json(stored: Stored) -> dict[str, Any]:
         "problems_before": stored.problems_before,
         "problems_after": stored.problems_after,
         "absent_before": stored.absent_before,
-        "existed_before": stored.existed_before,
+        "held_before": stored.existed_before,
         "names": stored.names,
         "rows": stored.rows,
         "rows_digests": stored.rows_digests,
