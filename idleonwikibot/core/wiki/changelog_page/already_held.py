@@ -75,20 +75,14 @@ def held_by(rows: Sequence[JsonLike], sections: Sequence[str], bundle: bytes, ne
 
 
 def held_rows(rows: Sequence[JsonLike], sections: Sequence[str], bundle: bytes, newer: bytes) -> list[bool]:
-    """For each row, whether ``bundle`` already held it.
-
-    Names count against a row only where the build writes most of the table's
-    names.
-    """
+    """For each row, whether ``bundle`` already held it."""
     plain, latest = _plain(bundle), _plain(newer)
     table = held_by(rows, sections, bundle, newer)
-    names = [name for row in rows if (name := _name(row)) and name.encode() in latest]
-    telling = bool(names) and _written(names, plain)
     found: list[bool] = []
     for row in rows:
         said = _evidence([row], latest)
         name = _name(row)
-        named = not (telling and name and name.encode() in latest) or name.encode() in plain
+        named = not (name and name.encode() in latest) or name.encode() in plain
         found.append(named and (_written(said, plain) if said else table))
     return found
 

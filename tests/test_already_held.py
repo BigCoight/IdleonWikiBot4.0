@@ -56,3 +56,9 @@ def test_wording_neither_build_writes_is_no_sign_of_a_new_row() -> None:
     rows: list[JsonLike] = [{"name": "Spare Change", "desc": "All regular monsters drop {% more money"}]
     bundle = b"Spare_Change"
     assert held_rows(rows, ["ShopList"], b"ShopList " + bundle, bundle) == [True]
+
+
+def test_new_names_are_new_even_where_most_of_a_table_is() -> None:
+    rows: list[JsonLike] = [{"name": name, "cost": 5} for name in ("Fish Knowledge", "Bug Knowledge", "Old One")]
+    bundle = b"ShopList Old_One"
+    assert held_rows(rows, ["ShopList"], bundle, bundle + b" Fish_Knowledge Bug_Knowledge") == [False, False, True]
