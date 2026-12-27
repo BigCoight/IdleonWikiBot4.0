@@ -181,9 +181,9 @@ def store(report: Changelog, names: Names) -> Stored:
     if not isinstance(diff, ExportDiff):
         raise ValueError(f"{report.old.label} -> {report.new.label} has no data comparison: {diff}")
     old, new = problems_of(report.old), problems_of(report.new)
-    bundle = b""
-    if report.old.has_bundle and report.old.archive:
-        bundle = report.old.archive.read_bundle(report.old.entry.sha256)
+    bundle, newer = (
+        side.archive.read_bundle(side.entry.sha256) if side.has_bundle and side.archive else b""
+        for side in (report.old, report.new))
     unread = {
         found.group(1)
         for lines in (old or {}).values()
@@ -202,7 +202,7 @@ def store(report: Changelog, names: Names) -> Stored:
         problems_before=old,
         problems_after=new,
         absent_before=sorted(fact for fact in unread if bundle and absent_from(fact, bundle)),
-        existed_before=already_held(diff, row_counts(report.old), bundle) if bundle else None,
+        existed_before=already_held(diff, row_counts(report.old), bundle, newer) if bundle and newer else None,
         rows_digests=rows,
         code_digests=fingerprints.code_of(rows),
     )
@@ -241,13 +241,15 @@ def _drawn(
     return built
 
 
-def with_older_checked(root: Path, stored: Stored, old: ArchivedVersion, archive: Archive) -> Stored:
-    """``stored`` saying which of its new tables the older build held, read from that build's bundle
-    and saved where it did not say yet. Unchanged where the bundle is not archived."""
-    if stored.existed_before is not None or not old.has_bundle:
+def with_older_checked(
+    root: Path, stored: Stored, old: ArchivedVersion, new: ArchivedVersion, archive: Archive
+) -> Stored:
+    """``stored`` saying which of its new rows the older build held, read from both builds' bundles
+    and saved where it did not say yet. Unchanged where a bundle is not archived."""
+    if stored.existed_before is not None or not (old.has_bundle and new.has_bundle):
         return stored
-    bundle = (old.archive or archive).read_bundle(old.entry.sha256)
-    said = replace(stored, existed_before=already_held(stored.diff, stored.rows_before, bundle))
+    bundle, newer = ((one.archive or archive).read_bundle(one.entry.sha256) for one in (old, new))
+    said = replace(stored, existed_before=already_held(stored.diff, stored.rows_before, bundle, newer))
     save(root, said)
     return said
 

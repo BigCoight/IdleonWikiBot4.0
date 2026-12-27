@@ -2,8 +2,9 @@
 
 A table can be new to the changelog only because the newer build is the first it
 could be read from. Each of its rows is judged by the older build's bundle: held
-where the row's descriptions and name are written in it, new where one is not. A
-row with no description of its own follows its table: held where most of the
+where the row's descriptions and name are written in it, new where one is not.
+Only what the newer build writes is evidence: a text or name the bot composes is
+written in neither. A row with no description to judge follows its table: held where most of the
 table's descriptions are written there, or, for a table with too little text to
 tell, where every data section the repository declares is named there.
 """
@@ -59,28 +60,35 @@ def _name(row: JsonLike) -> str:
     return spaced(said).strip().lower() if isinstance(said, str) else ""
 
 
-def held_by(rows: Sequence[JsonLike], sections: Sequence[str], bundle: bytes) -> bool:
+def _evidence(rows: Sequence[JsonLike], newer: bytes) -> list[str]:
+    """The descriptions of ``rows`` that the newer build writes, each once."""
+    texts = dict.fromkeys((text for row in rows for text in _descriptions(row)), True)
+    return [text for text in texts if text.encode() in newer]
+
+
+def held_by(rows: Sequence[JsonLike], sections: Sequence[str], bundle: bytes, newer: bytes) -> bool:
     """Whether ``bundle`` already held a table of these rows, read from these sections."""
-    texts = list(dict.fromkeys((text for row in rows for text in _descriptions(row)), True))[:_SAMPLE]
+    texts = _evidence(rows, _plain(newer))[:_SAMPLE]
     if len(texts) >= _ENOUGH:
         return _written(texts, _plain(bundle))
     return bool(sections) and all(re.search(rb"\b" + re.escape(one.encode()) + rb"\b", bundle) for one in sections)
 
 
-def held_rows(rows: Sequence[JsonLike], sections: Sequence[str], bundle: bytes) -> list[bool]:
+def held_rows(rows: Sequence[JsonLike], sections: Sequence[str], bundle: bytes, newer: bytes) -> list[bool]:
     """For each row, whether ``bundle`` already held it.
 
     Names count against a row only where the build writes most of the table's
-    names: a name the bot composes is written in no build.
+    names.
     """
-    plain = _plain(bundle)
-    table = held_by(rows, sections, bundle)
-    names = [name for row in rows if (name := _name(row))]
+    plain, latest = _plain(bundle), _plain(newer)
+    table = held_by(rows, sections, bundle, newer)
+    names = [name for row in rows if (name := _name(row)) and name.encode() in latest]
     telling = bool(names) and _written(names, plain)
     found: list[bool] = []
     for row in rows:
-        said = list(dict.fromkeys(_descriptions(row), True))
-        named = not (telling and (name := _name(row))) or name.encode() in plain
+        said = _evidence([row], latest)
+        name = _name(row)
+        named = not (telling and name and name.encode() in latest) or name.encode() in plain
         found.append(named and (_written(said, plain) if said else table))
     return found
 
@@ -92,7 +100,9 @@ def _sections() -> dict[str, list[str]]:
     }
 
 
-def already_held(diff: ExportDiff, rows_before: dict[str, int], bundle: bytes) -> dict[str, list[str]]:
+def already_held(
+    diff: ExportDiff, rows_before: dict[str, int], bundle: bytes, newer: bytes
+) -> dict[str, list[str]]:
     """By repository of ``diff`` with no rows on the older build, the added rows that build held."""
     sections = _sections()
     found: dict[str, list[str]] = {}
@@ -100,7 +110,7 @@ def already_held(diff: ExportDiff, rows_before: dict[str, int], bundle: bytes) -
         if rows_before.get(one.name) or not one.added:
             continue
         keys = [key for key in one.added if key in one.rows]
-        said = held_rows(rows_of(one, keys), sections.get(one.name, []), bundle)
+        said = held_rows(rows_of(one, keys), sections.get(one.name, []), bundle, newer)
         if held := [key for key, was in zip(keys, said, strict=True) if was]:
             found[one.name] = held
     return dict(sorted(found.items()))
