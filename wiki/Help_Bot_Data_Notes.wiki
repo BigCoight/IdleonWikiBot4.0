@@ -265,7 +265,7 @@ The box at the top of an article names the notes page that its tables read. Ever
 |-
 | [[Data:Minehead Notes]]
 | {{tl|TableNote}}
-| [[Mr Minehead's Depth Charge]]
+| [[Minehead]]
 |-
 | [[Data:Multi Meritocracy Notes]]
 | {{tl|TableNote}}
