@@ -1,6 +1,6 @@
 # Issue 2, Part 6: what the game's code does
 
-One write-up per item of [issue 2](https://github.com/BigCoight/IdleonWikiBot4.0/issues/2), Part 6. Build read: 1.27a, unless a line names another. Two items (the Spelunking floor with no hole, the menu opened during a Killroy) are not settled by the code; each says what was read and what would settle it. Whether the wiki notes each mismatch is in the table at the end.
+One write-up per item of [issue 2](https://github.com/BigCoight/IdleonWikiBot4.0/issues/2), Part 6. Build read: 1.27a, unless a line names another. One item (the menu opened during a Killroy) is not settled by the code; each says what was read and what would settle it. Whether the wiki notes each mismatch is in the table at the end.
 
 ## Amber Supply Swap: double amber is cut 20x, which the text does not say (1.27a)
 
@@ -60,24 +60,59 @@ The damage gained is about a tenth of the total shown, and is 0 below 100 combin
 
 **Possible second effect.** On a Prisma drop the run counter is set as `GenINFO[89] = GenINFO[88] + 1`, where `GenINFO[89] + 1` looks intended.
 
-## Spelunking floor with no hole: not settled by the code (1.27a)
+## Spelunking floor with no hole: two causes reproduced, with fixes (1.27a)
 
-**What was read.** The floor generator always marks at least one rock:
+This replaces the two earlier answers ("not settled"). The game's own floor code was run offline, with stand-ins for pictures, account bonuses and the other objects on the map. What sets either cause off in live play is not confirmed.
+
+**1. The floor arrives empty: tiles, no rocks, no exit arrow.** This matches five player screenshots. Descending queues two separate timers:
+
+| After descending | Timer |
+| --- | --- |
+| 876 ms | remove every rock in `GenINFO[47]` |
+| 930 ms | build the new floor into `GenINFO[47]` and mark the hole |
+
+If the first runs after the second, it removes the new floor's rocks. The hole is a mark on one of those rocks, so it goes too, and the tiles stay. Auto then finds nothing to hit and steps down to the Hammer.
+
+- Removal late by 60 ms or more: stuck every time. By 50 ms or less: never.
+- The engine's timer loop can make a timer late: when an object is recycled inside a timer, the timers after it can miss a step. Simulated background objects reached 30 ms, not 60, so this alone does not explain how often players see it.
+
+**The fix.** Drop the 876 ms timer and remove the old rocks at the start of the 930 ms one:
 
 ```
-HolesToNextFloor = floor(min(3, max(1, 1 + random + (...)/100)))     never below 1
+after 930 ms:
+    remove every old rock
+    depth = depth + 1
+    build the new floor
 ```
 
-It marks a rock that is not a boss, a rope or already marked. Breaking a marked rock opens the exit while `GenINFO[73]` is 0, and `GenINFO[73]` is reset for each floor. The clean-up of the old floor (876 ms), the new floor (930 ms) and the hit lock (until 1860 ms) come in the right order. No path was found that leaves a finished floor with no hole. The same code is in 1.19 to 1.27a.
+**2. The floor has rocks, all are broken, and no exit opens.** When the marked rock breaks, the game does this in order:
 
-Two cases look like it without being it:
+```
+rock type = -1, rock HP = 1        it is now the exit
+place the exit picture
+GenINFO[73] = 1                    the exit now works
+```
 
-- in the tutorial (depth 7, before the first cave's boss is beaten) the exit ignores clicks;
-- auto mode with full clear waits until every rock is gone.
+An error while the picture is placed skips the last line. The rock is no longer a rock, so it is never tried again. This was made to happen by forcing an error there; no natural error was found.
 
-**What would settle it.** A recording or save of a stuck floor, showing whether the exit arrow is drawn, whether auto mode was on and which elixirs were active, with the values of `GenINFO[47]`, `[73]`, `[75]` and `[77]`.
+**The fix.** Set `GenINFO[73] = 1` and `GenINFO[74] = 12` first, before the rock is changed.
 
-**Where.** `_customEvent_InsideCavernStuff` (branch "q") and `_event_4` of `ActorEvents_713`.
+**Tested with the fixes.**
+
+| Test | Original | Fixed |
+| --- | --- | --- |
+| Random timers made late | 259 stuck in 10,463 floors | 0 in 9,260 |
+| Many timers made late | 2,120 stuck in 6,708 floors | 0 in 7,748 |
+| Error forced while the exit is placed | 2,665 stuck from 3,011 errors | 0 from 1,743 errors |
+| Normal play, nothing forced | 0 stuck in about 68,000 floors | 0 in about 107,000 |
+
+Rows 1, 2 and 4 were run mostly with fix 1 alone; shorter runs with both fixes (about 7,000 floors of normal play) were also clean. Row 3 is with both.
+
+**Does Auto cause it?** No sign of it. Auto clears many more floors, so it meets the fault more often. No elixir code was found that could cause it either.
+
+**What would settle the trigger.** A recording of the descent into a stuck floor: rocks that never appear point to cause 1, rocks that are broken with no exit point to cause 2.
+
+**Where.** `ActorEvents_713`: `_customEvent_SpelunkStuff`, "p" (the 876 ms timer); `_customEvent_SpelunkStuff2`, "e" (the 930 ms timer); `_event_4` (the marked rock becoming the exit).
 
 ## Quickpay Fee: it reads Sasaphrax Saffron's level (1.27a)
 
