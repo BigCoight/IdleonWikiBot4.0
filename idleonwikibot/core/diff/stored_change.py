@@ -60,7 +60,7 @@ class Stored:
     absent_before: list[str] = field(default_factory=list)
     #: The repositories new to this pair whose data the older build's bundle already held; ``None``
     #: where no bundle has been asked.
-    existed_before: list[str] | None = None
+    existed_before: dict[str, list[str]] | None = None
     #: Every name the drawing looked up in the newer build (``item:<id>`` ...).
     names: dict[str, str] = field(default_factory=dict)
     #: The newer build's rows a ``name`` rule read: ``Folder/Repo -> key -> row``.
@@ -106,7 +106,7 @@ def from_json(payload: Mapping[str, Any]) -> Stored:
         problems_before=payload["problems_before"],
         problems_after=payload["problems_after"],
         absent_before=list(payload["absent_before"]),
-        existed_before=payload.get("existed_before"),
+        existed_before=None if (held := payload.get("held_before")) is None else {key: list(rows) for key, rows in held.items()},
         names=dict(payload["names"]),
         rows={key: dict(rows) for key, rows in payload["rows"].items()},
         rows_digests=dict(payload.get("rows_digests", {})),
