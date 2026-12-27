@@ -142,7 +142,7 @@
 
 ["subjects/world_2/alchemy/alchemy.py"]
 "cast" = 5
-"hand code" = 111
+"hand code" = 109
 "string rows" = 5
 
 ["subjects/world_2/bonus_ballot.py"]
@@ -364,7 +364,7 @@
 
 ["subjects/world_7/legend_talents/legend_talents.py"]
 "cast" = 11
-"hand code" = 59
+"hand code" = 58
 "regex" = 1
 "string rows" = 1
 
