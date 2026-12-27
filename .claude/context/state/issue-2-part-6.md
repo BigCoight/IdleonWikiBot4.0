@@ -62,19 +62,41 @@ The damage gained is about a tenth of the total shown, and is 0 below 100 combin
 
 ## Spelunking floor with no hole: two causes reproduced, with fixes (1.27a)
 
-This replaces the two earlier answers ("not settled"). The game's own floor code was run offline, with stand-ins for pictures, account bonuses and the other objects on the map. What sets either cause off in live play is not confirmed.
+This replaces the two earlier answers ("not settled"). The game's own floor code was run offline, with stand-ins for pictures, account bonuses and the other objects on the map. Which cause players meet, and how often, is not confirmed in live play.
 
-**1. The floor arrives empty: tiles, no rocks, no exit arrow.** This matches five player screenshots. Descending queues two separate timers:
+On screen both look the same: tiles, no rocks, no exit arrow, and Auto stepping down to the Hammer because it finds nothing to hit. Five player screenshots (depths 47 to 185, five caves) show this and fit either cause.
+
+### Cause 1: the old floor is cleared after the new one is built
+
+Descending queues two separate timers:
 
 | After descending | Timer |
 | --- | --- |
 | 876 ms | remove every rock in `GenINFO[47]` |
 | 930 ms | build the new floor into `GenINFO[47]` and mark the hole |
 
-If the first runs after the second, it removes the new floor's rocks. The hole is a mark on one of those rocks, so it goes too, and the tiles stay. Auto then finds nothing to hit and steps down to the Hammer.
+If the first runs after the second, it removes the new floor's rocks. The hole is a mark on one of those rocks, so it goes too. A clear that is 60 ms late does this every time; 50 ms never does.
 
-- Removal late by 60 ms or more: stuck every time. By 50 ms or less: never.
-- The engine's timer loop can make a timer late: when an object is recycled inside a timer, the timers after it can miss a step. Simulated background objects reached 30 ms, not 60, so this alone does not explain how often players see it.
+**What can make it late.** The engine's timer loop walks the list by index, once every 10 ms:
+
+```
+for (n = 0; n < tasks.length; ) { run tasks[n]; if (done) { remove it; n-- }  n++ }
+```
+
+When a timer recycles its own object, `recycleActor` also removes that object's other timers. Those earlier in the list shift everything down, so the timers next in line are skipped for that step. If the skip ends on the 876 ms timer, that one loses 10 ms and the 930 ms one does not. Six of those break the floor.
+
+**The likely trigger is loot on the map behind the window.** A drop holds several long timers from the moment it appears (auto-loot every 700 ms, movement, despawn). When picked up, it queues its own recycling 670 ms later. Drops that land together are auto-looted in the same step, so a pile picked up as the player descends puts a row of these just ahead of the 876 ms timer.
+
+Simulated, with 8 earlier timers on each drop and the pile picked up at the moment of descending:
+
+| Pile | Latest clear | Stuck floors |
+| --- | --- | --- |
+| up to 80 drops | 40 ms | 0 |
+| 60 to 120 | 50 ms | 0 in 3,407 |
+| 100 to 200 | 60 ms | 46 in 4,690 (1%) |
+| 200 to 400 | 70 ms | 159 in 3,215 (5%) |
+
+With 7 earlier timers, 100 to 200 drops gave 393 in 4,080 (10%). Pick-ups spread over 200 ms or more hardly delayed it. Other short-lived objects could do the same.
 
 **The fix.** Drop the 876 ms timer and remove the old rocks at the start of the 930 ms one:
 
@@ -85,7 +107,11 @@ after 930 ms:
     build the new floor
 ```
 
-**2. The floor has rocks, all are broken, and no exit opens.** When the marked rock breaks, the game does this in order:
+**The fix in the engine.** Walk over a copy of the list and pass over timers that are no longer in it. This took the delay to 0 for piles of 100 to 200. The loop can delay any timer in the game, so it is worth fixing as well.
+
+### Cause 2: the exit is placed but never switched on
+
+When the marked rock breaks, the game does this in order:
 
 ```
 rock type = -1, rock HP = 1        it is now the exit
@@ -93,26 +119,35 @@ place the exit picture
 GenINFO[73] = 1                    the exit now works
 ```
 
-An error while the picture is placed skips the last line. The rock is no longer a rock, so it is never tried again. This was made to happen by forcing an error there; no natural error was found.
+An error while the picture is placed skips the last line. The rock is no longer a rock, so it is never tried again. This was made to happen by forcing an error there; nothing was found that would normally cause one.
 
 **The fix.** Set `GenINFO[73] = 1` and `GenINFO[74] = 12` first, before the rock is changed.
 
-**Tested with the fixes.**
+### Tested with the fixes
 
 | Test | Original | Fixed |
 | --- | --- | --- |
 | Random timers made late | 259 stuck in 10,463 floors | 0 in 9,260 |
 | Many timers made late | 2,120 stuck in 6,708 floors | 0 in 7,748 |
+| Piles of 100 to 200 drops | 46 stuck in 4,690 floors | 0 in 1,523 |
 | Error forced while the exit is placed | 2,665 stuck from 3,011 errors | 0 from 1,743 errors |
 | Normal play, nothing forced | 0 stuck in about 68,000 floors | 0 in about 107,000 |
 
-Rows 1, 2 and 4 were run mostly with fix 1 alone; shorter runs with both fixes (about 7,000 floors of normal play) were also clean. Row 3 is with both.
+The error row was run with both fixes, the others mostly with the fix for cause 1 alone (not the engine fix). About 7,000 floors of normal play with both were also clean.
 
-**Does Auto cause it?** No sign of it. Auto clears many more floors, so it meets the fault more often. No elixir code was found that could cause it either.
+### What was ruled out
 
-**What would settle the trigger.** A recording of the descent into a stuck floor: rocks that never appear point to cause 1, rocks that are broken with no exit point to cause 2.
+- **Auto:** no sign that it causes this. It clears many more floors, so it meets the fault more often.
+- **Elixirs:** the screenshots share no equipped elixir, and no elixir code was found that could do it.
+- **Lag:** the game runs in fixed 10 ms steps, so slow frames do not change the order.
+- **The hole not being marked:** at least one rock is always marked.
 
-**Where.** `ActorEvents_713`: `_customEvent_SpelunkStuff`, "p" (the 876 ms timer); `_customEvent_SpelunkStuff2`, "e" (the 930 ms timer); `_event_4` (the marked rock becoming the exit).
+### What players can tell us
+
+1. Was the character on a map with a lot of loot dropping and auto-loot on? Stuck floors in town, with nothing dropping, would rule loot out.
+2. Did the floor arrive empty (cause 1), or were its rocks broken first (cause 2)? A recording of the descent settles it.
+
+**Where.** `ActorEvents_713`: `_customEvent_SpelunkStuff`, "p" (the 876 ms timer); `_customEvent_SpelunkStuff2`, "e" (the 930 ms timer); `_event_4` (the marked rock becoming the exit). `com.stencyl.Engine`: `update` (the timer loop) and `recycleActor`. `ActorEvents_44`: `init`, `_event_autoloot` (drops).
 
 ## Quickpay Fee: it reads Sasaphrax Saffron's level (1.27a)
 
