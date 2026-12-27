@@ -58,7 +58,7 @@ class Stored:
     problems_after: dict[str, list[str]] | None = None
     #: The code facts the older build failed to read whose anchors its code lacks.
     absent_before: list[str] = field(default_factory=list)
-    #: The repositories new to this pair whose data the older build's bundle already held; ``None``
+    #: By repository new to this pair, the rows the older build's bundle already held; ``None``
     #: where no bundle has been asked.
     existed_before: dict[str, list[str]] | None = None
     #: Every name the drawing looked up in the newer build (``item:<id>`` ...).

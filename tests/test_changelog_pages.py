@@ -615,7 +615,7 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
     # `MonumentRepo`, `WorshipTrialRepo` and the repositories read from several
     # entries of one ragged list (`ResearchMagnifierRepo`, `BubbaCharismaRepo`,
     # `BubbaMegafleshRepo`, `SpelunkingToolRepo`) are keyed by the index the
-    # game reads them at, and each carries the name a player knows the row by; `ResearchLensSourceRepo` its lens.
+    # game reads them at, and each carries the name a player knows the row by; `ResearchLensSourceRepo` its lens, `DivinityLinkSourceRepo` its source.
     #
     # `MenagerieMissionRepo`, `MenagerieUnlockRepo` and `MenagerieBoostRepo` are
     # keyed by their place on the Luminous Menagerie's screen and have no name:
@@ -627,7 +627,7 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
     # (`Have_ban_k`, `PetArenaCrucBonus:4`) and carries the wiki's name; `DailyGiftMiscRewardRepo` by its draw's place.
     assert declared == [
         "AlchemyBubbleRepo", "BubbaCharismaRepo", "BubbaMegafleshRepo", "DailyGiftMiscRewardRepo",
-        "DailyGiftPlushieRepo", "EquinoxUpgradeRepo", "HarpNoteRepo", "JellyCellRepo", "JellyFeverFacts",
+        "DailyGiftPlushieRepo", "DivinityLinkSourceRepo", "EquinoxUpgradeRepo", "HarpNoteRepo", "JellyCellRepo", "JellyFeverFacts",
         "JellyObstructionRepo", "MapRepo", "MenagerieBoostRepo", "MenagerieJellyPanelRepo",
         "MenagerieJellyRepo", "MenagerieMissionRepo", "MenagerieUnlockRepo", "MineheadOpponent",
         "MineheadOpponentRepo", "MonumentRepo", "NamedBonusRepo", "OreMunchFoodRepo",
