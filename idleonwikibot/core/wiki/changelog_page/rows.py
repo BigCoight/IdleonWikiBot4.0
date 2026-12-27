@@ -145,6 +145,13 @@ def unnamed(export: Mapping[str, Json]) -> list[str]:
         and not any(real_name(name, key, row, export) for key, row in rows.items())
     )
 
+#: A row heading that is only a number: the game gives the row no name.
+_BARE = re.compile(r"-?\d+(?:[:._-]\d+)*")
+
+#: A row the game holds a place with: named for a filler, ``Error``, or nothing.
+_HELD_PLACE = re.compile(r"(?i).*filler.*|\s*|error")
+
+
 def _undefined(row: Json) -> bool:
     """Whether a row's model says the build does not define its thing yet: kept in
     the export, left off the page."""
@@ -162,6 +169,8 @@ def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, Js
     cells.changed = row.kind == "changed"
     heading = _heading(row, page, rule, whole, cells)
     name = heading["name"]
+    if _BARE.fullmatch(name) or _HELD_PLACE.fullmatch(name):
+        return None
     cells.curve_shown = _marked(whole) and curve_of(whole) is not None
     fields: list[dict[str, Json]] = []
     for where, lines in row.groups:
@@ -190,10 +199,23 @@ def _heading(row: RowLine, page: Page, rule: Mapping[str, Json], whole: Json, ce
         name = with_breaks(filled(_marked_by(rule, name, whole, row.key), whole)).replace("<br>", " ")
         if _ID.match(name) and (item := cells.names.item_name(name)) != name:
             name = template.inline("ItemDisplay", item)
+    name = own_page(name, cells.repository, row.key, cells.pictures)
     drawn = cells.picture(row.key, whole, name)
     if drawn.item:
         return {"name": template.inline("ItemDisplay", drawn.item)}
     return {"name": name, "picture": drawn.file} if drawn.file else {"name": name}
+
+
+def own_page(name: str, repository: str, key: str, pictures: PictureIndex | None) -> str:
+    """``name``, or the row's own item where the name it went by on that build is now another item's.
+
+    Two items the game once named alike are told apart by the newest build's names, so an older
+    row never links the other item's page.
+    """
+    if pictures is None or not (said := _ITEM.fullmatch(name)):
+        return name
+    now = pictures.of(repository, key).item
+    return template.inline("ItemDisplay", now) if now and now != said[1] and said[1] in pictures.items else name
 
 
 def _refills(rows: dict[str, list[dict[str, Json]]], page: Page, repo: RepoDiff, cells: Cells) -> None:

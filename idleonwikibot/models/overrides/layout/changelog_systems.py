@@ -31,6 +31,8 @@ class ChangelogSystemsReadableEntry(OverrideRow):
     rename: dict[str, str] = {}
     fill: str | None = None
     filled_by: str = ""
+    monsters: list[str] = []
+    spelled: list[str] = []
 
 
 class ChangelogSystemsFile(OverrideFile):

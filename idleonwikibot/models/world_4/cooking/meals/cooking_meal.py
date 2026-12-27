@@ -18,10 +18,9 @@ class CookingMeal(BonusCurved):
     bonus_qty: Numeric = column(2)
     bonus_text: DisplayText = column(3)
     description: DisplayText = column(4)
-    bonus_key: DisplayText = column(5)
+    bonus_key: DisplayText | None = column(5, late=True, default=None)
 
     class Meta:
-        width = 6
         match_on = "name"
         hide = ("bonus_key",)
 
@@ -33,7 +32,7 @@ class CookingMeal(BonusCurved):
 
     def term_keys(self) -> list[tuple[TermKey, int | None]]:
         """The key a stat formula's term finds the row by: its ``bonus_key``."""
-        return [(str(self.bonus_key), None)]
+        return [] if self.bonus_key is None else [(str(self.bonus_key), None)]
 
     def term_text(self, slot: int | None) -> str:
         """The words a stat formula's term reads of the row: its ``bonus_text``."""

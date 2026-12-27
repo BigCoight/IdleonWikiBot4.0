@@ -47,6 +47,21 @@ excluded = [
   # which is a count in the tests rather than a page.
   "DisplayNameRepo",
 
+  # Each row is a place in a ranked list (``Fewest Materials|14``), so one new
+  # recipe moves every row under it and reads as that many changes. What is
+  # crafted and from what is on the anvil recipes' page.
+  "PackMuleCraftRepo",
+
+  # A helper the worn stats are summed from: every row repeats an item's or a
+  # stand's stats, which their own pages compare.
+  "WornItemRepo",
+
+  # The Pet Mart's recorded shop days and what is counted from them: a log of
+  # the server's offers, which no build holds.
+  "PetMartOfferRepo",
+  "PetMartPoolRepo",
+  "PetMartStatRepo",
+
   # Not about the game. Stencyl's own behaviour table -- an id, a class name
   # like `SceneEvents_160`, whether a block repeats, whether it is enabled.
   # It is the engine's wiring, and the game a reader came for is what the
@@ -71,6 +86,12 @@ excluded = [
   # Measured on 1.19b -> 1.20: 3,014 of the patch's 9,268 field lines, every
   # one of them on a row that arrived or vanished whole.
   "AssetRepo",
+
+  # A price table: one row for each purchase of each Liquid Shop item, twenty
+  # per item, run from the game's price rule. A price is on the item's own page
+  # as one of its sources (`ItemRepo.sources`), and a row here is not a thing a
+  # player would recognise.
+  "AlchemyLiquidShopCostRepo",
 
   # Carried whole by `ItemRepo.sources`, which publishes. All 1,971 rows: the
   # join is built from this repository, so there is no item with a source that

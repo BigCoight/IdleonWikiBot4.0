@@ -29,7 +29,7 @@ class OrionFeather(Model):
     bonus_per_level: Numeric | None = column(6, default=None)
 
     class Meta:
-        width = 7
+        width = 6
         match_on = "name"
 
     def render(self) -> str:

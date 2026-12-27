@@ -21,8 +21,11 @@ labels = [
   "Sprite offset x", "Sprite offset y", "Value marks", "Mark curves",
   # A rule's record: which rule the code runs, and what it is given.
   "Fact", "Rule", "Arguments", "Input",
+  # A recipe worked down to raw materials: it follows from the components, so one
+  # changed ingredient would read as a change on every item built from it.
+  "Detailed recipe",
 ]
-patterns = ['^Unread column [0-9]+$']
+patterns = ['^Unread (column|value) [0-9]+$']
 
 # Texts the game ships where a value is still to come. An old value that is one
 # of `texts`, holds one of `phrases`, is a name in placeholders.toml or says
@@ -31,7 +34,7 @@ patterns = ['^Unread column [0-9]+$']
 texts = ["fillername", "desc", "name"]
 phrases = ["who knows", "not officially in the game"]
 # The game's text for an empty one: left off on either side.
-empty = ["blank420q"]
+empty = ["blank420q", "PetNA", "blank"]
 
 # How one system's rows read. Every key is optional.
 #   name    What a row is called where its key is an index: a format over the
@@ -49,6 +52,13 @@ empty = ["blank420q"]
 #           fills the place: another thing there is drawn as one that came and
 #           one that left.
 #   hide    Fields of this system only that a reader has no use for.
+# Which upgrade lists the row most: the bot's own index.
+[readable.VaultCappedRepo]
+hide = ["Most listed"]
+
+[readable.VaultTradedRepo]
+hide = ["Most listed"]
+
 [readable.AlchemyBubbleRepo]
 hide = ["Index", "Bonus key"]
 
@@ -81,6 +91,7 @@ name = "{shrine}"
 
 # A recipe's steps are its components' own recipes, each said on its own item.
 [readable.ItemRepo]
+spelled = ["Effect"]
 hide = ["Steps"]
 
 # What a dialogue line asks for is said by its quest.
@@ -168,7 +179,10 @@ name = "{description}"
 [readable.CardBonusRepo]
 name = "{bonus}"
 
+# `hide`: the outcomes' conditions and amounts as the game's code writes them,
+# and the card-level and account tests on the way to an outcome.
 [readable.CardPackEntryRepo]
+hide = ["States", "Picks", "Item computed", "Quantity computed", "Card tests", "Account tests"]
 name = { from = "ItemRepo", key = "pack", format = "{displayName}" }
 
 [readable.CardSetBonusRepo]
@@ -207,10 +221,15 @@ name = "{bonus}"
 [readable.EquinoxChallengeRepo]
 name = "{challenge}"
 
+# `hide`: why a box's table could not be read, which quotes the code.
 [readable.EventBoxIdleTableRepo]
+monsters = ["Monster"]
+hide = ["Refused"]
 name = { from = "ItemRepo", key = "box", format = "{displayName}" }
 
 [readable.EventBoxTableRepo]
+monsters = ["Monster"]
+hide = ["Refused"]
 name = { from = "ItemRepo", key = "box", format = "{displayName}" }
 
 [readable.EventShopLineupRepo]
@@ -252,7 +271,10 @@ name = "{text}"
 [readable.JarTypeRepo]
 name = "{description}"
 
+# `hide`: a case's reward as the code computes it.
 [readable.JusticeCases]
+spelled = ["Mark"]
+hide = ["Value", "Chance"]
 name = "{text}"
 
 [readable.KillroySkullShopRepo]
@@ -286,6 +308,7 @@ name = "Level {level}"
 name = "{bonus}"
 
 [readable.RandomEventRewardRepo]
+monsters = ["Boss"]
 name = { from = "ItemRepo", key = "item", format = "{displayName}" }
 
 [readable.RefinerySaltRankRepo]
@@ -295,6 +318,7 @@ name = "Rank {rank}"
 name = "{description}"
 
 [readable.RiftLevelRepo]
+monsters = ["Monster"]
 name = "Level {level}"
 
 [readable.RiftTaskRepo]
@@ -338,6 +362,8 @@ name = "Constellation {name}"
 name = "{text}"
 
 [readable.TaskShopUpgradeRepo]
+rename = { "N" = "Monster" }
+monsters = ["Monster"]
 name = "{description1}"
 
 [readable.TomeBonusListingRepo]
@@ -369,3 +395,33 @@ name = "{desc}"
 
 [readable.WorldBossRepo]
 name = { from = "EnemyRepo", key = "id", format = "{displayName}" }
+
+[readable.WorshipTotemRepo]
+monsters = ["Monster"]
+
+[readable.WorshipTrialRepo]
+monsters = ["Monster"]
+
+[readable.RiftMonsterRepo]
+monsters = ["Monster"]
+
+[readable.ColosseumRepo]
+monsters = ["Monster"]
+
+[readable.CelestialSkullTaskRepo]
+monsters = ["Monster"]
+
+[readable.DungeonItemRepo]
+spelled = ["Bonus"]
+
+[readable.SneakingItemRepo]
+spelled = ["Kind"]
+
+[readable.TomeListingRepo]
+spelled = ["Scaling"]
+
+[readable.BribeRepo]
+hide = ["Int name"]
+
+[readable.TaskRepo]
+hide = ["N"]

@@ -24,8 +24,9 @@ class RiftMonster(Model):
     #: ``save.Rift[0] % 70`` equals it.
     index: Count
     monster: str
-    #: Degrees of hue rotation applied to the sprite. 0 leaves it as drawn.
-    hue: Count
+    #: Degrees of hue rotation applied to the sprite. 0 leaves it as drawn. None
+    #: where the build ships no hue for the rung.
+    hue: Count | None = None
     display_name: ShippedName = None
 
     class Meta:

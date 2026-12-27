@@ -219,6 +219,11 @@ class PictureIndex:
         note_file(exported / version.version / INDEX)
         return _loaded(version.version, exported)
 
+    @cached_property
+    def items(self) -> frozenset[str]:
+        """Every item name a row is drawn by."""
+        return frozenset(item for held in self.rows.values() for entry in held.values() if (item := entry.get("item")))
+
     def of(self, repository: str, key: str) -> RowPicture:
         """One row's picture; an empty one where it has none.
 

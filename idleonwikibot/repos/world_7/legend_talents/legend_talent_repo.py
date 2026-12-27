@@ -39,8 +39,9 @@ class LegendTalentRepo(Repository[LegendTalent]):
     place = Place("Legend Talents")
 
     fills: LegendTalentFillRepo
-    grid_fills: ResearchGridFillsFacts
-    grid_squares: ResearchGridBonusRepo
+    #: Research came after Legend Talents: a build without it still has the talents.
+    grid_fills: ResearchGridFillsFacts | None
+    grid_squares: ResearchGridBonusRepo | None
 
     def build(self) -> None:
         held = self.order_values
@@ -66,8 +67,8 @@ class LegendTalentRepo(Repository[LegendTalent]):
     def raised_levels(self, key: str) -> int:
         """The most levels the talent called ``key`` gains over its own max: its Research Grid squares' and the Menagerie's."""
         at = next((index for index, one in enumerate(self.as_list) if str(one.name) == key), None)
-        grid = self.grid_fills.row()
-        if at is None or grid is None:
+        grid = self.grid_fills.row() if self.grid_fills is not None else None
+        if at is None or grid is None or self.grid_squares is None:
             return 0
         squares = {int(one.square): one for one in self.grid_squares.as_list}
         from_grid = sum(int(float(squares[int(square)].max_level)) for square, listed in grid.legend_talents.items()

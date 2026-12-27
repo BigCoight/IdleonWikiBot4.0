@@ -23,7 +23,7 @@ class ArcadeBonus(BonusCurved):
     lvl_up_text: DisplayText = column(5)
 
     class Meta:
-        width = 7
+        width = 6
 
     #: The bonus's scaling.
     scaled_by: ClassVar[str] = "scaling"

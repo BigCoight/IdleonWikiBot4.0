@@ -23,6 +23,13 @@ from idleonwikibot.repos._core.registry import all_repositories
 # which repositories publish
 
 
+#: The number a list entry's label ends in.
+_LIST_ENTRY = re.compile(r" \d+$")
+
+#: A filler's text, with the numbers some carry before it (``1 0 filler``).
+_FILLER = re.compile(r"[\d ]*filler")
+
+
 @dataclass(frozen=True)
 class Marking:
     """The readability rules."""
@@ -38,8 +45,9 @@ class Marking:
     empties: frozenset[str] = frozenset()
 
     def empty(self, value: str) -> bool:
-        """Whether a side is the game's text for nothing."""
-        return value.strip().lower() in self.empties
+        """Whether a side is the game's text for nothing, a filler among them."""
+        said = value.strip().lower()
+        return said in self.empties or _FILLER.fullmatch(said) is not None
 
     def sentinel(self, value: str) -> bool:
         """Whether a side is the game's placeholder rather than a value."""
@@ -52,6 +60,16 @@ class Marking:
             or any(one in said for one in self.sentinel_phrases)
         )
 
+    def monster(self, repository: str, label: str) -> bool:
+        """Whether a field names a monster by its id."""
+        entry = override_file(ChangelogSystemsFile).readable.get(repository)
+        return entry is not None and _LIST_ENTRY.sub("", label) in entry.monsters
+
+    def spelled(self, repository: str, label: str) -> bool:
+        """Whether a field's value is an identifier to write as words (``PctSTR``)."""
+        entry = override_file(ChangelogSystemsFile).readable.get(repository)
+        return entry is not None and _LIST_ENTRY.sub("", label) in entry.spelled
+
     def name_rule(self, repository: str) -> object:
         """What a system's rows are called (its ``name`` rule), or ``None``."""
         return self.readable.get(repository, {}).get("name")
@@ -62,10 +80,12 @@ class Marking:
         return rules.title if rules else ""
 
     def hides(self, repository: str, label: str) -> bool:
-        """Whether a field is left off every row of a system."""
+        """Whether a field is left off every row of a system, each entry of a
+        hidden list (``States 2``) with it."""
+        system = self.readable.get(repository, {}).get("hide", ())
         return (
             label in self.hidden
-            or label in self.readable.get(repository, {}).get("hide", ())
+            or _LIST_ENTRY.sub("", label) in system
             or any(one.match(label) for one in self.hidden_patterns)
         )
 

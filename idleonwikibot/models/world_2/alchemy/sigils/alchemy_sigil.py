@@ -34,7 +34,7 @@ class AlchemySigil(Model, WordsInDesc):
     level4_bonus: Count | None = column(12, default=None)
 
     class Meta:
-        width = 13
+        width = 7
         match_on = "name"
 
     def render(self) -> str:

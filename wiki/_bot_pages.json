@@ -42,6 +42,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Bosses/History",
+  "revid": 113795,
+  "summary": "History section from game data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Breeding/History",
   "revid": 110556,
   "summary": "History section from game data",
@@ -618,6 +624,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Changelog/0.1.40/Areas/General",
+  "revid": 113285,
+  "summary": "Generated from 0.1.40",
+  "how": "created by the bot"
+ },
+ {
   "title": "Changelog/0.1.40/Areas/Items",
   "revid": 109668,
   "summary": "Generated from 0.1.40",
@@ -726,6 +738,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Changelog/0.1.40/Areas/World 2",
+  "revid": 113283,
+  "summary": "Generated from 0.1.40",
+  "how": "created by the bot"
+ },
+ {
   "title": "Changelog/0.1.40/Areas/World 3",
   "revid": 109667,
   "summary": "Generated from 0.1.40",
@@ -816,6 +834,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Changelog/0.1.50/Areas/Talents",
+  "revid": 113290,
+  "summary": "Generated from 0.1.50",
+  "how": "created by the bot"
+ },
+ {
   "title": "Changelog/0.1.50/Areas/World 1",
   "revid": 109686,
   "summary": "Generated from 0.1.50",
@@ -888,9 +912,117 @@
   "how": "created by the bot"
  },
  {
+  "title": "Changelog/0.1.70/Areas/General",
+  "revid": 113308,
+  "summary": "Generated from 0.1.70",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/0.1.75/Areas/Account",
+  "revid": 113326,
+  "summary": "Generated from 0.1.75",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/0.1.75/Areas/Cards",
+  "revid": 113321,
+  "summary": "Generated from 0.1.75",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/0.1.75/Areas/Cards/Card Packs",
+  "revid": 113322,
+  "summary": "Generated from 0.1.75",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/0.1.75/Areas/Events",
+  "revid": 113325,
+  "summary": "Generated from 0.1.75",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/0.1.75/Areas/General",
+  "revid": 113327,
+  "summary": "Generated from 0.1.75",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/0.1.75/Areas/Items",
+  "revid": 113320,
+  "summary": "Generated from 0.1.75",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/0.1.75/Areas/NPCs",
+  "revid": 113324,
+  "summary": "Generated from 0.1.75",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/0.1.75/Areas/Talents",
+  "revid": 113323,
+  "summary": "Generated from 0.1.75",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/0.1.75/Areas/World 2",
+  "revid": 113316,
+  "summary": "Generated from 0.1.75",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/0.1.75/Areas/World 3",
+  "revid": 113317,
+  "summary": "Generated from 0.1.75",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/0.1.75/Areas/World 4",
+  "revid": 113318,
+  "summary": "Generated from 0.1.75",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/0.1.75/Areas/World 5",
+  "revid": 113319,
+  "summary": "Generated from 0.1.75",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/0.1.83/Areas/Account",
+  "revid": 113345,
+  "summary": "Generated from 0.1.83",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/0.1.83/Areas/General",
+  "revid": 113346,
+  "summary": "Generated from 0.1.83",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/0.1.83/Areas/World 2",
+  "revid": 113343,
+  "summary": "Generated from 0.1.83",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/0.1.83/Areas/World 5",
+  "revid": 113344,
+  "summary": "Generated from 0.1.83",
+  "how": "created by the bot"
+ },
+ {
   "title": "Changelog/0.1.86/Areas/World 5",
   "revid": 109879,
   "summary": "Generated from 0.1.86",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/0.2.00/Areas/General",
+  "revid": 113358,
+  "summary": "Generated from 0.2.00",
   "how": "created by the bot"
  },
  {
@@ -918,9 +1050,27 @@
   "how": "created by the bot"
  },
  {
+  "title": "Changelog/0.2.28/Areas/Account",
+  "revid": 113388,
+  "summary": "Generated from 0.2.28",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/0.2.28/Areas/General",
+  "revid": 113389,
+  "summary": "Generated from 0.2.28",
+  "how": "created by the bot"
+ },
+ {
   "title": "Changelog/0.2.28/Areas/World 5",
   "revid": 110033,
   "summary": "Generated from 0.2.28",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/0.2.37/Areas/General",
+  "revid": 113402,
+  "summary": "Generated from 0.2.37",
   "how": "created by the bot"
  },
  {
@@ -1610,6 +1760,84 @@
  {
   "title": "Changelog/1.26/Areas/World 1/Resource Fund",
   "revid": 108560,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Resource Fund/1",
+  "revid": 113452,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Resource Fund/10",
+  "revid": 113461,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Resource Fund/11",
+  "revid": 113462,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Resource Fund/12",
+  "revid": 113463,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Resource Fund/13",
+  "revid": 113464,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Resource Fund/2",
+  "revid": 113453,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Resource Fund/3",
+  "revid": 113454,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Resource Fund/4",
+  "revid": 113455,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Resource Fund/5",
+  "revid": 113456,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Resource Fund/6",
+  "revid": 113457,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Resource Fund/7",
+  "revid": 113458,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Resource Fund/8",
+  "revid": 113459,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Changelog/1.26/Areas/World 1/Resource Fund/9",
+  "revid": 113460,
   "summary": "Generated from 1.26",
   "how": "created by the bot"
  },
@@ -4502,6 +4730,12 @@
  {
   "title": "Minehead/History",
   "revid": 110586,
+  "summary": "History section from game data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Minigames/History",
+  "revid": 113796,
   "summary": "History section from game data",
   "how": "created by the bot"
  },
@@ -7818,6 +8052,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:History/Account/Friends/data.json",
+  "revid": 113470,
+  "summary": "Generated from 1.27a",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:History/Account/Gem Shop Item/data.json",
   "revid": 106656,
   "summary": "Generated from latest",
@@ -7845,6 +8085,18 @@
   "title": "Module:History/Account/Merit Shops/data.json",
   "revid": 105730,
   "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Account/Minigames/data.json",
+  "revid": 113475,
+  "summary": "Generated from 1.27a",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Account/Pack Mule/data.json",
+  "revid": 113476,
+  "summary": "Generated from 1.27a",
   "how": "created by the bot"
  },
  {
@@ -7911,6 +8163,12 @@
   "title": "Module:History/Cards/Cards/data.json",
   "revid": 105736,
   "summary": "Generated from 1.24",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:History/Enemies/Bosses/data.json",
+  "revid": 113486,
+  "summary": "Generated from 1.27a",
   "how": "created by the bot"
  },
  {

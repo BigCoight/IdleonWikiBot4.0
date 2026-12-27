@@ -5,11 +5,21 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from idleonwikibot.core.diff.changelog.common import ABSENT
 from idleonwikibot.core.diff.changelog.pages import FieldLine, Page, PatchPages, RowLine
-from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
+from idleonwikibot.core.diff.data import (
+    MISSING,
+    ExportDiff,
+    FieldChange,
+    RepoDiff,
+    RowChange,
+)
+from idleonwikibot.core.diff.stored_names import renamed_rows
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.changelog_page.fills import filled
+from idleonwikibot.core.wiki.changelog_page.held import Unread, without_unread
 from idleonwikibot.core.wiki.changelog_page.held import held as changelog_page_held
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay, unmarked
 from idleonwikibot.core.wiki.changelog_page.page import (
@@ -24,6 +34,7 @@ from idleonwikibot.core.wiki.changelog_page.page import (
 from idleonwikibot.core.wiki.changelog_page.rows import (
     _marked_by,
     _named,
+    own_page,
     system,
     units_of,
 )
@@ -34,6 +45,7 @@ from idleonwikibot.core.wiki.changelog_page.titles import (
     split,
 )
 from idleonwikibot.core.wiki.history.shapes import objects, text
+from idleonwikibot.views.picture_index import PictureIndex
 
 CURVE: dict[str, Json] = {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
 
@@ -67,8 +79,11 @@ def test_gameplay_leaves_out_plumbing_and_code_facts() -> None:
 
 
 def _held(old_rows: int, old: list[str], new: list[str], new_rows: int = 3) -> dict[str, str]:
+    """The tables held whole and those with unread values, each with its reason."""
     name = sorted(gameplay())[0]
-    return changelog_page_held([name, "AnUntouchedRepo"], {name: old}, {name: new}, {name: old_rows}, {name: new_rows}, "1.22", "1.23")
+    found, unread = changelog_page_held(
+        [name, "AnUntouchedRepo"], {name: old}, {name: new}, {name: old_rows}, {name: new_rows}, "1.22", "1.23")
+    return found | {table: one.old or one.new for table, one in unread.items()}
 
 
 def test_a_repository_with_no_rows_on_the_new_build_is_held() -> None:
@@ -281,8 +296,8 @@ def test_a_fact_the_older_code_lacks_is_new_code_and_does_not_hold() -> None:
     rows = {"LegendTalentRepo": 40}
     lacking = changelog_page_held(["LegendTalentRepo"], problem, {}, rows, rows, "1.22", "1.23", old_lacks=lambda fact: True)
     present = changelog_page_held(["LegendTalentRepo"], problem, {}, rows, rows, "1.22", "1.23", old_lacks=lambda fact: False)
-    assert lacking == {}
-    assert present["LegendTalentRepo"].startswith("1.22: ")
+    assert lacking == ({}, {})
+    assert present[1]["LegendTalentRepo"].old.startswith("1.22: ")
 
 
 def test_a_fact_is_absent_from_code_holding_none_of_its_anchors() -> None:
@@ -297,9 +312,8 @@ def test_a_combined_repository_is_held_by_its_sources_problems() -> None:
     problem = {"ClamworksFillRepo": ["ClamworksFillRepo: clamworks_fills is not in _customblocks; "
                                      "the extract stage could not read it from this build's code"]}
     rows = {"ClamworksUpgrade": 9}
-    held = changelog_page_held(["ClamworksUpgrade"], problem, {}, rows, rows, "1.22", "1.23", old_lacks=lambda fact: False)
-    assert "ClamworksUpgrade" in held
-    assert "clamworks_fills" in held["ClamworksUpgrade"]
+    _, unread = changelog_page_held(["ClamworksUpgrade"], problem, {}, rows, rows, "1.22", "1.23", old_lacks=lambda fact: False)
+    assert "clamworks_fills" in unread["ClamworksUpgrade"].old
 
 
 def test_a_split_build_sends_its_contents_and_one_page_per_area(tmp_path: Path) -> None:
@@ -322,8 +336,8 @@ def test_an_early_access_build_is_titled_ea() -> None:
 
 def test_a_table_the_older_build_could_not_build_is_held_not_new() -> None:
     problem = {"CardRepo": ["CardRepo: could not be built on this build: KeyError: 'x'"]}
-    held = changelog_page_held(["CardRepo"], problem, {}, {}, {"CardRepo": 4}, "O1.57", "O1.81")
-    assert "could not be built" in held["CardRepo"]
+    held, unread = changelog_page_held(["CardRepo"], problem, {}, {}, {"CardRepo": 4}, "O1.57", "O1.81")
+    assert "could not be built" in held["CardRepo"] and not unread
 
 
 def test_an_area_past_the_cap_sends_a_page_per_system_and_parts(tmp_path: Path) -> None:
@@ -345,3 +359,64 @@ def test_an_areas_units_are_its_systems_or_its_own_tables() -> None:
     assert units_of(area) == [("Item", 30)]
     area = {"name": "NPCs", "systems": [{"name": "Npc", "tables": [{"name": "Npc", "new": eighty}]}]}
     assert units_of(area) == [("Npc", 80)]
+
+
+def _diff(*fields: FieldChange) -> ExportDiff:
+    return ExportDiff("1.22", "1.23", [RepoDiff(name="CardRepo", changed=[RowChange("a", fields)])])
+
+
+@pytest.mark.parametrize("unread", [Unread(old="1.22: x"), Unread(new="1.23: x")])
+def test_a_value_a_build_could_not_read_is_neither_added_removed_nor_changed(unread: Unread) -> None:
+    lost = (None, 100) if unread.old else (100, None)
+    curve: tuple[Json, Json] = {"per": 2, "most": lost[0]}, {"per": 3, "most": lost[1]}
+    kept, held = without_unread(_diff(FieldChange("most", *lost), FieldChange("curve", *curve), FieldChange("cost", 1, 0)),
+                                {"CardRepo": unread})
+    assert not held
+    assert [(one.field, one.before, one.after) for one in kept.repos[0].changed[0].fields] == [
+        ("curve", {"per": 2}, {"per": 3}), ("cost", 1, 0)]
+
+
+def test_a_row_left_with_no_read_change_is_not_drawn() -> None:
+    kept, _ = without_unread(_diff(FieldChange("most", MISSING, 100)), {"CardRepo": Unread(old="1.22: x")})
+    assert kept.repos[0].changed == []
+
+
+def test_a_table_whose_row_names_were_not_read_is_held() -> None:
+    _, held = without_unread(_diff(FieldChange("name", None, "Frog")), {"CardRepo": Unread(old="1.22: x")})
+    assert held == {"CardRepo": "row names not read: 1.22: x"}
+
+
+@pytest.mark.parametrize(("unread", "added", "removed"), [
+    (Unread(old="1.22: cost_rule refused a read: `ze` is not bound"), [], ["b"]),
+    (Unread(new="1.23: cost_rule refused a read: `ze` is not bound"), ["a"], []),
+    (Unread(old="1.22: coral_rules is not in _customblocks"), ["a"], ["b"]),
+])
+def test_a_row_missing_where_rows_were_refused_is_not_new_or_removed(
+    unread: Unread, added: list[str], removed: list[str]
+) -> None:
+    diff = ExportDiff("1.22", "1.23", [RepoDiff(name="CardRepo", added=["a"], removed=["b"])])
+    kept, _ = without_unread(diff, {"CardRepo": unread})
+    assert (kept.repos[0].added, kept.repos[0].removed) == (added, removed)
+
+
+def test_a_table_the_older_build_could_not_parse_has_no_new_rows() -> None:
+    short = "Owlz row 0: OrionUpgrade expects a row of at least 7 column(s), got 6"
+    found, unread = changelog_page_held(["CardRepo"], {"CardRepo": [short]}, {}, {}, {"CardRepo": 9}, "0.2.1", "0.2.1a")
+    diff = ExportDiff("0.2.1", "0.2.1a", [RepoDiff(name="CardRepo", added=["a"])])
+    assert not found and without_unread(diff, unread)[0].repos[0].added == []
+
+
+def test_a_row_removed_and_added_under_another_name_is_one_row_renamed() -> None:
+    held: dict[str, Json] = {"rank": 1, "bonus": "a", "cost": 2, "level": 3}
+    diff = RepoDiff(name="CardRepo", added=["New", "Other"], removed=["Old"], order=["New", "Other", "Old"],
+                    rows={"New": {"name": "New", **held}, "Old": {"name": "Old", **held},
+                          "Other": {"name": "Other", **held, "rank": 2}})
+    out = renamed_rows(diff)
+    assert (out.added, out.removed, list(out.rows)) == (["Other"], [], ["New", "Other"])
+    assert out.changed == [RowChange("New", (FieldChange("name", "Old", "New"),))]
+
+
+@pytest.mark.parametrize(("said", "linked"), [("Old Glove", "New Sabre"), ("Old Mitt", "Old Mitt")])
+def test_a_row_never_links_the_item_that_now_holds_its_name(said: str, linked: str) -> None:
+    index = PictureIndex({"ItemRepo": {"E1": {"item": "Old Glove"}, "F1": {"item": "New Sabre"}}})
+    assert own_page(f"{{{{ItemDisplay|{said}}}}}", "ItemRepo", "F1", index) == f"{{{{ItemDisplay|{linked}}}}}"

@@ -352,6 +352,7 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
         stored = (_stored(old, new, exported_root) if args.stored else None) or _compare(archive, old, new, args)
     except (KeyError, ValueError, CannotRederive) as error:
         return fail(error)
+    stored = changelog_store.with_older_checked(stored_change.root_of(exported_root), stored, old, archive)
     root = _draw(stored, days_of(build_order(archive)), exported_root, None if args.offline else Wiki(api_for(args.api)))
     if (code := _history(archive, new, root, args)) != 0:
         return code
@@ -425,7 +426,7 @@ def _run_backfill(archive: Archive, args: argparse.Namespace) -> int:
         if found is None:
             missing.append(f"{old.label} -> {new.label}")
             continue
-        stored.append(found)
+        stored.append(changelog_store.with_older_checked(store_root, found, old, archive))
     for gap in missing:
         print(f"  NOT STORED {gap}: drawn without it; run --backfill again to compare it")
     root = None

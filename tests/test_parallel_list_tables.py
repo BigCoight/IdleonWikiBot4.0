@@ -378,3 +378,9 @@ def test_an_unnamed_item_carries_nothing_rather_than_its_own_id(
     )
 
     assert notes.require("Trophy2").display_name is None
+
+
+def test_a_rung_past_the_hues_a_build_ships_has_no_hue(tmp_build: BuildVersion) -> None:
+    monsters = RiftMonsterRepo.load(tmp_build(RiftStuff=rift(hues=["80", "80"])))
+
+    assert [one.hue for one in monsters.as_list] == [80, 80, None]

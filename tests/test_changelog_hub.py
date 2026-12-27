@@ -80,3 +80,10 @@ def test_a_page_past_the_include_cap_or_with_a_lua_error_is_refused() -> None:
 
 def test_nothing_is_measured_without_the_data_page() -> None:
     assert hub.oversized(_Measured({}), "1.26", [(changes.hub_title("1.26"), page_text("1.26"))]) == []  # type: ignore[arg-type]
+
+
+def test_a_page_stopped_at_the_include_cap_is_refused() -> None:
+    hub_title = changes.hub_title("1.26")
+    pages = [(data_title("1.26"), "{}"), (hub_title, page_text("1.26"))]
+    refused = hub.oversized(_Measured({hub_title: INCLUDE_CAP}), "1.26", pages)  # type: ignore[arg-type]
+    assert [one.split(":")[0] for one in refused] == [hub_title]

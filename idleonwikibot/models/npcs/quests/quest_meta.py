@@ -80,10 +80,9 @@ class AccountWideQuest(Model):
     quest_index: Count = at(1)
     #: `1` when completing it also moves every other character's conversation with the
     #: NPC on.
-    shares_dialogue: Count = at(2)
+    shares_dialogue: Count | None = at(2, late=True, default=None)
 
     class Meta:
-        width = 3
         match_on = "quest"
         hide = ("quest_index",)
 

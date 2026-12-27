@@ -229,6 +229,10 @@ local WINDOW = nil
 -- Rows a part draws, a table at a time.
 local PART_ROWS = 25
 
+-- A page naming items more often than this links them by name, without their hover cards: a
+-- card is some 4 KB of the 2 MB a page's templates may come to.
+local HOVER_CARDS = 400
+
 local function rows(parent, list, side, heading, tagged, wide)
 	local n = count(list)
 	if n == 0 then
@@ -730,7 +734,9 @@ function p.build(frame)
 		for _, system in ipairs(area.systems) do
 			local item = { node = system }
 			if system.name == area.name then
-				-- A system named as its area (Items, Cards) is the area itself.
+				-- A system named as its area (Items, Cards) is the area itself: its box
+				-- answers to the system's link too.
+				box:tag('span'):attr('id', id_of(area.name, item))
 				for _, kid in ipairs(children(system)) do
 					show(kid, kid.table and kid.table.name or kid.node.name)
 				end
@@ -800,7 +806,12 @@ function p.build(frame)
 		end
 	end
 	local styles = frame:extensionTag('templatestyles', '', { src = STYLES })
-	return styles .. frame:preprocess(tostring(root))
+	local drawn = tostring(root)
+	local _, named_items = drawn:gsub('{{ItemDisplay|', '')
+	if named_items > HOVER_CARDS then
+		drawn = drawn:gsub('{{ItemDisplay|([^|{}]+)}}', '[[%1]]')
+	end
+	return styles .. frame:preprocess(drawn)
 end
 
 -- What is wrong with a call's version, for {{Changelog}} to say on its notes page:

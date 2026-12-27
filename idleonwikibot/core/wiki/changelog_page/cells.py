@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
+from functools import cache
 
 from idleonwikibot.core.diff.changelog.common import ABSENT, PATH
 from idleonwikibot.core.diff.changelog.pages import FieldLine
@@ -19,6 +21,7 @@ from idleonwikibot.core.wiki.history.shapes import text
 from idleonwikibot.core.wiki.part import said, with_breaks
 from idleonwikibot.core.wiki.readouts import without_phrases
 from idleonwikibot.core.wiki.subject_drawings import is_drawn
+from idleonwikibot.paths import LATEST_ROOT
 from idleonwikibot.views.picture_index import PictureIndex, RowPicture
 
 #: A field name that says its value may be a probability.
@@ -41,6 +44,16 @@ _NUMBER = re.compile(r"^-?\d+(?:\.\d+)?(?:x10\^-?\d+)?$")
 
 # ----------------------------------------------------------------------
 # readable rows
+
+
+#: A decimal carrying binary rounding digits (``0.35669999999999985``).
+_LONG_DECIMAL = re.compile(r"(?<![\d.])(\d+)\.\d{7,}(?![\d.])")
+
+
+def _short(found: re.Match[str]) -> str:
+    """A long decimal to four figures below one, and to four places above it."""
+    whole = found[1].lstrip("0")
+    return numbers.figure(found[0], len(whole) + 4)
 
 
 def _number(text: str) -> float | None:
@@ -95,6 +108,44 @@ def _power(head: str, row: Json) -> str:
     return f"{mantissa}x10^{int(exponent)}"
 
 
+@cache
+def _newest_names(repository: str) -> Mapping[str, str]:
+    """Names by id from the newest export: a comparison keeps only the rows it read."""
+    found: dict[str, str] = {}
+    for path in LATEST_ROOT.glob(f"repo/*/{repository}.json"):
+        rows = json.loads(path.read_text(encoding="utf-8"))
+        found |= {key: row["displayName"] for key, row in rows.items() if row.get("displayName")}
+    return found
+
+
+#: An item drawn by the id a comparison could not name.
+_ITEM_ID = re.compile(r"(?<=\{\{ItemDisplay\|)\w+(?=[|}])")
+
+
+def _known_item(said: re.Match[str]) -> str:
+    return _newest_names("ItemRepo").get(said[0], said[0])
+
+
+def _spelled_out(value: object) -> str:
+    """A structured value in words, leaving out what it does not hold."""
+    if isinstance(value, dict):
+        named = ((words(str(key)).lower(), _spelled_out(one)) for key, one in value.items())
+        return ", ".join(f"{key} {one}" if one[0] != "(" else f"{key}: {one}" for key, one in named if one)
+    if isinstance(value, list):
+        return "; ".join(f"({one})" for one in map(_spelled_out, value) if one)
+    return "" if value is None else str(value)
+
+
+def structured(value: str) -> str | None:
+    """``value`` in words where it is a structured value's JSON, else ``None``."""
+    if not value.startswith(('{"', '[{', "[]", "{}")):
+        return None
+    try:
+        return _spelled_out(json.loads(value))
+    except json.JSONDecodeError:
+        return None
+
+
 @dataclass
 class Cells:
     """How one repository's values are written, and the fields left undecided."""
@@ -120,14 +171,31 @@ class Cells:
             return RowPicture()
         return self.pictures.of(self.repository, key) or self.pictures.named(self.repository, name)
 
+    def _named_monster(self, internal: str) -> str:
+        """A monster's name on the newer build, else on the newest export, else its id."""
+        rows = next((v for k, v in self.export.items() if k.rpartition("/")[2] == "EnemyRepo"), None)
+        row = rows.get(internal) if isinstance(rows, dict) else None
+        name = row.get("displayName") if isinstance(row, dict) else None
+        return name if isinstance(name, str) and name else _newest_names("EnemyRepo").get(internal, internal)
+
     def side(self, value: str, line: FieldLine, which: int, row: Json) -> str:
         """One side of a line as wikitext, or ``""`` for a side that does not exist."""
+        said_whole = structured(value)
+        written = self._written(value, line, which, row) if said_whole is None else said_whole
+        return _ITEM_ID.sub(_known_item, _LONG_DECIMAL.sub(_short, written))
+
+    def _written(self, value: str, line: FieldLine, which: int, row: Json) -> str:
         if value == ABSENT or value == "":
             return ""
         # A value said whole (a curve's own sentence) is already notation: its
         # braces are not the game text's marks.
         if not (line.subject and line.subject[which] is not None):
             value = filled(value, row)
+        leaf = line.label.rpartition(PATH)[2] or line.label
+        if marking().monster(self.repository, leaf):
+            return self._named_monster(value)
+        if marking().spelled(self.repository, leaf):
+            return words(value)
         if _number(value) is None:
             item = self.names.item_name(value) if _ID.match(value) else value
             if item != value:
@@ -136,7 +204,6 @@ class Cells:
         shown = changes._shown(value, line.subject[which], self.repository, line.label)
         if shown != value or _number(value) is None:
             return shown
-        leaf = line.label.rpartition(PATH)[2] or line.label
         if (self.repository, leaf) in numbers.choices():
             return shown
         if CHANCE_WORDS.search(leaf):
