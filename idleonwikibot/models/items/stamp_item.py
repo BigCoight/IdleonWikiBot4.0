@@ -7,6 +7,7 @@ from typing import ClassVar, Self
 from idleonwikibot.models._core.common.component import Component, component_for
 from idleonwikibot.models._core.common.level_curve import BonusCurved
 from idleonwikibot.models._core.common.scaling import Scaling
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.definition import ItemDefinition
 from idleonwikibot.models._core.types import Count, Numeric, despace
 from idleonwikibot.models.items.base_item import BaseItem
@@ -88,6 +89,22 @@ class StampData(BonusCurved):
 
     #: The stamp's scaling.
     scaled_by: ClassVar[str] = "scaling"
+
+    class Meta:
+        #: ``StampCostss`` with no discount. Coins buy a level; at each ``upgrade_interval`` levels the
+        #: material raises the most, floored below two billion.
+        costs = (
+            Cost(
+                formula="{coin_cost_base} * pow(max(1.05, {coin_cost_growth} - L / (L + 5 * {upgrade_interval}) * 0.25), "
+                        "L * (10 / {upgrade_interval}))",
+                currency="Coins",
+            ),
+            Cost(
+                formula="floor({material_cost_base} * pow({material_cost_growth}, "
+                        "pow(jsround(L / {upgrade_interval}) - 1, 0.8)))",
+                paid_in="material", label="Cost to raise the max level",
+            ),
+        )
 
 
 class StampItem(BonusItem):

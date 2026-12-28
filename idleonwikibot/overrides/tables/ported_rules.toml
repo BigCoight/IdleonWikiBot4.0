@@ -8,6 +8,10 @@
 # `texts`: every one must appear in the deciphered rule. A rule whose whole text is copied
 # lists the whole text. A rule whose copy is a number inside it lists the fragment around the number.
 #
+# `[[handler]]` is a rule a screen's own code holds, by the handler's name: `texts` as above, a
+# loop's count written `i`. A cost declared on a model (`Meta.costs`) that no rules fact reads is a
+# `[[declared]]` rule, or a `[[handler]]` where a screen's own code holds it.
+#
 # WRITTEN BY CODE: no. A person adds a rule here when a subject copies it.
 
 [[rule]]
@@ -206,4 +210,21 @@ rule = "BoatSpeed"
 texts = [
   "Boats_entry = save.Boats[floor(t)][5]\n",
   "(10 + (5 + pow(floor(Boats_entry / 7), 2)) * Boats_entry)",
+]
+
+# The Salt Lick's cost: the material taken is the figure set on the line before.
+[[handler]]
+handler = "ActorEvents_481._event_killroy"
+texts = [
+  "= floor(CustomLists.SaltLicks[floor(i + 5 * this._GenINFO[42])][2] * pow(CustomLists.SaltLicks[floor(i + 5 * this._GenINFO[42])][5], save.SaltLick[floor(i + 5 * this._GenINFO[42])]))\n",
+]
+
+# A stamp's coins by level, its material by level, and the floor below two billion.
+[[declared]]
+function = "StampCostss"
+rule = "StampCostss"
+texts = [
+  """[8] * (1 - GetBribeBonus("0" = Insider Trading) / 100) * pow(max(1.05, StampDetails(t + 1000 * e)[9] - cache.DNSM.StampCostNumber / (cache.DNSM.StampCostNumber + 5 * StampDetails(t + 1000 * e)[4]) * 0.25), cache.DNSM.StampCostNumber * (10 / StampDetails(t + 1000 * e)[4])))\n""",
+  """* pow(StampDetails(t + 1000 * e)[7], pow(round(cache.DNSM.StampCostNumber / StampDetails(t + 1000 * e)[4]) - 1, 0.8)))\n""",
+  "if cache.DNSM.StampCostLIST[1] > 2000000000:",
 ]

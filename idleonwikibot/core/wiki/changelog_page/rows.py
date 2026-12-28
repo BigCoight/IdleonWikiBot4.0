@@ -13,9 +13,11 @@ from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki import changes, template
 from idleonwikibot.core.wiki.changelog_page.cells import _ID, Cells, _fields
+from idleonwikibot.core.wiki.changelog_page.cost_lines import paid_items, with_costs
 from idleonwikibot.core.wiki.changelog_page.curve_levels import level_line
 from idleonwikibot.core.wiki.changelog_page.fills import curve_of, filled, marked
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay, marking
+from idleonwikibot.core.wiki.changelog_page.renames import renames_once
 from idleonwikibot.core.wiki.changelog_page.slots import refilled
 from idleonwikibot.core.wiki.history.shapes import SIDES, Entry, objects, text
 from idleonwikibot.core.wiki.part import with_breaks
@@ -152,6 +154,10 @@ _BARE = re.compile(r"-?\d+(?:[:._-]\d+)*")
 _HELD_PLACE = re.compile(r"(?i).*filler.*|\s*|error")
 
 
+#: Where a text's first sentence ends.
+_SENTENCE_END = re.compile(r"[.!?](?:\s|_|$)")
+
+
 def _undefined(row: Json) -> bool:
     """Whether a row's model says the build does not define its thing yet: kept in
     the export, left off the page."""
@@ -181,6 +187,9 @@ def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, Js
             fields += inside
     # A field saying only the row's own name repeats its heading.
     fields = [one for one in fields if not (one.get("after") == name and one.get("before", name) == name)]
+    renames = rule.get("rename")
+    fields = with_costs(fields, style_for(page.slug), None if row.kind == "added" else old, new, cells,
+                        {str(was): str(now) for was, now in renames.items()} if isinstance(renames, dict) else {})
     if row.kind == "changed" and not fields:
         return None
     if cells.changed and (levels := level_line(old, new)) is not None:
@@ -189,12 +198,14 @@ def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, Js
 
 
 def _heading(row: RowLine, page: Page, rule: Mapping[str, Json], whole: Json, cells: Cells) -> dict[str, str]:
-    """A row's name as the page draws it, and its picture where it has one."""
+    """A row's name as the page draws it, and its picture where it has one that is not of what it costs."""
     name = (
         _named(rule.get("name"), whole, row.key, cells.export)
         or _own_name(row, whole)
         or changes._display(row, heading_kind(style_for(page.slug)))
     )
+    if rule.get("first_sentence"):
+        name = _SENTENCE_END.split(name, maxsplit=1)[0]
     if not is_drawn(name):
         name = with_breaks(filled(_marked_by(rule, name, whole, row.key), whole)).replace("<br>", " ")
         if _ID.match(name) and (item := cells.names.item_name(name)) != name:
@@ -203,7 +214,9 @@ def _heading(row: RowLine, page: Page, rule: Mapping[str, Json], whole: Json, ce
     drawn = cells.picture(row.key, whole, name)
     if drawn.item:
         return {"name": template.inline("ItemDisplay", drawn.item)}
-    return {"name": name, "picture": drawn.file} if drawn.file else {"name": name}
+    if not drawn.file or drawn.file in {f"{cells.item_name(one)}.png" for one in paid_items(style_for(page.slug), whole)}:
+        return {"name": name}
+    return {"name": name, "picture": drawn.file}
 
 
 def own_page(name: str, repository: str, key: str, pictures: PictureIndex | None) -> str:
@@ -266,19 +279,22 @@ def system(
     export: Mapping[str, Json] | None = None,
     pictures: PictureIndex | None = None,
     names: Names = UNRESOLVED,
+    builds: tuple[str, str] = ("", ""),
 ) -> dict[str, Json] | None:
     """One repository's changes as the data page holds them, or ``None`` with none to show.
 
     Args:
         export: The newer build's data artefact, for a ``name`` rule naming another
             repository's row and for a row's place.
+        builds: The older and the newer build's labels, for a cost's own rule.
         pictures: The build's picture index, for each row's picture; ``None`` draws none.
     """
-    cells = Cells(page.slug, export=export or {}, pictures=pictures, names=names)
+    cells = Cells(page.slug, export=export or {}, pictures=pictures, names=names, builds=builds)
     out: dict[str, Json] = {"name": page.title}
     drawn = {key: [row for one in page.rows if one.kind == kind and (row := _row(one, page, repo, cells))]
              for kind, key in (("changed", "changed"), ("added", "new"), ("removed", "removed"))}
     _refills(drawn, page, repo, cells)
+    drawn["changed"] = renames_once(drawn["changed"])
     out |= {key: list(once) for key, rows in drawn.items() if (once := said_once(rows))}
     undecided |= cells.undecided
     if not any(key in out for key in ("changed", "new", "removed")):

@@ -299,9 +299,9 @@
 "untyped read" = 11
 
 ["subjects"."subjects/world_3/construction/salt_lick/salt_lick.py"]
-"formula" = 3
+"formula" = 2
 "lookup" = 1
-"method" = 4
+"method" = 3
 "untyped read" = 2
 
 ["subjects"."subjects/world_3/equinox/equinox.py"]

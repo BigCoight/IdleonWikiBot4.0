@@ -3,8 +3,7 @@
 `SaltLickRepo` holds each upgrade: its text, the material it costs (the
 screen's own column, two upgrades to each refinery salt), its base cost, its
 cost growth, its bonus per level and its most levels. **A level costs
-``floor(base * growth ** level)``** (the Salt Lick screen's own rule, drawn
-inline rather than in a code block, so no rules fact runs it): ``costFormula``
+``floor(base * growth ** level)``** (`SaltLick`'s declared cost): ``costFormula``
 writes it on ``L`` in the calculator gadget's language, and ``totalCost`` is
 that summed over every level.
 
@@ -19,27 +18,23 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki.cost_formula import check, number, total
+from idleonwikibot.core.wiki.costs import price_of
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_3.construction.salt_lick.salt_lick_repo import SaltLickRepo
 
 
-def cost_formula(base: float, growth: float) -> str:
-    """The cost of the next level at level ``L``: the screen's ``floor(base * growth^L)``."""
-    return check(f"floor({number(base)} * pow({number(growth)}, L))")
-
-
 def _upgrades(source: Source) -> list[dict[str, Any]]:
     out = []
     for one in source.repo(SaltLickRepo).as_list:
         base, growth, most = float(one.base_cost), float(one.cost_inc), int(one.max_level)
+        price = price_of(one)
         out.append({
             "text": str(one.desc), "material": source.item_name(str(one.item)),
             "perLevel": one.base_bonus, "maxLevel": most, "baseCost": base, "costGrowth": growth,
-            "costFormula": cost_formula(base, growth),
-            "totalCost": total(cost_formula(base, growth), 0, most),
+            "costFormula": price.formula,
+            "totalCost": price.total,
         })
     return out
 

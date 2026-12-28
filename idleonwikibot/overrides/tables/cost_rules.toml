@@ -1,0 +1,64 @@
+# CHECKED BY: `tests/test_costs.py`: each row names a declared cost, its periods neither overlap nor run backwards. Today's rule is checked on every build: by the rules fact its page prices through, else by `ported_rules.toml`.
+#
+# On which builds a declared cost (`Meta.costs`) holds, and the rule the older builds had.
+#
+# `[[cost]]` says the first build today's formula holds on. `[[earlier]]` is the formula of the
+# builds from `since` to `until`, both included. A build neither covers draws the cost's parts in
+# words and no total: its rule has not been read.
+#
+# The evidence is the rule's text in every archived bundle from `since` on, read with the names
+# the compiler shortens left out.
+#
+# WRITTEN BY CODE: no.
+
+# The Salt Lick screen's own line, `Math.floor(SaltLicks[i][2] * Math.pow(SaltLicks[i][5], SaltLick[i]))`,
+# is one text from the build that brought the Salt Lick.
+[[cost]]
+model = "SaltLick"
+since = "0.1.20"
+
+# `JadeUpgCost`: row 31's own factor is the newest build's; before it every row past 16 had the
+# factor by position; before that no row had a factor.
+[[cost]]
+model = "SneakingUpgrade"
+since = "1.23"
+
+[[earlier]]
+model = "SneakingUpgrade"
+since = "1.00"
+until = "1.22"
+formula = "ifless(16, {position}, pow(10, floor(2 * ({position} - 15))), ifequal({position}, 0, pow(10, 45), 1)) * {cost_base} * pow({cost_exponent}, L)"
+
+[[earlier]]
+model = "SneakingUpgrade"
+since = "0.2.00"
+until = "0.2.41"
+formula = "{cost_base} * pow({cost_exponent}, L)"
+
+# The price is the build's own `EmporiumCost`, run for each place: the row holds it whole.
+[[cost]]
+model = "JadeEmporiumUpgradeRow"
+label = "Price"
+since = "0.2.00"
+
+# `StampCostss`: the coins' growth is held at 1.05 or more; for one build at 1.2, and before it not at all.
+[[cost]]
+model = "StampData"
+since = "0.2.22b"
+
+[[earlier]]
+model = "StampData"
+since = "0.2.22a"
+until = "0.2.22a"
+formula = "{coin_cost_base} * pow(max(1.2, {coin_cost_growth} - L / (L + 5 * {upgrade_interval}) * 0.25), L * (10 / {upgrade_interval}))"
+
+[[earlier]]
+model = "StampData"
+since = "0.1.13"
+until = "0.2.22"
+formula = "{coin_cost_base} * pow({coin_cost_growth} - L / (L + 5 * {upgrade_interval}) * 0.25, L * (10 / {upgrade_interval}))"
+
+[[cost]]
+model = "StampData"
+label = "Cost to raise the max level"
+since = "0.1.13"

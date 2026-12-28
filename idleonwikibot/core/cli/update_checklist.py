@@ -193,7 +193,7 @@ def _ported(args: argparse.Namespace, found: update_day.Findings) -> None:
     resolved = bundle_for(Archive(args.archive_root), found.label)
     assert resolved.source is not None
     decipherer = Decipherer(found.label, bundle=resolved.source.data, sections_root=args.sections_root)
-    found.claims += ported_rules.contradicted(decipherer)
+    found.claims += ported_rules.contradicted(decipherer) + ported_rules.contradicted_handlers(decipherer)
 
 
 def _wiki_parts(args: argparse.Namespace, found: update_day.Findings) -> None:

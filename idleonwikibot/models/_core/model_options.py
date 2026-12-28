@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.field_reads import class_attributes, nearest_meta
 
 
@@ -25,6 +26,7 @@ class Options(BaseModel):
     qualify: str = ""
     drawn: str | None = None
     whole: bool = False
+    costs: tuple[Cost, ...] = ()
 
 
 #: Every key a ``Meta`` block may declare.

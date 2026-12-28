@@ -287,33 +287,37 @@ local function names(items)
 	return table.concat(said, ', ')
 end
 
--- What each new row holds, in a closed fold; a row alone is named beside it already.
-local function draw_values(parent, items)
-	local inside
-	for _, one in ipairs(items) do
-		local lines = {}
-		each_field(one.fields, {}, function(path, label, field)
-			for at = #path, 1, -1 do
-				label = joined(path[at], label)
-			end
-			table.insert(lines, field.after and label .. ': ' .. cell(field.after) or label)
-		end)
-		if #lines > 0 then
-			if not inside then
-				local head, content = fold(parent, 'hs-more', true)
-				head:wikitext('Values')
-				inside = content
-			end
-			if #items > 1 then
-				inside:tag('b'):wikitext(one.row)
-			end
-			inside:tag('div'):wikitext(table.concat(lines, '<br>'))
+-- What a new row holds, a value a line with its name in bold, or ``nil`` where it holds none.
+local function values(one)
+	local lines = {}
+	each_field(one.fields, {}, function(path, label, field)
+		for at = #path, 1, -1 do
+			label = joined(path[at], label)
 		end
+		label = "'''" .. label .. (field.after and ':' or '') .. "'''"
+		table.insert(lines, field.after and label .. ' ' .. cell(field.after) or label)
+	end)
+	return #lines > 0 and table.concat(lines, '<br>') or nil
+end
+
+-- Each new row named on the left, its values beside it; those that hold none, on one line.
+local function draw_new(parent, items, above)
+	local bare = {}
+	for _, one in ipairs(items) do
+		local held = values(one)
+		if held then
+			draw_row(parent, (above and above .. ': ' or '') .. "'''" .. one.row .. "''' (New)", nil, held)
+		else
+			table.insert(bare, one)
+		end
+	end
+	if #bare > 0 then
+		draw_row(parent, joined(above, #bare .. ' new'), nil, names(bare))
 	end
 end
 
--- A node's own changes: each changed value a row, then its new rows and its removed
--- rows on a line each. ``above`` names the node where no heading does.
+-- A node's own changes: each changed value a row, then each new row, then its removed
+-- rows on a line. ``above`` names the node where no heading does.
 local function draw_items(parent, items, above)
 	local by = { arrived = {}, new = {}, removed = {} }
 	for _, one in ipairs(items) do
@@ -333,16 +337,20 @@ local function draw_items(parent, items, above)
 		content:wikitext(names(by.arrived))
 	end
 	if #by.new > 0 then
-		draw_values(draw_row(parent, joined(above, #by.new .. ' new'), nil, names(by.new)), by.new)
+		draw_new(parent, by.new, above)
 	end
 	if #by.removed > 0 then
 		draw_row(parent, joined(above, #by.removed .. ' removed'), names(by.removed), nil)
 	end
 end
 
--- Whether a node is one line without a heading: its rows are all new, or all removed.
+-- Whether a node is one line without a heading: one new row, new rows without values, or
+-- rows all removed.
 local function one_line(tree)
 	for _, one in ipairs(tree.items) do
+		if one.kind == 'new' and #tree.items > 1 and values(one) then
+			return false
+		end
 		if one.by_hand or one.said or one.kind == 'changed' or one.kind ~= tree.items[1].kind then
 			return false
 		end

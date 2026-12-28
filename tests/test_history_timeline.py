@@ -306,3 +306,11 @@ def test_a_history_page_draws_every_build_whether_or_not_its_call_names_the_arti
     drawn = lua_modules.invoke("History", "history", {"page": page}, title="Spelunking/History", data=data)
     assert _builds(drawn) == ["1.23", "1.22"]
     assert "Every build" not in drawn
+
+
+def test_each_new_row_is_named_beside_its_values() -> None:
+    new: Json = [{"name": name, "key": name, "fields": [{"label": "Cost", "after": "1"}]} for name in ("Pick", "Lamp")]
+    build: Json = {"build": "1.23", "tables": [_table("Upgrade", new=new)]}
+    drawn = _drawn("", "Spelunking", _system([build]))
+    for name in ("Pick", "Lamp"):
+        assert f"<div>'''{name}''' (New)</div><div></div><div class=\"hs-new\">'''Cost:''' 1</div>" in drawn

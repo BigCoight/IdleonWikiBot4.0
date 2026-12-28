@@ -34,7 +34,7 @@ patterns = ['^Unread (column|value) [0-9]+$']
 texts = ["fillername", "desc", "name"]
 phrases = ["who knows", "not officially in the game"]
 # The game's text for an empty one: left off on either side.
-empty = ["blank420q", "PetNA", "blank"]
+empty = ["blank420q", "PetNA", "blank", "Name"]
 
 # How one system's rows read. Every key is optional.
 #   name    What a row is called where its key is an index: a format over the
@@ -52,6 +52,7 @@ empty = ["blank420q", "PetNA", "blank"]
 #           fills the place: another thing there is drawn as one that came and
 #           one that left.
 #   hide    Fields of this system only that a reader has no use for.
+#   first_sentence  True where the name is a game text whose first sentence says it.
 # Which upgrade lists the row most: the bot's own index.
 [readable.VaultCappedRepo]
 hide = ["Most listed"]
@@ -116,6 +117,13 @@ name = "Rank {rank}"
 [readable.SlabItemOrderRepo]
 title = "The Slab"
 hide = ["Display name"]
+
+# Two upgrades to each refinery salt: a row is its text, never the salt it costs.
+[readable.SaltLickRepo]
+name = "{desc}"
+first_sentence = true
+hide = ["Display name", "Base bonus"]
+rename = { "Desc" = "Description" }
 
 [readable.SneakingUpgradeRepo]
 hide = ["Width", "Height", "Position"]

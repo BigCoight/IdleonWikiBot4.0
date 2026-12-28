@@ -25,6 +25,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.wiki.costs import agreed
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.rule_formula import CostRead
@@ -162,10 +163,10 @@ NO_DISCOUNTS: dict[str, object] = {
 }
 
 
-def cost_formula(source: Source, position: int, base: float, growth: float) -> str:
-    """The cost of the upgrade at ``position``'s next level at level ``L``: ``JadeUpgCost``."""
-    lists = {"h": {"NinjaUpg": {position: {7: base, 8: growth}}}}
-    return COST.price(source, [position, 0], {**NO_DISCOUNTS, "CustomLists": lists}).formula
+def cost_formula(source: Source, one: SneakingUpgrade) -> str:
+    """The cost of an upgrade's next level at level ``L``: its declared cost, which ``JadeUpgCost`` gives too."""
+    lists = {"h": {"NinjaUpg": {one.position: {7: float(one.cost_base), 8: float(one.cost_exponent)}}}}
+    return agreed(COST, source, one, [one.position, 0], {**NO_DISCOUNTS, "CustomLists": lists})
 
 
 def _unlocks(source: Source, upgrade: int | None) -> dict[str, Any]:
@@ -254,15 +255,10 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
                 "perLevel": one.bonus_per_level,
                 "costBase": one.cost_base,
                 "costExponent": one.cost_exponent,
-                "costFormula": cost_formula(
-                    source,
-                    one.position if one.position is not None else position,
-                    float(one.cost_base),
-                    float(one.cost_exponent),
-                ),
+                "costFormula": cost_formula(source, one),
                 **_opening(one),
             }
-            for position, (_key, one) in enumerate(source.repo(SneakingUpgradeRepo).items())
+            for _key, one in source.repo(SneakingUpgradeRepo).items()
         ],
         "emporium": [
             {

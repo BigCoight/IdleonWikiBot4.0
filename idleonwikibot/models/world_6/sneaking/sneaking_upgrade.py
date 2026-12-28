@@ -6,6 +6,7 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import WordsInBonus
 from idleonwikibot.models._core.types import (
     Count,
@@ -58,6 +59,12 @@ class SneakingUpgrade(BonusCurved, WordsInBonus):
         width = 12
         match_on = "name"
         hide = ("position", "unlock_id")
+        #: ``JadeUpgCost`` with no discount; its factor is by the row's place in ``NinjaUpg``.
+        costs = (Cost(
+            formula="ifequal({position}, 31, pow(10, 55), ifless(16, {position}, pow(10, floor(2 * ({position} - 15))), "
+                    "ifequal({position}, 0, pow(10, 45), 1))) * {cost_base} * pow({cost_exponent}, L)",
+            currency="Jade Coin",
+        ),)
 
     def render(self) -> str:
         return self.name
