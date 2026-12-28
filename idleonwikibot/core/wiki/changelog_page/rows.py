@@ -17,6 +17,7 @@ from idleonwikibot.core.wiki.changelog_page.cost_lines import paid_items, with_c
 from idleonwikibot.core.wiki.changelog_page.curve_levels import level_line
 from idleonwikibot.core.wiki.changelog_page.fills import curve_of, filled, marked
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay, marking
+from idleonwikibot.core.wiki.changelog_page.renames import renames_once
 from idleonwikibot.core.wiki.changelog_page.slots import refilled
 from idleonwikibot.core.wiki.history.shapes import SIDES, Entry, objects, text
 from idleonwikibot.core.wiki.part import with_breaks
@@ -293,6 +294,7 @@ def system(
     drawn = {key: [row for one in page.rows if one.kind == kind and (row := _row(one, page, repo, cells))]
              for kind, key in (("changed", "changed"), ("added", "new"), ("removed", "removed"))}
     _refills(drawn, page, repo, cells)
+    drawn["changed"] = renames_once(drawn["changed"])
     out |= {key: list(once) for key, rows in drawn.items() if (once := said_once(rows))}
     undecided |= cells.undecided
     if not any(key in out for key in ("changed", "new", "removed")):

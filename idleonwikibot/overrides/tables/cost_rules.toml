@@ -35,6 +35,12 @@ since = "0.2.00"
 until = "0.2.41"
 formula = "{cost_base} * pow({cost_exponent}, L)"
 
+# The price is the build's own `EmporiumCost`, run for each place: the row holds it whole.
+[[cost]]
+model = "JadeEmporiumUpgradeRow"
+label = "Price"
+since = "0.2.00"
+
 # `StampCostss`: the coins' growth is held at 1.05 or more; for one build at 1.2, and before it not at all.
 [[cost]]
 model = "StampData"

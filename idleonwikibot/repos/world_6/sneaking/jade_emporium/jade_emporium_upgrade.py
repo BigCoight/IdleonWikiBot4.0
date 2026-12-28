@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import WordsInBonus
 from idleonwikibot.models._core.types import Count, Numeric
 from idleonwikibot.models.world_6.sneaking.jade_emporium.jade_emporium_upgrade import (
@@ -24,7 +25,9 @@ class JadeEmporiumUpgradeRow(JadeEmporiumUpgradeModel, WordsInBonus):
     price: Numeric | None = None
 
     class Meta(JadeEmporiumUpgradeModel.Meta):
-        hide = ("image_id", "position")
+        #: The shop charges by the place, never by the row's own two cost columns.
+        hide = ("image_id", "position", "cost", "cost_multiplier")
+        costs = (Cost(formula="{price}", currency="Jade Coin", label="Price"),)
 
 
 class JadeEmporiumUpgrade(Combined[JadeEmporiumUpgradeRow]):

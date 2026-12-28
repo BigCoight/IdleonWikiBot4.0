@@ -18,14 +18,14 @@ class Cost(BaseModel):
     Use when:
         A row holds its cost in several columns (a base and a growth, a material).
     Not when:
-        The cost needs another row or the player's state, or the row holds a price already worked out.
+        The cost needs another row or the player's state.
     Example:
         ``Cost(formula="floor({base_cost} * pow({cost_inc}, L))", paid_in="item", levels="max_level")``.
     """
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    #: In the calculator gadget's language, a field of the row in braces.
+    #: In the calculator gadget's language, a field of the row in braces; one with no ``L`` is a price paid once.
     formula: str
     #: The field holding the item paid; else ``currency`` names what every row is paid in.
     paid_in: str | None = None

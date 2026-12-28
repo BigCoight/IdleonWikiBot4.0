@@ -39,6 +39,7 @@ AGREED_AT = bot_parameter((0, 1, 25, 100), why="the first two, one between and a
 
 #: What each bracket does to how deep a formula's text is.
 _DEPTH = {"(": 1, ")": -1}
+_LEVEL = re.compile(r"\bL\b")
 _BUILD = re.compile(r"\d+(?:\.\d+){1,2}[a-z]?")
 _NUMBER = re.compile(r"(?<![\w.^|])\d+(?:\.\d+)?(?![\w.])")
 
@@ -149,7 +150,11 @@ def _grouped(part: str) -> str:
 
 
 def _notated(found: re.Match[str]) -> str:
-    return _amount(float(found[0])) if float(found[0]) >= LONG else found[0]
+    """A long number in the wiki's notation, in brackets where it is raised to a power: ``(1 Q)^Level``."""
+    if float(found[0]) < LONG:
+        return found[0]
+    amount = _amount(float(found[0]))
+    return f"({amount})" if found.string.startswith("^", found.end()) else amount
 
 
 def said(formula: str) -> str:
@@ -175,7 +180,7 @@ def _amount(value: float) -> str:
 
 def drawn(model: type[Model], cost: Cost, values: Mapping[str, Json], build: str, paid: str) -> str:
     """One side of a cost: what is paid (``paid``, already drawn) times its formula, and beneath it the total to the
-    most levels, or the cost at each of :data:`COMPARED_AT`; ``""`` where the row does not hold it."""
+    most levels, or the cost at each of :data:`COMPARED_AT`. A price paid once is its amount alone. ``""`` where the row does not hold it."""
     rule = rule_on(model, cost, build)
     if rule is None:
         parts = [f"{words(name).lower()} {values[name]}" for name in cost.parts
@@ -184,8 +189,10 @@ def drawn(model: type[Model], cost: Cost, values: Mapping[str, Json], build: str
     found = priced(cost, values, rule)
     if found is None:
         return ""
+    if _LEVEL.search(found.formula) is None:
+        return f"{paid} × {_amount(at(found.formula, 0))}"
     summed = found.total
-    beneath = (f"Total to max: {_amount(summed)}" if summed is not None
-               else "<br>".join(f"At level {level}: {_amount(value)}" for level in COMPARED_AT
-                                if math.isfinite(value := at(found.formula, level))))
-    return f"{paid} × <code>{said(found.formula)}</code><br>{beneath}"
+    beneath = [f"Total to max: {_amount(summed)}"] if summed is not None else [
+        f"At level {level}: {_amount(value)}" for level in COMPARED_AT
+        if math.isfinite(value := at(found.formula, level))]
+    return "<br>".join((f"{paid} × <code>{said(found.formula)}</code>", *beneath))

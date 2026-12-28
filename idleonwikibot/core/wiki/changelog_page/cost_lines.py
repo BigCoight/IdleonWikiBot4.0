@@ -12,6 +12,10 @@ from idleonwikibot.core.wiki.changelog_page.cells import Cells
 from idleonwikibot.core.wiki.history.shapes import Entry, objects, text
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.cost import Cost
+from idleonwikibot.overrides.constants import wiki_choice
+
+#: The currencies the wiki's ``Template:Icons`` draws by their own name.
+PICTURED = wiki_choice(("Jade Coin",), why="a currency is drawn with its picture, as its own page draws it")
 
 #: A field of the row as either side holds it.
 type Values = Mapping[str, Json]
@@ -64,7 +68,9 @@ def paid_items(style: RowStyle, row: Json) -> set[str]:
 def _paid(cost: Cost, values: Values, cells: Cells) -> str:
     """What is paid, as the page draws it: the item with its picture, or the currency's name."""
     item = _item(cost, values)
-    return template.inline("ItemDisplay", cells.item_name(item)) if item else cost.currency
+    if item:
+        return template.inline("ItemDisplay", cells.item_name(item))
+    return f"{template.inline('Icons', cost.currency, '24px')} {cost.currency}" if cost.currency in PICTURED else cost.currency
 
 
 def _line(cost: Cost, one: _Holder, cells: Cells) -> Entry | None:
