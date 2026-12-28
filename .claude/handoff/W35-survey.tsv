@@ -1,0 +1,1565 @@
+repository	place	field	changed	new or removed	mark	build	row	before	after
+AchievementRepo	Account / Achievements	Rewards	43	274		0.1.30a	Powdered Neutronium	*STEAM EXCLUSIVE &*25 gems &*3 '2hr time candy'	*STEAM EXCLUSIVE &*15 gems &*3 '2hr time candy'
+AchievementRepo	Account / Achievements	Description	16	274		0.1.55	Hairy Ice Comb	Manually loot 1000 floof poofs, melty cubes, and moustache c	Manually loot 1000 floof poofs, melty cubes, and moustache c
+AchievementRepo	Account / Achievements	Arcade ball bonus	2	22		0.1.40	Obols Oh Boy!		2
+AchievementRepo	Account / Achievements	Quantity	1	274		0.1.51	Anothervil Expansion	20	1
+AchievementRepo	Account / Achievements	Name	1	0	one change, several rows	0.1.79	Too Cute To Live	To Cute To Live	Too Cute To Live
+CharacterSlotRepo	Account / Character Slots	Family level required	26	0		0.1.20	Slot 7	9999	470
+DailyGiftCodeRepo	Account / Daily Gifts	Reward	0	6		1.26	DOGGIEFTW		10 Event PTS & 5 Arcade Cosmic Balls & 2 Arcade Omega Balls
+DailyGiftMiscRewardRepo	Account / Daily Gifts	Chance	0	1		1.26	Gem or Arcade Ball		0.5
+DailyGiftMiscRewardRepo	Account / Daily Gifts	First least	0	1		1.26	Gem or Arcade Ball		10
+DailyGiftMiscRewardRepo	Account / Daily Gifts	First most	0	1		1.26	Gem or Arcade Ball		5000
+DailyGiftMiscRewardRepo	Account / Daily Gifts	Second least	0	1		1.26	Gem or Arcade Ball		1
+DailyGiftMiscRewardRepo	Account / Daily Gifts	Second most	0	1		1.26	Gem or Arcade Ball		1000
+DailyGiftMiscRewardRepo	Account / Daily Gifts	First	0	1	one change, several rows	1.26	Gem or Arcade Ball		PremiumGem
+DailyGiftMiscRewardRepo	Account / Daily Gifts	Second	0	1	one change, several rows	1.26	Gem or Arcade Ball		Arcade Ball
+DailyGiftPlushieRepo	Account / Daily Gifts	Level #	0	39		1.26	Mushie		+x $
+DailyGiftPlushieRepo	Account / Daily Gifts	Rarity	0	4		1.26	Mushie		3
+DailyGiftSetRepo	Account / Daily Gifts	Bonus #	0	16		1.26	Diggy Diggy Hat set		Mining Efficiency
+DailyGiftSetRepo	Account / Daily Gifts	Plushie #	0	8	value no reader can compare	1.26	Diggy Diggy Hat set		Plushie3
+DailyGiftSetRepo	Account / Daily Gifts	Colour step #	0	8		1.26	Diggy Diggy Hat set		1000
+DailyGiftSetRepo	Account / Daily Gifts	Top plushie	0	2	value no reader can compare	1.26	Diggy Diggy Hat set		Plushie4
+DailyGiftSetRepo	Account / Daily Gifts	Nametag	0	2		1.26	Diggy Diggy Hat set		{{ItemDisplay|Evermine Nametag}}
+DailyGiftSetRepo	Account / Daily Gifts	Cape	0	2		1.26	Diggy Diggy Hat set		{{ItemDisplay|Haven Pickaxe}}
+DailyGiftSetRepo	Account / Daily Gifts	Hat	0	2		1.26	Diggy Diggy Hat set		{{ItemDisplay|Diggy Diggy Hat}}
+DailyGiftSetRepo	Account / Daily Gifts	Misc	0	2		1.26	Diggy Diggy Hat set		Misc
+GemShopEvolvingBundleRepo	Account / Gem Shop	Gems	0	18		1.05	JELLY JOY PACK:		2500
+GemShopEvolvingBundleRepo	Account / Gem Shop	Pet crystals	0	18		1.05	JELLY JOY PACK:		800
+GemShopEvolvingBundleRepo	Account / Gem Shop	Price dollars	0	18		1.05	JELLY JOY PACK:		7
+GemShopEvolvingBundleRepo	Account / Gem Shop	Companion id	0	18	value no reader can compare	1.05	JELLY JOY PACK:		w7b5
+GemShopEvolvingBundleRepo	Account / Gem Shop	Companion	0	17		1.05	JELLY JOY PACK:		52
+GemShopItemRepo	Account / Gem Shop	Description	39	831		0.1.14	NEWBIE CARD PACK	Contains 3 cards from any set in the game. Has a 15% chance 	Contains 3 cards from any set in the game, other than world 
+GemShopItemRepo	Account / Gem Shop	Max purchases	32	695		0.1.20	DAILY TELEPORTS	5	7
+GemShopItemRepo	Account / Gem Shop	Cost	27	825		0.1.20	REGULAR TALENT RESET	150	200
+GemShopItemRepo	Account / Gem Shop	Cost increment	9	148	cost in pieces	0.1.21	OBOL ALTAR SPACE	25	50
+GemShopItemRepo	Account / Gem Shop	Shop name	8	0		0.1.22b	OBOL STORAGE SPACE	OBOL ALTAR SPACE	OBOL STORAGE SPACE
+GemShopItemRepo	Account / Gem Shop	Item	0	838		0.1.20	ETERNAL CARD PACK		{{ItemDisplay|Eternal Card Pack}}
+GemShopItemRepo	Account / Gem Shop	Quantity	0	408		0.1.20	ETERNAL CARD PACK		1
+GemShopItemRepo	Account / Gem Shop	Tab	0	105		0.1.20	ETERNAL CARD PACK		Usables
+GuildBonus	Account / Guild Bonuses	Name	1	0	one change, several rows	0.1.20	Wait A Minute	later when I	Wait A Minute
+GuildBonus	Account / Guild Bonuses	Bonus	0	6		0.1.20	Make or Break		+{30 × level ÷ (50 + level)}% Production Rate in Town Skills
+GuildBonus	Account / Guild Bonuses	Scaling	0	6	one change, several rows	0.1.20	Make or Break		approaches 30, half of it at level 50 (decay)
+GuildBonus	Account / Guild Bonuses	Req level	0	6		0.1.20	Make or Break		10
+GuildBonus	Account / Guild Bonuses	Gp base cost	0	6	cost in pieces	0.1.20	Make or Break		30
+GuildBonus	Account / Guild Bonuses	Gp increase	0	6	cost in pieces	0.1.20	Make or Break		100
+GuildBonus	Account / Guild Bonuses	Max level	0	3		0.1.20	Make or Break		50
+GuildTaskRepo	Account / Guild Bonuses	Quantity	6	8		0.1.22d	Choppin Minigame Score	40	20
+GuildTaskRepo	Account / Guild Bonuses	Guild points	0	8		0.1.22c	Claim 5+ Hour AFK gain		30
+TaskShopUpgradeRepo	Account / Merit Shops	Description #	20	30		0.1.21	1st, 3rd purchase give +1 Build Slot,	Monsters now drop Obols. +5% drop	1st, 3rd purchase give +1 Build Slot,
+TaskShopUpgradeRepo	Account / Merit Shops	Max level	12	31		0.1.14	Boosts Max Lv. to {5 per level} For the 'Gobl	6	10
+TaskShopUpgradeRepo	Account / Merit Shops	Reward	8	29	value no reader can compare	0.1.14	Boosts Max Lv. to {5 per level} For the 'Gobl	TalentBook1	TaskSbb1
+TaskShopUpgradeRepo	Account / Merit Shops	Bonus per level	4	25	one change, several rows	0.1.21	+{2 per level} Max possible Lv of Talent book	1	2
+TaskShopUpgradeRepo	Account / Merit Shops	Level text	4	5	one change, several rows	0.1.40	Unlocks recipe to craft Chizoar {1 + 0 per le	Pants Torso Helmet Axe Bow Staff Pendant	Shoes Pants Torso Helmet Pendant SoldOut
+TaskShopUpgradeRepo	Account / Merit Shops	Cost	3	31		0.1.21	1st, 3rd purchase give +1 Build Slot,	1	3
+TaskShopUpgradeRepo	Account / Merit Shops	Monsters > Monsters #	2	0	value no reader can compare	0.1.51	All Blunder Hills Monsters respawn +{2 per le		mushR
+TaskShopUpgradeRepo	Account / Merit Shops	Recipes	2	0	value no reader can compare	0.1.86	Unlocks recipe to craft Kattle {1 + 0 per lev		1) EquipmentShoes36 · 2) EquipmentPants27 · 3) EquipmentShir
+TaskShopUpgradeRepo	Account / Merit Shops	Requires task	1	5		0.1.30c	Refinery Salt Costs don't scale beyond	1	0
+TaskShopUpgradeRepo	Account / Merit Shops	Required task	1	5		0.1.30c	Refinery Salt Costs don't scale beyond	2	0
+TaskShopUpgradeRepo	Account / Merit Shops	Required task count	1	5		0.1.30c	Refinery Salt Costs don't scale beyond	5	0
+TaskShopUpgradeRepo	Account / Merit Shops	Shop	0	30		0.1.14	+{30 per level}% higher chance for Minibosses		1
+PetMartBundleRepo	Account / Pet Mart	Name	9	0	one change, several rows	1.26	CRYOLOGY PACK	JELLY JOY PACK:	CRYOLOGY PACK
+PetMartBundleRepo	Account / Pet Mart	Pet	9	0		1.26	CRYOLOGY PACK	Jellofish	Cryosnake
+PetMartBundleRepo	Account / Pet Mart	Gems	9	0		1.26	CRYOLOGY PACK	2500	1000
+PetMartBundleRepo	Account / Pet Mart	Crystals	9	0		1.26	CRYOLOGY PACK	800	500
+PetMartBundleRepo	Account / Pet Mart	Price dollars	9	0		1.26	CRYOLOGY PACK	7	4
+CompanionRepo	Account / Pets	Second description	94	10		1.20	[[File:King Doot Idle.gif|36px|link=Pets]] [[		All Divinities count as Active, and 1.25x Divinity PTS gain
+CompanionRepo	Account / Pets	Second bonus	93	10		1.20	[[File:King Doot Idle.gif|36px|link=Pets]] [[		1
+CompanionRepo	Account / Pets	Upgrade cost	90	10		1.20	[[File:King Doot Idle.gif|36px|link=Pets]] [[		3000
+CompanionRepo	Account / Pets	Tournament power plus	87	10		1.20	[[File:King Doot Idle.gif|36px|link=Pets]] [[		240
+CompanionRepo	Account / Pets	Tournament power	59	137		1.05	[[File:King Doot Idle.gif|36px|link=Pets]] [[	140	165
+CompanionRepo	Account / Pets	Pool	34	37	raw column	1.05	[[File:Glunko Supreme Idle.gif|36px|link=Pets		4
+CompanionRepo	Account / Pets	Group	34	0	raw column	1.05	[[File:Glunko Supreme Idle.gif|36px|link=Pets		Spectacular Pets
+CompanionRepo	Account / Pets	Description	28	133		1.04b	[[File:Crystal Custard Idle.gif|36px|link=Pet	+100% Drop Rate and Exp from monsters	+100% Drop Rate and Class Exp
+CompanionRepo	Account / Pets	Bundle	16	3	raw column	1.09	[[File:Cool Bird Idle.gif|36px|link=Pets]] [[		bon c
+CompanionRepo	Account / Pets	Bonus	15	137		1.06	[[File:Pirate Deckhand Idle.gif|36px|link=Pet	1	15
+CompanionRepo	Account / Pets	Display name	1	0	one change, several rows	1.07	[[File:Valenslime Idle.gif|36px|link=Pets]] [	Valentslime	Valenslime
+CompanionRepo	Account / Pets	Recycle crystals	0	136		1.04c	[[File:Santas Little Helper Idle.gif|36px|lin		100
+CompanionRepo	Account / Pets	Released	0	1	value no reader can compare	1.26	[[File:Ore Muncher Idle.gif|36px|link=Pets]] 		True
+TaskRepo	Account / Tasks	Thresholds #	28	0		0.1.22c	Star Spangled Bookworm	2	1
+TaskRepo	Account / Tasks	Thresholds > Thresholds #	24	0		0.1.40	Chill Out Big Boy!	7	5
+TaskRepo	Account / Tasks	Second line	19	61	raw column	0.1.14	Road to Max Damage		1 0 The most damage you've ever done in one hit is x!
+TaskRepo	Account / Tasks	Level text	11	7	one change, several rows	0.1.14	Twilight Tombstone	Defeat Efaunt without playing his ribs like a xylophone, tem	Defeat Efaunt without playing his ribs like a xylophone, tem
+TaskRepo	Account / Tasks	Description	6	71		0.1.22c	Worship my Skill A	Defeat x Goblins in Tower Defence. Goblin, more like Gonelin	Defeat x Glublins in Tower Defence. Good, they're ugly anywa
+TaskRepo	Account / Tasks	Targets > Targets #	5	0	value no reader can compare	0.1.71	Cracking Eggs		w4b4
+TaskRepo	Account / Tasks	Name	1	0	one change, several rows	0.1.21a	Achivement Inuit	Achivement Eskimo	Achivement Inuit
+TaskRepo	Account / Tasks	Points base	0	71		0.1.21	Why so Salty?		15
+TaskRepo	Account / Tasks	Thresholds	0	71		0.1.21	Why so Salty?		1) 25 · 2) 150 · 3) 600 · 4) 2500 · 5) 7000 · 6) 25000 · 7) 
+TaskRepo	Account / Tasks	Group	0	67	raw column	0.1.21	Why so Salty?		2
+TaskRepo	Account / Tasks	Targets	0	2		0.1.55	Dishin' Out Some Meals		1) 0 · 2) 2 · 3) 7 · 4) 13 · 5) 22 · 6) 31 · 7) 38 · 8) 48 ·
+TomeLineRepo	Account / Tome	Total value	32	132	one change, several rows	0.2.06	Total Tasks Completed	400	470
+TomeLineRepo	Account / Tome	Key quantity	27	132		0.2.06	Total Tasks Completed	400	470
+TomeLineRepo	Account / Tome	Description	9	51		0.2.12	Total Land Rank	No, this isn't out yet. Weekly updates tho fr.	Land Ranks are from the Farming skill, in World 6. Unlocked 
+TomeLineRepo	Account / Tome	Explanation	8	51	one change, several rows	0.2.12	Total Land Rank	No, this isn't out yet. Weekly updates tho fr.	Land Ranks are from the Farming skill, in World 6. Unlocked 
+TomeLineRepo	Account / Tome	Scaling	3	132	one change, several rows	0.2.37	Best Wisdom Monument Round	decay	linearToMax
+TomeLineRepo	Account / Tome	Name	2	0	one change, several rows	0.2.12	Familiars Owned in Summoning	Familiars Owned	Familiars Owned in Summoning
+TomeLineRepo	Account / Tome	Decimal display	0	1	raw column	0.2.04	Highest Drop Rarity Multi		1
+VaultUpgradeRepo	Account / Upgrade Vault	Unlock requirement	37	93		0.2.28	Fish Knowledge	1000	960
+VaultUpgradeRepo	Account / Upgrade Vault	Description	7	94		0.2.29	Vault Mastery	{1 + 0.01 per level}x higher bonuses from most Vault Upgrade	{1 + 0.01 per level}x higher bonuses from all the Vault Upgr
+VaultUpgradeRepo	Account / Upgrade Vault	Description #	6	57		0.2.29	Monster Tax	Total Coin bonus from all sources:~x	Total Coin Bonus from<br>all<br>sources;~x
+VaultUpgradeRepo	Account / Upgrade Vault	Base cost	4	94	cost in pieces	1.00	Evolving Talent	60	90
+VaultUpgradeRepo	Account / Upgrade Vault	Filler #	4	20	raw column	0.2.29	Beeg Forge	2	0
+VaultUpgradeRepo	Account / Upgrade Vault	Hints #	4	0		1.00f	Carry Capacity	Seriously, craft the Max Carry Bags at the anvil whenever yo	This bonus INCREASES for every ore you mine! It also counts 
+VaultUpgradeRepo	Account / Upgrade Vault	Max level	2	94		1.00f	Mining Payday$	40	100
+VaultUpgradeRepo	Account / Upgrade Vault	Value	1	94		1.05	Major Discount	1	4
+VaultUpgradeRepo	Account / Upgrade Vault	Bonus curve	1	5		1.05	Major Discount	{1 per level}	{4 per level}
+VaultUpgradeRepo	Account / Upgrade Vault	At level #	1	0	one change, several rows	1.05	Major Discount	80	320
+VaultUpgradeRepo	Account / Upgrade Vault	Cost scaling	0	94	cost in pieces	0.2.27	Bigger Damage		1.025
+VaultUpgradeRepo	Account / Upgrade Vault	Has tooltip	0	32	raw column; value no reader can compare	0.2.27	Natural Talent		True
+VaultUpgradeRepo	Account / Upgrade Vault	Hints	0	29		0.2.27	Natural Talent		1) These talent points are just for the 1st Tab.
+VaultUpgradeRepo	Account / Upgrade Vault	Cost multiplier	0	28	cost in pieces	1.08	Speedy Sailing		1.1
+VaultUpgradeRepo	Account / Upgrade Vault	Mastery	0	18		1.08	Speedy Sailing		89
+CardSetRepo	Cards / Card Sets	Scaling	21	5	one change, several rows	0.1.20	Hard Resources	6	4
+CardSetRepo	Cards / Card Sets	Bonus	18	5		0.1.20	Hard Resources	x% Dmg, Drop, and EXP	x% Skill AFK Gain Rate
+CardSetRepo	Cards / Card Sets	Image	17	5	raw column; value no reader can compare	0.1.20	Hard Resources	CardSet26.png	CardSet5.png
+CardRepo	Cards / Cards	Category	300	0		0.1.20	Lustre Ore Card	Medium Resources	Hard Resources
+CardRepo	Cards / Cards	Effect	30	205		0.1.20	Sheepie Card	+{10 per level}% Money from Monsters	+{3 per level}% Defence from Equipment
+CardRepo	Cards / Cards	Bonus	27	205		0.1.20	Crabcake Card	6	5
+CardRepo	Cards / Cards	At level # · # · # · #	27	0	one change, several rows	0.1.20	Crabcake Card	600 · 6000 · 60000 · 600000	500 · 5000 · 50000 · 500000
+CardRepo	Cards / Cards	Tier requirement	20	205		0.1.20	Sheepie Card	1.5	11
+CardRepo	Cards / Cards	Display name	11	0	one change, several rows	0.1.21	Mamooth Card	mamooth Card	Mamooth Card
+DeathNoteMonsterRepo	Enemies / Deathnote	Display name	1	0	one change, several rows	0.1.21	{{MonsterDisplay|Mamooth}}	mamooth	Mamooth
+DeathNoteMonsterRepo	Enemies / Deathnote	World	0	108		0.1.20	{{MonsterDisplay|Green Mushroom}}		1
+EnemyRepo	Enemies / Enemies	Drops > Drops #	814	0		0.1.20	{{MonsterDisplay|Sheepie}}	{{Coindisplay|10}} ({{Chancedisplay|0.5}})	{{Coindisplay|180}} ({{Chancedisplay|0.5}})
+EnemyRepo	Enemies / Enemies	Boss hp bar	198	1	raw column; value no reader can compare	0.1.56	{{MonsterDisplay|Fire Forge}}		False
+EnemyRepo	Enemies / Enemies	Defence	156	290		0.1.14	{{MonsterDisplay|Poop}}	120	100
+EnemyRepo	Enemies / Enemies	Monster hp total	141	290		0.1.20	{{MonsterDisplay|Dedotated Ram}}	250000	1250000
+EnemyRepo	Enemies / Enemies	Damages #	137	0		0.1.14	{{MonsterDisplay|Wood Mushroom}}	100	75
+EnemyRepo	Enemies / Enemies	Map data > Portal requirements #	85	0		0.1.14	{{MonsterDisplay|Red Mushroom}}		0
+EnemyRepo	Enemies / Enemies	Respawn time	69	266		0.1.20	{{MonsterDisplay|Dedotated Ram}}	40	35
+EnemyRepo	Enemies / Enemies	Boss > Attacks > Damage	69	0		0.1.40	{{MonsterDisplay|Chizoar}}	1250	3200
+EnemyRepo	Enemies / Enemies	Drops > Drops > Drops #	55	0		0.1.56	{{MonsterDisplay|Radiant Amarok}}	{{ItemDisplay|Magic Meatloaf}} ({{Chancedisplay|0.05}})	10x {{ItemDisplay|Magic Meatloaf}} ({{Chancedisplay|0.05}})
+EnemyRepo	Enemies / Enemies	Display name	47	0	one change, several rows	0.1.21	{{MonsterDisplay|Mamooth}}	mamooth	Mamooth
+EnemyRepo	Enemies / Enemies	Name	47	0	one change, several rows	0.1.21	{{MonsterDisplay|Mamooth}}	mamooth	Mamooth
+EnemyRepo	Enemies / Enemies	Drops > Display name	36	0	one change, several rows	0.1.21	{{MonsterDisplay|Mamooth}}	mamooth	Mamooth
+EnemyRepo	Enemies / Enemies	Exp given	29	290		0.1.14	{{MonsterDisplay|Poop}}	255	220
+EnemyRepo	Enemies / Enemies	Boss > Defence	23	0		0.1.20	{{MonsterDisplay|Efaunt}}	775	550
+EnemyRepo	Enemies / Enemies	Boss > Health	22	0		0.1.40	{{MonsterDisplay|Chizoar}}	25000000	40000000
+EnemyRepo	Enemies / Enemies	Boss > Exp	16	0		0.1.40b	{{MonsterDisplay|Chaotic Chizoar}}	200000	10000000
+EnemyRepo	Enemies / Enemies	Boss > Attacks > Attacks # > Damage	15	0		0.2.37	{{MonsterDisplay|Emperor}}		1000
+EnemyRepo	Enemies / Enemies	Boss > Attacks > Attacks # > Name	15	0	one change, several rows	0.2.37	{{MonsterDisplay|Emperor}}		Spinning Blades!
+EnemyRepo	Enemies / Enemies	Move speed	14	220		0.1.20	{{MonsterDisplay|Moonmoon}}	5	4
+EnemyRepo	Enemies / Enemies	Map data > Name	9	0	one change, several rows	0.1.20	{{MonsterDisplay|Bloodbone}}		Hell Hath Frozen Over
+EnemyRepo	Enemies / Enemies	Boss > Keys	9	0		0.1.56	{{MonsterDisplay|Radiant Amarok}}	9999	30
+EnemyRepo	Enemies / Enemies	Boss > Display name	7	0	one change, several rows	0.1.56	{{MonsterDisplay|Radiant Amarok}}	Nightmare Amarok	Radiant Amarok
+EnemyRepo	Enemies / Enemies	Map data > World	2	0		0.1.20	{{MonsterDisplay|Bloodbone}}		Frostbite Tundra
+EnemyRepo	Enemies / Enemies	Map data > Portal requirements	2	0		0.1.20	{{MonsterDisplay|Bloodbone}}		1) 0
+EnemyRepo	Enemies / Enemies	Damages > Damages #	2	0		0.2.27	{{MonsterDisplay|Green Mushroom}}		0
+EnemyRepo	Enemies / Enemies	Map data > Portal requirements > Portal requirements #	2	0		1.00	{{MonsterDisplay|Bored Bean}}	40	120
+EnemyRepo	Enemies / Enemies	Special type	1	85	raw column	0.1.57a	{{MonsterDisplay|Boop}}		a
+EnemyRepo	Enemies / Enemies	Map data > Display name	1	0	one change, several rows	0.1.21	{{MonsterDisplay|Mamooth}}	mamooth	Mamooth
+EnemyRepo	Enemies / Enemies	Boss > Damage	1	0		0.1.50	{{MonsterDisplay|Chizoar}}	2900	3500
+EnemyRepo	Enemies / Enemies	Drops	0	1023		0.1.14	{{MonsterDisplay|Egggulyte}}		{{Coindisplay|69}} ({{Chancedisplay|0.5}})
+EnemyRepo	Enemies / Enemies	Afk type	0	290	raw column	0.1.14	{{MonsterDisplay|Egggulyte}}		FIGHTING
+EnemyRepo	Enemies / Enemies	Type	0	290		0.1.14	{{MonsterDisplay|Egggulyte}}		Monster
+EnemyRepo	Enemies / Enemies	Damages	0	290		0.1.14	{{MonsterDisplay|Egggulyte}}		1000
+EnemyRepo	Enemies / Enemies	Map data	0	218		0.1.50	{{MonsterDisplay|Purp Mushroom}}		Hyperion Nebula
+EnemyRepo	Enemies / Enemies	Boss	0	84		0.1.20	{{MonsterDisplay|Chizoar}}		25000000
+EnemyRepo	Enemies / Enemies	Exp type	0	62	raw column	0.1.20	{{MonsterDisplay|Wispy Tree}}		3
+TempestGearRepo	Enemies / Enemies	On maps # > Name	5	0	one change, several rows	1.05	Tempest Bow of Dust		Jellofish Fields
+TempestGearRepo	Enemies / Enemies	Maps	4	14		1.05	Tempest Bow of Dust	8 to 252	8 to 319
+TempestGearRepo	Enemies / Enemies	On maps # > Number	4	0	raw column	1.05	Tempest Bow of Dust		319
+TempestGearRepo	Enemies / Enemies	On maps # > World	4	0		1.05	Tempest Bow of Dust		Shimmerfin Deep
+TempestGearRepo	Enemies / Enemies	Weapon power	1	14		1.05	Tempest Bow of Dust	15 to 80	15 to 87
+TempestGearRepo	Enemies / Enemies	Stoned weapon power	1	14		1.05	Tempest Bow of Dust	75 to 140	75 to 147
+TempestGearRepo	Enemies / Enemies	On maps	0	198		1.00e	Tempest Bow of Dust		8
+TempestGearRepo	Enemies / Enemies	Misc roll	0	84		1.00e	Tempest Bow of Dust		UQ1val
+TempestGearRepo	Enemies / Enemies	Power roll	0	35		1.00e	Tempest Bow of Dust		Weapon Power
+TempestGearRepo	Enemies / Enemies	Item	0	14		1.00e	Tempest Bow of Dust		{{ItemDisplay|Tempest Bow of Dust}}
+TempestGearRepo	Enemies / Enemies	Kind	0	14	raw column	1.00e	Tempest Bow of Dust		weapon
+TempestGearRepo	Enemies / Enemies	Misc	0	14		1.00e	Tempest Bow of Dust		20% Extra Dust
+TempestGearRepo	Enemies / Enemies	Slots	0	14		1.00e	Tempest Bow of Dust		5
+TempestGearRepo	Enemies / Enemies	Misc bonus	0	14		1.00e	Tempest Bow of Dust		15 to 50
+TempestGearRepo	Enemies / Enemies	Stone	0	14		1.00e	Tempest Bow of Dust		{{ItemDisplay|Tempest Bow Stone 10 PCT}}
+TempestGearRepo	Enemies / Enemies	Stoned misc bonus	0	14		1.00e	Tempest Bow of Dust		265 to 300
+TempestGearRepo	Enemies / Enemies	Base misc	0	14		1.00e	Tempest Bow of Dust		20
+TempestGearRepo	Enemies / Enemies	Stone name	0	14		1.00e	Tempest Bow of Dust		Tempest Bow Stone 10 PCT
+TempestGearRepo	Enemies / Enemies	Stone power	0	14		1.00e	Tempest Bow of Dust		12
+TempestGearRepo	Enemies / Enemies	Stone misc	0	14		1.00e	Tempest Bow of Dust		50
+TempestGearRepo	Enemies / Enemies	Base power	0	7		1.00e	Tempest Bow of Dust		20
+TempestGearRepo	Enemies / Enemies	On maps #	0	3		1.00e	Tempest Ring of Defense		58
+EventShopUpgradeRepo	Events / Event Shop	Price	17	70		0.2.28	Stamp Stack	20	30
+EventShopUpgradeRepo	Events / Event Shop	Description	2	70		0.2.24a	Village Encouragement	All Villagers in World 5 Camp get +50% EXP Gain	All Villagers in World 5 Camp get 1.25x EXP Gain
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > Chance	196	0		0.1.75	Quest42	0.4749	
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > Quantity	150	0		0.1.75	Quest42	1	
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > Items	141	0	value no reader can compare	0.1.75	Quest42	1) Quest43	
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count # > Quantity	59	0		0.2.38	{{ItemDisplay|Summer Cooler}}	1	
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > Items > Items #	46	0		0.1.82c	Quest75	{{ItemDisplay|Cherry Choco}}	{{ItemDisplay|Chogg Nog}}
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count # > Counts # > Start	42	0		0.2.38	{{ItemDisplay|Summer Cooler}}	1	
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count # > Counts # > To	42	0		0.2.38	{{ItemDisplay|Summer Cooler}}	1399	
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > Items #	39	0		0.1.82c	Quest75	{{ItemDisplay|Bubbulyte Card}}	{{ItemDisplay|Mistleberries}}
+EventBoxIdleTableRepo	Events / Events	Rows > Chance	38	0		0.1.82c	Quest75	0.09901	0.101
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count # > Start	21	0		0.2.38	{{ItemDisplay|Summer Cooler}}	1400	
+EventBoxIdleTableRepo	Events / Events	Rows > Items #	20	0		0.2.34b	{{ItemDisplay|Anniversary Box}}	{{ItemDisplay|Apple Launch Hat}}	{{ItemDisplay|Celebration Mane}}
+EventBoxIdleTableRepo	Events / Events	Spawns > Spawns # > Chance	14	0		0.1.55	{{ItemDisplay|Goldegg Capsule}}	0.015	0.03
+EventBoxIdleTableRepo	Events / Events	Spawns > Spawns # > Monster	14	0		0.1.55	{{ItemDisplay|Goldegg Capsule}}	King Doot	Dilapidated Slush
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > Amount > Low	14	0		0.1.82b	Quest40		3
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > Amount > High	14	0		0.1.82b	Quest40		6
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count > By count # > Amount > Low	14	0		0.1.82c	Quest75		7
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count > By count # > Amount > High	14	0		0.1.82c	Quest75		9
+EventBoxIdleTableRepo	Events / Events	Opening # > Map	12	0	raw column	0.1.89	Quest50		166
+EventBoxIdleTableRepo	Events / Events	Rare > At > At # > Count	10	0		0.1.75	Quest42	5	
+EventBoxIdleTableRepo	Events / Events	Rare > At > At # > Chance	10	0		0.1.75	Quest42	0.03918	
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count > By count # > Counts # > Start	9	0		0.1.82c	Quest75		1
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count > By count # > Counts # > To	9	0		0.1.82c	Quest75		400
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > Amount > Quantity	6	0		0.2.38	{{ItemDisplay|Summer Cooler}}	1	
+EventBoxIdleTableRepo	Events / Events	Rows > Items > Items #	6	0		1.13	{{ItemDisplay|Anniversary Box}}		{{ItemDisplay|Small Experience Balloon}}
+EventBoxIdleTableRepo	Events / Events	Milestones # > Start	5	0		0.2.24	Quest85	500	
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count # > Amount > Low	5	0		0.2.38	{{ItemDisplay|Summer Cooler}}	2	
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count # > Amount > High	5	0		0.2.38	{{ItemDisplay|Summer Cooler}}	3	
+EventBoxIdleTableRepo	Events / Events	Spawns > Chance	4	0		0.1.55	{{ItemDisplay|Goldegg Capsule}}	0.82	0.37
+EventBoxIdleTableRepo	Events / Events	Milestones # > Items	4	0	value no reader can compare	0.2.24	Quest85	1) EquipmentNametag10	
+EventBoxIdleTableRepo	Events / Events	Milestones # > Quantity	4	0		0.2.24	Quest85	1	
+EventBoxIdleTableRepo	Events / Events	Milestones # > To	4	0		0.2.24	Quest85	599	
+EventBoxIdleTableRepo	Events / Events	Opening > Map	4	0	raw column	0.2.31	Quest39		42
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count > By count #	4	0		0.2.38	{{ItemDisplay|Summer Cooler}}	counts: (start 1, to 1399), amount quantity 1	counts: (start 1, to 499), amount low 5, high 9
+EventBoxIdleTableRepo	Events / Events	Milestones # > Items #	4	0		1.06	{{ItemDisplay|Choco Box}}	{{ItemDisplay|Giant Rose}}	{{ItemDisplay|Sweet Chocolate Nametag}}
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > High	3	0		0.1.82c	Quest75	6	5
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count > By count # > After	3	0		0.1.82c	Quest75		500
+EventBoxIdleTableRepo	Events / Events	Milestones # > Once	3	0	value no reader can compare	0.2.24	Quest85	True	
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count #	3	0		0.2.38	{{ItemDisplay|Summer Cooler}}	counts: (start 1400), amount quantity 2	counts: (start 1, to 499), amount quantity 1
+EventBoxIdleTableRepo	Events / Events	Once # > Items	2	0	value no reader can compare	0.1.22d	Quest49		1) CardsY0 · 2) CardsY1 · 3) CardsY2 · 4) CardsY3 · 5) Cards
+EventBoxIdleTableRepo	Events / Events	Once # > Quantity	2	0		0.1.22d	Quest49		5
+EventBoxIdleTableRepo	Events / Events	Rare > Item	2	0		0.1.75	Quest42	{{ItemDisplay|Bunny Ears}}	
+EventBoxIdleTableRepo	Events / Events	Rare > Every	2	0		0.1.75	Quest42	5	
+EventBoxIdleTableRepo	Events / Events	Rare > Below	2	0		0.1.75	Quest42	1000	
+EventBoxIdleTableRepo	Events / Events	Rare > One in	2	0		0.1.75	Quest42	3000	
+EventBoxIdleTableRepo	Events / Events	Rare > Hits	2	0		0.1.75	Quest42	19	
+EventBoxIdleTableRepo	Events / Events	Rare > Base	2	0	one change, several rows	0.1.75	Quest42	500	
+EventBoxIdleTableRepo	Events / Events	Rare > Step	2	0		0.1.75	Quest42	3	
+EventBoxIdleTableRepo	Events / Events	Rare > Floor	2	0		0.1.75	Quest42	1	
+EventBoxIdleTableRepo	Events / Events	Rare > Adds	2	0		0.1.75	Quest42	1000	
+EventBoxIdleTableRepo	Events / Events	Rare > After won	2	0		0.1.75	Quest42	0.0003333	
+EventBoxIdleTableRepo	Events / Events	Opening # > Scene	2	0		0.1.75	Quest44	Colosseum	
+EventBoxIdleTableRepo	Events / Events	Rows # > By count > By count #	2	0		0.2.24	Quest85	counts: (start 301, to 499), amount low 3, high 5	counts: (start 301, to 600), amount low 3, high 5
+EventBoxIdleTableRepo	Events / Events	Rows > By count > By count #	2	0		1.24	{{ItemDisplay|Halloween Treat}}	counts: (start 1, to 400), amount low 8, high 10	counts: (start 1, to 250), amount low 15, high 20
+EventBoxIdleTableRepo	Events / Events	Rare > Certain from	1	0		0.1.75	Quest42	165	
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count > By count # > Start	1	0		0.2.34b	{{ItemDisplay|Anniversary Box}}	601	
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count > By count # > Counts > Counts # > Start	1	0		0.2.38	{{ItemDisplay|Summer Cooler}}		500
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count > By count # > Counts > Counts # > To	1	0		0.2.38	{{ItemDisplay|Summer Cooler}}		699
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count > By count # > Counts > After	1	0		0.2.38	{{ItemDisplay|Summer Cooler}}		700
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > Low	1	0		0.2.38	{{ItemDisplay|Summer Cooler}}	2	1
+EventBoxIdleTableRepo	Events / Events	Rows # > Items #	1	0	value no reader can compare	1.00e	Quest85	EquipmentHats1116	{{ItemDisplay|Goldberry}}
+EventBoxIdleTableRepo	Events / Events	Rows > High	1	0		1.13	{{ItemDisplay|Anniversary Box}}	3	5
+EventBoxIdleTableRepo	Events / Events	Rows > By count #	1	0		1.19	{{ItemDisplay|Summer Cooler}}	counts: (start 500, to 699); (after 700), amount low 3, high	counts: (after 500), amount low 3, high 5
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count # > Counts > Counts # > Start	1	0		1.19	{{ItemDisplay|Summer Cooler}}	500	
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count # > Counts > Counts # > To	1	0		1.19	{{ItemDisplay|Summer Cooler}}	699	
+EventBoxIdleTableRepo	Events / Events	Rows > Rows # > By count # > Counts > After	1	0		1.19	{{ItemDisplay|Summer Cooler}}	700	
+EventBoxIdleTableRepo	Events / Events	Rows	0	1407	value no reader can compare	0.1.14	{{ItemDisplay|Egg Capsule}}		1) Quest43
+EventBoxIdleTableRepo	Events / Events	Rare	0	76		0.1.14	{{ItemDisplay|Egg Capsule}}		{{ItemDisplay|Bunny Ears}}
+EventBoxIdleTableRepo	Events / Events	Milestones #	0	39	value no reader can compare	0.1.82b	Quest75		1) EquipmentNametag5
+EventBoxIdleTableRepo	Events / Events	Spawns	0	36		0.1.14	Quest43		Floofie
+EventBoxIdleTableRepo	Events / Events	Spawned	0	22		0.1.14	Quest43		1
+EventBoxIdleTableRepo	Events / Events	Opening #	0	7		0.1.14	Quest43		Colosseum
+EventBoxIdleTableRepo	Events / Events	Spawn counts	0	6		0.1.22	{{ItemDisplay|Beach Oyster}}		1
+EventBoxIdleTableRepo	Events / Events	Spawns #	0	2		0.1.75b	{{ItemDisplay|Lovey Dovey Letter}}		Valenslime
+EventBoxTableRepo	Events / Events	Rows > Rows # > Chance	186	0		0.1.75	Quest42	0.4749	
+EventBoxTableRepo	Events / Events	Rows > Rows # > Quantity	140	0		0.1.75	Quest42	1	
+EventBoxTableRepo	Events / Events	Rows > Rows # > Items	131	0	value no reader can compare	0.1.75	Quest42	1) Quest43	
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count # > Quantity	59	0		0.2.38	{{ItemDisplay|Summer Cooler}}	1	
+EventBoxTableRepo	Events / Events	Rows > Rows # > Items > Items #	46	0		0.1.82c	Quest75	{{ItemDisplay|Cherry Choco}}	{{ItemDisplay|Chogg Nog}}
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count # > Counts # > Start	42	0		0.2.38	{{ItemDisplay|Summer Cooler}}	1	
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count # > Counts # > To	42	0		0.2.38	{{ItemDisplay|Summer Cooler}}	1399	
+EventBoxTableRepo	Events / Events	Rows > Rows # > Items #	39	0		0.1.82c	Quest75	{{ItemDisplay|Bubbulyte Card}}	{{ItemDisplay|Mistleberries}}
+EventBoxTableRepo	Events / Events	Rows > Chance	38	0		0.1.82c	Quest75	0.09901	0.101
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count # > Start	21	0		0.2.38	{{ItemDisplay|Summer Cooler}}	1400	
+EventBoxTableRepo	Events / Events	Rows > Items #	20	0		0.2.34b	{{ItemDisplay|Anniversary Box}}	{{ItemDisplay|Apple Launch Hat}}	{{ItemDisplay|Celebration Mane}}
+EventBoxTableRepo	Events / Events	Spawns > Spawns # > Chance	14	0		0.1.55	{{ItemDisplay|Goldegg Capsule}}	0.015	0.03
+EventBoxTableRepo	Events / Events	Spawns > Spawns # > Monster	14	0		0.1.55	{{ItemDisplay|Goldegg Capsule}}	King Doot	Dilapidated Slush
+EventBoxTableRepo	Events / Events	Rows > Rows # > Amount > Low	14	0		0.1.82b	Quest40		3
+EventBoxTableRepo	Events / Events	Rows > Rows # > Amount > High	14	0		0.1.82b	Quest40		6
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count > By count # > Amount > Low	14	0		0.1.82c	Quest75		7
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count > By count # > Amount > High	14	0		0.1.82c	Quest75		9
+EventBoxTableRepo	Events / Events	Opening # > Map	12	0	raw column	0.1.89	Quest50		166
+EventBoxTableRepo	Events / Events	Rare > At > At # > Count	10	0		0.1.75	Quest42	5	
+EventBoxTableRepo	Events / Events	Rare > At > At # > Chance	10	0		0.1.75	Quest42	0.03918	
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count > By count # > Counts # > Start	9	0		0.1.82c	Quest75		1
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count > By count # > Counts # > To	9	0		0.1.82c	Quest75		400
+EventBoxTableRepo	Events / Events	Rows > Rows # > Amount > Quantity	6	0		0.2.38	{{ItemDisplay|Summer Cooler}}	1	
+EventBoxTableRepo	Events / Events	Rows > Items > Items #	6	0		1.13	{{ItemDisplay|Anniversary Box}}		{{ItemDisplay|Small Experience Balloon}}
+EventBoxTableRepo	Events / Events	Milestones # > Start	5	0		0.2.24	Quest85	500	
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count # > Amount > Low	5	0		0.2.38	{{ItemDisplay|Summer Cooler}}	2	
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count # > Amount > High	5	0		0.2.38	{{ItemDisplay|Summer Cooler}}	3	
+EventBoxTableRepo	Events / Events	Spawns > Chance	4	0		0.1.55	{{ItemDisplay|Goldegg Capsule}}	0.82	0.37
+EventBoxTableRepo	Events / Events	Milestones # > Items	4	0	value no reader can compare	0.2.24	Quest85	1) EquipmentNametag10	
+EventBoxTableRepo	Events / Events	Milestones # > Quantity	4	0		0.2.24	Quest85	1	
+EventBoxTableRepo	Events / Events	Milestones # > To	4	0		0.2.24	Quest85	599	
+EventBoxTableRepo	Events / Events	Opening > Map	4	0	raw column	0.2.31	Quest39		42
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count > By count #	4	0		0.2.38	{{ItemDisplay|Summer Cooler}}	counts: (start 1, to 1399), amount quantity 1	counts: (start 1, to 499), amount low 5, high 9
+EventBoxTableRepo	Events / Events	Milestones # > Items #	4	0		1.06	{{ItemDisplay|Choco Box}}	{{ItemDisplay|Giant Rose}}	{{ItemDisplay|Sweet Chocolate Nametag}}
+EventBoxTableRepo	Events / Events	Once # > Items	3	0	value no reader can compare	0.1.22d	Quest49		1) CardsY0 · 2) CardsY1 · 3) CardsY2 · 4) CardsY3 · 5) Cards
+EventBoxTableRepo	Events / Events	Once # > Quantity	3	0		0.1.22d	Quest49		5
+EventBoxTableRepo	Events / Events	Rows > Rows # > High	3	0		0.1.82c	Quest75	6	5
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count > By count # > After	3	0		0.1.82c	Quest75		500
+EventBoxTableRepo	Events / Events	Milestones # > Once	3	0	value no reader can compare	0.2.24	Quest85	True	
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count #	3	0		0.2.38	{{ItemDisplay|Summer Cooler}}	counts: (start 1400), amount quantity 2	counts: (start 1, to 499), amount quantity 1
+EventBoxTableRepo	Events / Events	Rare > Item	2	0		0.1.75	Quest42	{{ItemDisplay|Bunny Ears}}	
+EventBoxTableRepo	Events / Events	Rare > Every	2	0		0.1.75	Quest42	5	
+EventBoxTableRepo	Events / Events	Rare > Below	2	0		0.1.75	Quest42	1000	
+EventBoxTableRepo	Events / Events	Rare > One in	2	0		0.1.75	Quest42	3000	
+EventBoxTableRepo	Events / Events	Rare > Hits	2	0		0.1.75	Quest42	19	
+EventBoxTableRepo	Events / Events	Rare > Base	2	0	one change, several rows	0.1.75	Quest42	500	
+EventBoxTableRepo	Events / Events	Rare > Step	2	0		0.1.75	Quest42	3	
+EventBoxTableRepo	Events / Events	Rare > Floor	2	0		0.1.75	Quest42	1	
+EventBoxTableRepo	Events / Events	Rare > Adds	2	0		0.1.75	Quest42	1000	
+EventBoxTableRepo	Events / Events	Rare > After won	2	0		0.1.75	Quest42	0.0003333	
+EventBoxTableRepo	Events / Events	Opening # > Scene	2	0		0.1.75	Quest44	Colosseum	
+EventBoxTableRepo	Events / Events	Rows # > By count > By count #	2	0		0.2.24	Quest85	counts: (start 301, to 499), amount low 3, high 5	counts: (start 301, to 600), amount low 3, high 5
+EventBoxTableRepo	Events / Events	Rows > By count > By count #	2	0		1.24	{{ItemDisplay|Halloween Treat}}	counts: (start 1, to 400), amount low 8, high 10	counts: (start 1, to 250), amount low 15, high 20
+EventBoxTableRepo	Events / Events	Once while event	1	1	value no reader can compare	0.1.75	Quest70	True	False
+EventBoxTableRepo	Events / Events	Rare > Certain from	1	0		0.1.75	Quest42	165	
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count > By count # > Start	1	0		0.2.34b	{{ItemDisplay|Anniversary Box}}	601	
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count > By count # > Counts > Counts # > Start	1	0		0.2.38	{{ItemDisplay|Summer Cooler}}		500
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count > By count # > Counts > Counts # > To	1	0		0.2.38	{{ItemDisplay|Summer Cooler}}		699
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count > By count # > Counts > After	1	0		0.2.38	{{ItemDisplay|Summer Cooler}}		700
+EventBoxTableRepo	Events / Events	Rows > Rows # > Low	1	0		0.2.38	{{ItemDisplay|Summer Cooler}}	2	1
+EventBoxTableRepo	Events / Events	Rows # > Items #	1	0	value no reader can compare	1.00e	Quest85	EquipmentHats1116	{{ItemDisplay|Goldberry}}
+EventBoxTableRepo	Events / Events	Rows > High	1	0		1.13	{{ItemDisplay|Anniversary Box}}	3	5
+EventBoxTableRepo	Events / Events	Rows > By count #	1	0		1.19	{{ItemDisplay|Summer Cooler}}	counts: (start 500, to 699); (after 700), amount low 3, high	counts: (after 500), amount low 3, high 5
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count # > Counts > Counts # > Start	1	0		1.19	{{ItemDisplay|Summer Cooler}}	500	
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count # > Counts > Counts # > To	1	0		1.19	{{ItemDisplay|Summer Cooler}}	699	
+EventBoxTableRepo	Events / Events	Rows > Rows # > By count # > Counts > After	1	0		1.19	{{ItemDisplay|Summer Cooler}}	700	
+EventBoxTableRepo	Events / Events	Rows	0	1407	value no reader can compare	0.1.14	{{ItemDisplay|Egg Capsule}}		1) Quest43
+EventBoxTableRepo	Events / Events	Rare	0	76		0.1.14	{{ItemDisplay|Egg Capsule}}		{{ItemDisplay|Bunny Ears}}
+EventBoxTableRepo	Events / Events	Milestones #	0	39	value no reader can compare	0.1.82b	Quest75		1) EquipmentNametag5
+EventBoxTableRepo	Events / Events	Spawns	0	36		0.1.14	Quest43		Floofie
+EventBoxTableRepo	Events / Events	Spawned	0	22		0.1.14	Quest43		1
+EventBoxTableRepo	Events / Events	Opening #	0	7		0.1.14	Quest43		Colosseum
+EventBoxTableRepo	Events / Events	Spawn counts	0	6		0.1.22	{{ItemDisplay|Beach Oyster}}		1
+EventBoxTableRepo	Events / Events	Once #	0	2	value no reader can compare	0.1.61	Quest70		1) CardsY0 · 2) CardsY1 · 3) CardsY2 · 4) CardsY3 · 5) Cards
+EventBoxTableRepo	Events / Events	Spawns #	0	2		0.1.75b	{{ItemDisplay|Lovey Dovey Letter}}		Valenslime
+EventShopLineupRepo	Events / Events	Upgrade	80	18		1.00e	Bonus Points	Automated Mail	Bonus Points
+HintRepo	General / Hints	Name	80	0	one change, several rows	0.1.20	Multikill	Blah	Multikill
+HintRepo	General / Hints	Hint	56	10		0.1.14	Alchemy 1	In the BREWING TAB, you assign players to cauldrons to fill 	In the BREWING TAB, you assign players to cauldrons to fill 
+HintRepo	General / Hints	World	0	10		0.1.20	Blah		2
+HintRepo	General / Hints	Num	0	9	raw column	0.1.20	Blah		12
+AreaFeatureRepo	General / Maps	Area	2	68		1.26	Poop	Poopy Sewers	Ploppy Sewers
+AreaFeatureRepo	General / Maps	World	0	90		1.00e	Bort		Blunder Hills
+AreaFeatureRepo	General / Maps	Kind	0	90	raw column	1.00e	Bort		npc
+AreaFeatureRepo	General / Maps	Map	0	77	raw column	1.01	Zenelith		302
+AreaFeatureRepo	General / Maps	Skill	0	18		1.05	Plunder Cranny		SPELUNKING
+AreaFeatureRepo	General / Maps	Drop	0	18		1.05	Plunder Cranny		{{ItemDisplay|Chapter Five 'Sunken Plunder'}}
+AreaFeatureRepo	General / Maps	Name	0	9	one change, several rows	1.00e	Coastiolyte	Coastiolyte	
+AreaFeatureRepo	General / Maps	Exit	0	1		1.20	The Royal Castle		2
+AreaFeatureRepo	General / Maps	Side room	0	1	value no reader can compare	1.20	The Royal Castle		True
+RandomEventRewardRepo	General / Random Events	One in	0	7		0.1.73	EquipmentHats78		80
+RandomEventRewardRepo	General / Random Events	Boss	0	7		0.1.73	EquipmentHats78		Fallen Meteor
+RandomEventRewardRepo	General / Random Events	Event	0	5		0.1.73	EquipmentToolsHatchet11		1
+RandomEventRewardRepo	General / Random Events	Credit chance	0	5		0.1.73	EquipmentToolsHatchet11		0.016
+RandomEventRewardRepo	General / Random Events	Credit quantity	0	5		0.1.73	EquipmentToolsHatchet11		1
+RandomEventRewardRepo	General / Random Events	Flurbo chance	0	5		0.1.73	EquipmentToolsHatchet11		0.0025
+RandomEventRewardRepo	General / Random Events	Flurbo quantity	0	5		0.1.73	EquipmentToolsHatchet11		1
+SkillingNodeRepo	General / Skills	More items > More items #	48	0		0.2.29	Oak Tree	3200	1600
+SkillingNodeRepo	General / Skills	Defence	16	64		0.2.29	Oak Tree	20	10
+SkillingNodeRepo	General / Skills	First chance	16	64		0.2.29	Oak Tree	5	3
+SkillingNodeRepo	General / Skills	Every hit	16	64		0.2.29	Oak Tree	200	100
+SkillingNodeRepo	General / Skills	Areas #	1	0		1.26	Potty Rolls	Poopy Sewers	Ploppy Sewers
+SkillingNodeRepo	General / Skills	Skill	0	64		0.2.20	Copper		MINING
+SkillingNodeRepo	General / Skills	Exp	0	64		0.2.20	Copper		2
+SkillingNodeRepo	General / Skills	More items	0	64		0.2.20	Copper		1) 4000 · 2) 20250 · 3) 64000
+SkillingNodeRepo	General / Skills	Areas	0	64		0.2.20	Copper		1) Tunnels Entrance
+SkillingNodeRepo	General / Skills	Nest	0	14		0.2.20	Flies		Fly Nest
+SkillingNodeRepo	General / Skills	Name	0	14	one change, several rows	1.26	Sparkie Ore		Sparkie
+EquipmentSetRepo	Items / Equipment Sets	Armour #	1	0		1.00	EMPEROR_SET		{{ItemDisplay|Bramble of the Emperor}}
+EquipmentSetRepo	Items / Equipment Sets	Armour	0	19	value no reader can compare	0.2.37	COPPER_SET		1) EquipmentHats17 · 2) EquipmentShirts11 · 3) EquipmentPant
+EquipmentSetRepo	Items / Equipment Sets	Bonus value	0	19		0.2.37	COPPER_SET		60
+EquipmentSetRepo	Items / Equipment Sets	Description	0	19		0.2.37	COPPER_SET		+x% Mining and Chopping Efficiency
+EquipmentSetRepo	Items / Equipment Sets	Description wide	0	19		0.2.37	COPPER_SET		+x% Mining and Chopping Efficiency
+EquipmentSetRepo	Items / Equipment Sets	Tools	0	12	value no reader can compare	0.2.37	COPPER_SET		1) EquipmentTools2 · 2) EquipmentToolsHatchet3 · 3) FishingR
+EquipmentSetRepo	Items / Equipment Sets	Tools required	0	12		0.2.37	COPPER_SET		1
+EquipmentSetRepo	Items / Equipment Sets	Weapons	0	11	value no reader can compare	0.2.37	GOLD_SET		1) EquipmentPunching3 · 2) TestObj3 · 3) EquipmentBows5 · 4)
+EquipmentSetRepo	Items / Equipment Sets	Weapons required	0	11		0.2.37	GOLD_SET		1
+ItemEquipNoteRepo	Items / Items	Note	1	4		0.2.22	{{ItemDisplay|1 HR Time Candy}}	Because youre new, this candy will expire soon, so use it!	This candy will expire soon, so use it!
+ItemRepo	Items / Items	Recipe > Components > Components #	476	0		0.1.14	{{ItemDisplay|Leather Cap}}	75x {{ItemDisplay|Oak Logs}}	45x {{ItemDisplay|Oak Logs}}
+ItemRepo	Items / Items	Description	280	568		0.1.14	{{ItemDisplay|Armor Upgrade Stone G}}	Drag onto any Armor to apply. +1 Defence, +3 Random Stat. Su	Drag onto any Armor to apply. +4 Random Stat. Success Chance
+ItemRepo	Items / Items	Display name	266	0	one change, several rows	0.1.14	{{ItemDisplay|Lugi Bracket}}		Lugi Bracket
+ItemRepo	Items / Items	Recipe > Components #	265	0		0.1.14	{{ItemDisplay|Copper Helmet}}	75x {{ItemDisplay|Copper Bar}}	50x {{ItemDisplay|Copper Bar}}
+ItemRepo	Items / Items	Bonus	210	88		0.1.20b	{{ItemDisplay|Box Statue}}	%Accuracy	Trappin Power
+ItemRepo	Items / Items	Recipe > Unlock hint	199	0		0.1.23	{{ItemDisplay|Eco Friendly Oil}}		Found in the 'Unlocks' Tab in Tasks
+ItemRepo	Items / Items	Misc#	190	651		0.1.20	{{ItemDisplay|Blizzard Bow}}		5% Crit Damage
+ItemRepo	Items / Items	Members	175	20		0.2.37	{{ItemDisplay|Mark of Member}}		5
+ItemRepo	Items / Items	Set name	169	20		0.2.37	{{ItemDisplay|Mark of Member}}		Secret
+ItemRepo	Items / Items	Effect	169	20		0.2.37	{{ItemDisplay|Mark of Member}}		xx Gold Food effect
+ItemRepo	Items / Items	Drop chance	154	146		0.1.30	{{ItemDisplay|Green Mushroom Card}}		0.0001
+ItemRepo	Items / Items	Tools needed	139	14		0.2.37	{{ItemDisplay|Copper Helmet}}		1
+ItemRepo	Items / Items	Weapons needed	132	14		0.2.37	{{ItemDisplay|Gold Helmet}}		1
+ItemRepo	Items / Items	Sell price	130	1575		0.1.14	{{ItemDisplay|Sword Stamp}}	1	500
+ItemRepo	Items / Items	Level req to equip	108	704		0.1.14	{{ItemDisplay|The Ice Breaker}}	80	75
+ItemRepo	Items / Items	Recipe > Level req to craft	96	0		0.1.20	{{ItemDisplay|Dementia Helmet}}		36
+ItemRepo	Items / Items	Recipe > Exp given	67	0		0.1.20	{{ItemDisplay|Dementia Helmet}}		100000
+ItemRepo	Items / Items	Recipe > Craft number	55	0		0.1.20	{{ItemDisplay|Dementia Helmet}}		1
+ItemRepo	Items / Items	Recipe > Tab	50	0		0.1.20	{{ItemDisplay|Dementia Helmet}}		3
+ItemRepo	Items / Items	Agility	49	269		0.1.20	{{ItemDisplay|Blizzard Bow}}	13	15
+ItemRepo	Items / Items	Defence	49	237		0.1.14	{{ItemDisplay|Demon Horns}}	0	10000
+ItemRepo	Items / Items	Wisdom	44	248		0.1.20	{{ItemDisplay|The Ice Breaker}}	0	6
+ItemRepo	Items / Items	Strength	43	289		0.1.20	{{ItemDisplay|Enforced Slasher}}	12	11
+ItemRepo	Items / Items	Misc# value	42	71		1.02	{{ItemDisplay|Blubbery Icecream}}	6	8
+ItemRepo	Items / Items	Type	40	1565		0.1.20	{{ItemDisplay|Prosperous Pouch}}		Inventory
+ItemRepo	Items / Items	Stamp data > Material cost base	39	0	cost in pieces	0.1.20	{{ItemDisplay|Cool Diggy Tool Stamp}}	25	1
+ItemRepo	Items / Items	Level	35	94		0.1.20	{{ItemDisplay|Miniature Choppin Pouch}}	4	3
+ItemRepo	Items / Items	Stamp data > Coin cost base	32	0	cost in pieces	0.1.20	{{ItemDisplay|Violence Stamp}}	2500	10000
+ItemRepo	Items / Items	Statue data > Flair marble	32	0	raw column	1.20	{{ItemDisplay|Power Statue}}		0
+ItemRepo	Items / Items	Weapon power	28	392		0.1.20	{{ItemDisplay|Spriggly Storm}}	25	36
+ItemRepo	Items / Items	Luck	28	223		0.1.20	{{ItemDisplay|Void Imperium Kicks}}	7	9
+ItemRepo	Items / Items	Speed	26	209		0.1.14	{{ItemDisplay|Pharoah Bow}}	5	6
+ItemRepo	Items / Items	Stamp data > Material cost growth	25	0	cost in pieces	0.1.20	{{ItemDisplay|Violence Stamp}}	10	7
+ItemRepo	Items / Items	Craft category	24	43	raw column	0.1.22d	{{ItemDisplay|Woodsman Token}}		NPC
+ItemRepo	Items / Items	Stamp data > Coin cost growth	24	0	cost in pieces	0.1.20	{{ItemDisplay|Blover Stamp}}	1.42	1.39
+ItemRepo	Items / Items	Trap box > Times > Times #	23	0		0.1.20	{{ItemDisplay|Silkskin Traps}}	time 1200, qty x 1, exp x 1, shiny x 0	time 1200, qty x 1, exp x 0, shiny x 2
+ItemRepo	Items / Items	Upgrade slots left	22	278		0.1.20	{{ItemDisplay|Spriggly Storm}}	2	4
+ItemRepo	Items / Items	Skill power	21	58		0.1.20	{{ItemDisplay|Lustre Pickaxe}}	23	28
+ItemRepo	Items / Items	Stamp data > Bonus curve	19	0		0.1.20	{{ItemDisplay|Violence Stamp}}	{10 × level ÷ (50 + level)}	{1 per level}
+ItemRepo	Items / Items	Stamp data > Scaling	19	0	one change, several rows	0.1.20	{{ItemDisplay|Violence Stamp}}	approaches 10, half of it at level 50 (decay)	1 per level (add)
+ItemRepo	Items / Items	Stamp data > Material	19	0		0.1.20	{{ItemDisplay|Swag Swingy Tool Stamp}}	{{ItemDisplay|Iron Pickaxe}}	{{ItemDisplay|Copper Pickaxe}}
+ItemRepo	Items / Items	Stamp data > Upgrade text	17	0		0.1.21	{{ItemDisplay|Violence Stamp}}	xx% STR from Talents	xx STR
+ItemRepo	Items / Items	Stamp data > Effect	16	0		0.1.20	{{ItemDisplay|Violence Stamp}}	Pct STR	Base STR
+ItemRepo	Items / Items	Stamp data > Upgrade interval	12	0	cost in pieces	0.1.20	{{ItemDisplay|Violence Stamp}}	5	3
+ItemRepo	Items / Items	Item class	10	704		0.1.20	{{ItemDisplay|Cavern Trekkers}}	Warrior	All
+ItemRepo	Items / Items	Recipe > Display name	10	0	one change, several rows	0.1.30	{{ItemDisplay|Golden Net}}	Gilded Net	Golden Net
+ItemRepo	Items / Items	Level req to craft	8	673		0.1.20	{{ItemDisplay|Wax Skull}}	1	100
+ItemRepo	Items / Items	Max charge	8	8		0.1.20	{{ItemDisplay|Wax Skull}}	1	100
+ItemRepo	Items / Items	Fishing toolkit > Depth#	8	0		0.1.22	{{ItemDisplay|Silver Twine}}	0	20
+ItemRepo	Items / Items	Trap box > Times > Times # > Time	7	0		0.1.20	{{ItemDisplay|Silkskin Traps}}		72000
+ItemRepo	Items / Items	Trap box > Display name	6	0	one change, several rows	0.1.20	{{ItemDisplay|Cardboard Traps}}	Cardboard Trap	Cardboard Traps
+ItemRepo	Items / Items	Trap box > Times > Times # > Qty X	6	0		0.1.20	{{ItemDisplay|Silkskin Traps}}		20
+ItemRepo	Items / Items	Statue data > Bonus	6	0		0.1.20b	{{ItemDisplay|Box Statue}}	0.8	0.3
+ItemRepo	Items / Items	Statue data > Dk	6	0		0.1.20b	{{ItemDisplay|Box Statue}}	110	180
+ItemRepo	Items / Items	Trap box > Times > Times # > Shiny X	5	0		0.1.20	{{ItemDisplay|Silkskin Traps}}		30
+ItemRepo	Items / Items	Golden food data > Effect	5	0		0.1.20	{{ItemDisplay|Golden Kebabs}}	Increases Damage Dealt to all monsters by [%.	Increases Total Damage to all monsters by [%.
+ItemRepo	Items / Items	Statue data > Effect	5	0		0.1.20b	{{ItemDisplay|Box Statue}}	%@Accuracy	@Trappin Power
+ItemRepo	Items / Items	Statue data > Name	5	0	one change, several rows	0.1.20b	{{ItemDisplay|Box Statue}}	Bullseye	Box
+ItemRepo	Items / Items	Fishing toolkit > Fishing exp	4	0		0.1.22	{{ItemDisplay|Silver Twine}}	0	15
+ItemRepo	Items / Items	Kind	3	1575	raw column	0.1.20	{{ItemDisplay|Prosperous Pouch}}		Equip
+ItemRepo	Items / Items	Reach	3	165		0.1.20	{{ItemDisplay|Blizzard Bow}}	200	205
+ItemRepo	Items / Items	Golden food data > Amount	3	0		0.1.22	{{ItemDisplay|Golden Meat Pie}}	50	30
+ItemRepo	Items / Items	Fishing toolkit > Fishing power	3	0		0.1.22	{{ItemDisplay|Literal Elephant}}	5	6
+ItemRepo	Items / Items	Trap box > Times # > Time	2	0		0.1.20	{{ItemDisplay|Cardboard Traps}}		28800
+ItemRepo	Items / Items	Trap box > Times # > Exp X	2	0		0.1.20	{{ItemDisplay|Cardboard Traps}}		8
+ItemRepo	Items / Items	Fishing toolkit > Fishing speed	2	0		0.1.561	{{ItemDisplay|Gold Twine}}	0	6
+ItemRepo	Items / Items	Stamp data > Material text offset	2	0	raw column	0.2.00	{{ItemDisplay|Forge Stamp}}	3	0
+ItemRepo	Items / Items	Trap box > Times # > Qty X	1	0		0.1.20	{{ItemDisplay|Cardboard Traps}}		10
+ItemRepo	Items / Items	Trap box > Times > Times # > Exp X	1	0		0.1.50	{{ItemDisplay|Meaty Traps}}	120	
+ItemRepo	Items / Items	Fishing toolkit > Display name	1	0	one change, several rows	0.1.50	{{ItemDisplay|Scripticus Spoons}}	Spoons Lol	Scripticus Spoons
+ItemRepo	Items / Items	Recipe	0	1693		0.1.20	{{ItemDisplay|Mark of Member}}		1x {{ItemDisplay|Grandma Disguise}}
+ItemRepo	Items / Items	Stamp data	0	522		0.1.20	{{ItemDisplay|Hidey Box Stamp}}		{2 per level}
+ItemRepo	Items / Items	Trap box	0	129		0.1.20	{{ItemDisplay|Royal Traps}}		36000
+ItemRepo	Items / Items	Statue data	0	67		0.1.20	{{ItemDisplay|Box Statue}}		Bullseye
+ItemRepo	Items / Items	Family	0	65		0.1.22	{{ItemDisplay|Platinum STR Obol}}		STR
+ItemRepo	Items / Items	Rarity	0	65		0.1.22	{{ItemDisplay|Platinum STR Obol}}		Platinum
+ItemRepo	Items / Items	Skill	0	58		0.1.20	{{ItemDisplay|Void Imperium Pik}}		Mining
+ItemRepo	Items / Items	Tier	0	32		0.1.14	{{ItemDisplay|Easter Weapon Stone}}		Easter
+ItemRepo	Items / Items	Second bonus rolled	0	25	value no reader can compare	0.1.30	{{ItemDisplay|Simple Key Chain}}		True
+ItemRepo	Items / Items	Golden food data	0	24		0.1.20	{{ItemDisplay|Golden Ham}}		Increases Skill EXP earned from all skills by [%.
+VendorRepo	Items / Vendors	Stock > Quantity	68	0		0.1.14	Map 50 vendor	15	1
+VendorRepo	Items / Vendors	Stock # > Quantity	19	0		0.1.22	Map 27 vendor	1	2
+VendorRepo	Items / Vendors	Stock	0	89		0.1.50	Map 100 vendor		25000
+DialogueLineRepo	NPCs / NPCs	Text	145	103		0.1.14	Hey (Name), you should talk to Grasslands Gar	Hey (Name), you should talk to Grasslands Gary here and unlo	Hey (Name), you should talk to Grasslands Gary, he's the gre
+DialogueLineRepo	NPCs / NPCs	Speaker	0	405		0.1.20	There's a message engraved into the skull, it		Worship Totem
+DialogueLineRepo	NPCs / NPCs	Group	0	405	raw column	0.1.20	There's a message engraved into the skull, it		ActorEvents 53.init
+NpcRepo	NPCs / NPCs	Dialogue > Dialogue # > Text	358	0		0.1.20	Hoggindaz		Well, you're here now! Better get started before all those A
+NpcRepo	NPCs / NPCs	Dialogue > Text	194	0		0.1.20	Hoggindaz	The engraving on the side says 'High Power Hubble Telescope,	Hi! My name is Hoggi, and I am the mayor of Frostbite Tundra
+NpcRepo	NPCs / NPCs	Quests > Quests # > Rewards > Rewards #	169	0		0.1.20	Hoggindaz		1x {{ItemDisplay|1 HR Time Candy}}
+NpcRepo	NPCs / NPCs	Quests > Quests # > Text	126	0		0.1.20	Hoggindaz		First up, the Refinery! See that smoke machine up there? Go 
+NpcRepo	NPCs / NPCs	Dialogue > Dialogue # > Name	96	0		0.1.20	Hoggindaz		Turn ON for what???
+NpcRepo	NPCs / NPCs	Quests > Quests # > Inventory spaces needed	90	0		0.1.20	Hoggindaz		2
+NpcRepo	NPCs / NPCs	Quests > Quests # > Name	89	0		0.1.20	Hoggindaz		Turn ON for what???
+NpcRepo	NPCs / NPCs	Quests > Quests # > Difficulty	89	0		0.1.20	Hoggindaz		1
+NpcRepo	NPCs / NPCs	Quests > Quests # > Item requirements > Item requirements #	68	0		0.1.20	Lonely Hunter		200x {{ItemDisplay|Grass Leaf}}
+NpcRepo	NPCs / NPCs	Head > World	64	0		0.1.22	TP Pete		Blunder Hills
+NpcRepo	NPCs / NPCs	Dialogue # > Text	58	0		0.1.20	Iceland Irwin	Now hang on just a tick mate! I'm not messin' around when I 	Now hang on just a tick mate! I'm not messin' around when I 
+NpcRepo	NPCs / NPCs	Quests > Quests # > Custom requirements #	52	0		0.1.20	Hoggindaz		Take Samples: ≥ 2, counted from 0
+NpcRepo	NPCs / NPCs	Quests > Text	48	0		0.1.22	Fishpaste97	You haven't gotten past this map yet either? Oh... Hey can y	You haven't gotten past this map yet either? Oh... Anyway, c
+NpcRepo	NPCs / NPCs	Quests > Quests # > Custom requirements > Custom requirements #	45	0		0.1.20	Hoggindaz		Refinery Turned On: ≥ 1, counted from 0
+NpcRepo	NPCs / NPCs	Quests # > Text	42	0		0.1.21	Iceland Irwin	Hopefully Lava will change my dialogue before release!	If ya really wanna take on my tasks, ya gotta bring me back 
+NpcRepo	NPCs / NPCs	Quests > Quests # > Rewards #	40	0		0.1.20	Hoggindaz		3x {{ItemDisplay|Gem}}
+NpcRepo	NPCs / NPCs	Quests # > Rewards > Rewards #	37	0		0.1.21	Iceland Irwin	69x {{ItemDisplay|Gem}}	25x {{ItemDisplay|Gem}}
+NpcRepo	NPCs / NPCs	Quests > Quests # > Consume items	33	0	value no reader can compare	0.1.20	Lonely Hunter		True
+NpcRepo	NPCs / NPCs	Quests > Rewards > Rewards #	28	0		0.1.56	Scripticus		2x {{ItemDisplay|1 HR Time Candy}}
+NpcRepo	NPCs / NPCs	Quests > Quests # > Main story	27	0	value no reader can compare	0.1.20	Hoggindaz		True
+NpcRepo	NPCs / NPCs	Quests > Quests # > Item requirements #	20	0		0.1.22	Cactolyte		1x {{ItemDisplay|Pete the Peanut}}
+NpcRepo	NPCs / NPCs	Quests > Rewards #	20	0		0.1.40	Lonely Hunter	1x {{ItemDisplay|Colosseum Ticket}}	2x {{ItemDisplay|Colosseum Ticket}}
+NpcRepo	NPCs / NPCs	Quests > Main story	18	0	value no reader can compare	0.1.22	Carpetiem	False	True
+NpcRepo	NPCs / NPCs	Quests > Account wide	17	0	value no reader can compare	0.1.22b	Loveulyte	False	True
+NpcRepo	NPCs / NPCs	Quests > Quests # > Account wide	16	0	value no reader can compare	0.1.22b	Coastiolyte	False	True
+NpcRepo	NPCs / NPCs	Quests # > Account wide	12	0	value no reader can compare	0.1.22b	Obol Altar	False	True
+NpcRepo	NPCs / NPCs	Quests # > Inventory spaces needed	11	0		0.1.22	Dog Bone	1	2
+NpcRepo	NPCs / NPCs	Quests > Item requirements > Item requirements #	10	0		0.1.20	Djonnut	2000x {{ItemDisplay|Average Mana Potion}}	500x {{ItemDisplay|Average Mana Potion}}
+NpcRepo	NPCs / NPCs	Quests # > Name	10	0		0.1.22	Bandit Bob		The Desert Dungeon Prequest
+NpcRepo	NPCs / NPCs	Quests # > Rewards #	10	0		0.1.22	Bandit Bob		1x {{ItemDisplay|Bandit Bob Token}}
+NpcRepo	NPCs / NPCs	Quests # > Custom requirements > Custom requirements #	9	0		0.1.22	Goldric		Defeat Sandcastles: ≥ 18, counted from 0
+NpcRepo	NPCs / NPCs	Quests # > Item requirements > Item requirements #	9	0		0.2.26	Speccius	130x {{ItemDisplay|Kebab Sticks}}	100x {{ItemDisplay|Kebab Sticks}}
+NpcRepo	NPCs / NPCs	Quests # > Difficulty	8	0		0.1.22	Bandit Bob		2
+NpcRepo	NPCs / NPCs	Quests # > Item requirements #	7	0		0.1.21	Iceland Irwin	1x {{ItemDisplay|Melty Cube}}	250x {{ItemDisplay|Melty Cube}}
+NpcRepo	NPCs / NPCs	Quests # > Custom requirements #	7	0		0.1.22	Funguy		OR total score: ≥ 100, counted from 0
+NpcRepo	NPCs / NPCs	Quests > Item requirements #	6	0		0.1.22	Bushlyte	100x {{ItemDisplay|Peanut}}	50x {{ItemDisplay|Peanut}}
+NpcRepo	NPCs / NPCs	Quests > Custom requirements > Custom requirements #	4	0		0.1.20	Djonnut	Moonmen Touched: ≥ 30000, counted from 0	Moonmen Defeated: ≥ 10000, counted from 0
+NpcRepo	NPCs / NPCs	Quests > Custom requirements #	4	0		0.1.56	Glumlee	Upgrades Bought: ≥ 3, counted from 0	Upgrades Bought: ≥ 2, counted from 0
+NpcRepo	NPCs / NPCs	Dialogue # > Name	3	0		0.1.22c	Tiki Chief	Blame it on the Goblins	Blame it on the Glublins
+NpcRepo	NPCs / NPCs	Quests # > Consume items	2	0	value no reader can compare	0.1.30	Lord of the Hunt	True	False
+NpcRepo	NPCs / NPCs	Quests > Consume items	1	0	value no reader can compare	0.1.51	Papua Piggea	True	False
+NpcRepo	NPCs / NPCs	Quests # > Main story	1	0	value no reader can compare	1.05	Toobus Goobus		True
+NpcRepo	NPCs / NPCs	Quests	0	755		0.1.14	Egggulyte		Egg Shaped Lootboxes!
+NpcRepo	NPCs / NPCs	Dialogue	0	528		0.1.14	Egggulyte		'Hi!'<br>.<br>'Hey!'<br>.<br>'Huh?'
+NpcRepo	NPCs / NPCs	Head	0	258		0.1.14	Egggulyte		Blunder Hills
+NpcRepo	NPCs / NPCs	Quests #	0	73		0.1.55	Nebula Neddy		Task Requirement Affirmative
+NpcRepo	NPCs / NPCs	Dialogue #	0	19		1.00	Coralcave Prince		BRING MEEE THE PREEETY!?! GREEEN... BLUEEE... YEEELLOW... RE
+MainQuestRepo	NPCs / Quests	Main story > Main story #	22	0	raw column	0.1.40	Hoggindaz		25
+MainQuestRepo	NPCs / Quests	Main story #	3	0	raw column	0.1.22	Cowbo Jones		54
+MainQuestRepo	NPCs / Quests	Marker #	1	0	raw column	0.1.88	Whattso	-70	-21
+MainQuestRepo	NPCs / Quests	Marker	0	43	raw column	0.1.20	Hoggindaz		1) -8 · 2) 15
+MainQuestRepo	NPCs / Quests	Main story	0	43		0.1.20	Hoggindaz		1) 3 · 2) 7 · 3) 10 · 4) 15 · 5) 19
+MainQuestRepo	NPCs / Quests	Blue marker from	0	43		0.1.20	Hoggindaz		1) 99999
+QuestNameRepo	NPCs / Quests	Reclaimable	36	2	value no reader can compare	0.1.22d	Dress to Impress	False	True
+QuestNameRepo	NPCs / Quests	Name	4	0	one change, several rows	0.1.22c	Blame it on the Glublins	Blame it on the Goblins	Blame it on the Glublins
+QuestNameRepo	NPCs / Quests	Difficulty	2	197		0.1.30a	Perfect Progress Score	1	3
+QuestNameRepo	NPCs / Quests	Npc	0	197		0.1.14	Egg Shaped Lootboxes!		Egggulyte
+GameClassRepo	Talents / Family Bonuses	Family scaling	26	3	one change, several rows	0.1.22e	MAESTRO	1 per level (add)	approaches 6, half of it at level 100 (decay)
+GameClassRepo	Talents / Family Bonuses	Family bonus	18	3		0.1.22e	MAESTRO	MAESTRO	+{6 × level ÷ (100 + level)}% PRINTER SAMPLE SIZE
+GameClassRepo	Talents / Family Bonuses	Promotions #	17	0		0.1.561a	BARBARIAN	11	
+GameClassRepo	Talents / Family Bonuses	Bonus curve	10	2		0.1.561a	BLOOD BERSERKER		{25 × level ÷ (100 + level)}
+GameClassRepo	Talents / Family Bonuses	At level # · # · # · #	10	0	one change, several rows	0.1.22e	MAESTRO	100 · 1000 · 10000 · 100000	3 · 5.454545454545454 · 5.9405940594059405 · 5.9940059940059
+GameClassRepo	Talents / Family Bonuses	Account bonus level	4	3		0.2.26	DEATH BRINGER	69	129
+GameClassRepo	Talents / Family Bonuses	Account bonus	3	3		0.2.26	DEATH BRINGER	DEATH BRINGER	
+GameClassRepo	Talents / Family Bonuses	Second family scaling	0	3	one change, several rows	0.1.82	VOIDWALKER		txt(0, 0)
+GameClassRepo	Talents / Family Bonuses	Promotions	0	3		0.1.82	VOIDWALKER		1) 5
+TalentBookRepo	Talents / Talent Book Library	Max level	17	14		0.1.91	Tick Tock	104	204
+TalentBookRepo	Talents / Talent Book Library	Name	0	2	one change, several rows	0.2.24	Bored To Death	Bored To Death	
+TalentLibraryVipRepo	Talents / Talent Book Library	Membership required	0	2		1.00	ANCIENT MULTITOOL		500
+SuperTalent	Talents / Talents	Description	6	0		1.05	{{TalentDisplay|Animalistic Ferocity}}	+{8 × level ÷ (100 + level)} Weapon Power per power of 10 Pe	+{8 × level ÷ (100 + level)} Weapon Power per power of 10 Mo
+SuperTalent	Talents / Talents	Bonus	2	0		1.05	{{TalentDisplay|Animalistic Ferocity}}	+{8 × level ÷ (100 + level)} Wep Pow Based on Pet Pow	+{8 × level ÷ (100 + level)} Wep Pow Based on Mob Pow
+SuperTalent	Talents / Talents	Second	1	0	one change, several rows	1.05	{{TalentDisplay|Charge Syphon}}	100 base, plus 10 per level (bigBase)	4000 base, plus 1000 per level (bigBase)
+SuperTalent	Talents / Talents	Second curve	1	0		1.05	{{TalentDisplay|Charge Syphon}}	{100 + 10 per level}	{4000 + 1000 per level}
+SuperTalent	Talents / Talents	At level # · # · # · #	1	0	one change, several rows	1.05	{{TalentDisplay|Charge Syphon}}	1100 · 10100 · 100100 · 1000100	104000 · 1004000 · 10004000 · 100004000
+SuperTalentUnlockRepo	Talents / Talents	Upgrade	0	1		1.20	Super Talent Unban		56
+SuperTalentUnlockRepo	Talents / Talents	Level	0	1		1.20	Super Talent Unban		1
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Description	80	0		0.1.82b	VOIDWALKER	+{10 × level ÷ (250 + level)}% Meal Cooking Spd per total LV	+{2.1 × level ÷ (220 + level)}% Multiplicative Meal Cooking 
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Mana cost	55	0		0.2.20	VOIDWALKER	5	200
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Bonus curve	34	0		0.1.82b	VOIDWALKER	{10 × level ÷ (250 + level)}	{2.1 × level ÷ (220 + level)}
+TalentTreeRepo	Talents / Talents	Talents > <talent> > First	34	0	one change, several rows	0.1.82b	VOIDWALKER	approaches 10, half of it at level 250 (decay)	approaches 2.1, half of it at level 220 (decay)
+TalentTreeRepo	Talents / Talents	Talents > <talent> > At level # · # · # · #	24	0	one change, several rows	0.1.82b	VOIDWALKER	2.857142857142857 · 8 · 9.75609756097561 · 9.975062344139651	0.65625 · 1.721311475409836 · 2.0547945205479454 · 2.0953901
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Cooldown	21	0		0.1.82b	VOIDWALKER	70010	10
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Bonus	19	0		0.1.88	Special Talent 3		+{20 × level ÷ (100 + level)}% dmg per POW 10 Garbo
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Library book	15	0	value no reader can compare	0.1.88	Special Talent 3		True
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Second	6	0	one change, several rows	0.1.85	MAESTRO	approaches 140, half of it at level 100 (decay)	approaches 120, half of it at level 100 (decay)
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Second curve	6	0		0.1.85	MAESTRO	{140 × level ÷ (100 + level)}	{120 × level ÷ (100 + level)}
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Active > Afk range	3	0	raw column	0.2.03	MAGE	1	480
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Active > Afk type	3	0	raw column	0.2.03	MAGE	auto	line
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Usable in dungeons	2	0	value no reader can compare	0.1.82b	VOIDWALKER	False	True
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Active > Afk activity	2	0	raw column	0.2.03	MAGE	-1	0
+TalentTreeRepo	Talents / Talents	Talents > <talent> > K	1	0	raw column	0.1.83	SQUIRE	1	1.2
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Active > Input req	1	0	raw column	0.2.35	BEAST MASTER	1	0
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Cast time	1	0		0.2.36	WIND WALKER	1	0.5
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Active > K	1	0	raw column	0.2.36	WIND WALKER		1
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Active > D	1	0	raw column	0.2.36	WIND WALKER		1
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Active > S	1	0	raw column	0.2.36	WIND WALKER		1
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Active > Cooldown	1	0		0.2.36	WIND WALKER		5
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Active > Cast time	1	0		0.2.36	WIND WALKER		0.5
+TalentTreeRepo	Talents / Talents	Talents > <talent> > Active > Mana cost	1	0		0.2.36	WIND WALKER		1
+TalentTreeRepo	Talents / Talents	Talents	0	3131		0.1.82	BEGINNER		addRising: per 0, base 0, every 0, x1 1, x2 0.15
+TalentTreeRepo	Talents / Talents	Special	0	5	value no reader can compare	0.1.82	Special Talent 1		True
+AnvilProductionRepo	World 1 / Anvil	Time	6	5		0.1.50	{{ItemDisplay|Trusty Nails}}	250	200
+AnvilProductionRepo	World 1 / Anvil	Exp	6	5		0.1.50	{{ItemDisplay|Thread}}	5	6
+AnvilProductionRepo	World 1 / Anvil	Level requirement	3	5		0.1.50	{{ItemDisplay|Chain Link}}	18	17
+AnvilRecipeRepo	World 1 / Anvil	Components > Components #	346	0		0.1.14	{{ItemDisplay|Copper Pickaxe}}	20x {{ItemDisplay|Copper Bar}}	13x {{ItemDisplay|Copper Bar}}
+AnvilRecipeRepo	World 1 / Anvil	Components #	261	23		0.1.14	{{ItemDisplay|Copper Helmet}}	75x {{ItemDisplay|Copper Bar}}	50x {{ItemDisplay|Copper Bar}}
+AnvilRecipeRepo	World 1 / Anvil	Unlock hint	183	138		0.1.23	{{ItemDisplay|Militia Helm}}		Found in the 'Unlocks' Tab in Tasks
+AnvilRecipeRepo	World 1 / Anvil	Level req to craft	43	276		0.1.23	Bullet	1	16
+AnvilRecipeRepo	World 1 / Anvil	Exp given	17	276		0.1.52	{{ItemDisplay|Not Yet}}	5	1
+AnvilRecipeRepo	World 1 / Anvil	Display name	11	0	one change, several rows	0.1.30	{{ItemDisplay|Golden Net}}	Gilded Net	Golden Net
+AnvilRecipeRepo	World 1 / Anvil	Craft number	5	290		0.1.23	Bullet	25	43
+AnvilRecipeRepo	World 1 / Anvil	Components	0	746		0.1.20	{{ItemDisplay|Silkskin Traps}}		1x {{ItemDisplay|Poison Froge}}
+AnvilRecipeRepo	World 1 / Anvil	Tab	0	290		0.1.20	{{ItemDisplay|Silkskin Traps}}		1
+BribeRepo	World 1 / Bribes	Desc	7	31		0.1.22d	Fake Teleport Tickets	Get +1 Map Teleport every 24 hours. Caps at 3, so being gone	Get +2 Map Teleport every 24 hours. Caps at 6, so being gone
+BribeRepo	World 1 / Bribes	Amount	6	31		0.1.22d	Counterfeit Telepassports	1	2
+BribeRepo	World 1 / Bribes	Cost	1	31		0.1.40	The Art of the Fail	99999999	25000000
+BribeRepo	World 1 / Bribes	Type	1	31		0.1.88	The Art of the Bail	pigbank	fish
+ColosseumRepo	World 1 / Colosseum	Waves # > Waves # # > Quantity	8	0		0.1.52	Dewdrop	1	
+ColosseumRepo	World 1 / Colosseum	Waves # > Waves # # > Base score	8	0		0.1.52	Dewdrop	250	
+ColosseumRepo	World 1 / Colosseum	Waves # > Waves # # > Platform	6	0		0.1.52	Dewdrop	4	
+ColosseumRepo	World 1 / Colosseum	Waves > # # > Quantity	5	0		0.2.08	Sandstone	1	
+ColosseumRepo	World 1 / Colosseum	Waves > # # > Platform	5	0		0.2.08	Sandstone	5	
+ColosseumRepo	World 1 / Colosseum	Waves > # # > Base score	5	0		0.2.08	Sandstone	630	
+ColosseumRepo	World 1 / Colosseum	Waves > Monster	1	0		0.2.27	Dewdrop	Red Mushroom	Slime
+ColosseumRepo	World 1 / Colosseum	Waves	0	413		0.1.50	Astro		8
+ColosseumRepo	World 1 / Colosseum	C# x	0	9	raw column	0.1.50	Astro		300
+ColosseumRepo	World 1 / Colosseum	C# node	0	5	raw column	0.2.08	Molten		1
+ColosseumRepo	World 1 / Colosseum	Entry map	0	3	raw column	0.1.50	Astro		152
+ColosseumRepo	World 1 / Colosseum	Entry node	0	3	raw column	0.1.50	Astro		13
+ColosseumRepo	World 1 / Colosseum	Arena map	0	3	raw column	0.1.50	Astro		164
+ColosseumRepo	World 1 / Colosseum	Info x	0	3	raw column	0.1.50	Astro		662
+ColosseumRepo	World 1 / Colosseum	Info y	0	3	raw column	0.1.50	Astro		380
+ColosseumRepo	World 1 / Colosseum	Bronze score	0	3		0.1.50	Astro		125000
+ColosseumRepo	World 1 / Colosseum	Silver score	0	3		0.1.50	Astro		325000
+ColosseumRepo	World 1 / Colosseum	Gold score	0	3		0.1.50	Astro		650000
+DungeonEnemyRepo	World 1 / Dungeons	Credit# dr	2	72		0.1.60	{{MonsterDisplay|Neyeptune}}	0.026	0
+DungeonEnemyRepo	World 1 / Dungeons	Card drop chance	2	27		0.1.561a	{{MonsterDisplay|Lazlo}}	0.007	0.07
+DungeonEnemyRepo	World 1 / Dungeons	Damage	1	34		0.1.54	{{MonsterDisplay|Skeleton Rune}}	0	2
+DungeonEnemyRepo	World 1 / Dungeons	Health	0	48		0.1.30	{{MonsterDisplay|Healing Rune}}		20
+DungeonEnemyRepo	World 1 / Dungeons	Card value	0	47		0.1.30	{{MonsterDisplay|Healing Rune}}		-1
+DungeonEnemyRepo	World 1 / Dungeons	Item drop chance	0	45		0.1.30	{{MonsterDisplay|Healing Rune}}		0.1
+DungeonEnemyRepo	World 1 / Dungeons	Coins	0	39		0.1.30	{{MonsterDisplay|Healing Rune}}		3
+DungeonEnhancementRepo	World 1 / Dungeons	Minimum	0	14		0.1.30	0:% CRIT CHANCE		6
+DungeonEnhancementRepo	World 1 / Dungeons	Maximum	0	14		0.1.30	0:% CRIT CHANCE		18
+DungeonEnhancementRepo	World 1 / Dungeons	Tier	0	9		0.1.30	1:% MOVE SPEED		1
+DungeonFlurboShopRepo	World 1 / Dungeons	Cost	3	15		0.1.51	Mini Keychain	20	50
+DungeonFlurboShopRepo	World 1 / Dungeons	Description	0	15		0.1.30	Mini Keychain		Gives you a random Tier 1 Keychain, equipped in the Specials
+DungeonFlurboShopRepo	World 1 / Dungeons	No purchases	0	8		0.1.30	Fishhead Pendant		1
+DungeonItemRepo	World 1 / Dungeons	Base value	12	48		0.1.50	Stone of the Bulwark	300	500
+DungeonItemRepo	World 1 / Dungeons	At level #	12	0	one change, several rows	0.1.50	Stone of the Bulwark	400	600
+DungeonItemRepo	World 1 / Dungeons	Description	2	48		0.1.51	Tortoise Shell	Each time you get hit, +0.1% block chance, up to a max of +{	Each time you get hit, +0.3% block chance, up to a max of +{
+DungeonItemRepo	World 1 / Dungeons	Level text	1	48	one change, several rows	0.1.40	Dead Book	Next Lv: +{0.5 + 0.05 per level}% Dmg, Crit chance, Move Spd	Next Lv: +{0.5 + 0.05 per level}% Dmg and Crit chance.
+DungeonItemRepo	World 1 / Dungeons	Increment	0	48		0.1.30	Helping Heart		0.2
+DungeonItemRepo	World 1 / Dungeons	Rarity	0	48		0.1.30	Helping Heart		Common
+DungeonItemRepo	World 1 / Dungeons	Max level	0	48		0.1.30	Helping Heart		10
+DungeonItemRepo	World 1 / Dungeons	Bonus	0	45		0.1.30	Helping Heart		Max hp
+DungeonItemRepo	World 1 / Dungeons	Unlock achievement	0	32		0.1.30	Unbalanced Scale		5 'hunned Copper
+DungeonItemRepo	World 1 / Dungeons	Unlock world	0	32		0.1.30	Unbalanced Scale		Blunder Hills
+DungeonJobRepo	World 1 / Dungeons	Required amount	0	18		0.1.40	Collect goldfish from the water reservoire. x		2
+DungeonJobRepo	World 1 / Dungeons	Clears progress	0	9	value no reader can compare	0.1.40	Take damage from any monster. xs left.		True
+DungeonKeychainBonusRepo	World 1 / Dungeons	Display name	2	0	one change, several rows	0.1.70	{{ItemDisplay|Diamond Honker Chain}}	Diamond Honker	Diamond Honker Chain
+DungeonKeychainBonusRepo	World 1 / Dungeons	Bonuses # > Bonus	1	0		1.07	{{ItemDisplay|Relic Chain}}	% Drop Chance	% Drop Rate
+DungeonKeychainBonusRepo	World 1 / Dungeons	Bonuses #	0	63		0.1.30	{{ItemDisplay|Simple Key Chain}}		1
+DungeonKeychainBonusRepo	World 1 / Dungeons	Tier	0	25		0.1.30	{{ItemDisplay|Simple Key Chain}}		1
+DungeonKeychainBonusRepo	World 1 / Dungeons	Bonuses	0	24		0.1.30	{{ItemDisplay|Dumbphone Chain}}		2
+DungeonPassiveRepo	World 1 / Dungeons	Passives	0	43		0.1.30	Dungeon		{1 per level}
+DungeonPassiveRepo	World 1 / Dungeons	Max level	0	2		0.1.30	Dungeon		100
+DungeonRoomRepo	World 1 / Dungeons	Nodes	2	42	raw column	0.1.30a	Enter the portal to dive into your subconsiou	360,839,279,244,342,298,854,955,298,10,1990,410,	360,839,279,244,342,298,854,955,298,10,1200,410,
+DungeonRoomRepo	World 1 / Dungeons	Wazam score	2	40		0.1.30b	Defeat the giant lazlos before the spam mobs 	30	100
+DungeonRoomRepo	World 1 / Dungeons	Pass score	2	40		0.1.30b	Defeat the giant lazlos before the spam mobs 	1	3
+DungeonRoomRepo	World 1 / Dungeons	Description	2	0		0.1.50a	Crumblo the giant grumblo! xs left.	Crumble the giant grumblo! xs left.	Crumblo the giant grumblo! xs left.
+DungeonRoomRepo	World 1 / Dungeons	Node neighbours	0	42	raw column	0.1.30	Defeat the giant mafioso before it reaches th		1;0,3;3;1,2,5;5;3,4;
+DungeonRoomRepo	World 1 / Dungeons	Node neighbour types	0	42	raw column	0.1.30	Defeat the giant mafioso before it reaches th		0;0,1;0;1,0,1;0;1,0;
+DungeonRoomRepo	World 1 / Dungeons	Node connector x	0	42	raw column	0.1.30	Defeat the giant mafioso before it reaches th		0;0,127;0;127,0,447;0;447,0;
+DungeonRoomRepo	World 1 / Dungeons	Layout	0	42	raw column	0.1.30	Defeat the giant mafioso before it reaches th		31,1280,800,300,5,9
+DungeonRoomRepo	World 1 / Dungeons	Monster spawn	0	42		0.1.30	Defeat the giant mafioso before it reaches th		5,538,1,458,0,5,650
+DungeonRoomRepo	World 1 / Dungeons	Background	0	36	raw column	0.1.30	Defeat the giant mafioso before it reaches th		9
+DungeonTraitRepo	World 1 / Dungeons	Traits > Traits #	6	0		0.1.561	Royale Traits	You can pick 1 additional trait. Not per set, just in total.	100% chance to start each dungeon with 1 purple RNG item of 
+DungeonTraitRepo	World 1 / Dungeons	Rank	0	9		0.1.30	Beginner Traits		5
+DungeonTraitRepo	World 1 / Dungeons	Traits	0	9		0.1.30	Beginner Traits		1) +5 Max HP · 2) +3 Base Damage · 3) +5 Max MP
+ForgeOilRepo	World 1 / Forge	Boost	1	2		0.1.40	OilBarrel3	3	30
+ForgeOilRepo	World 1 / Forge	Consumed	1	2		0.1.40	OilBarrel3	60	30
+ForgeOilRepo	World 1 / Forge	Effect	0	2		0.1.70	OilBarrel6		DoubleBarsForge
+ForgeOreRepo	World 1 / Forge	Seconds per bar	27	16		0.1.70	{{ItemDisplay|Dreadlo Ore}}	100	50000
+ForgeOreRepo	World 1 / Forge	Ores per bar	8	16		0.1.20b	Gold	8	7
+ForgeOreRepo	World 1 / Forge	Bar name	0	14		1.26	Sparkie Ore		Sparkie Bar
+OreMunchFoods	World 1 / Ore Muncher	Base cost	0	28	cost in pieces	1.26	Sparkie Bites		100
+OreMunchFoods	World 1 / Ore Muncher	Cost growth	0	28	cost in pieces	1.26	Sparkie Bites		1.15
+OreMunchFoods	World 1 / Ore Muncher	Effect	0	28		1.26	Sparkie Bites		Multiplies your Mining EXP Gain by {1 + 0.05 per level}x
+OreMunchFoods	World 1 / Ore Muncher	Cost item	0	28	cost in pieces	1.26	Sparkie Bites		{{ItemDisplay|Sparkie Ore}}
+OreMunchFoods	World 1 / Ore Muncher	Bonus per level	0	26	one change, several rows	1.26	Sparkie Bites		5
+OreMunchFoods	World 1 / Ore Muncher	Rank	0	14		1.26	Sparkie Roast with Gravy		5
+OreMunchFoods	World 1 / Ore Muncher	Bonus curve	0	2		1.26	Sizzling Sparkie Skewers		{1 per level}
+OrionBonusRepo	World 1 / Orion	Amount	0	6		0.2.1	+{5 per level}% Class XP		5
+OrionFeatherRepo	World 1 / Orion	Bonus#	8	0		0.2.29	Feather Generation	Generates +1 feather per second	Generates {1 + 0 per level} feather per second
+OrionFeatherRepo	World 1 / Orion	Name	1	0	one change, several rows	0.2.25	Multihook Fishing	Mutlihook Fishing	Multihook Fishing
+OrionUpgradeRepo	World 1 / Orion	Description	7	0		0.2.29	Feather Generation	Generates +1 feather per second	Generates {1 + 0.01 per level} feather per second
+ResourceFundInvestmentRepo	World 1 / Resource Fund	Resource	0	312		1.26	Starting Copper Investment		Copper
+ResourceFundInvestmentRepo	World 1 / Resource Fund	Bonus	0	312		1.26	Starting Copper Investment		10
+ResourceFundInvestmentRepo	World 1 / Resource Fund	Cost tier	0	288	cost in pieces	1.26	Small Stash of Copper		1
+ResourceFundInvestmentRepo	World 1 / Resource Fund	Bonus line	0	203		1.26	Starting Iron Investment		1
+ResourceFundInvestmentRepo	World 1 / Resource Fund	Fund	0	72		1.26	Small Copper Class Grant		4
+StampDescriptionRepo	World 1 / Stamps	Descriptions > Descriptions #	65	0		0.1.20	Skills Stamp		+x Base Trapping Efficiency
+StampDescriptionRepo	World 1 / Stamps	Descriptions #	5	0		0.1.21	Combat Stamp	+x	+x LUK
+StarChartConstellationRepo	World 1 / Star Signs	Requirement	10	31		0.1.80	Constellation A7	AFK here for 24+ hours on 2 players<br>Progress:x/x	AFK here for 12+ hours on 2 players<br>Progress:x/x
+StarChartConstellationRepo	World 1 / Star Signs	Requirement min	9	7		0.1.80	Constellation A7	24	12
+StarChartConstellationRepo	World 1 / Star Signs	X	1	31	raw column	0.1.14	Constellation A3	535	575
+StarChartConstellationRepo	World 1 / Star Signs	Y	1	31	raw column	1.00	Constellation A3	1186	941
+StarChartConstellationRepo	World 1 / Star Signs	Requirement max	0	31		0.1.40	Constellation C1		99
+StarChartConstellationRepo	World 1 / Star Signs	Players required	0	31		0.1.40	Constellation C1		6
+StarChartConstellationRepo	World 1 / Star Signs	Star chart points	0	31		0.1.40	Constellation C1		6
+StarChartConstellationRepo	World 1 / Star Signs	Kind	0	25	raw column	0.1.40	Constellation C1		1
+StarSignRepo	World 1 / Star Signs	Bonuses #	3	0		1.05	Breedabilli	+15% Shiny Pet LV spd	+15% Shiny Mob LV spd
+StarSignRepo	World 1 / Star Signs	Bonuses > Bonuses #	2	0		0.1.22c	Gum Drop	+20% to get a Time	+15% to get a Time
+StarSignRepo	World 1 / Star Signs	Bonuses	0	47		0.1.40	All Rounderi		1) +1% All Stat · 2) i.e. STR/AGI/WIS/LUK
+StarSignRepo	World 1 / Star Signs	X	0	47	raw column	0.1.40	All Rounderi		445
+StarSignRepo	World 1 / Star Signs	Y	0	47	raw column	0.1.40	All Rounderi		384
+StarSignRepo	World 1 / Star Signs	Cost	0	47		0.1.40	All Rounderi		1
+StarSignRepo	World 1 / Star Signs	Previous required	0	45		0.1.40	Centaurii		34
+Statue	World 1 / Statues	Tiers > Tiers # > Tier	96	0		1.20	Power Statue		1
+Statue	World 1 / Statues	Tiers > Tiers # > Cost	96	0		1.20	Power Statue		10
+Statue	World 1 / Statues	Tiers > Tiers # > Exp multi	96	0		1.20	Power Statue		7
+Statue	World 1 / Statues	Flair marble	32	0	raw column	1.20	Power Statue		0
+Statue	World 1 / Statues	Marble	32	0		1.20	Power Statue		{{ItemDisplay|Leafy Marble}}
+Statue	World 1 / Statues	Unlocked by	32	0		1.20	Power Statue		Statue Flair
+Statue	World 1 / Statues	Obtainable	32	0	value no reader can compare	1.20	Power Statue		True
+Statue	World 1 / Statues	Tiers # > Tier	32	0		1.23	Power Statue		4
+Statue	World 1 / Statues	Tiers # > Cost	32	0		1.23	Power Statue		1250
+Statue	World 1 / Statues	Tiers # > Exp multi	32	0		1.23	Power Statue		33
+Statue	World 1 / Statues	Dk	2	16		0.1.20b	Twosoul Statue	307	260
+Statue	World 1 / Statues	Bonus	1	17		1.01	Spelunky Statue	0.2	0.1
+Statue	World 1 / Statues	Effect	0	17		0.1.20	Box Statue		Trappin Power
+AlchemyBubbleRepo	World 2 / Alchemy	Requirements > Requirements #	122	0		0.1.20	PICKLE JAR	{{Liquid|1}}	
+AlchemyBubbleRepo	World 2 / Alchemy	Chance	75	12		1.00	COPPER CORONA		99
+AlchemyBubbleRepo	World 2 / Alchemy	Description	58	165		0.1.20	WARRIORS RULE	All Orange Passive Bubbles give a {1 + 2 × level ÷ (50 + lev	All Orange Passive Bubbles, which are the smaller sized ones
+AlchemyBubbleRepo	World 2 / Alchemy	Requirements #	54	3		0.1.72	WARRIORS RULE	3x {{ItemDisplay|Thread}}	
+AlchemyBubbleRepo	World 2 / Alchemy	Scaling	43	165	one change, several rows	0.1.21	ORANGE BARGAIN	approaches 99, half of it at level 40 (decay)	approaches 30, half of it at level 60 (decay)
+AlchemyBubbleRepo	World 2 / Alchemy	At level # · # · # · #	32	0	one change, several rows	0.1.21	ORANGE BARGAIN	70.71428571428571 · 95.1923076923077 · 98.60557768924303 · 9	18.75 · 28.30188679245283 · 29.821073558648113 · 29.98201079
+AlchemyBubbleRepo	World 2 / Alchemy	At level # · #	11	0	one change, several rows	1.04	ROID RAGIN	100 · 100000	100 · 62500
+AlchemyBubbleRepo	World 2 / Alchemy	Bonus curve	6	2		0.2.00	BIG MEATY CLAWS	addRising: per 0, base 0, every 0, x1 1, x2 0.02	{4 per level}
+AlchemyBubbleRepo	World 2 / Alchemy	Cost growth	3	5	cost in pieces	0.2.00	ONE MEASLY GEM	4	7.5
+AlchemyBubbleRepo	World 2 / Alchemy	Name	2	0	one change, several rows	0.1.20	DIETER DRINK	DIETER DRENK	DIETER DRINK
+AlchemyBubbleRepo	World 2 / Alchemy	Requirements	0	325		0.1.20	BRITTLEY SPEARS		10x {{ItemDisplay|Froge}}
+AlchemyVialLevelRepo	World 2 / Alchemy	Material required	0	1		0.1.20	Level 13		50000000000
+ArcadeBonus	World 2 / Arcade	Effect	16	0		1.00	+{50 × level ÷ (100 + level)}% Artifact Find	+{50 × level ÷ (100 + level)}% Arti Find	+{50 × level ÷ (100 + level)}% Artifact Find
+ArcadeBonus	World 2 / Arcade	Lvl up text	14	22	one change, several rows	1.23	{1 + 0.3 × level ÷ (100 + level)}x Trapping C	+{30 × level ÷ (100 + level)}% Critters	{1 + 0.3 × level ÷ (100 + level)}x Critters
+ArcadeBonus	World 2 / Arcade	Cost to max	5	22		1.01	+{50 × level ÷ (100 + level)}% Spelunking Amb	32457	210735
+ArcadeBonus	World 2 / Arcade	Cost to max reduced	5	22	one change, several rows	1.01	+{50 × level ÷ (100 + level)}% Spelunking Amb	19472	126443
+ArcadeBonus	World 2 / Arcade	Scaling	1	22	one change, several rows	1.27	{1 + 0.25 × level ÷ (100 + level)}x Jelly Blo	approaches 5, half of it at level 100 (decay)	approaches 25, half of it at level 100 (decay)
+ArcadeBonus	World 2 / Arcade	At level # · # · # · #	1	0	one change, several rows	1.27	{1 + 0.25 × level ÷ (100 + level)}x Jelly Blo	1.025 · 1.0454545454545454 · 1.0495049504950495 · 1.04995004	1.125 · 1.2272727272727273 · 1.2475247524752475 · 1.24975024
+ArcadeBonus	World 2 / Arcade	Type	0	22		1.00	+{50 × level ÷ (100 + level)}% Spelunking Amb		%
+ArcadeShop	World 2 / Arcade	Steps > Steps # > Value	2	0		1.27	Jelly Bloodcells	5.0249	25.1244
+ArcadeShop	World 2 / Arcade	Steps > Steps # > With companion	2	0	one change, several rows	1.27	Jelly Bloodcells	10.0498	50.2488
+ArcadeShop	World 2 / Arcade	Max bonus	1	3		1.27	Jelly Bloodcells	2.5	12.5
+ArcadeShop	World 2 / Arcade	Max bonus owned	1	3	one change, several rows	1.27	Jelly Bloodcells	5	25
+ArcadeShop	World 2 / Arcade	Top bonus	1	3	one change, several rows	1.27	Jelly Bloodcells	30.297	151.4851
+ArcadeShop	World 2 / Arcade	At level #	1	0	one change, several rows	1.27	Jelly Bloodcells	1.025	1.125
+ArcadeShop	World 2 / Arcade	Steps	0	18		1.26	Mining EXP Gain		101
+ArcadeShop	World 2 / Arcade	Effect	0	3		1.26	Mining EXP Gain		{1 + 0.5 × level ÷ (100 + level)}x Mining EXP Gain
+ArcadeShop	World 2 / Arcade	Unit	0	3		1.26	Mining EXP Gain		multiplier
+ArcadeShop	World 2 / Arcade	Max level	0	3		1.26	Mining EXP Gain		100
+ArcadeShop	World 2 / Arcade	Top level	0	3		1.26	Mining EXP Gain		102
+ArcadeShop	World 2 / Arcade	Cost to max	0	3		1.26	Mining EXP Gain		284977
+ArcadeShop	World 2 / Arcade	Cost to max reduced	0	3	one change, several rows	1.26	Mining EXP Gain		170991
+BallotBonusRepo	World 2 / Bonus Ballot	Bonus	0	34		0.2.12	All your characters deal xx more damage to en		25
+BallotBonusRepo	World 2 / Bonus Ballot	Requirement	0	18		0.2.12	Increases the amount of resources produced by		3
+FishingToolkitRepo	World 2 / Fishing	Depth#	8	0		0.1.22	{{ItemDisplay|Silver Twine}}	0	20
+FishingToolkitRepo	World 2 / Fishing	Fishing exp	4	0		0.1.22	{{ItemDisplay|Literal Elephant}}	5	0
+FishingToolkitRepo	World 2 / Fishing	Fishing power	3	0		0.1.22	{{ItemDisplay|Literal Elephant}}	5	6
+FishingToolkitRepo	World 2 / Fishing	Fishing speed	2	0		0.1.561	{{ItemDisplay|Gold Twine}}	0	6
+FishingToolkitRepo	World 2 / Fishing	Display name	1	0	one change, several rows	0.1.50	{{ItemDisplay|Scripticus Spoons}}	Spoons Lol	Scripticus Spoons
+KillroySkullShopRepo	World 2 / Killroy	Description	2	0		1.00	Get 10 Balls! They're put right into the arca	Get 6 Balls! They're put right into the arcade!	Get 10 Balls! They're put right into the arcade!
+KillroySkullShopRepo	World 2 / Killroy	Bonus > Readers # > Term	2	0		1.11	Permanently boosts EXP gain for all World 7 s		1 + v / 100
+KillroySkullShopRepo	World 2 / Killroy	Bonus > Readers # > Reading	2	0		1.11	Permanently boosts EXP gain for all World 7 s		Disagrees
+KillroySkullShopRepo	World 2 / Killroy	Bonus > Readers # > Example applied	2	0		1.11	Permanently boosts EXP gain for all World 7 s		1.0132
+KillroySkullShopRepo	World 2 / Killroy	Bonus > Readers # > Cap applied	2	0		1.11	Permanently boosts EXP gain for all World 7 s		1.018
+KillroySkullShopRepo	World 2 / Killroy	Bonus > Disagrees	2	0	value no reader can compare	1.24	Permanently boosts EXP gain for all World 7 s	True	False
+KillroySkullShopRepo	World 2 / Killroy	Bonus > Readers > Readers # > Cap applied	2	0		1.24	Permanently boosts EXP gain for all World 7 s	1.018	1.8
+KillroySkullShopRepo	World 2 / Killroy	Bonus > Readers > Readers # > Example applied	2	0		1.24	Permanently boosts EXP gain for all World 7 s	1.0132	1.32
+KillroySkullShopRepo	World 2 / Killroy	Bonus > Readers > Readers # > Reading	2	0		1.24	Permanently boosts EXP gain for all World 7 s	Disagrees	Agrees
+KillroySkullShopRepo	World 2 / Killroy	Bonus > Readers > Readers # > Term	2	0		1.24	Permanently boosts EXP gain for all World 7 s	1 + v / 100	max(1, v)
+KillroySkullShopRepo	World 2 / Killroy	Bonus > Readers # > Place	1	0		1.11	Permanently boosts EXP gain for all World 7 s		ResearchStuff.ResearchEXPmulti
+KillroySkullShopRepo	World 2 / Killroy	Bonus > Readers # > Sum	1	0		1.11	Permanently boosts EXP gain for all World 7 s		none
+KillroySkullShopRepo	World 2 / Killroy	Bonus > Readers > Readers # > Sum	1	0		1.24	Permanently boosts EXP gain for all World 7 s	percent	none
+KillroySkullShopRepo	World 2 / Killroy	Bonus	0	90		1.00	5% Chance for +1 Grade for your Gallery in Wo		10
+KillroySkullShopRepo	World 2 / Killroy	Price	0	20		0.1.57b	Get a random time candy! Pick it up off the f		5
+KillroySkullShopRepo	World 2 / Killroy	Rewards #	0	10	value no reader can compare	0.1.57b	Get a black pearl, gives Skill EXP! Pick it u		Pearl4
+KillroySkullShopRepo	World 2 / Killroy	Drops item	0	6	raw column; value no reader can compare	0.1.57b	Get a random time candy! Pick it up off the f		True
+KillroySkullShopRepo	World 2 / Killroy	Quantity	0	6		0.1.57b	Get a random time candy! Pick it up off the f		1
+KillroySkullShopRepo	World 2 / Killroy	Tier	0	5		1.00	5% Chance for +1 Grade for your Gallery in Wo		3
+KillroySkullShopRepo	World 2 / Killroy	Unlocked by	0	5	value no reader can compare	1.00	5% Chance for +1 Grade for your Gallery in Wo		KillroyXtra2
+KillroySkullShopRepo	World 2 / Killroy	Unlocked at	0	5		1.00	5% Chance for +1 Grade for your Gallery in Wo		3
+PoppyBonusRepo	World 2 / Poppy	Amount	0	7		0.2.1a	+{3 per level}% Fish Efficiency		3
+PoppyUpgradeRepo	World 2 / Poppy	Description	1	20		1.00	Bonuses from Poppy	Gain a permanent bonus for outside this map!	Gain a permanent bonus in the real game!
+PoppyUpgradeRepo	World 2 / Poppy	Name	1	0	one change, several rows	0.2.25	Multihook Fishing	Mutlihook Fishing	Multihook Fishing
+PoppyUpgradeRepo	World 2 / Poppy	Bonus curve	0	22		0.2.1a	Quick Reeling		add
+PoppyUpgradeRepo	World 2 / Poppy	Cost	0	20		0.2.1a	tasty Fishbait		4
+PoppyUpgradeRepo	World 2 / Poppy	Cost exponent	0	20	cost in pieces	0.2.1a	tasty Fishbait		1.06
+PoppyUpgradeRepo	World 2 / Poppy	Unlock	0	12		0.2.1a	tasty Fishbait		100
+PoppyUpgradeRepo	World 2 / Poppy	Bonus per level	0	9	one change, several rows	0.2.1a	tasty Fishbait		10
+PostOfficeBox	World 2 / Post Office	Bonuses # > Bonus	3	0		0.1.561a	Locally Sourced Organs	% Self-Heal Per Min	% Faster Respawns
+PostOfficeBox	World 2 / Post Office	Bonuses > Bonuses # > Bonus curve	3	0		0.1.70	Myriad Crate	{40 × level ÷ (200 + level)}	{400 × level ÷ (20000 + level)}
+PostOfficeBox	World 2 / Post Office	Bonuses > Bonuses # > Scaling	3	0	one change, several rows	0.1.70	Myriad Crate	approaches 40, half of it at level 200 (decay)	approaches 400, half of it at level 20000 (decay)
+PostOfficeBox	World 2 / Post Office	Bonuses > Bonuses # > Investment req	2	0		0.1.70	Myriad Crate	24.9	99.9
+PostOfficeBox	World 2 / Post Office	Max level	1	12		0.1.70	Myriad Crate	400.1	100000.1
+PostOfficeBox	World 2 / Post Office	Bonuses # > Bonus curve	1	0		0.1.561a	Locally Sourced Organs	{25 × level ÷ (200 + level)}	{30 × level ÷ (200 + level)}
+PostOfficeBox	World 2 / Post Office	Bonuses # > Scaling	1	0	one change, several rows	0.1.561a	Locally Sourced Organs	approaches 25, half of it at level 200 (decay)	approaches 30, half of it at level 200 (decay)
+PostOfficeBox	World 2 / Post Office	Bonuses	0	96		0.1.40	Deaths Storage Unit		{22 × level ÷ (200 + level)}
+PostOfficeRewardRepo	World 2 / Post Office	Chance	9	88		0.2.07	Cosmic Carrier:1	0.1715	0.1788
+PostOfficeRewardRepo	World 2 / Post Office	Thrown back	1	48		0.2.07	Cosmic Carrier:7	1	3
+PostOfficeRewardRepo	World 2 / Post Office	Box	0	88		0.1.75	Simple Shippin:1		Simple Shippin
+PostOfficeRewardRepo	World 2 / Post Office	Quantity	0	88		0.1.75	Simple Shippin:1		2
+PostOfficeRewardRepo	World 2 / Post Office	Least shipments	0	39		0.1.75	Dudes Next Door:14		10
+WeeklyBossActionRepo	World 2 / Weekly Battles	Action type	0	22	raw column	0.1.90	You steady your nerves and strike the boss di		ATTACK
+WeeklyBossActionRepo	World 2 / Weekly Battles	Max	0	21		0.1.90	You steady your nerves and strike the boss di		1000
+WeeklyBossActionRepo	World 2 / Weekly Battles	Scaling	0	17	one change, several rows	0.1.90	You steady your nerves and strike the boss di		1
+WeeklyBossRepo	World 2 / Weekly Battles	Task indices	0	9		0.1.90	Eclectic Lazlo		1) 2 · 2) 3 · 3) 18
+WeeklyBossRepo	World 2 / Weekly Battles	Health	0	9		0.1.90	Eclectic Lazlo		200
+WeeklyBossRepo	World 2 / Weekly Battles	Health multiplier	0	9		0.1.90	Eclectic Lazlo		2.6
+WeeklyBossRepo	World 2 / Weekly Battles	X	0	9	raw column	0.1.90	Eclectic Lazlo		440
+WeeklyBossRepo	World 2 / Weekly Battles	Y	0	9	raw column	0.1.90	Eclectic Lazlo		90
+WeeklyBossRepo	World 2 / Weekly Battles	X offset	0	8	raw column	0.1.90	Decibop Box		-5
+WeeklyBossShopRepo	World 2 / Weekly Battles	Cost	2	21		1.12	Gold Pocketwatch	30	50
+WeeklyBossShopRepo	World 2 / Weekly Battles	Section	0	21		0.1.90	Galaxy UI		UI
+WeeklyBossShopRepo	World 2 / Weekly Battles	Description	0	9		0.1.90	Pink Headband		The legendary Pink Headband
+WeeklyBossShopRepo	World 2 / Weekly Battles	Grants named item	0	4	raw column	0.1.90	Pink Headband		1
+WeeklyTaskRepo	World 2 / Weekly Battles	Desc	1	0		0.2.00	Perhaps a bone could be dislodged by entangli	Perhaps a bone could be dislodged by engrossing it with the 	Perhaps a bone could be dislodged by entangling it with the 
+WeeklyTaskRepo	World 2 / Weekly Battles	Req for#	0	25		0.1.90	You notice a weakspot that could be further e		60
+WeeklyTaskRepo	World 2 / Weekly Battles	Requirement	0	25		0.1.90	You notice a weakspot that could be further e		Mining LV of x
+WeeklyTaskRepo	World 2 / Weekly Battles	Icon	0	25		0.1.90	You notice a weakspot that could be further e		a
+AtomColliderRepo	World 3 / Atom Collider	Growth factor	4	16	cost in pieces	0.2.35	Oxygen - Library Booker	2000	1000
+AtomColliderRepo	World 3 / Atom Collider	Base cost	3	17	cost in pieces	0.2.35	Fluoride - Void Plate Chef	10000	2500
+AtomColliderRepo	World 3 / Atom Collider	Bonus per lv	2	17		0.2.03	Beryllium - Post Office Penner	1	7
+AtomColliderRepo	World 3 / Atom Collider	At level # · # · # · #	2	0	one change, several rows	0.2.03	Beryllium - Post Office Penner	100 · 1000 · 10000 · 100000	700 · 7000 · 70000 · 700000
+AtomColliderRepo	World 3 / Atom Collider	Base exponent	1	17	cost in pieces	1.00	Aluminium - Stamp Supercharger	1.3	1.45
+AtomColliderRepo	World 3 / Atom Collider	Name	1	0	one change, several rows	1.10	Silicon - Minehead Currency Printer	Silicon - Minehead Money Printer	Silicon - Minehead Currency Printer
+AtomColliderRepo	World 3 / Atom Collider	Desc	0	17		0.1.72	Hydrogen - Stamp Decreaser		Every day you log in, the resource cost to upgrade a stamp's
+BubbaBonusRepo	World 3 / Bubba	Bonus per level	0	7	one change, several rows	1.02	+{10 per level}% Build Rate		10
+BubbaCharismaRepo	World 3 / Bubba	Description	0	6		1.02	Hustle		xx
+BubbaCharismaRepo	World 3 / Bubba	Bonus	0	6		1.02	Hustle		10
+BubbaGiftRepo	World 3 / Bubba	Description	0	6		1.02	Beeg Slice		xx extra Meat Slice production<br>貴貯<br>Generates 20 minutes
+BubbaGiftRepo	World 3 / Bubba	Bonus	0	6		1.02	Beeg Slice		100
+BubbaMegafleshRepo	World 3 / Bubba	Name	12	0	one change, several rows	1.23	GLAZED MEGAFLESH	GLAZED HAM	GLAZED MEGAFLESH
+BubbaMegafleshRepo	World 3 / Bubba	Description	0	12		1.02	GLAZED HAM		+1% Meat Slices produced per total upgrade level.<br>Current
+BubbaUpgradeRepo	World 3 / Bubba	Cost exponent	8	28	cost in pieces	1.03	1st Slice	1.09	1.07
+BubbaUpgradeRepo	World 3 / Bubba	Cost multiplier	1	28	cost in pieces	1.03	Megaflesh	1.7	1.6
+BubbaUpgradeRepo	World 3 / Bubba	Bonus	0	28		1.02	1st Slice		1
+BubbaUpgradeRepo	World 3 / Bubba	Max level	0	28		1.02	1st Slice		999
+BubbaUpgradeRepo	World 3 / Bubba	Description	0	28		1.02	1st Slice		Produce +x Meat Slices per second.<br>Click the upgrade agai
+BubbaUpgradeRepo	World 3 / Bubba	Discount	0	3	value no reader can compare	1.02	Bargain		True
+CogTier	World 3 / Construction	Stats # > Label	1	0		0.1.76	Superb	% Nothing! LOL	% Nothing sowwy
+CogTier	World 3 / Construction	Areas	0	69		0.1.75	Nooby		adjacent
+CogTier	World 3 / Construction	Stats	0	50		0.1.75	Decent		e
+CogTier	World 3 / Construction	Stats #	0	5		0.1.75	Nooby		e
+CogTier	World 3 / Construction	Boost chance	0	4		0.1.75	Nooby		0.1
+CogTier	World 3 / Construction	Most	0	4		0.1.75	Nooby		1
+CogTier	World 3 / Construction	From level	0	3		0.1.75	Decent		15
+ConstructionBuildingRepo	World 3 / Construction	Build requirement base	50	33	cost in pieces	0.1.20b	Death Note	2000	2250
+ConstructionBuildingRepo	World 3 / Construction	Level up req #	34	5		0.1.20b	Salt Lick	25x {{ItemDisplay|Explosive Salts}}	20x {{ItemDisplay|Explosive Salts}}
+ConstructionBuildingRepo	World 3 / Construction	Misc	17	0		0.1.81	3D Printer	0	10
+ConstructionBuildingRepo	World 3 / Construction	Level up req > Level up req #	14	0		0.1.20b	Chest Space	10x {{ItemDisplay|Spontaneity Salts}}	
+ConstructionBuildingRepo	World 3 / Construction	Max level	10	33		0.1.22d	Cost Cruncher	100	60
+ConstructionBuildingRepo	World 3 / Construction	Bonus increment > Bonus increment #	8	0		0.1.21	Fireball Lobber	15	20
+ConstructionBuildingRepo	World 3 / Construction	Description	7	33		0.1.22d	Cost Cruncher	Reduces the cost of upgrading all buildings. Doesn't affect 	Reduces the resource costs of upgrading buildings. Doesn't a
+ConstructionBuildingRepo	World 3 / Construction	Cost increment	6	31	cost in pieces	0.1.21	Pulse Mage	1.345	1.365
+ConstructionBuildingRepo	World 3 / Construction	Bonus increment #	6	0		0.1.21	Death Note	3	2
+ConstructionBuildingRepo	World 3 / Construction	Bonus	5	31		0.1.20b	Cost Cruncher	+x% Building Resource Costs	+x% Building Resource Cost Reduction
+ConstructionBuildingRepo	World 3 / Construction	Unbuilt description	4	33		0.1.21	Cost Cruncher	Build this space to make upgrading other Buildings way easie	Build this space to make upgrading other Buildings way easie
+ConstructionBuildingRepo	World 3 / Construction	Level up req	0	56		0.1.20	Talent Book Library		6x {{ItemDisplay|Redox Salts}}
+ConstructionBuildingRepo	World 3 / Construction	Bonus increment	0	33		0.1.20	3D Printer		1) 1 · 2) 30
+ConstructionShrineRepo	World 3 / Construction	Desc	5	9		0.1.22c	Crystal Shrine	Boosts Shrine Lv Up Rate of all Shrines on this map by +{flo	Boosts the Lv Up Rate of all Shrines on this map by +{floor(
+ConstructionShrineRepo	World 3 / Construction	Increment	2	9		0.1.50c	Primordial Shrine	1	0.1
+ConstructionShrineRepo	World 3 / Construction	At level # · # · # · #	2	0	one change, several rows	0.1.50c	Primordial Shrine	104 · 1004 · 10004 · 100004	10 · 100 · 1000 · 10000
+ConstructionShrineRepo	World 3 / Construction	Base bonus	1	9		0.1.50c	Primordial Shrine	5	1
+RefineryCostRepo	World 3 / Construction	Cost > Cost #	34	0		0.1.20	{{ItemDisplay|Redox Salts}}	5x {{ItemDisplay|Copper Bar}}	
+RefineryCostRepo	World 3 / Construction	Display name	8	0	one change, several rows	0.1.20	{{ItemDisplay|Redox Salts}}		Redox Salts
+RefineryCostRepo	World 3 / Construction	Cost #	2	0		0.1.60	{{ItemDisplay|Spontaneity Salts}}	3x {{ItemDisplay|Explosive Salts}}	2x {{ItemDisplay|Explosive Salts}}
+RefineryCostRepo	World 3 / Construction	Cost	0	15		1.05	{{ItemDisplay|Crosslink Salt}}		10x {{ItemDisplay|Light Lantern}}
+RefinerySaltRankRepo	World 3 / Construction	Cost multiplier	0	24	cost in pieces	0.1.75	Rank 1		1
+RefinerySaltRankRepo	World 3 / Construction	Cost multiplier with merit	0	24		0.1.75	Rank 1		1
+RefinerySaltRankRepo	World 3 / Construction	Power per cycle	0	24		0.1.75	Rank 1		1
+RefinerySaltRankRepo	World 3 / Construction	Power cap	0	24		0.1.75	Rank 1		50
+SaltLickRepo	World 3 / Construction	Cost inc	10	11	cost in pieces	0.1.21	Froge	1.8	1.92
+SaltLickRepo	World 3 / Construction	Display name	6	0	one change, several rows	0.1.30	Purple Salt	Red Salt	Purple Salt
+SaltLickRepo	World 3 / Construction	Base cost	5	11	cost in pieces	1.17	Redox Salts	100	10
+SaltLickRepo	World 3 / Construction	Item	5	0		1.17	Redox Salts	{{ItemDisplay|Froge}}	{{ItemDisplay|Redox Salts}}
+SaltLickRepo	World 3 / Construction	Desc	2	11		0.1.22c	Dune Soul	+{0.2 per level}% Class EXP. Not really sure what those blob	+{0.2 per level}% Class EXP and Skill EXP. Not really sure w
+SaltLickRepo	World 3 / Construction	Max level	1	11		0.2.28	Explosive Salts	10	100
+SaltLickRepo	World 3 / Construction	Base bonus	0	11		0.1.20	Redox Salts		0.5
+SaltLickRepo	World 3 / Construction	Bonus curve	0	1		0.1.20	Froge		{1 per level}
+EquinoxChallengeRepo	World 3 / Equinox	Challenge	8	0		0.1.91a	Reach round 115 in the Pet Arena, but only us	Reach round 100 in the Pet Arena, but only using a team of 4	Reach round 115 in the Pet Arena, but only using a team of 4
+EquinoxChallengeRepo	World 3 / Equinox	Req	2	77		0.1.91a	Reach round 115 in the Pet Arena, but only us	130	115
+EquinoxChallengeRepo	World 3 / Equinox	Reward	0	77		0.1.91	Greenstack 20 different items in your Storage		Unlock next Equinox upgrade
+EquinoxUpgradeRepo	World 3 / Equinox	Max win bonus	7	1		0.2.21	Matching Scims		24
+EquinoxUpgradeRepo	World 3 / Equinox	Max super bit	7	0		1.00	Matching Scims		1) 35 · 2) 10
+EquinoxUpgradeRepo	World 3 / Equinox	Max clouds #	3	3		0.2.12	Matching Scims		1) 35 · 2) 10
+EquinoxUpgradeRepo	World 3 / Equinox	Upgrade	1	16		1.23	Voter Rights	+1% higher Ballot Bonus from the voter slime in World 2 town	+1% higher Ballot Bonus from the voter slime in World 2 town
+EquinoxUpgradeRepo	World 3 / Equinox	Max level	0	16		0.1.91	Equinox Dreams		5
+EquinoxUpgradeRepo	World 3 / Equinox	Max clouds	0	16		0.1.91	Liquidvestment		1) 7 · 2) 3
+EquinoxUpgradeRepo	World 3 / Equinox	Bonus per level	0	9	one change, several rows	0.1.91	Liquidvestment		9
+EquinoxUpgradeRepo	World 3 / Equinox	Bonus curve	0	2		0.2.12	Voter Rights		add
+HatRackHatRepo	World 3 / Hat Rack	Bonuses #	0	267		1.19	{{ItemDisplay|Ice Cream Sundae}}		% MONEY
+HatRackHatRepo	World 3 / Hat Rack	Auto deposit	0	95	value no reader can compare	1.19	{{ItemDisplay|Ice Cream Sundae}}		True
+HatRackHatRepo	World 3 / Hat Rack	Bonus# value	0	93		1.19	{{ItemDisplay|Ice Cream Sundae}}		25
+HatRackHatRepo	World 3 / Hat Rack	Bonus# words	0	93		1.19	{{ItemDisplay|Ice Cream Sundae}}		% Money
+HatRackHatRepo	World 3 / Hat Rack	Agility	0	73		1.19	{{ItemDisplay|Pink Headband}}		4
+HatRackHatRepo	World 3 / Hat Rack	Wisdom	0	72		1.19	{{ItemDisplay|Pink Headband}}		4
+HatRackHatRepo	World 3 / Hat Rack	Strength	0	70		1.19	{{ItemDisplay|Pink Headband}}		4
+HatRackHatRepo	World 3 / Hat Rack	Luck	0	41		1.19	{{ItemDisplay|Ice Cream Sundae}}		10
+HatRackHatRepo	World 3 / Hat Rack	Bonuses	0	18		1.19	{{ItemDisplay|3rd Anniversary Ice Cream Toppe		% XP FROM MONSTERS
+HatRackHatRepo	World 3 / Hat Rack	Defence	0	12		1.19	{{ItemDisplay|Ice Cream Sundae}}		2
+HatRackHatRepo	World 3 / Hat Rack	Weapon power	0	11		1.19	{{ItemDisplay|The Crow Perch}}		1
+HatRackHatRepo	World 3 / Hat Rack	Item	0	2		1.19	{{ItemDisplay|Snowman}}		{{ItemDisplay|Snowman (Premium Helmet)}}
+TrappingCritterRepo	World 3 / Trapping	Base exp	10	2		0.1.21	{{ItemDisplay|Froge}}	1	2
+TrappingCritterRepo	World 3 / Trapping	Base shiny rate	7	2		0.1.21	{{ItemDisplay|Scorpie}}	{{Chancedisplay|0.005}}	{{Chancedisplay|0.02}}
+TrappingCritterRepo	World 3 / Trapping	Map node	0	2	raw column	0.1.50	{{ItemDisplay|Blobfish}}		2
+TrappingCritterRepo	World 3 / Trapping	Efficiency for bonus	0	2		0.1.50	{{ItemDisplay|Blobfish}}		500000
+WorshipEnemyRepo	World 3 / Worship	Kind	0	21	raw column	0.1.75	rank 0		rank
+WorshipEnemyRepo	World 3 / Worship	Health	0	21		0.1.75	rank 0		1
+WorshipEnemyRepo	World 3 / Worship	Number	0	20	raw column	0.1.75	rank 1		1
+WorshipPrayerRepo	World 3 / Worship	Max level	14	25		0.1.50	Big Brain Time	-1	50
+WorshipPrayerRepo	World 3 / Worship	Curse quantity per level	10	25		0.1.20b	Tachion of the Titans	1	10
+WorshipPrayerRepo	World 3 / Worship	Curse curve	10	25		0.1.20b	Tachion of the Titans	{0.9 + 0.1 per level}	{9 + 1 per level}
+WorshipPrayerRepo	World 3 / Worship	At level #	10	0	one change, several rows	0.1.50	Skilled Dimwit	177	118
+WorshipPrayerRepo	World 3 / Worship	Bonus curve	7	25		0.1.20b	Tachion of the Titans	{0.9 + 0.1 per level}	{9 + 1 per level}
+WorshipPrayerRepo	World 3 / Worship	Curse	7	25		0.1.22d	Unending Energy	Max AFK time is now 10 hours	Max AFK time is now 10 hours. Use this prayer sparingly.
+WorshipPrayerRepo	World 3 / Worship	Base quantity	7	25		0.1.20b	Tachion of the Titans	1	10
+WorshipPrayerRepo	World 3 / Worship	Cost mult	7	25	cost in pieces	0.1.20b	Balance of Precision	100	250
+WorshipPrayerRepo	World 3 / Worship	Bonus	5	25		0.1.20b	Tachion of the Titans	Giant Monsters can now spawn when you kill a monster	Giant Monsters can now spawn on Monster Kill
+WorshipPrayerRepo	World 3 / Worship	Unlock wave	4	25		0.1.50	Jawbreaker	121	101
+WorshipPrayerRepo	World 3 / Worship	At level # · # · # · #	3	0	one change, several rows	0.1.20b	Tachion of the Titans	10.9 · 100.9 · 1000.9 · 10000.9	109 · 1009 · 10009 · 100009
+WorshipPrayerRepo	World 3 / Worship	Soul	2	25		0.1.50	Beefy For Real	{{ItemDisplay|Forest Soul}}	{{ItemDisplay|Frigid Soul}}
+WorshipPrayerRepo	World 3 / Worship	Unlock zone	2	25		0.1.50	Beefy For Real	Goblin Gorefest	Frosty Firefight
+WorshipTotemRepo	World 3 / Worship	Monster hp multiplier	10	3		0.1.50	Acorn Assault	15	13
+WorshipTotemRepo	World 3 / Worship	Charge cost	3	3		0.1.50	Frosty Firefight	100	90
+WorshipTotemRepo	World 3 / Worship	Efficiency requirement	2	3		1.00	Citric Conflict	25000	20000
+WorshipTotemRepo	World 3 / Worship	Level requirement	2	3		0.1.70	Frosty Firefight	45	40
+WorshipTotemRepo	World 3 / Worship	Monster hue	1	3	raw column	0.1.50	Clash of Cans	130	300
+WorshipTotemRepo	World 3 / Worship	Monster	1	3		0.1.50	Clash of Cans	Glublin	Soda Can
+WorshipTotemRepo	World 3 / Worship	Portal x	1	3	raw column	0.1.50	Clash of Cans	42	2
+WorshipTotemRepo	World 3 / Worship	Portal y	1	3	raw column	0.1.50	Clash of Cans	357	493
+WorshipTotemRepo	World 3 / Worship	Totem frame	0	2	raw column	0.1.30	Wakawaka War		21
+WorshipTowerTraitRepo	World 3 / Worship	Bonus value	3	15		0.1.70a	Boulders travel +x% farther	30	50
+WorshipTowerTraitRepo	World 3 / Worship	Upgraded bonus value	3	15		0.1.59	Other towers in range get +x% speed	10	15
+WorshipTowerTraitRepo	World 3 / Worship	Upgraded bonus stat	1	15	raw column	0.1.59	Other towers in range get +x% speed	5	9
+WorshipTowerTraitRepo	World 3 / Worship	Upgraded bonus	1	14		0.1.59	Other towers in range get +x% speed	Monsters killed in range give +x% points	All towers in entire map get +x% dmg
+WorshipTowerTraitRepo	World 3 / Worship	Bonus stat	0	14	raw column	0.1.20	+x% chance to multi hit		3
+WorshipTrialRepo	World 3 / Worship	Totem > Monster hp multiplier	9	0		0.1.50	Acorn Assault	15	13
+WorshipTrialRepo	World 3 / Worship	Totem > Charge cost	2	0		0.1.50	Frosty Firefight	100	90
+WorshipTrialRepo	World 3 / Worship	Totem > Level requirement	2	0		0.1.70	Frosty Firefight	45	40
+WorshipTrialRepo	World 3 / Worship	Totem > Name	2	0	one change, several rows	0.1.79	Tower Defence 6		Citric Conflict
+WorshipTrialRepo	World 3 / Worship	Totem > Efficiency requirement	2	0		1.00	Tower Defence 6	25000	20000
+WorshipTrialRepo	World 3 / Worship	Name	1	0	one change, several rows	0.1.50	Frosty Firefight	Tower Defence 4	Frosty Firefight
+WorshipTrialRepo	World 3 / Worship	Waves	0	1054		0.1.30	Goblin Gorefest		2
+WorshipTrialRepo	World 3 / Worship	Totem	0	62		0.1.30	Goblin Gorefest		4
+WorshipTrialRepo	World 3 / Worship	Path nodes	0	7	raw column	0.1.30	Goblin Gorefest		1) 4 · 2) 3 · 3) 5
+WorshipTrialRepo	World 3 / Worship	Path node flags	0	7	raw column	0.1.30	Goblin Gorefest		1) 0 · 2) 0 · 3) 1
+BreedingArenaBonusRepo	World 4 / Breeding	Description	4	32		1.05	Rank 0	UNLOCKS 3RD PET BATTLE SLOT	UNLOCKS 3RD MOB BATTLE SLOT
+BreedingArenaBonusRepo	World 4 / Breeding	Round	0	32		0.1.50	Rank 0		2
+BreedingArenaBonusRepo	World 4 / Breeding	Crucible	0	16	value no reader can compare	1.23	Rank 16		True
+BreedingGeneRepo	World 4 / Breeding	Combat description	34	35		0.1.57	Fastidious	When foraging,	When foraging, all pets contribute 1.50x more Foraging Speed
+BreedingGeneRepo	World 4 / Breeding	Description	21	35		0.1.52	Defender	Throws an Armored Shield, which gives 100% block chance to p	Throws an Armored Shield, which gives 90% block chance to pe
+BreedingGeneRepo	World 4 / Breeding	Ability cooldown	4	35		0.1.52	Defender	8	10
+BreedingGeneRepo	World 4 / Breeding	Lower letter	0	35		0.1.50	Fighter		a
+BreedingGeneRepo	World 4 / Breeding	Upper letter	0	35		0.1.50	Fighter		A
+BreedingGeneRepo	World 4 / Breeding	Ability type	0	19	raw column	0.1.50	Forager		1
+BreedingInfiniteTerritoryRepo	World 4 / Breeding	Hp hard by cycle > Hp hard by cycle #	200	0		1.23	Territory 0		27300000
+BreedingInfiniteTerritoryRepo	World 4 / Breeding	Enemies	0	50	value no reader can compare	0.1.75	Territory 0		1) shovelR · 2) shovelR · 3) shovelR
+BreedingInfiniteTerritoryRepo	World 4 / Breeding	Hp by cycle	0	50		0.1.75	Territory 0		1) 273 · 2) 4044453.4564 · 3) 6637940589.66478 · 4) 65358258
+BreedingPetRepo	World 4 / Breeding	Shiny bonus > Description	80	0		0.1.80	Green Mushroom		+{3 per level}% Faster Shiny Pet Lv Up Rate
+BreedingPetRepo	World 4 / Breeding	Shiny bonus > Bonus curve	68	0		0.1.80	Green Mushroom		{3 per level}
+BreedingPetRepo	World 4 / Breeding	Display name	5	0	one change, several rows	0.1.60	Dog	Panda	Dog
+BreedingPetRepo	World 4 / Breeding	World	0	49		0.1.50	Sandy Pot		1
+BreedingPetStatRepo	World 4 / Breeding	Display name	5	0	one change, several rows	0.1.60	{{MonsterDisplay|Dog}}	Panda	Dog
+BreedingPetStatRepo	World 4 / Breeding	Breed chance divisor	2	66		0.1.60	{{MonsterDisplay|Stilted Seeker}}		18000000000
+BreedingPetStatRepo	World 4 / Breeding	Filler #	0	204	raw column	0.1.50	{{MonsterDisplay|Green Mushroom}}		2
+BreedingPetStatRepo	World 4 / Breeding	World	0	51		0.1.50	{{MonsterDisplay|Sandy Pot}}		1
+BreedingPetStatRepo	World 4 / Breeding	Base gene type	0	35	raw column	0.1.50	{{MonsterDisplay|Frog}}		1
+BreedingTerritoryFightRepo	World 4 / Breeding	Enemies > Health	40	0		0.1.70	The Coolest Beats	2000000	1500000
+BreedingTerritoryFightRepo	World 4 / Breeding	Fight power	32	26		0.1.70	The Beach Boys	1100	900
+BreedingTerritoryFightRepo	World 4 / Breeding	Trek req	15	29		0.1.60	BRuh	5000000	4000000
+BreedingTerritoryFightRepo	World 4 / Breeding	Enemies > Enemies # > Health	14	0		0.1.70	The Cursed Shepherd Boy		2000000
+BreedingTerritoryFightRepo	World 4 / Breeding	Enemies > Enemies # > Size	14	0	raw column	0.1.70	The Cursed Shepherd Boy		100
+BreedingTerritoryFightRepo	World 4 / Breeding	Enemy attack	11	29		0.1.70	The Permafrost Brothers	20000	15000
+BreedingTerritoryFightRepo	World 4 / Breeding	Enemies # > Health	2	0		0.1.52	The Sands of Time	120000	140000
+BreedingTerritoryFightRepo	World 4 / Breeding	Enemies > Size	1	0	raw column	1.00	Mama Mia and the Babbies	100	200
+BreedingTerritoryFightRepo	World 4 / Breeding	Enemies	0	222		0.1.50	The Grass Gang		10
+BreedingTerritoryFightRepo	World 4 / Breeding	Image	0	29	raw column; value no reader can compare	0.1.50	The Grass Gang		PetFightBG0.png
+BreedingTerritoryFightRepo	World 4 / Breeding	Enemies #	0	9		0.1.50	The Giant Grumblo		40000
+BreedingTerritoryFightRepo	World 4 / Breeding	Placeholder	0	1	raw column; value no reader can compare	0.1.50	BRuh		True
+BreedingUpgradeRepo	World 4 / Breeding	Description	13	21		0.1.59	Rarity of the Egg	Unlocks the 3rd Breeding Multiplier, Rarity. Whenever you in	Unlocks the 3rd Breeding Multi, Rarity. When the egg incubat
+BreedingUpgradeRepo	World 4 / Breeding	Boost effect	5	20		0.1.59	Rarity of the Egg	xx Rarity Chance	xx Chance
+BreedingUpgradeRepo	World 4 / Breeding	Bonus qty	2	20		0.1.561	Pastpresent Brood	0.3	0.15
+BreedingUpgradeRepo	World 4 / Breeding	Base mat cost	1	21	cost in pieces	0.2.20	Breedability Pulse	25	5
+BreedingUpgradeRepo	World 4 / Breeding	Cost mat scale	1	21	cost in pieces	1.05	Blooming Axe	1.25	1.1
+BreedingUpgradeRepo	World 4 / Breeding	Material	0	21		0.1.50	No Upgrade Selected		PetDeadCell
+BreedingUpgradeRepo	World 4 / Breeding	Cost scale	0	21	cost in pieces	0.1.50	No Upgrade Selected		1.15
+BreedingUpgradeRepo	World 4 / Breeding	Max level	0	21		0.1.50	No Upgrade Selected		100
+BreedingUpgradeRepo	World 4 / Breeding	Base cost	0	20	cost in pieces	0.1.50	Genetic Splicing		3
+BreedingUpgradeRepo	World 4 / Breeding	Cost	0	15		0.1.50	Egg Capacity		3
+CapeVineCapeRepo	World 4 / Cape Vine	Bonuses	0	54		1.25	{{ItemDisplay|Lava Wings}}		% AWESOME
+CapeVineCapeRepo	World 4 / Cape Vine	Bonuses #	0	48		1.25	{{ItemDisplay|Angel Wings}}		% ALL AFK GAIN
+CapeVineCapeRepo	World 4 / Cape Vine	Bonus# value	0	33		1.25	{{ItemDisplay|Angel Wings}}		11
+CapeVineCapeRepo	World 4 / Cape Vine	Bonus# words	0	33		1.25	{{ItemDisplay|Angel Wings}}		% All Afk Gain
+CapeVineCapeRepo	World 4 / Cape Vine	Auto deposit	0	24	value no reader can compare	1.25	{{ItemDisplay|Angel Wings}}		True
+CapeVineCapeRepo	World 4 / Cape Vine	Weapon power	0	21		1.25	{{ItemDisplay|Angel Wings}}		5
+CapeVineCapeRepo	World 4 / Cape Vine	Defence	0	13		1.25	{{ItemDisplay|Angel Wings}}		10
+CapeVineCapeRepo	World 4 / Cape Vine	Strength	0	11		1.25	{{ItemDisplay|Easter Egg Backpack}}		5
+CapeVineCapeRepo	World 4 / Cape Vine	Agility	0	11		1.25	{{ItemDisplay|Easter Egg Backpack}}		5
+CapeVineCapeRepo	World 4 / Cape Vine	Wisdom	0	11		1.25	{{ItemDisplay|Easter Egg Backpack}}		5
+CapeVineCapeRepo	World 4 / Cape Vine	Luck	0	10		1.25	{{ItemDisplay|Angel Wings}}		5
+CookingMasteryRepo	World 4 / Cooking	Text	0	6		1.17	SALTY		Boosts your Cooking Mastery EXP gains by +{200 per level}% p
+CookingMasteryRepo	World 4 / Cooking	Per level	0	5	one change, several rows	1.17	SALTY		200
+CookingMasteryRepo	World 4 / Cooking	Rank	0	5		1.17	SPICY		1
+CookingMasteryRepo	World 4 / Cooking	Bonus curve	0	2		1.17	SMOKY		add
+CookingMealLevelCostRepo	World 4 / Cooking	Cost	0	180		1.05	Level 0		10
+CookingMealRepo	World 4 / Cooking	Bonus text	43	39		0.1.70	Pumpkin	+{2 per level}% EXP from World 1 Mobs	+{2 per level}% Liquid Cap for liquids 1 and 2
+CookingMealRepo	World 4 / Cooking	Description	16	39		0.1.50c	Spaghetti	Mama mia mahhh spaghettiiiiiiii!	Your mom mad this. It's her spaghetti.
+CookingMealRepo	World 4 / Cooking	Cooking req	11	39		0.1.53	Massive Fig	600000000	700000000
+CookingMealRepo	World 4 / Cooking	Name	3	0	one change, several rows	0.2.00	Head Chef Geustloaf	Head Chef Bread	Head Chef Geustloaf
+CookingMealRepo	World 4 / Cooking	Bonus qty	0	39		0.1.70	Head Chef Bread		4
+CookingRibbonRepo	World 4 / Cooking	Base	0	25	one change, several rows	1.22	Rank 1		1.05
+CookingRibbonRepo	World 4 / Cooking	With emperor	0	25		1.22	Rank 1		1.05
+CookingRibbonRepo	World 4 / Cooking	With equinox	0	25		1.22	Rank 1		1.05
+CookingRibbonRepo	World 4 / Cooking	With both	0	25		1.22	Rank 1		1.05
+CookingRibbonRepo	World 4 / Cooking	With all	0	25		1.22	Rank 1		1.05
+CookingRibbonRepo	World 4 / Cooking	Rank ones	0	25		1.22	Rank 1		1
+LabBonusRepo	World 4 / Laboratory	Description	1	18		1.05	Animal Farm	+1% Total Damage for every different species you have bred w	+1% Total Damage for every different species you have bred w
+LabBonusRepo	World 4 / Laboratory	X	0	18	raw column	0.2.00	Animal Farm		91
+LabBonusRepo	World 4 / Laboratory	Y	0	18	raw column	0.2.00	Animal Farm		353
+LabBonusRepo	World 4 / Laboratory	Reach	0	18		0.2.00	Animal Farm		90
+LabBonusRepo	World 4 / Laboratory	Bonus on	0	18		0.2.00	Animal Farm		1
+LabBonusRepo	World 4 / Laboratory	Number	0	17	raw column	0.2.00	Wired In		1
+LabBonusRepo	World 4 / Laboratory	Bonus off	0	7		0.2.00	Wired In		1
+LabChipRepo	World 4 / Laboratory	Requirements #	13	0		0.1.50c	Grounded Nanochip	100000x {{ItemDisplay|Copper Ore}}	20000x {{ItemDisplay|Copper Ore}}
+LabChipRepo	World 4 / Laboratory	Requirements > Requirements #	2	0		0.1.50c	Galvanic Software	500000x {{ItemDisplay|Dementia Bar}}	
+LabChipRepo	World 4 / Laboratory	Requirements	0	66		0.1.50	Grounded Nanochip		100000x {{ItemDisplay|Copper Ore}}
+LabChipRepo	World 4 / Laboratory	Bonus	0	22		0.1.50	Grounded Nanochip		+x% Total Defence
+LabChipRepo	World 4 / Laboratory	Description	0	22		0.1.50	Grounded Nanochip		Boosts total defence
+LabChipRepo	World 4 / Laboratory	Stat	0	22	raw column	0.1.50	Grounded Nanochip		def
+LabChipRepo	World 4 / Laboratory	Base value	0	22		0.1.50	Grounded Nanochip		10
+LabChipRepo	World 4 / Laboratory	Bool#	0	11	value no reader can compare	0.1.50	Potato Chip		True
+LabJewelRepo	World 4 / Laboratory	Effect	7	24		0.1.52	Sapphire Rhombol	All players within a 150px radius of this jewel, shown by th	Even if this jewel is off, all players within a 150px radius
+LabJewelRepo	World 4 / Laboratory	X	3	24	raw column	0.1.56	Pyrite Rhombol	696	680
+LabJewelRepo	World 4 / Laboratory	Y	2	24	raw column	0.1.56	Emerald Rhinestone	407	417
+LabJewelRepo	World 4 / Laboratory	Bonus given	2	24		0.1.70	Pyrite Rhinestone	2	1
+LabJewelRepo	World 4 / Laboratory	Description	1	24		1.05	Emerald Ulthurite	Boosts Pet Passive level up rate	Boosts Shiny Mob level up rate
+LabJewelRepo	World 4 / Laboratory	Requirements #	1	0		0.1.52	Sapphire Pyramite	25x {{ItemDisplay|Guild Giftbox}}	2x {{ItemDisplay|Guild Giftbox}}
+LabJewelRepo	World 4 / Laboratory	Requirements	0	72		0.1.50	Amethyst Rhinestone		5x {{ItemDisplay|Strung Jewels}}
+LabJewelRepo	World 4 / Laboratory	Reach	0	24		0.1.50	Amethyst Rhinestone		90
+CelestialSkullTaskRepo	World 4 / Rift	Number	0	104	raw column	1.26	Green Mushroom		1
+CelestialSkullTaskRepo	World 4 / Rift	Kills	0	104		1.26	Green Mushroom		1000000000000
+CelestialSkullTaskRepo	World 4 / Rift	Crystal skulls	0	104		1.26	Green Mushroom		1
+CelestialSkullTaskRepo	World 4 / Rift	Drop odds	0	104		1.26	Green Mushroom		10000
+CelestialSkullTaskRepo	World 4 / Rift	Claimed	0	103		1.26	Red Mushroom		1
+RiftBonus	World 4 / Rift	X	7	16	raw column	0.1.81	Rift Guy	68	122
+RiftBonus	World 4 / Rift	Y	4	16	raw column	0.1.81	Rift Guy	259	556
+RiftBonus	World 4 / Rift	Opens at	4	16		0.1.81	Rift Guy	41	51
+RiftBonus	World 4 / Rift	Description	2	11		0.2.00	Trap Box Vacuum	The trapper drone in World 3 will automatically collect trap	The trapper drone in World 3 will automatically collect trap
+RiftLevelRepo	World 4 / Rift	Task	11	73		0.1.80a	Level 5	DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 5 CHARS. YOU'	DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'
+RiftLevelRepo	World 4 / Rift	Monster	0	73		0.1.80	Level 1		Slime
+RiftLevelRepo	World 4 / Rift	Health	0	73		0.1.80	Level 1		5000000
+RiftMonsterRepo	World 4 / Rift	Monster	0	105		0.1.80	{{MonsterDisplay|Slime}}		Slime
+RiftMonsterRepo	World 4 / Rift	Hue	0	81	raw column	0.1.80	{{MonsterDisplay|Slime}}		80
+RiftTaskRepo	World 4 / Rift	Levels > Levels #	68	0		0.1.81	DEFEAT 500 MONSTERS WITHIN 5 MIN. YOU'VE DEFE	45	
+RiftTaskRepo	World 4 / Rift	Levels #	17	0		0.1.81	COLLECT 3 RIFT TEAR DROPS FROM MOBS WITHIN 60		47
+RiftTaskRepo	World 4 / Rift	Requirement	1	16		0.1.80a	DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, O	5	4
+RiftTaskRepo	World 4 / Rift	Description	1	1		0.1.80a	DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, O	DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 5 CHARS. YOU'	DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'
+RiftTaskRepo	World 4 / Rift	Levels	0	15		0.1.80	DEFEAT 500 MONSTERS WITHIN 5 MIN. YOU'VE DEFE		1) 0 · 2) 3 · 3) 12 · 4) 23 · 5) 31 · 6) 45 · 7) 46 · 8) 47 
+TomeEpilogueBonusRepo	World 4 / Tome Epilogue	Bonus max	1	10		1.05	+x% Research XP	100	20
+TomeEpilogueBonusRepo	World 4 / Tome Epilogue	Bonus	1	0		1.05	+x% Research XP	+x% W7 Skill 2	+x% Research XP
+TomeEpilogueBonusRepo	World 4 / Tome Epilogue	Tome score threshold	0	10		1.00	xx Bones		7000
+DivinityGodRepo	World 5 / Divinity	Blessing bonus	5	10		1.00	Snehebatu	+x% Divinity Gain	+x% Divinity PTS Gain
+DivinityGodRepo	World 5 / Divinity	Major bonus	3	10		1.00	Purrmep	All characters produce 2x more Divinity, and get 2x more Div	All characters produce 2x more Divinity, and get 2x more Div
+DivinityGodRepo	World 5 / Divinity	Passive bonus	1	10		1.00	Kattlekruk	Nothing. Be patient mortal.	+x% chance for 2x Statue Drops, for ALL characters!
+DivinityGodRepo	World 5 / Divinity	Passive max	1	10		1.00	Kattlekruk	1	10
+DivinityGodRepo	World 5 / Divinity	Passive curve	1	10		1.00	Kattlekruk	{1 × level ÷ (60 + level)}	{10 × level ÷ (60 + level)}
+DivinityGodRepo	World 5 / Divinity	Name	1	0	one change, several rows	0.2.00	Kattlekruk	Kattlecruk	Kattlekruk
+DivinityGodRepo	World 5 / Divinity	At level # · # · # · #	1	0	one change, several rows	1.00	Kattlekruk	0.625 · 0.9433962264150944 · 0.9940357852882704 · 0.99940035	6.25 · 9.433962264150944 · 9.940357852882704 · 9.99400359784
+DivinityGodRepo	World 5 / Divinity	Blessing base cost	0	10	cost in pieces	0.1.70	Snehebatu		10
+DivinityGodRepo	World 5 / Divinity	Blessing increment	0	10	cost in pieces	0.1.70	Snehebatu		1.75
+DivinityGodRepo	World 5 / Divinity	Pre unlock message	0	10		0.1.70	Snehebatu		The green snake expects a gift...
+DivinityGodRepo	World 5 / Divinity	X	0	10	raw column	0.1.70	Snehebatu		241
+DivinityGodRepo	World 5 / Divinity	Y	0	10	raw column	0.1.70	Snehebatu		85
+DivinityGodRepo	World 5 / Divinity	Link x	0	10	raw column	0.1.70	Snehebatu		12
+DivinityGodRepo	World 5 / Divinity	Link y	0	10	raw column	0.1.70	Snehebatu		18
+DivinityGodRepo	World 5 / Divinity	Blessing per level	0	10		0.1.70	Snehebatu		2
+DivinityGodRepo	World 5 / Divinity	Blessing curve	0	10		0.1.70	Snehebatu		{2 per level}
+DivinityGodRepo	World 5 / Divinity	Hue adjust	0	9	raw column	0.1.70	Arctis		85
+DivinityStyleRepo	World 5 / Divinity	Description	0	8		0.1.70	Kinesis		The beginner approach of flailing your arms around!<br>Gives
+DivinityStyleRepo	World 5 / Divinity	Level required	0	7		0.1.70	Chakra		5
+GamingImportRepo	World 5 / Gaming	Cost	5	11		0.1.71	Little Sprinkler	300000	200000
+GamingImportRepo	World 5 / Gaming	Effect	5	7		0.1.77	Dirty Shovel	Digs up gold nuggets when activated. Only the biggest nugget	Digs up gold nuggets when activated. Only the biggest nugget
+GamingImportRepo	World 5 / Gaming	Bonus	4	10		0.1.77	Elegant Seashell	+x% á per Rank	+x% ₣ per Rank
+GamingImportRepo	World 5 / Gaming	Flavour	3	11		0.1.81	Immortal Snail	Slowly but surely, it will find its prey. With each kill, th	This snail will slowly drive you crazy. With each Lv, the sn
+GamingMutationRepo	World 5 / Gaming	Description	5	1		0.1.77	Gives 3x more ₣ when picked, but gives no gam	Gives 3x more á when picked, but gives no gaming exp. Usuall	Gives 3x more ₣ when picked, but gives no gaming exp. Usuall
+GamingMutationRepo	World 5 / Gaming	Mark y	1	9		0.2.00	Gives up to 100x more ₣ when picked, but the 	200	210
+GamingMutationRepo	World 5 / Gaming	Mark x	0	9		0.1.70	Gives 3x more á when picked, but gives no gam		85
+GamingPalette	World 5 / Gaming	Bonus	3	37		1.05	Lilac Purple	{1 + 0.05 per level}x Pet Damage in Breeding fights	{1 + 0.05 per level}x Mob Damage in Breeding fights
+GamingPalette	World 5 / Gaming	Bonus value	2	37		1.05	Magenta	1	40
+GamingPalette	World 5 / Gaming	Uses decay	2	17	raw column	1.05	Magenta	0	1
+GamingPalette	World 5 / Gaming	At level # · # · # · #	2	0	one change, several rows	1.05	Magenta	2 · 11 · 101 · 1001	1.32 · 1.3902439024390243 · 1.399002493765586 · 1.3999000249
+GamingPalette	World 5 / Gaming	Level up base	0	37	cost in pieces	1.00	Olive Green		5000
+GamingPalette	World 5 / Gaming	Level up exponent	0	37	cost in pieces	1.00	Olive Green		1.35
+GamingPalette	World 5 / Gaming	Unlock chance base	0	37		1.00	Olive Green		2100000
+GamingPalette	World 5 / Gaming	Green	0	36	raw column	1.00	Olive Green		150
+GamingPalette	World 5 / Gaming	Red	0	35	raw column	1.00	Olive Green		128
+GamingPalette	World 5 / Gaming	Column	0	32	raw column	1.00	Mossy Green		1
+GamingPalette	World 5 / Gaming	Blue	0	31	raw column	1.00	Lime Green		65
+GamingPalette	World 5 / Gaming	Shifted	0	16	raw column; value no reader can compare	1.00	DJ Musto		True
+GamingPalette	World 5 / Gaming	Bonus curve	0	14		1.00	Olive Green		{10 per level}
+GamingShopUpgradeRepo	World 5 / Gaming	Bonus formula	2	26		1.10	King Rat of Olde (Crown Chance)	min(1, 0.05 * (1 + 0.5 * 0) * (1 + (0 + (0 + 0)) / 100) * po	min(1, 0.05 * (1 + 0.5 * 0) * (1 + 0 / 100) * (1 + (0 + (0 +
+GamingShopUpgradeRepo	World 5 / Gaming	Text	1	15		1.08	Autumn Squirrel (Upgrade 3)	Lucky by +{level^0.8}%	Luck by +{level^0.8}%
+GamingShopUpgradeRepo	World 5 / Gaming	Shop	0	26		1.05	Little Sprinkler		import
+GamingShopUpgradeRepo	World 5 / Gaming	Cost formula	0	16	cost in pieces	1.05	Little Sprinkler		2 * pow(10, 5) / 4 * pow(1.4, L)
+GamingShopUpgradeRepo	World 5 / Gaming	Bonus curve	0	12		1.05	POiNG Controller		{1 per level}
+GamingSuperbit	World 5 / Gaming	Cost	2	92		1.00	Even Moar Bubbles	800000000000000000000000000000000000000000000000000	4000000000000000000000000000000000000000000000
+GamingSuperbit	World 5 / Gaming	Name	1	10	one change, several rows	0.1.82a	Worship Totem HPr	Worshop Totem HPr	Worship Totem HPr
+GamingSuperbit	World 5 / Gaming	Page	0	64	raw column	1.00	Classy Discoveries		1
+GamingSuperbit	World 5 / Gaming	Column	0	54	raw column	1.00	Slabby Spelunking		1
+GamingUpgradeRepo	World 5 / Gaming	Desc	0	3		0.1.70	Sprout Value		Sprouts give x when collected. This is known as their 'base 
+BogLogGuessRepo	World 5 / Sailing	Death cards	0	13		0.1.70	Guess 1		1
+BogLogGuessRepo	World 5 / Sailing	Hours won	0	13		0.1.70	Guess 1		1
+SailingArtifactRepo	World 5 / Sailing	Verisimilitude bonus	40	1		1.23	Moai Head		All shrines level up +750% faster!
+SailingArtifactRepo	World 5 / Sailing	Qty bonus	1	6		1.27	Dreamcatcher	2	1
+SailingArtifactRepo	World 5 / Sailing	Ancient bonus qty	1	0		1.27	Dreamcatcher	25	1
+SailingArtifactRepo	World 5 / Sailing	Main cap	1	0		1.27	Dreamcatcher	4	12
+SailingArtifactRepo	World 5 / Sailing	Base bonus	0	6		1.10	Fang of the Gods		10
+SailingArtifactRepo	World 5 / Sailing	Base find chance	0	6		1.10	Fang of the Gods		200000000
+SailingArtifactRepo	World 5 / Sailing	Bonus	0	6		1.10	Fang of the Gods		+1 Research PTS to spend on buying Research Grid upgrades in
+SailingArtifactRepo	World 5 / Sailing	Ancient bonus	0	6		1.10	Fang of the Gods		The artifact's main bonus is doubled!
+SailingArtifactRepo	World 5 / Sailing	Eldritch bonus	0	6		1.10	Fang of the Gods		The artifact's main bonus is tripled!
+SailingArtifactRepo	World 5 / Sailing	Sovereign bonus	0	6		1.10	Fang of the Gods		The artifact's main bonus is quadrupled!
+SailingArtifactRepo	World 5 / Sailing	Omnipotent bonus	0	6		1.10	Fang of the Gods		The artifact's main bonus is quintupled!
+SailingArtifactRepo	World 5 / Sailing	Transcendent bonus	0	6		1.10	Fang of the Gods		The artifact's main bonus is sixtupled!
+SailingCaptainBonusRepo	World 5 / Sailing	Min	0	5		0.1.70	+x% Boat Speed		10
+SailingCaptainBonusRepo	World 5 / Sailing	Max	0	5		0.1.70	+x% Boat Speed		60
+SailingIslandRepo	World 5 / Sailing	Relic #	0	34		0.1.70	Safari Island		-1
+SailingIslandRepo	World 5 / Sailing	Distance	0	17		0.1.70	Safari Island		25
+SailingIslandRepo	World 5 / Sailing	Unlock quantity	0	17		0.1.70	Safari Island		10
+SailingIslandRepo	World 5 / Sailing	Clouds revealed	0	17		0.1.70	Safari Island		1.2
+SailingIslandRepo	World 5 / Sailing	Exp per trip	0	17		0.1.70	Safari Island		2
+SailingIslandRepo	World 5 / Sailing	Artifacts	0	17		0.1.70	Safari Island		4
+SailingIslandRepo	World 5 / Sailing	Map x	0	17	raw column	0.1.70	Safari Island		239
+SailingIslandRepo	World 5 / Sailing	Map y	0	17	raw column	0.1.70	Safari Island		232
+SailingIslandRepo	World 5 / Sailing	Dock x	0	17	raw column	0.1.70	Safari Island		202
+SailingIslandRepo	World 5 / Sailing	Dock y	0	17	raw column	0.1.70	Safari Island		199
+BellActionRepo	World 5 / The Caverns	Description	0	4		0.2.20	Ringing_the_Bell		Ring the bell to get +1 LV of a random bonus!
+BellBonusRepo	World 5 / The Caverns	Value	0	7		0.2.20	+{10 per level}% BUCKET FILL RATE		10
+BellMethodRepo	World 5 / The Caverns	Base cost	0	6	cost in pieces	0.2.20	+x% Bell Ring/hr		15000000000
+BellMethodRepo	World 5 / The Caverns	Building multiplier	0	6		0.2.20	+x% Bell Ring/hr		5
+BraveryEnemyRepo	World 5 / The Caverns	Line	1	24		0.2.22	CLOWN	Huh? I wasn't afriad of clowns, I loved clowns!	Huh? I wasn't afraid of clowns, I loved clowns!
+CosmoUpgradeRepo	World 5 / The Caverns	Description	6	18		0.2.31	Rupies Everywhere	Don't conjure this... it does nothing yet! Wait for future u	Increases the chance for jars to have multiple rupies by +{3
+CosmoUpgradeRepo	World 5 / The Caverns	At level # · # · # · #	6	0	one change, several rows	0.2.31	Rupies Everywhere	1000 · 10000 · 100000 · 1000000	3500 · 35000 · 350000 · 3500000
+CosmoUpgradeRepo	World 5 / The Caverns	Enhance max level	5	18		0.2.31	Rupies Everywhere	1	4
+CosmoUpgradeRepo	World 5 / The Caverns	Bonus per level	5	11	one change, several rows	0.2.31	Rupies Everywhere	10	35
+CosmoUpgradeRepo	World 5 / The Caverns	Name	5	0	one change, several rows	0.2.31	Rupies Everywhere	Confused Bonus	Rupies Everywhere
+CosmoUpgradeRepo	World 5 / The Caverns	Bonus curve	1	7		1.14	Profoun-tain	{10 per level}	{1 per level}
+CosmoUpgradeRepo	World 5 / The Caverns	Group	0	13	raw column	0.2.20	Opal Enthusiasm		1
+CoveUpgradeRepo	World 5 / The Caverns	Bonus curve	11	24		1.18b	Slop Drop	{20 per level}	{10 per level}
+CoveUpgradeRepo	World 5 / The Caverns	At level # · # · # · #	11	0	one change, several rows	1.18b	Slop Drop	2000 · 20000 · 200000 · 2000000	1000 · 10000 · 100000 · 1000000
+CoveUpgradeRepo	World 5 / The Caverns	Description	4	24		1.18b	Slop Drop	Boost Drop Rate here in Cavern 18 by x%	Boost Drop Rate here in The Cove by x%
+CoveUpgradeRepo	World 5 / The Caverns	Cost base	1	24	cost in pieces	1.19	Killionaire	1.8	1.6
+CoveUpgradeRepo	World 5 / The Caverns	Page	0	12	raw column	1.18	Droplier+		1
+DenAmplifierRepo	World 5 / The Caverns	Description	0	8		0.2.20	BIGGER BITE		Hounds now have a base attack value of x
+FountainUpgradeRepo	World 5 / The Caverns	Description	1	60		1.18	Green Water	Unlock Green Water... well, it will in the Future. Also, {1 	Unlock Green Water. Also, {1 + 0.02 per level}x Currency Val
+FountainUpgradeRepo	World 5 / The Caverns	Currency	1	53	raw column	1.18b	Lucky Ducky	9	8
+FountainUpgradeRepo	World 5 / The Caverns	Bonus per level	1	41	one change, several rows	1.18	Stackin' Monayy	5	1
+FountainUpgradeRepo	World 5 / The Caverns	At level # · # · # · #	1	0	one change, several rows	1.18	Stackin' Monayy	6 · 51 · 501 · 5001	2 · 11 · 101 · 1001
+FountainUpgradeRepo	World 5 / The Caverns	Base cost	0	60	cost in pieces	1.14	Yellow Water		100000
+FountainUpgradeRepo	World 5 / The Caverns	Cost multiplier	0	60	cost in pieces	1.14	Yellow Water		1.1
+FountainUpgradeRepo	World 5 / The Caverns	Unlocked by	0	59		1.14	Yellow Water		6
+FountainUpgradeRepo	World 5 / The Caverns	Can marbleize	0	55	value no reader can compare	1.14	Yellow Water		True
+FountainUpgradeRepo	World 5 / The Caverns	Group	0	40	raw column	1.14	Green Water		1
+FountainUpgradeRepo	World 5 / The Caverns	Bonus curve	0	19		1.14	Penny Lane		{1 per level}
+GambitBonusRepo	World 5 / The Caverns	Value	0	3		1.05	old 14	1	
+GambitBonusRepo	World 5 / The Caverns	Description	0	3		1.05	old 14	World 7 bonus... what will it be...?	
+HarpStringRepo	World 5 / The Caverns	Level bonus	0	7		0.2.20	Creates x of the note you're tuned to!		+x% Harp Note Gain
+HarpStringRepo	World 5 / The Caverns	Level bonus per level	0	6		0.2.20	Creates x of the note you're tuned to!		10
+HoleBuildingRepo	World 5 / The Caverns	Position	35	105	raw column	0.2.31	9th Bucket!	59	79
+HoleBuildingRepo	World 5 / The Caverns	Description	2	107		0.2.34	Rock Smart	Hmm... let me think about this some more... for now, I will 	After much thought, this schematic has decided to give +20% 
+HoleBuildingRepo	World 5 / The Caverns	Frame	1	92	raw column	1.14	Rift Guy	3	4
+HoleBuildingRepo	World 5 / The Caverns	Flat cost	0	107	cost in pieces	0.2.20	Opal Dividends		6
+HoleBuildingRepo	World 5 / The Caverns	Cost resource	0	94	cost in pieces	0.2.20	3rd Bucket!		1
+HoleBuildingRepo	World 5 / The Caverns	Flat cost applies	0	26	cost in pieces; value no reader can compare	0.2.20	Opal Dividends		True
+HoleMeasurementRepo	World 5 / The Caverns	Bonus curve	0	2		0.2.31	old 11	{1 per level}	
+HoleMeasurementRepo	World 5 / The Caverns	Description	0	2		0.2.31	old 11	i	
+HoleMeasurementRepo	World 5 / The Caverns	Cost resource	0	2	cost in pieces	0.2.31	old 11	21	
+HoleMeasurementRepo	World 5 / The Caverns	Base bonus	0	2		0.2.31	old 11	1	
+HoleMeasurementRepo	World 5 / The Caverns	Stat	0	2	raw column	0.2.31	old 11	HIGHEST DMG	
+JarCollectible	World 5 / The Caverns	Description	5	40		0.2.32	TORTOLE ROCK	All rupies found are work a whopping {1 + 0.25 per level}x m	All rupies found are worth a whopping {1 + 0.25 per level}x 
+JarCollectible	World 5 / The Caverns	Bonus per level	2	33	one change, several rows	0.2.35	DEEP BLUE SQUARE	12	1
+JarCollectible	World 5 / The Caverns	At level # · # · # · #	2	0	one change, several rows	0.2.35	DEEP BLUE SQUARE	1200 · 12000 · 120000 · 1200000	100 · 1000 · 10000 · 100000
+JarCollectible	World 5 / The Caverns	Page	0	40	raw column	0.2.31	ABNORMAL RUPIE		1
+JarCollectible	World 5 / The Caverns	Bonus curve	0	7		0.2.31	DEEP BLUE SQUARE		{12 per level}
+JarTypeRepo	World 5 / The Caverns	Bar image	0	10	raw column	0.2.31	Contains a random basic rupie		7
+LampWishRepo	World 5 / The Caverns	Desc	4	14		0.2.31	Infinite Resources	Infinite isn't a number, it's more of a concept... and conce	Infinite isn't a number, it's more of a concept... and conce
+LampWishRepo	World 5 / The Caverns	Mark curves > $ > Kind	1	0	raw column	0.2.34	Infinite Resources		add
+LampWishRepo	World 5 / The Caverns	Mark curves > $ > Per	1	0	one change, several rows	0.2.34	Infinite Resources		0.0625
+LampWishRepo	World 5 / The Caverns	Base cost	0	14	cost in pieces	0.2.20	More Wishes		1
+LampWishRepo	World 5 / The Caverns	Cost increment	0	12	cost in pieces	0.2.20	More Wishes		3
+LampWishRepo	World 5 / The Caverns	Mark curves	0	4	one change, several rows	0.2.20	Infinite Resources		add
+MonumentChestRepo	World 5 / The Caverns	Most	0	3		1.20	Bravery		1
+MonumentChestRepo	World 5 / The Caverns	Companion name	0	3		1.20	Bravery		Royal Egg
+MonumentChestRepo	World 5 / The Caverns	Companion bonus	0	3		1.20	Bravery		100
+MonumentRepo	World 5 / The Caverns	Unlocks > Description	16	0		0.2.23	Justice	Monument 2	Start with $ coins
+MonumentRepo	World 5 / The Caverns	Rewards > Rewards # > Bonus curve	10	0		0.2.34	Wisdom		{2 per level}
+MonumentRepo	World 5 / The Caverns	Rewards > Rewards # > Description	10	0		0.2.34	Wisdom	Monument 3	+x% Choppin Efficiency
+MonumentRepo	World 5 / The Caverns	Rewards > Rewards # > Value	10	0		0.2.34	Wisdom	0	2
+MonumentRepo	World 5 / The Caverns	Rewards	0	146		0.2.20	Bravery		{2 per level}
+MonumentRepo	World 5 / The Caverns	Unlocks	0	130		0.2.20	Bravery		1
+MonumentRewardRepo	World 5 / The Caverns	Value	10	20		0.2.34	+{2 per level}% Choppin Efficiency	0	2
+MonumentRewardRepo	World 5 / The Caverns	Description	10	0		0.2.34	+{2 per level}% Choppin Efficiency	Monument 3	+{2 per level}% Choppin Efficiency
+MonumentRewardRepo	World 5 / The Caverns	Monument name	0	26		0.2.20	+{2 per level}% Mining Efficiency		Bravery
+MonumentRewardRepo	World 5 / The Caverns	Monument	0	16		0.2.20	+{2 per level}% Catching Efficiency		1
+MonumentUnlockRepo	World 5 / The Caverns	Description	16	0		0.2.23	Start with $ coins	Monument 2	Start with $ coins
+MonumentUnlockRepo	World 5 / The Caverns	Monument name	0	46		0.2.20	Swords deal x~x damage		Bravery
+MonumentUnlockRepo	World 5 / The Caverns	Hours required	0	46		0.2.20	Swords deal x~x damage		1
+MonumentUnlockRepo	World 5 / The Caverns	Monument	0	38		0.2.20	Monument 2		1
+OccurrenceRepo	World 5 / The Caverns	Found on map	1	43		1.16	Big Ol Reef	307	309
+OccurrenceRepo	World 5 / The Caverns	Study level requirement	0	43		1.05	Bored Tree		1
+OccurrenceRepo	World 5 / The Caverns	Found x	0	43		1.05	Bored Tree		553
+OccurrenceRepo	World 5 / The Caverns	Found y	0	43		1.05	Bored Tree		484
+OccurrenceRepo	World 5 / The Caverns	Roll requirement	0	43		1.05	Bored Tree		1
+OccurrenceRepo	World 5 / The Caverns	Description	0	43		1.05	Bored Tree		Found in World 1, where boredom meets bean
+VillagerRepo	World 5 / The Caverns	Text	1	4		0.2.31	Librarian Send them to study specific caverns	Librarian	Librarian<br>Send them to study specific caverns to discover
+CompassTitanRepo	World 6 / Compass	Unused resistance #	0	140		0.2.35	Mushgloom		1
+CompassTitanRepo	World 6 / Compass	Total hp	0	35		0.2.35	Mushgloom		100
+CompassTitanRepo	World 6 / Compass	Attack damage	0	35		0.2.35	Mushgloom		10
+CompassTitanRepo	World 6 / Compass	Face x	0	35	raw column	0.2.35	Mushgloom		9
+CompassTitanRepo	World 6 / Compass	Node	0	32	raw column	0.2.35	Mushgloom		3
+CompassTitanRepo	World 6 / Compass	Face y	0	31	raw column	0.2.35	Mushgloom		17
+CompassUpgrade	World 6 / Compass	Description	3	173		0.2.36	Abomination Slayer XXVI	You have slain the grilled cheese abomination!<br>+x% Tepest	You have slain the grilled cheese abomination!<br>+x% Tempes
+CompassUpgrade	World 6 / Compass	Bonus curve	0	173		0.2.35	Pathfinder		{1 per level}
+CompassUpgrade	World 6 / Compass	Base cost	0	173	cost in pieces	0.2.35	Pathfinder		2
+CompassUpgrade	World 6 / Compass	Cost scaling	0	173	cost in pieces	0.2.35	Pathfinder		1.1
+CompassUpgrade	World 6 / Compass	Max level	0	173		0.2.35	Pathfinder		1
+CompassUpgrade	World 6 / Compass	Bonus value	0	173		0.2.35	Pathfinder		1
+CompassUpgrade	World 6 / Compass	Map x	0	173	raw column	0.2.35	Pathfinder		693
+CompassUpgrade	World 6 / Compass	Map y	0	173	raw column	0.2.35	Pathfinder		540
+CompassUpgrade	World 6 / Compass	Bonus	0	173		0.2.35	Pathfinder		{1 per level}
+CompassUpgrade	World 6 / Compass	Group	0	165	raw column	0.2.35	Elemental Vision		Elemental
+CompassUpgrade	World 6 / Compass	Path	0	146	raw column	0.2.35	Stone Failsafe		1
+CompassUpgrade	World 6 / Compass	Dust type	0	124	raw column	0.2.35	Medallion Magnate		1
+CompassUpgrade	World 6 / Compass	Circle shaped	0	64	raw column	0.2.35	Weapon Drops		1
+CompassUpgrade	World 6 / Compass	Shows	0	11	raw column	0.2.35	Weapon Drop		the player's chance to find a Tempest weapon
+CompassUpgrade	World 6 / Compass	Dollar	0	1	one change, several rows	0.2.35	Knockoff Compass		{100 × (1 − 1 ÷ (1 + 1 × level ÷ 100))}
+EmperorBonusRepo	World 6 / Emperor	Value	0	12		0.2.37	{1 + 0.3 per level}x Ninja Stealth		30
+EmperorBonusRepo	World 6 / Emperor	Awarded at	0	12		0.2.37	{1 + 0.3 per level}x Ninja Stealth		1) 0 · 2) 2 · 3) 6 · 4) 11 · 5) 15 · 6) 19 · 7) 25 · 8) 32 ·
+EmperorBonusRepo	World 6 / Emperor	Bonus curve	0	1		0.2.37	$% cheaper Farming Upgrades		{20 per level}
+ExoticMarketUpgradeRepo	World 6 / Farming	Bonus	0	60		1.00	SPROUTLUCK I		{1 + 5 × level ÷ (1000 + level)}x crop evolution chance
+ExoticMarketUpgradeRepo	World 6 / Farming	Cost type	0	60	cost in pieces; raw column	1.00	SPROUTLUCK I		3
+ExoticMarketUpgradeRepo	World 6 / Farming	Bonus value	0	60		1.00	SPROUTLUCK I		500
+ExoticMarketUpgradeRepo	World 6 / Farming	Diminishing	0	59	raw column	1.00	SPROUTLUCK I		1
+ExoticMarketUpgradeRepo	World 6 / Farming	Bonus curve	0	1		1.00	DATADIGGING		{5 × level ÷ (1000 + level)}
+FarmingCropRepo	World 6 / Farming	Evolve chance	2	321		1.05	Crop 279	0	7.179x10^-125
+FarmingCropRepo	World 6 / Farming	Last	2	9	value no reader can compare	1.05	Crop 279	True	False
+FarmingCropRepo	World 6 / Farming	Seed	0	330		1.00	Crop 0		BASIC
+FarmingCropRepo	World 6 / Farming	Grow seconds	0	330		1.00	Crop 0		14400
+FarmingCropRepo	World 6 / Farming	Base exp	0	330		1.00	Crop 0		5
+FarmingCropRepo	World 6 / Farming	Place	0	323		1.00	Crop 1		1
+FarmingCropScientistRepo	World 6 / Farming	Description	1	0		1.05	+x% Mobs	+x% Pet Rate	+x% Mobs
+FarmingEventStickerRepo	World 6 / Farming	Description	0	2		1.06	Rift Guy Sticker		Increases all Sticker Bonuses by +30%
+FarmingEventStickerRepo	World 6 / Farming	Sprite	0	2	raw column	1.06	Rift Guy Sticker		FarmStickerSrift
+FarmingLandRankUpgradeRepo	World 6 / Farming	Value	1	20		0.2.12	Overgrowth Superboost	240	1500
+FarmingLandRankUpgradeRepo	World 6 / Farming	Description	1	20		1.07	Seed of Loot	Increases the Drop Rarity of all characters by +{10 per leve	Increases the Drop Rate of all characters by +{10 per level}
+FarmingLandRankUpgradeRepo	World 6 / Farming	At level # · # · # · #	1	0	one change, several rows	0.2.12	Overgrowth Superboost	24000 · 240000 · 2400000 · 24000000	150000 · 1500000 · 15000000 · 150000000
+FarmingLandRankUpgradeRepo	World 6 / Farming	Rank required	0	20		0.2.11	Evolution Boost		1
+FarmingMarketUpgradeRepo	World 6 / Farming	Bonus per level	5	14	one change, several rows	0.2.01	SPEED GMO	1	0.3
+FarmingMarketUpgradeRepo	World 6 / Farming	Crop req	4	17		0.2.11	MORE BEENZ	59	53
+FarmingMarketUpgradeRepo	World 6 / Farming	At level # · #	4	0	one change, several rows	0.2.01	SPEED GMO	100 · 500	30 · 150
+FarmingMarketUpgradeRepo	World 6 / Farming	Cost	2	18		0.2.11	EXP GMO	70	60
+FarmingMarketUpgradeRepo	World 6 / Farming	Cost exponent	2	18	cost in pieces	0.2.02	EVOLUTION GMO	1.05	1.08
+FarmingMarketUpgradeRepo	World 6 / Farming	Bonus	1	18		0.2.11	LAND RANK	Nothing yet. These nuts, so true.	Each plot now gets Rank XP when a crop is collected.
+FarmingMarketUpgradeRepo	World 6 / Farming	Max level	1	18		0.2.11	LAND RANK	500	1
+FarmingMarketUpgradeRepo	World 6 / Farming	At level #	1	0	one change, several rows	0.2.01	SUPER GMO	50	25
+FarmingMarketUpgradeRepo	World 6 / Farming	Bonus curve	0	4		0.2.00	ENHANCED DEEDS		{1 per level}
+FarmingSeedRepo	World 6 / Farming	Level req	0	7		0.2.00	BASIC seed		1
+FarmingSeedRepo	World 6 / Farming	Next crop chance	0	7		0.2.00	BASIC seed		0.3
+FarmingSeedRepo	World 6 / Farming	Next crop decay	0	7		0.2.00	BASIC seed		0.75
+FarmingStickerRepo	World 6 / Farming	Description	0	7		1.05	Mega Mongo Sticker		Multiplies Class EXP gain for all of your players by a stagg
+FarmingStickerRepo	World 6 / Farming	Value per sticker	0	7		1.05	Mega Mongo Sticker		10
+FarmingStickerRepo	World 6 / Farming	Seed	0	7		1.05	Mega Mongo Sticker		BASIC
+GrimoireUpgradeRepo	World 6 / Grimoire	Value	3	53		0.2.41	Wraith Damage V	1	80
+GrimoireUpgradeRepo	World 6 / Grimoire	At level # · # · # · # · #	3	0	one change, several rows	0.2.41	Wraith Damage V	100 · 1000 · 10000 · 100000 · 999999	8000 · 80000 · 800000 · 8000000 · 79999920
+GrimoireUpgradeRepo	World 6 / Grimoire	Base cost	0	53	cost in pieces	0.2.26	Wraith Damage		8
+GrimoireUpgradeRepo	World 6 / Grimoire	Cost scaling	0	53	cost in pieces	0.2.26	Wraith Damage		1.1
+GrimoireUpgradeRepo	World 6 / Grimoire	Max level	0	53		0.2.26	Wraith Damage		999999
+GrimoireUpgradeRepo	World 6 / Grimoire	Description	0	53		0.2.26	Wraith Damage		+{1 per level} Base Damage in Wraith Form
+GrimoireUpgradeRepo	World 6 / Grimoire	Unlock requirement	0	52		0.2.26	Wraith Accuracy		1
+GrimoireUpgradeRepo	World 6 / Grimoire	Cost type	0	38	cost in pieces; raw column	0.2.26	Pure Opals		1
+GrimoireUpgradeRepo	World 6 / Grimoire	Has tooltip	0	9	raw column; value no reader can compare	0.2.26	Wraith Damage		True
+GrimoireUpgradeRepo	World 6 / Grimoire	Bonus curve	0	2		0.2.26	Ribbon Shelf		{1 per level}
+OrbletGlorificationRepo	World 6 / Orblet Market	Level set	0	1		1.20	GLORIFICATION		1
+OrbletGlorificationRepo	World 6 / Orblet Market	Set before paying	0	1	value no reader can compare	1.20	GLORIFICATION		True
+OrbletGlorificationRepo	World 6 / Orblet Market	Price	0	1		1.20	GLORIFICATION		32
+OrbletGlorificationRepo	World 6 / Orblet Market	Shown price	0	1		1.20	GLORIFICATION		25
+OrbletGlorificationRepo	World 6 / Orblet Market	Chance	0	1		1.20	GLORIFICATION		0.1
+OrbletGlorificationRepo	World 6 / Orblet Market	Offer	0	1		1.20	GLORIFICATION		10% chance to Glorify the current Outpost
+OrbletGlorificationRepo	World 6 / Orblet Market	Glorified	0	1		1.20	GLORIFICATION		This outpost is Glorified! It gets +10 PTS, 2x Rank EXP, and
+OrbletGlorificationRepo	World 6 / Orblet Market	No outpost	0	1		1.20	GLORIFICATION		This map has no outpost.
+OrbletMarketUpgrade	World 6 / Orblet Market	Base cost	0	10	cost in pieces	1.20	EMULSION		2
+OrbletMarketUpgrade	World 6 / Orblet Market	Cost scaling	0	10	cost in pieces	1.20	EMULSION		50
+OrbletMarketUpgrade	World 6 / Orblet Market	Max level	0	10		1.20	EMULSION		5
+OrbletMarketUpgrade	World 6 / Orblet Market	Description	0	10		1.20	EMULSION		{1 per level}% chance to get 1M statues worth of Statue EXP 
+OrbletMarketUpgrade	World 6 / Orblet Market	Prices	0	10		1.20	EMULSION		1) 2 · 2) 101 · 3) 5002 · 4) 250003 · 5) 12500004
+OrbletMarketUpgrade	World 6 / Orblet Market	Bonus per level	0	9	one change, several rows	1.20	EMULSION		1
+OrbletMarketUpgrade	World 6 / Orblet Market	Bonus curve	0	1		1.20	GLORIFICATION		{4 per level}
+ArmoryUpgradeRepo	World 6 / Royal Armory	Unlock requirement	24	82		1.20c	Great Guards	290	270
+ArmoryUpgradeRepo	World 6 / Royal Armory	Shelf requires	24	68		1.20c	Resource Grades	320	270
+ArmoryUpgradeRepo	World 6 / Royal Armory	Shelf cost type	10	63	cost in pieces; raw column	1.20c	Resource Grades	11	10
+ArmoryUpgradeRepo	World 6 / Royal Armory	Cost type	8	77	cost in pieces; raw column	1.20c	Tundra Outpost PTS	3	2
+ArmoryUpgradeRepo	World 6 / Royal Armory	Value	2	83		1.20c	Solo Militia Status	5	4
+ArmoryUpgradeRepo	World 6 / Royal Armory	Shelf	2	68		1.20c	Resource Grades	22	21
+ArmoryUpgradeRepo	World 6 / Royal Armory	At level # · #	2	0	one change, several rows	1.20c	Solo Militia Status	500 · 5000	400 · 4000
+ArmoryUpgradeRepo	World 6 / Royal Armory	Cost scaling	1	83	cost in pieces	1.20c	Resource Replenish	1.06	1.05
+ArmoryUpgradeRepo	World 6 / Royal Armory	Has tooltip	1	7	raw column; value no reader can compare	1.25	Purity Rank	False	True
+ArmoryUpgradeRepo	World 6 / Royal Armory	Max level	0	83		1.20	Resource Grades		1
+ArmoryUpgradeRepo	World 6 / Royal Armory	Description	0	83		1.20	Resource Grades		Whenever an 'Empty' resource gets refilled, it gets +1 Grade
+ArmoryUpgradeRepo	World 6 / Royal Armory	Base cost	0	81	cost in pieces	1.20	Resource Grades		1
+ArmoryUpgradeRepo	World 6 / Royal Armory	Bonus curve	0	45		1.20	Resource Grades		{1 per level}
+OutpostListingRepo	World 6 / Royal Armory	Kills	7	7		1.27	Firespark Gulch	471.1456	5000000
+OutpostListingRepo	World 6 / Royal Armory	World	0	7		1.26	Firespark Gulch		Blunder Hills
+RoyalStatueRepo	World 6 / Royal Statues	Description	0	7		1.20	Heracles the Mighty		{1 + 1.85 + 0.15 per level}千 TOTAL DAMAGE
+RoyalStatueRepo	World 6 / Royal Statues	Base bonus	0	7		1.20	Heracles the Mighty		200
+RoyalStatueRepo	World 6 / Royal Statues	Restore item	0	7		1.20	Heracles the Mighty		{{ItemDisplay|Leafy Marble}}
+RoyalStatueRepo	World 6 / Royal Statues	Restore chance	0	7		1.20	Heracles the Mighty		0.04
+RoyalStatueRepo	World 6 / Royal Statues	Enchant item	0	7		1.20	Heracles the Mighty		RGenh
+RoyalStatueRepo	World 6 / Royal Statues	Enchant chance	0	7		1.20	Heracles the Mighty		0.03333
+RoyalStatueRepo	World 6 / Royal Statues	Enchant rule	0	7		1.20	Heracles the Mighty		1 / (10 · ceil((25 + 15 · n^2) · max(1, 1 + (L − 1) / 4) / 1
+RoyalStatueRepo	World 6 / Royal Statues	Items per try	0	7		1.20	Heracles the Mighty		1
+RoyalStatueRepo	World 6 / Royal Statues	Bonus per level	0	4	one change, several rows	1.20	Heracles the Mighty		15
+RoyalStatueRepo	World 6 / Royal Statues	Bonus curve	0	3		1.20	Hephaestus the Unbroken		{7 + 3 per level}
+RoyalStatueRepo	World 6 / Royal Statues	Placeholder	0	3	raw column; value no reader can compare	1.20	Hephaestus the Unbroken		True
+BeanstalkFoodRepo	World 6 / Sneaking	Effect	1	17		1.07	FoodG13	Increases Drop Rarity by [%.	Increases Drop Rate by [%.
+BeanstalkFoodRepo	World 6 / Sneaking	Stacks	0	17		0.2.23	PeanutG		1) 10000 · 2) 100000 · 3) 1000000
+BeanstalkFoodRepo	World 6 / Sneaking	Bonuses	0	17		0.2.23	PeanutG		1) 17.2152 · 2) 25.0233 · 3) 34.2335
+BeanstalkFoodRepo	World 6 / Sneaking	Place	0	16		0.2.23	ButterBar		1
+JadeEmporiumUpgrade	World 6 / Sneaking	Bonus	4	52		0.2.02	Mob Cosplay Craze	Certain monsters in World 6 will now have a rare chance to d	Certain monsters in World 6 will now have a rare chance to d
+JadeEmporiumUpgrade	World 6 / Sneaking	Price	3	9		1.00	Emperor Season Pass	81550008421129700000000000	13048001347380750000000000000
+JadeEmporiumUpgrade	World 6 / Sneaking	Cost	0	54		0.2.00	Quick Ref Access		500
+JadeEmporiumUpgrade	World 6 / Sneaking	Cost multiplier	0	54	cost in pieces	0.2.00	Quick Ref Access		1
+SneakingFloorRepo	World 6 / Sneaking	Loot > Loot # > Item name	16	0		0.2.02	Floor 6	Gold Scroll	
+SneakingFloorRepo	World 6 / Sneaking	Loot > Loot # > Chance	16	0		0.2.02	Floor 6	0.17	
+SneakingFloorRepo	World 6 / Sneaking	Door hp	11	12		0.2.02	Floor 9	100000000	25000000000
+SneakingFloorRepo	World 6 / Sneaking	Detection	9	12		0.2.07	Floor 3	700	500
+SneakingFloorRepo	World 6 / Sneaking	Coins	7	11		0.2.07	Floor 5	18500	17500
+SneakingFloorRepo	World 6 / Sneaking	Exp	6	12		0.2.07	Floor 5	15000	14000
+SneakingFloorRepo	World 6 / Sneaking	Loot # > Item name	4	0		0.2.01	Floor 4	Basic Kunai	Jagged Kunai
+SneakingFloorRepo	World 6 / Sneaking	Boss y offset	2	8	raw column	0.2.02	Floor 9	0	15
+SneakingFloorRepo	World 6 / Sneaking	Loot # > Chance	1	0		0.2.02	Floor 7		0.08
+SneakingFloorRepo	World 6 / Sneaking	Loot > Chance	1	0		0.2.02	Floor 8	0.01	0.005
+SneakingFloorRepo	World 6 / Sneaking	Loot	0	88		0.2.00	Floor 0		Funky Hat
+SneakingItemRepo	World 6 / Sneaking	Name	8	0	one change, several rows	0.2.01	Jagged Kunai	Basic Kunai	Jagged Kunai
+SneakingItemRepo	World 6 / Sneaking	Bonus	5	53		0.2.02	Lotus Flower	Item Desc	All other Ninjas on same floor get +{min(25 + 700 × level ÷ 
+SneakingItemRepo	World 6 / Sneaking	Growth	5	22	cost in pieces	0.2.02	Lotus Flower	200	700
+SneakingItemRepo	World 6 / Sneaking	At level # · # · # · #	5	0	one change, several rows	0.2.02	Lotus Flower	154.33333333333334 · 296.7393483709273 · 383.48623853211006 	561.6666666666667 · 1060.0877192982457 · 1342.2018348623853 
+SneakingItemRepo	World 6 / Sneaking	Charm number	4	45	raw column	0.2.02	Lotus Flower	2	16
+SneakingItemRepo	World 6 / Sneaking	Base value	4	42		0.2.02	Lotus Flower	1	25
+SneakingItemRepo	World 6 / Sneaking	At level # · #	1	0	one change, several rows	0.2.02	Gold Dagger	154.33333333333334 · 296.7393483709273	158.33333333333334 · 300.7393483709273
+SneakingItemRepo	World 6 / Sneaking	Kind	0	84	raw column	0.2.00	Straw Hat		Hat
+SneakingItemRepo	World 6 / Sneaking	Description	0	50		0.2.00	Straw Hat		A basic hat made of straw held together by string!
+SneakingItemRepo	World 6 / Sneaking	Bonus value	0	23		0.2.00	Sparkle Log		20
+SneakingItemRepo	World 6 / Sneaking	Picture	0	14	raw column	0.2.00	Wig Bandana		1
+SneakingItemRepo	World 6 / Sneaking	Equipped value	0	12		0.2.00	Wood Nunchaku		0
+SneakingItemRepo	World 6 / Sneaking	Hand kind	0	9		0.2.00	Wood Nunchaku		1
+SneakingItemRepo	World 6 / Sneaking	Scale	0	8		0.2.07	Aquamarine		10000
+SneakingItemRepo	World 6 / Sneaking	Chance multiplier	0	4		1.00	Lesser Symbol		1
+SneakingItemRepo	World 6 / Sneaking	Bonus curve	0	2		0.2.00	Item Name		{min(1 + 200 × level ÷ (50 + level), 200) + 200 × level ÷ (9
+SneakingMasteryLootRepo	World 6 / Sneaking	Item name	1	0		0.2.35	Malachite	Emerald	Malachite
+SneakingMasteryLootRepo	World 6 / Sneaking	Rank	0	13		0.2.07	Aquamarine		1
+SneakingMasteryLootRepo	World 6 / Sneaking	Floor	0	13		0.2.07	Aquamarine		1
+SneakingMasteryLootRepo	World 6 / Sneaking	Chance	0	13		0.2.07	Aquamarine		0.08
+SneakingMasteryLootRepo	World 6 / Sneaking	Class type	0	2	raw column	0.2.35	Emerald		29
+SneakingMasteryLootRepo	World 6 / Sneaking	Class name	0	2		0.2.35	Emerald		WIND WALKER
+SneakingMasteryRepo	World 6 / Sneaking	Bonus	2	8		1.00	Rank 5	Haha yea there's no bonus here yet	Centurion Ninja Knowledge x +10% DAILY CORAL
+SneakingUpgradeRepo	World 6 / Sneaking	Needs	3	12		0.2.02	Shuriken Sensei	Glove Ingenuity	Name
+SneakingUpgradeRepo	World 6 / Sneaking	Cost base	2	16	cost in pieces	0.2.02	Shuriken Sensei	1000000	1000000000
+SneakingUpgradeRepo	World 6 / Sneaking	Cost exponent	2	16	cost in pieces	0.2.02	Shuriken Sensei	1.45	1.63
+SneakingUpgradeRepo	World 6 / Sneaking	Name	1	0	one change, several rows	1.23	Respectful Minded	Respect for the Art	Respectful Minded
+SneakingUpgradeRepo	World 6 / Sneaking	Bonus per level	0	16	one change, several rows	0.2.00	Respect for the Art		3
+SneakingUpgradeRepo	World 6 / Sneaking	Bonus	0	16		0.2.00	Respect for the Art		+{3 per level}% bonus Sneaking EXP gain.
+SneakingUpgradeRepo	World 6 / Sneaking	Coral level required	0	3		1.23	Successful Symbols		13
+SummoningBattleRepo	World 6 / Summoning	Win bonus value	19	108		0.2.02	Giuseppe and his Power Tools	75	60
+SummoningBattleRepo	World 6 / Summoning	Win bonus	5	114	raw column	1.00	Horsey's Gambit	0	20
+SummoningBattleRepo	World 6 / Summoning	Name	1	0	one change, several rows; value no reader can compare	1.00	MovieFan84 and his Famous Nacho Batallion	MoveFan84 and his Famous Nacho Batallion	MovieFan84 and his Famous Nacho Batallion
+SummoningBattleRepo	World 6 / Summoning	Picture x offset	0	126	raw column	0.2.00	Jonesy and his Lil Mushies		26
+SummoningBattleRepo	World 6 / Summoning	Difficulty	0	126		0.2.00	Jonesy and his Lil Mushies		4
+SummoningBattleRepo	World 6 / Summoning	Picture y offset	0	125	raw column	0.2.00	Jonesy and his Lil Mushies		41
+SummoningEndlessRoundRepo	World 6 / Summoning	Amount	9	38		1.00	Triple Overtime	10	3
+SummoningEndlessRoundRepo	World 6 / Summoning	Win bonus	0	38	raw column	0.2.21	Extra Time		20
+SummoningEndlessRoundRepo	World 6 / Summoning	Modifier description	0	38		0.2.21	Extra Time		I've doubled our health points so we can play longer.
+SummoningUpgradeRepo	World 6 / Summoning	Bonus quantity	8	87		0.2.09	Powerful Units	1	2
+SummoningUpgradeRepo	World 6 / Summoning	At level # · # · #	8	0	one change, several rows	0.2.09	Powerful Units	100 · 1000 · 9999	200 · 2000 · 19998
+SummoningUpgradeRepo	World 6 / Summoning	Cost exponent	6	87	cost in pieces	0.2.09	Unit Damage	1.4	1.35
+SummoningUpgradeRepo	World 6 / Summoning	Cost	3	87		0.2.09	Purple Summoning	420000	250000
+SummoningUpgradeRepo	World 6 / Summoning	Max level	2	87		0.2.09	Red Summoning	1	9999
+SummoningUpgradeRepo	World 6 / Summoning	Bonus	2	87		0.2.09	Jeweled Cards	{6 per level}% chance to draw a Jeweled variant of any card,	{6 per level}% chance to draw a Jeweled variant of any card,
+SummoningUpgradeRepo	World 6 / Summoning	Colour	0	77		0.2.00	Vrumbi		1
+SummoningUpgradeRepo	World 6 / Summoning	Bonus curve	0	9		0.2.00	Familiar		{1 per level}
+SummoningUpgradeRepo	World 6 / Summoning	Discount	0	1	value no reader can compare	1.00	Sell Sell Sell		True
+SummoningWinBonusRepo	World 6 / Summoning	Description	2	0		1.00	<x Spelunk POW	+x% for World 7	<x Spelunk POW
+TesseractUpgradeRepo	World 6 / Tesseract	Value	6	60		0.2.40a	Arcanist Accuracy III	4	5
+TesseractUpgradeRepo	World 6 / Tesseract	At level # · # · # · # · #	6	0	one change, several rows	0.2.40a	Arcanist Accuracy III	400 · 4000 · 40000 · 400000 · 3999996	500 · 5000 · 50000 · 500000 · 4999995
+TesseractUpgradeRepo	World 6 / Tesseract	Cost scaling	3	60	cost in pieces	0.2.40a	Arcanist of All Trades	1.2	1.18
+TesseractUpgradeRepo	World 6 / Tesseract	Max level	1	60		0.2.41	Inviting a Plus One	100	300
+TesseractUpgradeRepo	World 6 / Tesseract	Description	1	60		0.2.40a	Parallel Golden Food	{1 per level}% chance for Statues to drop with 2x Quantity	{1 per level}% chance for Golden Food to drop with 2x Quanti
+TesseractUpgradeRepo	World 6 / Tesseract	Base cost	0	60	cost in pieces	0.2.40	Arcanist Damage		8
+TesseractUpgradeRepo	World 6 / Tesseract	Unlock requirement	0	59		0.2.40	Arcanist Accuracy		1
+TesseractUpgradeRepo	World 6 / Tesseract	Cost type	0	48	cost in pieces; raw column	0.2.40	Arcanist Defence II		1
+TesseractUpgradeRepo	World 6 / Tesseract	Bonus curve	0	12		0.2.40	The Prisma Bubble is Real		{1 per level}
+TesseractUpgradeRepo	World 6 / Tesseract	Has tooltip	0	10	raw column; value no reader can compare	0.2.40	Arcanist Damage		True
+BigFishBonusRepo	World 7 / Big Fish	Description	0	7		1.00	Advice on Life and Death		Well uhh dying is bad.<br>+{10 × level ÷ (100 + level)}% fas
+BigFishBonusRepo	World 7 / Big Fish	Max bonus	0	7		1.00	Advice on Life and Death		10
+BigFishBonusRepo	World 7 / Big Fish	Cost exponent	0	7	cost in pieces	1.00	Advice on Life and Death		26
+CoralKidUpgradeRepo	World 7 / Coral Reef	Unlock level	3	6		1.23	Divinity Skill Lv boosts Minor Link Bonuses a	1250	1200
+CoralKidUpgradeRepo	World 7 / Coral Reef	Description	2	5		1.05	You now generate x% more Daily Coral for the 	You now generate x% more Daily Coral for the Coral Reef back	You now generate x% more Daily Coral for the Coral Reef back
+CoralKidUpgradeRepo	World 7 / Coral Reef	Bonus	0	14		1.23	You can Transmute Divinity PTS into Singulari		linear
+CoralKidUpgradeRepo	World 7 / Coral Reef	Cost growth	0	6	cost in pieces	1.23	You can Transmute Divinity PTS into Singulari		1.13
+CoralReefUpgradeRepo	World 7 / Coral Reef	Cost scaling	4	6	cost in pieces	1.05	Upgrade 2	1.65	1.75
+CoralReefUpgradeRepo	World 7 / Coral Reef	Desc	1	6		1.23	Upgrade 1	Orange...	Instantly gives +{1 per level} Shells for the Luminous Menag
+CoralReefUpgradeRepo	World 7 / Coral Reef	Max level	1	6		1.23	Upgrade 1	1	13
+CoralReefUpgradeRepo	World 7 / Coral Reef	Cost base	1	6	cost in pieces	1.23	Upgrade 1	10	5000
+CoralReefUpgradeRepo	World 7 / Coral Reef	Mark curves > {	1	0		1.23	Upgrade 1		{1 per level}
+DancingCoralUpgradeRepo	World 7 / Coral Reef	Cost	4	9		1.20c	Summereading Shrine	10000	25000
+DancingCoralUpgradeRepo	World 7 / Coral Reef	Bonus	3	9		1.05	Clover Shrine		+{3 per level}% Research EXP
+DancingCoralUpgradeRepo	World 7 / Coral Reef	Bonus per level	2	9	one change, several rows	1.05	Clover Shrine	1	3
+DancingCoralUpgradeRepo	World 7 / Coral Reef	At level # · # · # · #	2	0	one change, several rows	1.05	Clover Shrine	100 · 1000 · 10000 · 100000	300 · 3000 · 30000 · 300000
+JellyCellRepo	World 7 / Jelly Operation	Damage	0	9		1.22	Amoeba		5
+JellyCellRepo	World 7 / Jelly Operation	Attack frames	0	9		1.22	Amoeba		217.5
+JellyCellRepo	World 7 / Jelly Operation	Shape	0	9	raw column	1.22	Amoeba		1) 0
+JellyCellRepo	World 7 / Jelly Operation	Passive	0	8		1.22	Amoeba		+10% All DMG
+JellyCellRepo	World 7 / Jelly Operation	Obtainable	0	8	value no reader can compare	1.22	Amoeba		True
+JellyCellRepo	World 7 / Jelly Operation	Special	0	3		1.22	Organelle		Boosts SPD of Adjacent Cells by xx
+JellyFreeSlotRepo	World 7 / Jelly Operation	Slots	0	3		1.22	start		1) 77 · 2) 95 · 3) 78 · 4) 96
+JellyFreeSlotRepo	World 7 / Jelly Operation	Source	0	2		1.22	obstruction 1		obstruction
+JellyObstructionRepo	World 7 / Jelly Operation	Bonus	0	72		1.22	Longbone		xx multiplier to Research EXP gain<br>Also, +2 Jelly Operato
+JellyObstructionRepo	World 7 / Jelly Operation	Bonus amount	0	72		1.22	Longbone		50
+JellySlotPurchaseRepo	World 7 / Jelly Operation	Kind	0	6	raw column	1.22	upgrade 9		upgrade
+JellySlotPurchaseRepo	World 7 / Jelly Operation	Per	0	1	one change, several rows	1.23	legend talent 41		2
+JellySlotPurchaseRepo	World 7 / Jelly Operation	Cap	0	1		1.23	legend talent 41		3
+JellySlotPurchaseRepo	World 7 / Jelly Operation	Each	0	1		1.24	event shop 57		3
+JellyUpgradeRepo	World 7 / Jelly Operation	Description	3	40		1.23	Viral Injection	Increases the total number of Virus Cells you can place in t	Increases the total number of Virus Cells you can place in t
+JellyUpgradeRepo	World 7 / Jelly Operation	Cost exponent	0	40	cost in pieces	1.22	Amoeba Cell Cultivation		1
+JellyUpgradeRepo	World 7 / Jelly Operation	Max level	0	39		1.22	Amoeba Cell Cultivation		1
+JellyUpgradeRepo	World 7 / Jelly Operation	Bonus curve	0	20		1.22	Amoeba Cell Cultivation		{1 per level}
+JellyUpgradeRepo	World 7 / Jelly Operation	Bonus per level	0	20	one change, several rows	1.22	Cell Biology		20
+JellyUpgradeRepo	World 7 / Jelly Operation	Cost multiplier	0	12	cost in pieces	1.22	Plasmid Cell Cultivation		2
+LegendTalentRepo	World 7 / Legend Talents	Description	3	42		1.06	Skillium Fancyson	{1 + 0.75 per level}x higher EXP gain for all skills, all of	{1 + 0.75 per level}x higher EXP gain for all skills, except
+LegendTalentRepo	World 7 / Legend Talents	Bonus value	2	42		1.20	6 O'Clock Crystals	2000	300
+LegendTalentRepo	World 7 / Legend Talents	At level #	2	0	one change, several rows	1.20	6 O'Clock Crystals	21	4
+LegendTalentRepo	World 7 / Legend Talents	Bonus	1	42		1.23	Obsolete No More	All them big words above will become true	Perma Metal Detector, and {1 + 0.25 per level}x Equinox Bar 
+LegendTalentRepo	World 7 / Legend Talents	Max level	0	42		1.05	Coral Restoration		2
+LegendTalentRepo	World 7 / Legend Talents	Bonus curve	0	4		1.05	Double Aint Enough		{100 per level}
+LegendTalentRepo	World 7 / Legend Talents	Menagerie unlock	0	2		1.23	Minehead My Beloved		14
+MenagerieBoostRepo	World 7 / Luminous Menagerie	Per level	0	25	one change, several rows	1.23	+{1 per level} more Menagerie Missions		1
+MenagerieBoostRepo	World 7 / Luminous Menagerie	Rank	0	25		1.23	+{1 per level} more Menagerie Missions		1
+MenagerieBoostRepo	World 7 / Luminous Menagerie	Growth	0	25	cost in pieces	1.23	+{1 per level} more Menagerie Missions		2.1
+MenagerieBoostRepo	World 7 / Luminous Menagerie	Cost formula	0	25	cost in pieces	1.23	+{1 per level} more Menagerie Missions		jsround(3 * L + pow(L, 1.5) + (5 + pow(0, 1.5)) * pow(max(1.
+MenagerieBoostRepo	World 7 / Luminous Menagerie	First cost	0	25	cost in pieces	1.23	+{1 per level} more Menagerie Missions		5
+MenagerieJellyPanelRepo	World 7 / Luminous Menagerie	Jelly	0	8		1.23	Shell		Pink
+MenagerieJellyPanelRepo	World 7 / Luminous Menagerie	Text	0	8		1.23	Shell		Gives you +1 Shell for your Luminous Menagerie
+MenagerieJellyPanelRepo	World 7 / Luminous Menagerie	Per level	0	6	one change, several rows	1.23	Obol MISC		1
+MenagerieJellyPanelRepo	World 7 / Luminous Menagerie	Cost formula	0	4	cost in pieces	1.23	Shell		pow(10, 35) * pow(350 + 150 * L, L)
+MenagerieJellyPanelRepo	World 7 / Luminous Menagerie	First cost	0	4	cost in pieces	1.23	Shell		100000000000000000000000000000000000
+MenagerieJellyPanelRepo	World 7 / Luminous Menagerie	Cost unit	0	4		1.23	Shell		coins
+MenagerieJellyPanelRepo	World 7 / Luminous Menagerie	Max level	0	2		1.23	Obol MISC		100
+MenagerieJellyPanelRepo	World 7 / Luminous Menagerie	Base	0	1	one change, several rows	1.23	Fragments		0.1
+MenagerieJellyRepo	World 7 / Luminous Menagerie	Unlock	0	6		1.23	Pink		4
+MenagerieJellyRepo	World 7 / Luminous Menagerie	Rank	0	6		1.23	Pink		4
+MenagerieJellyRepo	World 7 / Luminous Menagerie	Words	0	5		1.23	Blue		Give me ladles, and I'll use them every day!
+MenagerieJellyRepo	World 7 / Luminous Menagerie	Box label	0	3		1.23	Blue		Ladles given
+MenagerieJellyRepo	World 7 / Luminous Menagerie	Box outputs	0	3		1.23	Red		1) Re-reading multiplier · 2) floor(max(1, pow(L, 0.74)))
+MenagerieJellyRepo	World 7 / Luminous Menagerie	Box outputs #	0	2		1.23	Blue		1) Hours of Cooking a day · 2) L * 1
+MenagerieJellyRepo	World 7 / Luminous Menagerie	Reread divisor	0	1		1.23	Red		3
+MenagerieJellyRepo	World 7 / Luminous Menagerie	Reread spread	0	1		1.23	Red		3
+MenagerieJellyRepo	World 7 / Luminous Menagerie	Reread most	0	1		1.23	Red		7
+MenagerieJellyRepo	World 7 / Luminous Menagerie	Reread power	0	1		1.23	Red		0.74
+MenagerieJellyRepo	World 7 / Luminous Menagerie	Reread tries	0	1		1.23	Red		1) 0.125 · 2) 0.375 · 3) 0.5 · 4) 0.5
+MenagerieMissionRepo	World 7 / Luminous Menagerie	Unit	2	33		1.25	Beat Showdown 100 (+25 each time) in the Empe	Emperor Showdown	Emperor Showdown beaten
+MenagerieMissionRepo	World 7 / Luminous Menagerie	Text	1	0		1.25	Beat Showdown 100 (+25 each time) in the Empe	Reach Showdown x in the Emperors Castle	Beat Showdown x in the Emperors Castle
+MenagerieMissionRepo	World 7 / Luminous Menagerie	Base	0	34	one change, several rows	1.23	Reach a Total Account LV of 4000 (+2000 each 		4000
+MenagerieMissionRepo	World 7 / Luminous Menagerie	Step	0	34		1.23	Reach a Total Account LV of 4000 (+2000 each 		2000
+MenagerieRankRepo	World 7 / Luminous Menagerie	Shells	0	46		1.23	Rank 0		1
+MenagerieRankRepo	World 7 / Luminous Menagerie	Total shells	0	45		1.23	Rank 1		1
+MenagerieRankRepo	World 7 / Luminous Menagerie	Unlocks	0	45		1.23	Rank 1		1
+MenagerieRankRepo	World 7 / Luminous Menagerie	Boosts	0	45		1.23	Rank 1		1
+MenagerieUnlockRepo	World 7 / Luminous Menagerie	Text	1	0		1.24	Unlock the Pink Jellyfish within the Menageri	Unlock the Purple Jellyfish within the Menagerie	Unlock the Pink Jellyfish within the Menagerie
+MenagerieUnlockRepo	World 7 / Luminous Menagerie	Cost	0	25		1.23	You can now find the Verisimilitude Artifacts		10
+MenagerieUnlockRepo	World 7 / Luminous Menagerie	Rank	0	25		1.23	You can now find the Verisimilitude Artifacts		1
+MenagerieUnlockRepo	World 7 / Luminous Menagerie	Hover	0	16		1.23	You can now find the Verisimilitude Artifacts		This is a new Sailing Artifact Tier! It now goes Ancient, El
+MenagerieUnlockRepo	World 7 / Luminous Menagerie	Odds	0	1		1.23	Mobs drop Omega Arcade Balls, 1 in $ chance		5000
+MeritocracyBonusRepo	World 7 / Meritocracy	Bonus	1	27		1.20	You're guaranteed xx more Crystal Mobs than n	900	100
+MeritocracyBonusRepo	World 7 / Meritocracy	Description	1	0		1.05	All of your Statues give xx higher bonuses th	All of your Statue give xx higher bonuses than normal	All of your Statues give xx higher bonuses than normal
+MineheadOpponent	World 7 / Minehead	Hit points	128	0		1.22	Bronzehead		5
+MineheadOpponent	World 7 / Minehead	Depth charges	128	0		1.22	Bronzehead		1
+MineheadOpponent	World 7 / Minehead	Bonus	1	32		1.10	Goldhead	Slime cube related	xx multiplier to Bucks gained in the Sushi Station
+MineheadOpponent	World 7 / Minehead	Bonus amount	1	32		1.10	Goldhead	11	25
+MineheadOpponent	World 7 / Minehead	Name	1	0	one change, several rows	1.24	Raspberryhead	Brainhead	Raspberryhead
+MineheadOpponent	World 7 / Minehead	Ordinal	0	32		1.05	Bronzehead		first
+MineheadOpponent	World 7 / Minehead	Title	0	32		1.05	Bronzehead		the honorable
+MineheadUpgradeRepo	World 7 / Minehead	Cost exponent	0	30	cost in pieces	1.05	Base Damage I		1.1
+MineheadUpgradeRepo	World 7 / Minehead	Description	0	30		1.05	Base Damage I		Boosts your base damage in the classic game of Depth Charge 
+MineheadUpgradeRepo	World 7 / Minehead	Max level	0	29		1.05	Base Damage I		9999
+MineheadUpgradeRepo	World 7 / Minehead	Bonus per level	0	19	one change, several rows	1.05	Base Damage I		1
+MineheadUpgradeRepo	World 7 / Minehead	Bonus curve	0	11		1.05	Numbahs		{1 per level}
+ResearchGridBonusRepo	World 7 / Research	Bonus	17	50		1.06	Smart Eye		Raises the minimum possible Roll by +1 for each failed Roll,
+ResearchGridBonusRepo	World 7 / Research	Max level	13	55		1.06	Smart Eye	1	3
+ResearchGridBonusRepo	World 7 / Research	At level #	12	0	one change, several rows	1.06	Smart Eye	3	15
+ResearchGridBonusRepo	World 7 / Research	Bonus per level	11	48	one change, several rows	1.06	Smart Eye	1	5
+ResearchGridBonusRepo	World 7 / Research	Bonus curve	1	7		1.22	Daily Operating Procedure	{1 per level}	{2 per level}
+ResearchGridBonusRepo	World 7 / Research	Name	1	0	one change, several rows	1.23	Stickery Crowns	Sticky Crowns	Stickery Crowns
+ResearchMagnifierRepo	World 7 / Research	Description	0	3		1.05	Magnifying Glass		When placed on an observation, this lens will give you Resea
+ResearchPostyNoteRepo	World 7 / Research	Start x	0	14	raw column	1.05	Adds a new Magnifier for you to use! Drag it 		-140
+ResearchPostyNoteRepo	World 7 / Research	Start y	0	14	raw column	1.05	Adds a new Magnifier for you to use! Drag it 		2
+ResearchPostyNoteRepo	World 7 / Research	Angle	0	14	raw column	1.05	Adds a new Magnifier for you to use! Drag it 		-10
+ResearchPostyNoteRepo	World 7 / Research	X	0	14	raw column	1.05	Adds a new Magnifier for you to use! Drag it 		20
+ResearchPostyNoteRepo	World 7 / Research	Y	0	14	raw column	1.05	Adds a new Magnifier for you to use! Drag it 		34
+ResearchPostyNoteRepo	World 7 / Research	Research level	0	14		1.05	Adds a new Magnifier for you to use! Drag it 		10
+ResearchShapeRepo	World 7 / Research	Bonus	3	10		1.06	White Moon	12	30
+ResearchShapeRepo	World 7 / Research	Screen text	3	10	raw column	1.06	White Moon	Multiplies Grid Bonuses by 1.12x	Multiplies Grid Bonuses by 1.30x
+ResearchShapeRepo	World 7 / Research	Description	0	10		1.05	Purple Diamond		Multiplies highlighted bonuses by xx
+ResearchShapeRepo	World 7 / Research	Vertices	0	10	raw column	1.05	Purple Diamond		16,0;32,29;16,59;0,30
+ResearchShapeRepo	World 7 / Research	Size	0	10	raw column	1.05	Purple Diamond		33,60
+SpelunkingChapterRepo	World 7 / Spelunking	Bonuses > Bonuses # > Read chances > Read chances #	8	0		1.04	No Escape	0.625	0.5
+SpelunkingChapterRepo	World 7 / Spelunking	Bonuses > Bonuses # > Bonus curve	3	0		1.04	No Escape	{25 × level ÷ (500 + level)}	{10 × level ÷ (400 + level)}
+SpelunkingChapterRepo	World 7 / Spelunking	Bonuses > Bonuses # > Name	3	0	one change, several rows	1.04	No Escape	+x Max Stamina for All Players	+x% Max Stamina for All Players
+SpelunkingChapterRepo	World 7 / Spelunking	Bonuses > Bonuses # > Scaling	3	0	one change, several rows	1.04	No Escape	approaches 25, half of it at level 500 (decay)	approaches 10, half of it at level 400 (decay)
+SpelunkingChapterRepo	World 7 / Spelunking	Bonuses > Bonuses # > Least pages	3	0	one change, several rows	1.04	No Escape	10000	4000
+SpelunkingChapterRepo	World 7 / Spelunking	Bonuses > Bonuses # > Required pages	3	0		1.04	No Escape	10000	4000
+SpelunkingChapterRepo	World 7 / Spelunking	Bonuses > Bonuses # > Try chance	3	0		1.04	No Escape	{{Chancedisplay|0.375}}	{{Chancedisplay|0.5}}
+SpelunkingChapterRepo	World 7 / Spelunking	Thresholds > Thresholds #	3	0		1.04	No Escape	10000	4000
+SpelunkingChapterRepo	World 7 / Spelunking	Bonuses # > Least pages	3	0	one change, several rows	1.23	No Escape	2500000	500000
+SpelunkingChapterRepo	World 7 / Spelunking	Bonuses # > Required pages	3	0		1.23	No Escape	2500000	500000
+SpelunkingChapterRepo	World 7 / Spelunking	Thresholds #	3	0		1.23	No Escape	2500000	500000
+SpelunkingChapterRepo	World 7 / Spelunking	Bonuses > Bonuses # > Artifact boosted	1	0		1.04	No Escape		1
+SpelunkingChapterRepo	World 7 / Spelunking	Bonuses > Bonuses # > Read chances	1	0		1.04	No Escape		1) 0 · 2) 0 · 3) 0 · 4) 0.125
+SpelunkingChapterRepo	World 7 / Spelunking	Bonuses	0	147		1.00	The Fear Within		{5 per level}
+SpelunkingChapterRepo	World 7 / Spelunking	Thresholds	0	7		1.00	The Fear Within		1) 100 · 2) 2000 · 3) 25000
+SpelunkingDiscoveryRepo	World 7 / Spelunking	Tunnel pow factor	3	10		1.05	Skull Pile	6000000000000	600000000000
+SpelunkingDiscoveryRepo	World 7 / Spelunking	Amber multiplier	1	115		1.20	DMK Snowgoon	1000000	1200000
+SpelunkingDiscoveryRepo	World 7 / Spelunking	Infinite pow scaling	1	12		1.05	Flaming Lavarock	1	0
+SpelunkingDiscoveryRepo	World 7 / Spelunking	Pow base	0	115		1.00	Smol Pebbles		0.01
+SpelunkingDiscoveryRepo	World 7 / Spelunking	Health	0	115		1.00	Smol Pebbles		1
+SpelunkingDiscoveryRepo	World 7 / Spelunking	Pow multi	0	115		1.00	Smol Pebbles		1
+SpelunkingDiscoveryRepo	World 7 / Spelunking	Tunnel	0	108		1.00	Stubby Coral		1
+SpelunkingDiscoveryRepo	World 7 / Spelunking	Minimum depth	0	105		1.00	Smooth Rocks		2
+SpelunkingElixirRepo	World 7 / Spelunking	Quantity	1	11		1.01	Shadow Strikes are 1.5x more common, and have	50	30
+SpelunkingElixirRepo	World 7 / Spelunking	Description	1	10		1.08	Boosts your amber gain by +x% per 10 stamina 	Boosts your amber gain by +x% per stamina used during the de	Boosts your amber gain by +x% per 10 stamina used during the
+SpelunkingHaulRepo	World 7 / Spelunking	Colour	2	14		1.01	Sheetmetal	255,75,69	249,241,179
+SpelunkingHaulRepo	World 7 / Spelunking	Uses per run	0	14		1.00	Amber		2
+SpelunkingToolRepo	World 7 / Spelunking	Reach	0	7		1.00	Hammer		23
+SpelunkingToolRepo	World 7 / Spelunking	Strength	0	7		1.00	Hammer		1
+SpelunkingToolRepo	World 7 / Spelunking	Stamina cost	0	7		1.00	Hammer		1
+SpelunkingTunnelRepo	World 7 / Spelunking	Discoveries > Discoveries #	15	0		1.05	Name9		Snow
+SpelunkingTunnelRepo	World 7 / Spelunking	Name	3	0	one change, several rows	1.01	Bizarrio	Rizzli Lane	Bizarrio
+SpelunkingTunnelRepo	World 7 / Spelunking	Lore bonus	2	17		1.05	Glitter End	This lore bonus has yet to be fully understood...	Get a brand new Shape for your Research Grid!
+SpelunkingTunnelRepo	World 7 / Spelunking	Boss depth	1	17		1.20	Scoutpost	55	115
+SpelunkingTunnelRepo	World 7 / Spelunking	Discoveries	0	9		1.00	Pebble Cove		1) Smol Pebbles · 2) Smooth Rocks · 3) Big Stone · 4) Gravel
+SpelunkingUpgradeRepo	World 7 / Spelunking	Description	2	68		1.01	The Green Amber Clause of the Contract	Forget Blue, you now deal in Green Amber, worth 1000 Blue Am	Forget Blue, you now deal in Green Amber, worth 1M Blue Ambe
+SpelunkingUpgradeRepo	World 7 / Spelunking	Unlocked by	2	65		1.01	Hidden Elixirs	33	41
+SpelunkingUpgradeRepo	World 7 / Spelunking	Cost base	1	68	cost in pieces	1.20	Amber Be Here	10000000	1
+SpelunkingUpgradeRepo	World 7 / Spelunking	Max level	1	68		1.01	Uncanny Ability to Find Narrow Passages	8	10
+SpelunkingUpgradeRepo	World 7 / Spelunking	Bonus per level	1	51	one change, several rows	1.01	Uncanny Ability to Find Narrow Passages	25	12
+SpelunkingUpgradeRepo	World 7 / Spelunking	At level #	1	0	one change, several rows	1.01	Uncanny Ability to Find Narrow Passages	3.5	2.2
+SpelunkingUpgradeRepo	World 7 / Spelunking	Cost increment	0	68	cost in pieces	1.00	Learning the POW		1.5
+SpelunkingUpgradeRepo	World 7 / Spelunking	Max level unrounded	0	26		1.00	The Biggest Haul		1
+SpelunkingUpgradeRepo	World 7 / Spelunking	Bonus curve	0	17		1.00	Overstim Meter		{1 per level}
+Sushi	World 7 / Sushi Station	Unlock bonus	17	60	one change, several rows	1.11	Fish Eggs	100	50
+Sushi	World 7 / Sushi Station	Unlock description curve > Base	16	0	one change, several rows	1.11	Fish Eggs	100	50
+Sushi	World 7 / Sushi Station	Unlock description	10	64		1.11	Fish Eggs	{1 + 0.2 per level}x multiplier to Research EXP gain! A full	{1 + 0.2 per level}x multiplier to Research EXP gain
+Sushi	World 7 / Sushi Station	Knowledge label	5	64		1.20	Dulce Vitiri	+{56 per level}% more Bucks generated	{1 + 0.28 per level}x higher Fuel Capacity
+Sushi	World 7 / Sushi Station	Knowledge base	5	64		1.20	Dulce Vitiri	20	10
+Sushi	World 7 / Sushi Station	Perfected per level	5	64	one change, several rows	1.20	Dulce Vitiri	112	56
+Sushi	World 7 / Sushi Station	Knowledge category	5	47	raw column	1.20	Dulce Vitiri	0	3
+Sushi	World 7 / Sushi Station	Bonus curve > Per	5	0	one change, several rows	1.20	Dulce Vitiri	56	28
+Sushi	World 7 / Sushi Station	At level # · # · # · #	5	0	one change, several rows	1.20	Dulce Vitiri	5600 · 56000 · 560000 · 5600000	2800 · 28000 · 280000 · 2800000
+Sushi	World 7 / Sushi Station	Per level	0	60	one change, several rows	1.10	Fish Eggs		20
+Sushi	World 7 / Sushi Station	Unlock description curve	0	4		1.10	Masago		constant
+Sushi	World 7 / Sushi Station	Bonus curve	0	4		1.10	Masago Temaki		add
+SushiStationUpgradeRepo	World 7 / Sushi Station	Description	1	46		1.23	Quickpay Fee	When a sushi is created, it instantly generates {1 per level	When a sushi is created, it instantly generates {1 per level
+SushiStationUpgradeRepo	World 7 / Sushi Station	Max level	1	45		1.24	Superior Sushi Skillz	35	45
+SushiStationUpgradeRepo	World 7 / Sushi Station	Cost exponent	0	46	cost in pieces	1.10	Sushi Slot		3.5
+SushiStationUpgradeRepo	World 7 / Sushi Station	Bonus curve	0	30		1.10	Sushi Slot		{1 per level}
+SushiStationUpgradeRepo	World 7 / Sushi Station	Bonus per level	0	16	one change, several rows	1.10	Fuel Capacity I		50
+SushiStationUpgradeRepo	World 7 / Sushi Station	Cost multiplier	0	10	cost in pieces	1.10	Superior Sushi Skillz		0.2
+ButtonPressRepo	World 7 / The Button	Requirement	0	500		1.11	Press 1		500
+ButtonPressRepo	World 7 / The Button	Task	0	490		1.11	Press 1		42
+ButtonPressRepo	World 7 / The Button	Bonus	0	440		1.11	Press 6		1
+ButtonTaskRepo	World 7 / The Button	Scaling	0	57	one change, several rows	1.11	Have a total of x STR or more		1000, multiplied by 1.045 for every click (exponent)
+ButtonTaskRepo	World 7 / The Button	Cycles	0	57		1.11	Have a total of x STR or more		1) 34 · 2) 56
+ClamworksPromotionRepo	World 7 / The Clamworks	Bonus	1	12		1.23	Promotion 8	xx Class EXP multi	+25% Lumi Gains Rate
+ClamworksPromotionRepo	World 7 / The Clamworks	Promotion	0	3		1.23	Promotion 9		10
+ClamworksScurgeUpgrade	World 7 / The Clamworks	Description	0	9		1.23	RECKONING		Active clam kills give +$<br>Scurge EXP, with each Scurge Lv
+ClamworksScurgeUpgrade	World 7 / The Clamworks	Bonus per level	0	9	one change, several rows	1.23	RECKONING		1
+ClamworksScurgeUpgrade	World 7 / The Clamworks	Cost	0	9		1.23	RECKONING		1
+ClamworksScurgeUpgrade	World 7 / The Clamworks	Level required	0	8		1.23	PEARL INFECTION		5
+ClamworksScurgeUpgrade	World 7 / The Clamworks	Curve	0	3		1.23	RECKONING		{1 per level}
+ClamworksScurgeUpgrade	World 7 / The Clamworks	Shows	0	2	raw column	1.23	RECKONING		the players on the map
+ClamworksUpgrade	World 7 / The Clamworks	Description	0	9		1.00	PEARL VALUE		Pearls you find are worth $ instead of just 1
+ClamworksUpgrade	World 7 / The Clamworks	Bonus per level	0	9	one change, several rows	1.00	PEARL VALUE		1
+ClamworksUpgrade	World 7 / The Clamworks	Cost growth	0	9	cost in pieces	1.00	PEARL VALUE		1.2
+ZenithMarketUpgradeRepo	World 7 / Zenith Market	Description	2	12		1.05	WOOZLE WUZZLE	+{1 per level}% EXP Gain in the 2nd World 7 skill	+{1 per level}% EXP Gain for the Research skill!
+ZenithMarketUpgradeRepo	World 7 / Zenith Market	Unlock cost	1	12		1.20	CLASSY GOGO	25000	10000
+ZenithMarketUpgradeRepo	World 7 / Zenith Market	Cost exponent	0	12	cost in pieces	1.01	TRUE ZEN		1.14
+ZenithMarketUpgradeRepo	World 7 / Zenith Market	Max level	0	12		1.01	TRUE ZEN		250
+ZenithMarketUpgradeRepo	World 7 / Zenith Market	Bonus per level	0	11	one change, several rows	1.01	TRUE ZEN		2
+ZenithMarketUpgradeRepo	World 7 / Zenith Market	Bonus curve	0	1		1.01	KRUK BUBBLES		{1 per level}
