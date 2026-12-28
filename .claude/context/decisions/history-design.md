@@ -51,6 +51,11 @@ One layout for every page kind.
 - **The cost is declared once**, on the row's model (`Meta.costs`, `models/_core/cost.py`), and read by one reader (`core/wiki/costs.py`) for the page's own table, the changelog and History.
 - **Each side is priced by its own build's rule** (`overrides/tables/cost_rules.toml`). A build whose rule has not been read shows the cost's parts in words and no total.
 - **Today's rule is checked on every build:** by the rules fact the page prices through, else by its text (`overrides/tables/ported_rules.toml`).
+- **A thing with several changes is named once**, its lines beneath it.
+- **One change is on one table.** A shop's list leaves its rows to the table of the thing itself (`said_by`), wherever that table draws them on the same build.
+- **A raw column is never drawn** (a place on a screen, a picture's number, an index): `tests/test_changelog_columns.py`.
+- **A number that counts from 0 is said from 1** (`from_zero`).
+- **No table of the server's values of the day**: an old build would show another day's.
 - **A row is named for the thing**, never for what it costs, and does not carry the picture of what it costs.
 
 ### Left out of a row

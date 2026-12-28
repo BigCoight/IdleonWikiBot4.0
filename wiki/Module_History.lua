@@ -320,12 +320,16 @@ end
 -- rows on a line. ``above`` names the node where no heading does.
 local function draw_items(parent, items, above)
 	local by = { arrived = {}, new = {}, removed = {} }
+	-- A thing with several changes is named once, on the first.
+	local named
 	for _, one in ipairs(items) do
 		if one.by_hand then
 			draw_row(parent, one.label, one.before, one.after, true)
 		elseif one.said or one.kind == 'changed' then
 			local what = joined(above, one.label) or ''
-			draw_row(parent, one.row and "'''" .. one.row .. "'''<br>" .. what or what, one.before, one.after)
+			local first = one.row and one.row ~= named
+			draw_row(parent, first and "'''" .. one.row .. "'''<br>" .. what or what, one.before, one.after)
+			named = one.row
 		else
 			table.insert(by[one.kind], one)
 		end
