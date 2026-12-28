@@ -48,7 +48,7 @@ def test_a_cost_is_drawn_whole_with_its_total() -> None:
     values: dict[str, Json] = {"item": "Critter1", "base_cost": 100, "cost_inc": 2, "max_level": 3}
     newest = override_file(CostRulesFile).cost[0].since
     assert costs.drawn(SaltLick, LICK, values, newest, "Froge") == (
-        "Froge × <code>100 × 2^Level</code><br>Total to max: {{Numdisplay|700}}")
+        "Froge × <code>100 × 2^Level</code><br>'''Total to max:''' {{Numdisplay|700}}")
 
 
 def test_each_build_is_priced_by_its_own_rule() -> None:

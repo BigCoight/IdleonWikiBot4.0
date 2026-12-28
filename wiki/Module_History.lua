@@ -287,14 +287,15 @@ local function names(items)
 	return table.concat(said, ', ')
 end
 
--- What a new row holds, a value a line, or ``nil`` where it holds none.
+-- What a new row holds, a value a line with its name in bold, or ``nil`` where it holds none.
 local function values(one)
 	local lines = {}
 	each_field(one.fields, {}, function(path, label, field)
 		for at = #path, 1, -1 do
 			label = joined(path[at], label)
 		end
-		table.insert(lines, field.after and label .. ': ' .. cell(field.after) or label)
+		label = "'''" .. label .. (field.after and ':' or '') .. "'''"
+		table.insert(lines, field.after and label .. ' ' .. cell(field.after) or label)
 	end)
 	return #lines > 0 and table.concat(lines, '<br>') or nil
 end

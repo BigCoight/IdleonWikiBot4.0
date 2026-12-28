@@ -192,7 +192,7 @@ def drawn(model: type[Model], cost: Cost, values: Mapping[str, Json], build: str
     if _LEVEL.search(found.formula) is None:
         return f"{paid} × {_amount(at(found.formula, 0))}"
     summed = found.total
-    beneath = [f"Total to max: {_amount(summed)}"] if summed is not None else [
-        f"At level {level}: {_amount(value)}" for level in COMPARED_AT
+    beneath = [f"'''Total to max:''' {_amount(summed)}"] if summed is not None else [
+        f"'''At level {level}:''' {_amount(value)}" for level in COMPARED_AT
         if math.isfinite(value := at(found.formula, level))]
     return "<br>".join((f"{paid} × <code>{said(found.formula)}</code>", *beneath))

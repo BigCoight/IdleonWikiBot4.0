@@ -313,4 +313,4 @@ def test_each_new_row_is_named_beside_its_values() -> None:
     build: Json = {"build": "1.23", "tables": [_table("Upgrade", new=new)]}
     drawn = _drawn("", "Spelunking", _system([build]))
     for name in ("Pick", "Lamp"):
-        assert f"<div>'''{name}''' (New)</div><div></div><div class=\"hs-new\">Cost: 1</div>" in drawn
+        assert f"<div>'''{name}''' (New)</div><div></div><div class=\"hs-new\">'''Cost:''' 1</div>" in drawn
