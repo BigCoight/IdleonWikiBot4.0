@@ -22,7 +22,8 @@ class OrbletMarketPrice(Model):
 
     class Meta:
         match_on = "name"
-        hide = ("position",)
+        #: The prices are the upgrade's declared cost worked out at each level.
+        hide = ("position", "prices")
 
     def render(self) -> str:
         return f"{self.name}: {self.prices[0] if self.prices else '-'} first"

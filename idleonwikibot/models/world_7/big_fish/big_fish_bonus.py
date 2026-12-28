@@ -6,6 +6,7 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import DisplayText, Numeric
 
@@ -30,6 +31,10 @@ class BigFishBonus(BonusCurved, WordsInDescription):
     class Meta:
         width = 5
         match_on = "name"
+        #: ``BigFishCost``.
+        costs = (
+            Cost(formula="pow(1.15, L) * pow(10.01, {cost_exponent})"),
+        )
 
     def render(self) -> str:
         return self.name

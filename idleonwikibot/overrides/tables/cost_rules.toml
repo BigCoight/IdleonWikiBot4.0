@@ -62,3 +62,76 @@ formula = "{coin_cost_base} * pow({coin_cost_growth} - L / (L + 5 * {upgrade_int
 model = "StampData"
 label = "Cost to raise the max level"
 since = "0.1.13"
+
+# Each of these is one rule, its discounts and the limit it is rounded down below aside, on every build that has it.
+
+# `AtomCost`.
+[[cost]]
+model = "AtomCollider"
+since = "0.1.75"
+
+# `PetUpgCostREAL`.
+[[cost]]
+model = "BreedingUpgrade"
+since = "0.1.75"
+
+# `PetUpgCostREAL`.
+[[cost]]
+model = "BreedingUpgrade"
+label = "Meals per level"
+since = "0.1.75"
+
+# `Cglunko_upgCost`.
+[[cost]]
+model = "CoveUpgrade"
+since = "1.18"
+
+# `Cost_FountainUPG`.
+[[cost]]
+model = "FountainUpgrade"
+since = "1.14"
+
+# `MarketCostQTY`.
+[[cost]]
+model = "FarmingMarketUpgrade"
+since = "0.2.00"
+
+# `Summoning UpgCost`.
+[[cost]]
+model = "SummoningUpgrade"
+since = "0.2.00"
+
+# `BigFishCost`.
+[[cost]]
+model = "BigFishBonus"
+since = "1.00"
+
+# `ReefCost`.
+[[cost]]
+model = "CoralReefUpgrade"
+since = "1.00"
+
+# `ZenithMarketCost`.
+[[cost]]
+model = "ZenithMarketUpgrade"
+since = "1.01"
+
+# `BellCosts`.
+[[cost]]
+model = "BellMethod"
+since = "0.2.20"
+
+# `LampWishCost`.
+[[cost]]
+model = "LampWish"
+since = "0.2.20"
+
+# `OrbletMarketCost`.
+[[cost]]
+model = "OrbletMarketUpgrade"
+since = "1.20"
+
+# `OreMunch CostQTY`.
+[[cost]]
+model = "OreMunchFoodsRow"
+since = "1.26"

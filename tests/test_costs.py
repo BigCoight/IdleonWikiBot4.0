@@ -102,9 +102,18 @@ def test_a_changed_cost_is_one_line_and_its_columns_none() -> None:
     assert "100 × 1.92^Level" in str(field["before"]) and "10 × 2.3^Level" in str(field["after"])
 
 
+def test_a_new_last_level_alone_is_no_change_of_the_cost() -> None:
+    row: dict[str, Json] = {"item": "Refinery1", "desc": "+4 Obol slots. More.", "baseCost": 10, "maxLevel": 9, "costInc": 2.3}
+    repo = RepoDiff("SaltLickRepo", changed=[RowChange("1", (FieldChange("maxLevel", 8, 9),))], rows={"1": row})
+    page = Page("data", "SaltLickRepo", "Salt Lick", rows=[RowLine("changed", "Redox Salts", "1", (FieldLine("Max level", "8", "9"),))])
+    drawn = system(page, repo, set(), builds=("1.16", "1.17"))
+    assert drawn is not None
+    assert [field["label"] for field in objects(objects(drawn["changed"])[0]["fields"])] == ["Max level"]
+
+
 def _declared() -> dict[tuple[str, str], type[Model]]:
     assert list(all_repositories())  # every model is loaded by its repository
-    return {(one.__name__, cost.label): one for one in descendants(Model) for cost in one.meta_options.costs}
+    return {(costs.declarer(one, cost).__name__, cost.label): one for one in descendants(Model) for cost in one.meta_options.costs}
 
 
 def test_every_declared_cost_says_the_builds_it_holds_on() -> None:

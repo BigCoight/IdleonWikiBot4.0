@@ -15,7 +15,7 @@ from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.overrides.constants import wiki_choice
 
 #: The currencies the wiki's ``Template:Icons`` draws by their own name.
-PICTURED = wiki_choice(("Jade Coin",), why="a currency is drawn with its picture, as its own page draws it")
+PICTURED = wiki_choice(("Jade Coin", "Orblet", "Zenith Cluster"), why="a currency is drawn with its picture, as its own page draws it")
 
 #: A field of the row as either side holds it.
 type Values = Mapping[str, Json]
@@ -78,7 +78,9 @@ def _line(cost: Cost, one: _Holder, cells: Cells) -> Entry | None:
     for side, values, build in zip(("before", "after"), (one.old, one.new), cells.builds, strict=True):
         if values and (said := costs.drawn(one.model, cost, values, build, _paid(cost, values, cells))):
             out[side] = said
-    return None if len(out) == 1 or (cells.changed and out.get("before") == out.get("after")) else out
+    # What is beneath the formula follows from it and from the last level, which has a line of its own.
+    formulas = [text(out, side).partition("<br>")[0] for side in ("before", "after")]
+    return None if len(out) == 1 or (cells.changed and formulas[0] == formulas[1]) else out
 
 
 def _placed(fields: list[Entry], one: _Holder, cells: Cells, renamed: Callable[[str], str]) -> list[Entry]:

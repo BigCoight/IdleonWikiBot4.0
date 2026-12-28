@@ -228,3 +228,107 @@ texts = [
   """* pow(StampDetails(t + 1000 * e)[7], pow(round(cache.DNSM.StampCostNumber / StampDetails(t + 1000 * e)[4]) - 1, 0.8)))\n""",
   "if cache.DNSM.StampCostLIST[1] > 2000000000:",
 ]
+
+# Costs declared on a model whose page does not price them through a rules fact.
+
+[[declared]]
+function = "AtomCollider"
+rule = "AtomCost"
+texts = [
+  """(CustomLists.AtomInfo[floor(t)][3] + CustomLists.AtomInfo[floor(t)][1] * save.Atoms[floor(t)]) * pow(CustomLists.AtomInfo[floor(t)][2], save.Atoms[floor(t)])""",
+]
+
+[[declared]]
+function = "Breeding"
+rule = "PetUpgCostREAL"
+texts = [
+  """CustomLists.PetUpgradeINFO[floor(i)][floor(4 + 2 * s)] * (1 + save.Breeding[2][floor(i)]) * pow(CustomLists.PetUpgradeINFO[floor(i)][floor(2 * s + 5)], save.Breeding[2][floor(i)])""",
+]
+
+[[declared]]
+function = "Holes2"
+rule = "Cglunko_upgCost"
+texts = [
+  """(pow(CustomLists.RandoListo2[14 = Cglunko_upgCost][floor(t)], save.OptionsListAccount[round(630 + t)]) + save.OptionsListAccount[round(630 + t)])""",
+  """if t % 2 == 1:
+    cache.DNSM.Cglunko_upgCost = 5 * cache.DNSM.Cglunko_upgCost""",
+]
+
+[[declared]]
+function = "Holes2"
+rule = "Cost_FountainUPG"
+texts = [
+  """if HoleFountUPG_entry == 1 then (FountainUpgradeLevels_entry + HoleFountUPG_entry) * pow(CustomLists.HoleFountUPG[floor(t)][floor(i)][5], FountainUpgradeLevels_entry) else HoleFountUPG_entry * pow(CustomLists.HoleFountUPG[floor(t)][floor(i)][5], FountainUpgradeLevels_entry)""",
+]
+
+[[declared]]
+function = "FarmingStuffs"
+rule = "MarketCostQTY"
+texts = [
+  """CustomLists.MarketInfo[round(i + 8 * t)][4] * pow(CustomLists.MarketInfo[round(i + 8 * t)][5], save.FarmUpg[round(2 + i + 8 * t)])""",
+  """cache.DNSM.FarmiDNmcqty < 100000000""",
+]
+
+[[declared]]
+function = "Summoning"
+rule = "UpgCost"
+texts = [
+  """CustomLists.SummonUPG[floor(t)][4] * pow(CustomLists.SummonUPG[floor(t)][5], save.Summon[0][floor(t)])""",
+]
+
+[[declared]]
+function = "Spelunk"
+rule = "BigFishCost"
+texts = [
+  """pow(1.15, save.Spelunk[11][floor(t)]) * pow(10.01, str(CustomLists.Spelunky[18 = BigFishCost][floor(t)]).split(",")[3])""",
+]
+
+[[declared]]
+function = "Thingies"
+rule = "ReefCost"
+texts = [
+  """CustomLists.CoralReef[floor(t)][2] * pow(CustomLists.CoralReef[floor(t)][3], save.Spelunk[13][floor(t)])""",
+]
+
+[[declared]]
+function = "Thingies"
+rule = "ZenithMarketCost"
+texts = [
+  """cache.DNSM.Zenithcost = save.Spelunk[45][floor(t)] + CustomLists.ZenithMarket[floor(t)][1] * pow(CustomLists.ZenithMarket[floor(t)][2], save.Spelunk[45][floor(t)])
+return if cache.DNSM.Zenithcost < 1000000 then floor(cache.DNSM.Zenithcost) else cache.DNSM.Zenithcost""",
+]
+
+[[declared]]
+function = "Thingies"
+rule = "OrbletMarketCost"
+texts = [
+  """cache.DNSM.Orbletcost = save.RoyalG[23][floor(t)] + CustomLists.OrbletMarket[floor(t)][1] * pow(CustomLists.OrbletMarket[floor(t)][2], save.RoyalG[23][floor(t)])
+return if cache.DNSM.Orbletcost < 1000000 then floor(cache.DNSM.Orbletcost) else cache.DNSM.Orbletcost""",
+]
+
+[[declared]]
+function = "Holes"
+rule = "BellCosts"
+texts = [
+  """if t == 0 then CustomLists.HolesInfo[42 = BellCosts][floor(t)] * pow(1.25, save.Holes[16][floor(t)]) else if t == 2 then CustomLists.HolesInfo[42 = BellCosts][floor(t)] * pow(1.5, save.Holes[16][floor(t)]) else CustomLists.HolesInfo[42 = BellCosts][floor(t)] * pow(1.1, save.Holes[16][floor(t)])""",
+]
+
+[[declared]]
+function = "Holes"
+rule = "LampWishCost"
+texts = [
+  """Holes_entry = save.Holes[21][floor(t)]
+if t == 0:
+    return if Holes_entry < 11 then floor(1 + (2 * Holes_entry + pow(Holes_entry, 2))) else 999999
+elif t == 2:
+    return floor(1 + (2 * Holes_entry + pow(Holes_entry, 1.7)))
+else:
+    return floor(Holes_entry * CustomLists.LampWishes[floor(t)][2] + CustomLists.LampWishes[floor(t)][1])""",
+]
+
+[[declared]]
+function = "OreMunch"
+rule = "CostQTY"
+texts = [
+  """CustomLists.OreMunch[floor(t)][floor(i)][1] * pow(CustomLists.OreMunch[floor(t)][floor(i)][2], save.Research[20][round(5 * t + i)])""",
+]

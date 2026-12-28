@@ -8,6 +8,7 @@ from pydantic import Field
 
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
@@ -67,6 +68,10 @@ class FountainUpgrade(BonusCurved, WordsInDescription):
         width = 8
         match_on = "name"
         hide = ("index", "position")
+        #: ``Cost_FountainUPG``: a first cost of 1 grows by the level too.
+        costs = (
+            Cost(formula="ifequal({base_cost}, 1, L + 1, {base_cost}) * pow({cost_multiplier}, L)"),
+        )
 
     def render(self) -> str:
         return f"{self.group}.{self.index} {self.name}"

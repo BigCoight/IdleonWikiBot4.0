@@ -6,6 +6,7 @@ from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.bonus_face import BonusFace
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.types import DisplayText, Numeric
 
 
@@ -52,6 +53,10 @@ class CoralReefUpgrade(Model):
 
     class Meta:
         width = 14
+        #: ``ReefCost``.
+        costs = (
+            Cost(formula="{cost_base} * pow({cost_scaling}, L)", levels="max_level"),
+        )
 
     def bonus_face(self, slot: int | None, text: str) -> BonusFace:
         """A coral's text, each mark filled from the curve its screen fills it with."""

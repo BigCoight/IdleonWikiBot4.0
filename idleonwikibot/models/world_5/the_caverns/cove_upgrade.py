@@ -7,6 +7,7 @@ from typing import ClassVar
 from pydantic import Field
 
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, ItemId, Numeric
 from idleonwikibot.overrides.constants import section_column
@@ -57,6 +58,10 @@ class CoveUpgrade(BonusCurved, WordsInDescription, KeyedByIndex):
     class Meta:
         match_on = "index"
         hide = ("index",)
+        #: ``Cglunko_upgCost`` with no discount: five times as much on every second upgrade.
+        costs = (
+            Cost(formula="floor(ifequal({index} % 2, 1, 5, 1) * (pow({cost_base}, L) + L))"),
+        )
 
     def render(self) -> str:
         return str(self.name)

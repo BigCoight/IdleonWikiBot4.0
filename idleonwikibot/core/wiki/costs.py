@@ -34,6 +34,8 @@ COMPARED_AT = wiki_choice((10, 100), why="an early level and a late one, where a
 LONG = wiki_choice(100_000, why="six digits and more read quicker in the game's notation")
 #: From here a float's last digits are not the game's: six figures are kept, as of a fraction, twice what the notation shows.
 EXACT = wiki_choice(10**15, why="a float holds every whole number below about nine times this")
+#: From here a row's last level says it has none: the game's own test is ``> 998``, and it writes 999, 9999 or 99999.
+ENDLESS = bot_parameter(999, why="the game's own test for an upgrade without a last level")
 #: The levels a declared cost is compared with the build's own rule at.
 AGREED_AT = bot_parameter((0, 1, 25, 100), why="the first two, one between and a late one")
 
@@ -57,12 +59,17 @@ def build_place(label: str) -> tuple[int, int, int, str]:
     return int(major), int(minor), int(patch), label.removeprefix(figures)
 
 
+def declarer(model: type[Model], cost: Cost) -> type[Model]:
+    """The model whose ``Meta`` declares the cost: ``model``, or the one it takes it from."""
+    return [one for one in model.__mro__ if issubclass(one, Model) and cost in one.meta_options.costs][-1]
+
+
 def rule_on(model: type[Model], cost: Cost, build: str | None) -> str | None:
     """The cost's formula on a build (``None`` is the build being read), or ``None`` where it is not known."""
     if build is None:
         return cost.formula
     held, here = override_file(CostRulesFile), build_place(build)
-    key = (model.__name__, cost.label)
+    key = (declarer(model, cost).__name__, cost.label)
     if any(build_place(one.since) <= here for one in held.cost if (one.model, one.label) == key):
         return cost.formula
     return next((one.formula for one in held.earlier if (one.model, one.label) == key
@@ -98,7 +105,7 @@ def priced(cost: Cost, values: Mapping[str, object], rule: str) -> Priced | None
     if figures is None:
         return None
     most = values.get(cost.levels) if cost.levels else None
-    return Priced(check(folded(cost.written(figures, rule))), int(most) if isinstance(most, int | float) else None)
+    return Priced(check(folded(cost.written(figures, rule))), int(most) if isinstance(most, int | float) and most < ENDLESS else None)
 
 
 def price_of(row: Model, label: str = "") -> Priced:
@@ -185,14 +192,15 @@ def drawn(model: type[Model], cost: Cost, values: Mapping[str, Json], build: str
     if rule is None:
         parts = [f"{words(name).lower()} {values[name]}" for name in cost.parts
                  if name != cost.paid_in and name not in model.declared("hide") and values.get(name) is not None]
-        return f"{paid}: {', '.join(parts)}" if parts else ""
+        return (f"{paid}: " if paid else "") + ", ".join(parts)
     found = priced(cost, values, rule)
     if found is None:
         return ""
+    times = f"{paid} × " if paid else ""
     if _LEVEL.search(found.formula) is None:
-        return f"{paid} × {_amount(at(found.formula, 0))}"
+        return f"{times}{_amount(at(found.formula, 0))}"
     summed = found.total
     beneath = [f"'''Total to max:''' {_amount(summed)}"] if summed is not None else [
         f"'''At level {level}:''' {_amount(value)}" for level in COMPARED_AT
         if math.isfinite(value := at(found.formula, level))]
-    return "<br>".join((f"{paid} × <code>{said(found.formula)}</code>", *beneath))
+    return "<br>".join((f"{times}<code>{said(found.formula)}</code>", *beneath))

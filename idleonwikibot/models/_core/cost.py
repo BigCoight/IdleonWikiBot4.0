@@ -26,8 +26,11 @@ class Cost(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     #: In the calculator gadget's language, a field of the row in braces; one with no ``L`` is a price paid once.
+    #: Where the game rounds a price down only below a limit, it is written rounded down: past the limit no
+    #: figure shown holds the difference.
     formula: str
-    #: The field holding the item paid; else ``currency`` names what every row is paid in.
+    #: The field holding the item paid; else ``currency`` names what every row is paid in, and is left empty
+    #: where the row does not say.
     paid_in: str | None = None
     currency: str = ""
     #: The field holding the most levels; ``None`` where the row has no end.

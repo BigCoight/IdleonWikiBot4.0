@@ -29,7 +29,7 @@ class OreMunchFood(BonusCurved):
     class Meta:
         title = "name"
         #: The muncher's and the food's places on the screen, from 0: the key, never a value.
-        hide = ("muncher", "food")
+        hide: tuple[str, ...] = ("muncher", "food")
 
     def render(self) -> str:
         return f"{self.muncher}:{self.food} {self.name}"
