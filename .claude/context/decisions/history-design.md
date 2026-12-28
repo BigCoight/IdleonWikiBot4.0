@@ -45,6 +45,14 @@ One layout for every page kind.
 - **On a phone** the build and date sit above their rows; the three columns stay. Nothing scrolls sideways.
 - **Limited Specials** on an item: `Gem Shop: Limited Specials: 1.00a to 1.02 · 0.2.1a to 0.2.12b`, below the timeline.
 
+### A row is one thing changed
+
+- **Costs are one line.** What is paid, the formula and its total are drawn whole on both sides: `Froge × 100 × 1.92^Level`, and under it `Total to max: 19,961`. A change to any part shows the whole cost before and after; its columns ("Base cost", "Cost inc") are never drawn. A cost with no last level says its price at levels 10 and 100 instead.
+- **The cost is declared once**, on the row's model (`Meta.costs`, `models/_core/cost.py`), and read by one reader (`core/wiki/costs.py`) for the page's own table, the changelog and History.
+- **Each side is priced by its own build's rule** (`overrides/tables/cost_rules.toml`). A build whose rule has not been read shows the cost's parts in words and no total.
+- **Today's rule is checked on every build:** by the rules fact the page prices through, else by its text (`overrides/tables/ported_rules.toml`).
+- **A row is named for the thing**, never for what it costs, and does not carry the picture of what it costs.
+
 ### Left out of a row
 
 - A second wording of the same change: a curve's `Bonus per level`, its dollar form, and every `At level` line after the first.

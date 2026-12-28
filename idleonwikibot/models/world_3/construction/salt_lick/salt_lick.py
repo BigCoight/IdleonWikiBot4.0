@@ -7,6 +7,7 @@ from typing import ClassVar
 from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import WordsInDesc
 from idleonwikibot.models._core.types import (
     Count,
@@ -32,6 +33,7 @@ class SaltLick(BonusCurved, WordsInDesc):
     class Meta:
         width = 6
         match_on = "item"
+        costs = (Cost(formula="floor({base_cost} * pow({cost_inc}, L))", paid_in="item", levels="max_level"),)
 
     def render(self) -> str:
         return str(self.item)

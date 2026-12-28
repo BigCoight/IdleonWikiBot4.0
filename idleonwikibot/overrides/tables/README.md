@@ -2,13 +2,14 @@
 
 A file here claims the game ships no data for this, so a person wrote it down; the bundle can contradict it.
 
-24 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
+25 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
 
 | File | What it controls | Read by | Written by code | Check |
 | --- | --- | --- | --- | --- |
 | `cauldrons.toml` | The alchemy groups' names the cauldron screen does not give as the wiki writes them. | `repos/world_2/alchemy/alchemy_bubbles/alchemy_bubble_repo.py` | no | CHECKED BY: `AlchemyBubbleRepo` on every run: the names against the groups of `AlchemyDescription`, and each spelling against a name the `cauldron_names` code fact reads. |
 | `colosseums.toml` | The six colosseums, in the order `ColosseumInfo` and `ColosseumWaves` list them. | `repos/world_1/colosseum/colosseum_repo.py`, `views/enemies/enemy_articles.py` | no | CHECKED BY: `ColosseumRepo` on every run: the names against the rows of `ColosseumInfo` and `ColosseumWaves`. |
 | `companion_groups.toml` | What the companion screen calls its groups. | `repos/account/pets/companion_pool_repo.py` | no | CHECKED BY: `CompanionPoolRepo`: the width of the pools against the section. The glyph pictures cannot be read at run time. |
+| `cost_rules.toml` | On which builds a declared cost (`Meta.costs`) holds, and the rule the older builds had. | `core/wiki/costs.py` | no | CHECKED BY: `tests/test_costs.py`: each row names a declared cost, its periods neither overlap nor run backwards. Today's rule is checked on every build: by the rules fact its page prices through, else by `ported_rules.toml`. |
 | `drop_inserts.toml` | Drops the game adds after the data tables have loaded. | `core/wiki/override_claims.py`, `repos/_core/overrides/tables.py` | no | CHECKED BY: `core.wiki.override_claims.table_claims` on every update: each item is still an item of the build. |
 | `dungeon_traits.toml` | The dungeon trait sets: their names, the rank that unlocks them, and how many traits each holds. | `repos/world_1/dungeons/dungeon_trait_repo.py` | no | CHECKED BY: `DungeonTraitRepo` on every run: the sets' trait counts against `TraitDescriptions`. |
 | `enemy_pages.toml` | The wiki's article title for a monster, where it is not the game's name. | `core/wiki/override_claims.py`, `views/enemies/enemy_articles.py` | no | CHECKED BY: `core.wiki.override_claims.table_claims` on every update: each monster named is a monster of the build. |

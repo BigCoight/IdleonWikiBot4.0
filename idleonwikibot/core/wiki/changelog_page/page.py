@@ -182,7 +182,7 @@ def data_page(
     for page in pages.data:
         if page.slug not in published or page.slug in held_back or page.slug not in repos:
             continue
-        drawn = system(page, repos[page.slug], undecided, export, pictures, names)
+        drawn = system(page, repos[page.slug], undecided, export, pictures, names, (pages.old_version, pages.new_version))
         if drawn is None:
             continue
         if page.slug in arrived:

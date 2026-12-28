@@ -164,6 +164,13 @@ class Cells:
     curve_shown: bool = False
     #: True while drawing a row both builds hold, whose fields drawn alike on both sides did not change.
     changed: bool = False
+    #: The older and the newer build, by label: a cost is worked out by its own build's rule.
+    builds: tuple[str, str] = ("", "")
+
+    def item_name(self, internal: str) -> str:
+        """An item's name on the newer build, else on the newest export, else its id."""
+        name = self.names.item_name(internal)
+        return _newest_names("ItemRepo").get(internal, internal) if name == internal else name
 
     def picture(self, key: str, row: Json, name: str) -> RowPicture:
         """The row's picture on the wiki, or none: a name already drawn keeps its drawing."""

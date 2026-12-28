@@ -38,3 +38,4 @@ def test_a_rule_that_lost_its_text_or_its_name_is_reported(monkeypatch: pytest.M
 @pytest.mark.slow
 def test_no_installed_rule_contradicts_a_port(real_decipherer: Decipherer) -> None:
     assert ported_rules.contradicted(real_decipherer) == []
+    assert ported_rules.contradicted_handlers(real_decipherer) == []
