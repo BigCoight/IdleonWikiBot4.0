@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.bonus_face import BonusFace
 from idleonwikibot.models._core.columns import column as at
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import TermKey, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, MaybeNumeric
 
@@ -63,6 +64,9 @@ class GemShopItem(Model, WordsInDescription):
         match_on = "shop_name"
         kind = "section"
         hide = ("purchase_index", "slot")
+        costs = (Cost(
+            formula="{cost} + {cost_increment} * L", currency="Gems", levels="max_purchases", label="Price",
+        ),)
 
     @property
     def sold(self) -> bool:

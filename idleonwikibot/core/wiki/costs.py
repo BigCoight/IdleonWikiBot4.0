@@ -6,6 +6,7 @@ build whose rule is not known has no formula: its cost is drawn as its parts in 
 
 from __future__ import annotations
 
+import ast
 import math
 import re
 from collections.abc import Mapping, Sequence
@@ -22,7 +23,7 @@ from idleonwikibot.core.wiki.fact_missing import FactMissing
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.cost import Cost
+from idleonwikibot.models._core.cost import PLACE, Cost
 from idleonwikibot.models._core.field_reads import field_value
 from idleonwikibot.models.overrides.tables.cost_rules import CostRulesFile
 from idleonwikibot.overrides.constants import bot_parameter, wiki_choice
@@ -32,6 +33,8 @@ from idleonwikibot.repos._core.overrides.files import override_file
 COMPARED_AT = wiki_choice((10, 100), why="an early level and a late one, where a change of growth shows")
 #: From here a formula's number is written by the wiki's own notation.
 LONG = wiki_choice(100_000, why="six digits and more read quicker in the game's notation")
+#: A number with more places than this was worked out, and is written to six figures.
+DECIMALS = wiki_choice(4, why="the game's own columns hold four places at most")
 #: From here a float's last digits are not the game's: six figures are kept, as of a fraction, twice what the notation shows.
 EXACT = wiki_choice(10**15, why="a float holds every whole number below about nine times this")
 #: From here a row's last level says it has none: the game's own test is ``> 998``, and it writes 999, 9999 or 99999.
@@ -66,7 +69,7 @@ def declarer(model: type[Model], cost: Cost) -> type[Model]:
 
 def rule_on(model: type[Model], cost: Cost, build: str | None) -> str | None:
     """The cost's formula on a build (``None`` is the build being read), or ``None`` where it is not known."""
-    if build is None:
+    if build is None or cost.held is not None:
         return cost.formula
     held, here = override_file(CostRulesFile), build_place(build)
     key = (declarer(model, cost).__name__, cost.label)
@@ -101,21 +104,33 @@ def _figures(values: Mapping[str, object], names: tuple[str, ...]) -> dict[str, 
 
 def priced(cost: Cost, values: Mapping[str, object], rule: str) -> Priced | None:
     """The cost of a row whose fields hold ``values``, by ``rule``; ``None`` where a field it needs holds no number."""
-    figures = _figures(values, tuple(one for one in cost.parts if one != cost.paid_in))
+    if cost.held is not None:
+        held = values.get(cost.held)
+        return Priced(check(folded(held)), _most(cost, values)) if isinstance(held, str) and held else None
+    figures = _figures(values, (*(one for one in cost.parts if one != cost.paid_in), *((PLACE,) if cost.placed else ())))
     if figures is None:
         return None
+    return Priced(check(folded(cost.written(figures, rule))), _most(cost, values))
+
+
+def _most(cost: Cost, values: Mapping[str, object]) -> int | None:
+    """The row's last level, or ``None`` where it has none."""
     most = values.get(cost.levels) if cost.levels else None
-    return Priced(check(folded(cost.written(figures, rule))), int(most) if isinstance(most, int | float) and most < ENDLESS else None)
+    return int(most) if isinstance(most, int | float) and most < ENDLESS else None
 
 
-def price_of(row: Model, label: str = "") -> Priced:
+def price_of(row: Model, label: str = "", place: int | None = None) -> Priced:
     """A model's cost on the build being read (its first, or the one labelled ``label``): what its page publishes.
+
+    Args:
+        place: The row's place in its table, for a cost that follows it.
 
     Raises:
         ValueError: The model declares no such cost, or a field it needs holds no number.
     """
     cost = next((one for one in type(row).meta_options.costs if label in ("", one.label)), None)
-    found = None if cost is None else priced(cost, {name: field_value(row, name) for name in type(row).model_fields}, cost.formula)
+    found = None if cost is None else priced(
+        cost, {**{name: field_value(row, name) for name in type(row).model_fields}, PLACE: place}, cost.formula)
     if found is None:
         raise ValueError(f"{type(row).__name__} {row.render()}: no cost to work out")
     return found
@@ -159,14 +174,20 @@ def _grouped(part: str) -> str:
 def _notated(found: re.Match[str]) -> str:
     """A long number in the wiki's notation, in brackets where it is raised to a power: ``(1 Q)^Level``."""
     if float(found[0]) < LONG:
-        return found[0]
+        return found[0] if len(found[0].partition(".")[2]) <= DECIMALS else format(Decimal(f"{float(found[0]):.6g}"), "f")
     amount = _amount(float(found[0]))
     return f"({amount})" if found.string.startswith("^", found.end()) else amount
 
 
 def said(formula: str) -> str:
-    """A cost's formula as a reader follows it: ``100 × 1.92^Level``. The rounding down of the whole is left out."""
-    whole = formula.removeprefix("floor(").removesuffix(")") if formula.startswith("floor(") and _closes(formula) else formula
+    """A cost's formula as a reader follows it: ``100 × 1.92^Level``. The rounding of the whole is left out, and a
+    price that turns at a level says both: ``2 below level 3, then 49.6 × 1.13^Level``."""
+    whole = next((formula.removeprefix(one).removesuffix(")") for one in ("floor(", "jsround(")
+                  if formula.startswith(one) and _closes(formula)), formula)
+    turn = ast.parse(whole, mode="eval").body
+    if isinstance(turn, ast.Call) and ast.unparse(turn).startswith("ifless(L, "):
+        _, level, first, then = map(ast.unparse, turn.args)
+        return f"{said(first)} below level {level}, then {said(then)}"
     return _NUMBER.sub(_notated, readable(_powers(whole), "Level"))
 
 
@@ -187,9 +208,9 @@ def _amount(value: float) -> str:
 
 def drawn(model: type[Model], cost: Cost, values: Mapping[str, Json], build: str, paid: str) -> str:
     """One side of a cost: what is paid (``paid``, already drawn) times its formula, and beneath it the total to the
-    most levels, or the cost at each of :data:`COMPARED_AT`. A price paid once is its amount alone. ``""`` where the row does not hold it."""
+    most levels, or the cost at each of :data:`COMPARED_AT`. A price paid once, or for one level, is its amount alone. ``""`` where the row does not hold it."""
     rule = rule_on(model, cost, build)
-    if rule is None:
+    if rule is None or (cost.placed and values.get(PLACE) is None):
         parts = [f"{words(name).lower()} {values[name]}" for name in cost.parts
                  if name != cost.paid_in and name not in model.declared("hide") and values.get(name) is not None]
         return (f"{paid}: " if paid else "") + ", ".join(parts)
@@ -197,10 +218,12 @@ def drawn(model: type[Model], cost: Cost, values: Mapping[str, Json], build: str
     if found is None:
         return ""
     times = f"{paid} × " if paid else ""
-    if _LEVEL.search(found.formula) is None:
+    if _LEVEL.search(found.formula) is None or found.levels == 1:
         return f"{times}{_amount(at(found.formula, 0))}"
     summed = found.total
+    if found.levels == 0:
+        return f"{times}<code>{said(found.formula)}</code>"
     beneath = [f"'''Total to max:''' {_amount(summed)}"] if summed is not None else [
         f"'''At level {level}:''' {_amount(value)}" for level in COMPARED_AT
         if math.isfinite(value := at(found.formula, level))]
-    return "<br>".join((f"{times}<code>{said(found.formula)}</code>", *beneath))
+    return "<br>".join((f"{times}<code>{said(found.formula)}</code>", *beneath, *((cost.note,) if cost.note else ())))

@@ -173,6 +173,7 @@ def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, Js
     if _undefined(whole):
         return None
     cells.changed = row.kind == "changed"
+    cells.place = repo.order.index(row.key) if row.kind != "removed" and row.key in repo.order else None
     heading = _heading(row, page, rule, whole, cells)
     name = heading["name"]
     if _BARE.fullmatch(name) or _HELD_PLACE.fullmatch(name):

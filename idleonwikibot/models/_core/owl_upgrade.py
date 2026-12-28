@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.types import DisplayText, MaybeNumeric, Numeric
 
 #: The game writes an absent unlock requirement as a word.
@@ -61,9 +62,28 @@ class OrionUpgrade(OwlUpgrade):
     #: `None` on a build extracted before that code fact existed.
     fill_per_level: Numeric | None = None
 
+    class Meta(OwlUpgrade.Meta):
+        #: The first upgrade costs its level's times over, and two cut every price, their own too.
+        costs = (Cost(
+            formula="{cost} * ifequal({place}, 0, L, 1) / (1 + ifequal({place}, 3, 10, ifequal({place}, 7, 20, 0)) * L / 100) "
+                    "* pow({cost_exponent}, L)",
+            currency="Feathers",
+        ),)
 
-def upgrade_from_row(row: list[str]) -> OwlUpgrade:
-    """One upgrade from one ``Owlz`` row.
+
+class PoppyUpgrade(OwlUpgrade):
+    """One of Poppy's upgrades: the pond's twelve, then the tar pit's."""
+
+    class Meta(OwlUpgrade.Meta):
+        #: The pond's first upgrade costs more by its level, and its fifth cuts every pond price, its own too.
+        costs = (Cost(
+            formula="ifless({place}, 12, {cost} * ifequal({place}, 0, 1 + L, 1) / (1 + ifequal({place}, 4, 10, 0) * L / 100) "
+                    "* pow({cost_exponent}, L), L + {cost} * pow({cost_exponent}, L))",
+        ),)
+
+
+def upgrade_from_row(row: list[str]) -> PoppyUpgrade:
+    """One of Poppy's upgrades from one ``Owlz`` row.
 
     Every value here is a string straight out of the row, and the model's
     validators are what turn them into numbers. The two that need work first are
@@ -73,7 +93,7 @@ def upgrade_from_row(row: list[str]) -> OwlUpgrade:
     Raises:
         ValueError, IndexError: If the row is short or a column will not coerce.
     """
-    return OwlUpgrade.from_row(row, **reworked(row))
+    return PoppyUpgrade.from_row(row, **reworked(row))
 
 
 def reworked(row: list[str]) -> dict[str, object]:

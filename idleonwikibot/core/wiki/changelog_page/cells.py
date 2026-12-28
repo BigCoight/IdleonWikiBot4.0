@@ -166,6 +166,8 @@ class Cells:
     changed: bool = False
     #: The older and the newer build, by label: a cost is worked out by its own build's rule.
     builds: tuple[str, str] = ("", "")
+    #: The place, in the newer build's table, of the row being drawn; ``None`` for one only the older build holds.
+    place: int | None = None
 
     def item_name(self, internal: str) -> str:
         """An item's name on the newer build, else on the newest export, else its id."""

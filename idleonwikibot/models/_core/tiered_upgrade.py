@@ -6,12 +6,16 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 #: The game appends this to a name whose tile shows a tooltip. It is a marker,
 #: not part of what the upgrade is called.
 TOOLTIP_MARKER = "製"
+
+#: What an upgrade of the Armory costs by its shelf, before the two that have a price of their own.
+_SHELF_PRICE = "25 * pow(1.24, {shelf}) * (3 + 5 * {shelf}) * {base_cost} * pow({cost_scaling}, L)"
 
 
 class TieredUpgrade(BonusCurved, WordsInDescription):
@@ -67,6 +71,12 @@ class TesseractUpgrade(TieredUpgrade):
     #: The developer's notes: `filler`. `0` on all 63 rows.
     filler_2: Numeric = at(8)
 
+    class Meta(TieredUpgrade.Meta):
+        costs = (Cost(
+            formula="3 * pow(1.04, {place}) * (L + ({base_cost} + L) * pow({cost_scaling} + 0.01, L))",
+            paid_in="cost_type", item="Tach{}", levels="max_level",
+        ),)
+
 
 class ArmoryUpgrade(TieredUpgrade):
     """`ArmoryUpg`'s rows, and the shelf of the Armory each upgrade sits on.
@@ -114,6 +124,12 @@ class ArmoryUpgrade(TieredUpgrade):
 
     class Meta(TieredUpgrade.Meta):
         hide = ("read", "shop_read")
+        #: Two upgrades hold a price of their own for their first levels.
+        costs = (Cost(
+            formula=f"ifequal({{place}}, 46, ifless(L, 3, 2, {_SHELF_PRICE}), "
+                    f"ifequal({{place}}, 58, ifless(L, 1, 3, {_SHELF_PRICE}), {_SHELF_PRICE}))",
+            levels="max_level",
+        ),)
 
 
 class GrimoireUpgrade(TieredUpgrade):
@@ -133,6 +149,12 @@ class GrimoireUpgrade(TieredUpgrade):
     unread_column_7: Numeric = at(7, asked=True)
     #: Unread: nothing in the game reads column 8, which is `0` in all 55 rows.
     unread_column_8: Numeric = at(8, asked=True)
+
+    class Meta(TieredUpgrade.Meta):
+        costs = (Cost(
+            formula="3 * pow(1.05, {place}) * (L + ({base_cost} + L) * pow({cost_scaling} + 0.01, L))",
+            paid_in="cost_type", item="Bone{}", levels="max_level",
+        ),)
 
 
 class VaultUpgrade(TieredUpgrade):
@@ -177,3 +199,7 @@ class VaultUpgrade(TieredUpgrade):
         width = 11
         match_on = "name"
         hide = ("reads",)
+        costs = (Cost(
+            formula="pow(1.1, max(0, {place} - 61)) * (L + ({base_cost} + L) * pow({cost_scaling}, L))",
+            currency="Coins", levels="max_level",
+        ),)

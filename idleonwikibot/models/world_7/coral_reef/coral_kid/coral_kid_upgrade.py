@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.bonus_face import BonusFace, counted
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText
 from idleonwikibot.models.world_7.coral_reef.coral_rules import KidBonus
@@ -34,6 +35,10 @@ class CoralKidUpgrade(Model, WordsInDescription, KeyedByIndex):
     class Meta:
         match_on = "index"
         hide = ("index",)
+        costs = (Cost(
+            formula="ifless({index}, 6, 10000000 * pow(6, {index}), "
+                    "pow(ifless({index}, 10, 7, 5) + 2 * ({index} - 6), {index} - 6)) * pow({cost_growth}, L)",
+        ),)
 
     def render(self) -> str:
         return str(self.description)

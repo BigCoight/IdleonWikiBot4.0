@@ -6,6 +6,7 @@ from enum import StrEnum
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import TermRead
 from idleonwikibot.models._core.types import Count
 
@@ -50,6 +51,9 @@ class GamingShopUpgrade(BonusCurved, Model):
     class Meta:
         match_on = "name"
         hide = ("index",)
+        costs = (Cost(
+            held="cost_formula",
+        ),)
 
     def render(self) -> str:
         return f"{self.name}: {self.bonus_formula}"

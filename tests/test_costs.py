@@ -20,6 +20,7 @@ from idleonwikibot.models.items.stamp_item import StampData
 from idleonwikibot.models.overrides.tables.cost_rules import CostRulesFile
 from idleonwikibot.models.world_3.construction.salt_lick.salt_lick import SaltLick
 from idleonwikibot.models.world_6.sneaking.sneaking_upgrade import SneakingUpgrade
+from idleonwikibot.models.world_7.sushi import MineheadUpgrade
 from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos.world_6.sneaking.jade_emporium.jade_emporium_upgrade import (
@@ -113,7 +114,8 @@ def test_a_new_last_level_alone_is_no_change_of_the_cost() -> None:
 
 def _declared() -> dict[tuple[str, str], type[Model]]:
     assert list(all_repositories())  # every model is loaded by its repository
-    return {(costs.declarer(one, cost).__name__, cost.label): one for one in descendants(Model) for cost in one.meta_options.costs}
+    return {(costs.declarer(one, cost).__name__, cost.label): one for one in descendants(Model)
+            for cost in one.meta_options.costs if cost.held is None}
 
 
 def test_every_declared_cost_says_the_builds_it_holds_on() -> None:
@@ -124,3 +126,21 @@ def test_every_declared_cost_says_the_builds_it_holds_on() -> None:
         today = next(costs.build_place(one.since) for one in held.cost if (one.model, one.label) == key)
         assert all(since <= until for since, until in spans)
         assert all(before[1] < after[0] for before, after in pairwise([*spans, (today, today)]))
+
+
+def test_a_cost_by_the_rows_place_takes_it_from_the_table() -> None:
+    (cost,) = MineheadUpgrade.meta_options.costs
+    values: dict[str, Json] = {"cost_exponent": 2, "max_level": 3}
+    newest = next(one.since for one in override_file(CostRulesFile).cost if one.model == "MineheadUpgrade")
+    assert "<code>7 × 2^Level</code>" in costs.drawn(MineheadUpgrade, cost, {**values, "place": 2}, newest, "")
+    assert costs.drawn(MineheadUpgrade, cost, {**values, "place": None}, newest, "") == "cost exponent 2"
+
+
+def test_a_price_that_turns_at_a_level_says_both() -> None:
+    assert costs.said("jsround(ifless(L, 3, 2, 5 * pow(2, L)))") == "2 below level 3, then 5 × 2^Level"
+
+
+def test_an_upgrade_of_one_level_is_its_price_alone() -> None:
+    values: dict[str, Json] = {"item": "Critter1", "base_cost": 100, "cost_inc": 2, "max_level": 1}
+    newest = override_file(CostRulesFile).cost[0].since
+    assert costs.drawn(SaltLick, LICK, values, newest, "Froge") == "Froge × {{Numdisplay|100}}"

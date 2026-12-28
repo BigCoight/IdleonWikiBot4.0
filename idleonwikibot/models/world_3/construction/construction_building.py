@@ -7,6 +7,7 @@ from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.component import Component
 from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import WordsInBonus
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
@@ -35,6 +36,11 @@ class ConstructionBuilding(Model, WordsInBonus):
 
     class Meta:
         match_on = "name"
+        costs = (Cost(
+            formula="ifequal({place}, 0, 2 * pow(L + 1, 2) * pow(1.3, L + 1), "
+                    "{build_requirement_base} * pow({cost_increment}, L))",
+            levels="max_level", label="Build required per level",
+        ),)
 
     def render(self) -> str:
         return self.name

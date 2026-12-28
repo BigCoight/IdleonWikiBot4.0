@@ -33,7 +33,7 @@ class BigFishBonus(BonusCurved, WordsInDescription):
         match_on = "name"
         #: ``BigFishCost``.
         costs = (
-            Cost(formula="pow(1.15, L) * pow(10.01, {cost_exponent})"),
+            Cost(formula="pow(10.01, {cost_exponent}) * pow(1.15, L)"),
         )
 
     def render(self) -> str:
