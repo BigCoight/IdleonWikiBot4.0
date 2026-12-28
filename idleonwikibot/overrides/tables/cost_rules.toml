@@ -284,3 +284,20 @@ label = "Build required per level"
 since = "0.1.20"
 until = "0.2.40a"
 formula = "ifequal({place}, 0, 20 * pow(L + 1, 2) * pow(1.6, L + 1), {build_requirement_base} * pow({cost_increment}, L))"
+
+# The shop's own `_GemCost`, as its items'.
+[[cost]]
+model = "GemShopListing"
+label = "Price"
+since = "0.1.13"
+
+# As the guild's own bonuses.
+[[cost]]
+model = "GuildBonusListing"
+since = "0.1.13"
+
+# `Glimbo_Cost`.
+[[cost]]
+model = "MineheadGlimboTrade"
+label = "Price by trades made"
+since = "1.05"

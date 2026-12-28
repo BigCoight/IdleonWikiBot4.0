@@ -40,6 +40,9 @@ class Enemy(Model):
         #: this row is, so `Details` is a heading between the reader and every
         #: one of them.
         lift = ("details",)
+        #: The name and the health are the monster's, and each table that carries them says them again.
+        follows = {"details": ("display_name",), "drops": ("display_name",), "map_data": ("display_name",),
+                   "boss": ("display_name", "details")}
 
     def render(self) -> str:
         return str(self.display_name or self.internal_name)

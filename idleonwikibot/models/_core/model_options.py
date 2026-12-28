@@ -27,6 +27,7 @@ class Options(BaseModel):
     drawn: str | None = None
     whole: bool = False
     costs: tuple[Cost, ...] = ()
+    follows: dict[str, tuple[str, ...]] = {}
 
 
 #: Every key a ``Meta`` block may declare.

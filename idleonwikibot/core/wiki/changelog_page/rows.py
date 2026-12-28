@@ -17,6 +17,7 @@ from idleonwikibot.core.wiki.changelog_page.cost_lines import paid_items, with_c
 from idleonwikibot.core.wiki.changelog_page.curve_levels import level_line
 from idleonwikibot.core.wiki.changelog_page.fills import curve_of, filled, marked
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay, marking
+from idleonwikibot.core.wiki.changelog_page.nested_fields import tidied
 from idleonwikibot.core.wiki.changelog_page.renames import renames_once
 from idleonwikibot.core.wiki.changelog_page.slots import refilled
 from idleonwikibot.core.wiki.history.shapes import SIDES, Entry, objects, text
@@ -189,8 +190,10 @@ def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, Js
     # A field saying only the row's own name repeats its heading.
     fields = [one for one in fields if not (one.get("after") == name and one.get("before", name) == name)]
     renames = rule.get("rename")
-    fields = with_costs(fields, style_for(page.slug), None if row.kind == "added" else old, new, cells,
-                        {str(was): str(now) for was, now in renames.items()} if isinstance(renames, dict) else {})
+    called = {str(was): str(now) for was, now in renames.items()} if isinstance(renames, dict) else {}
+    before = None if row.kind == "added" else old
+    fields = with_costs(fields, style_for(page.slug), before, new, cells, called)
+    fields = tidied(fields, style_for(page.slug), before, new, called)
     if row.kind == "changed" and not fields:
         return None
     if cells.changed and (levels := level_line(old, new)) is not None:

@@ -40,7 +40,7 @@ def _drawn(line: FieldLine, before: Json, after: Json, slug: str = "SailingArtif
     page = Page(kind="data", slug=slug, title="Things", rows=[RowLine(kind="changed", title="0", key="0", fields=(line,))])
     row: dict[str, Json] = {"name": "Moai Head", "shopName": "Slot 1", field: after}
     repo = RepoDiff(slug, changed=[RowChange("0", (FieldChange(field, before, after),))], rows={"0": row})
-    return system(page, repo, set()) or {}
+    return system(page, repo, set(), builds=("1.00", "1.01")) or {}
 
 
 def test_a_lists_entries_are_paired_by_what_they_are() -> None:

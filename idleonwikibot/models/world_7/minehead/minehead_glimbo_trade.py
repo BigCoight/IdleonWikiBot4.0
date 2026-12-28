@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.types import Count, Numeric
 
 
@@ -28,6 +29,9 @@ class MineheadGlimboTrade(Model):
     class Meta:
         match_on = "index"
         hide = ("index",)
+        costs = (Cost(
+            formula="floor((1 + 2.5 * L) * pow({cost_growth}, L))", paid_in="item", label="Price by trades made",
+        ),)
 
     def render(self) -> str:
         return str(self.item)

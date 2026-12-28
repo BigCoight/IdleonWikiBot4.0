@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.types import Count, DisplayText, MaybeNumeric, Numeric
 from idleonwikibot.models.cards.card_packs.card_pack_odds import CardPackSummary
 
@@ -32,3 +33,6 @@ class GemShopListing(Model):
 
     class Meta:
         hide = ("item_id", "order", "purchase_index", "slot")
+        costs = (Cost(
+            formula="{cost} + {cost_increment} * L", currency="Gems", levels="limit", label="Price",
+        ),)

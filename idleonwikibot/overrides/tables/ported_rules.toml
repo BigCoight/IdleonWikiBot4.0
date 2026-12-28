@@ -502,3 +502,10 @@ handler = "ActorEvents_312._customEvent_GuildStuff"
 texts = [
   """CustomLists.GuildBonuses[floor(this._GenINFO[64])][10] + this._GenINFO[59][floor(this._GenINFO[64])] * CustomLists.GuildBonuses[floor(this._GenINFO[64])][11]""",
 ]
+
+[[declared]]
+function = "Minehead"
+rule = "Glimbo_Cost"
+texts = [
+  """(1 + Research_entry + 1.5 * Research_entry) * pow(CustomLists.Research[28 = Glimbo_Cost][floor(i)], Research_entry)""",
+]
