@@ -62,6 +62,8 @@ class Pair:
     #: Each item's sources that changed, by the item's key.
     sources: dict[str, list[SourceChange]] = field(default_factory=dict[str, list[SourceChange]])
     slots: list[Slot] = field(default_factory=list[Slot])
+    #: The code each repository was compared with, ``{}`` where the pair recorded none.
+    codes: dict[str, str] = field(default_factory=dict[str, str])
 
 
 def _claims(repo: RepoDiff) -> dict[Row, Page]:
@@ -75,7 +77,7 @@ def pair_of(stored: Stored, pictures: PictureIndex | None = None, named: Mapping
     def item(key: str) -> str:
         return wiki_names().get(f"item:{key}") or names.get(key) or stored.names.get(f"item:{key}") or key
 
-    pair = Pair(stored.old, stored.new, held=frozenset(name for name, count in stored.rows_before.items() if count))
+    pair = Pair(stored.old, stored.new, held=frozenset(name for name, count in stored.rows_before.items() if count), codes=stored.code_digests)
     page: Entry = changelog_store.draw(stored, pictures, names).page
     for area in objects(page.get("areas")):
         for system in objects(area.get("systems")):

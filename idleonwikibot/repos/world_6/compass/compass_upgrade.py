@@ -24,7 +24,7 @@ class CompassUpgradeRow(CompassUpgradeModel, WordsInDescription):
     shows: str | None = None
 
     class Meta(CompassUpgradeModel.Meta):
-        hide = ("dollar_reads_save",)
+        hide = (*CompassUpgradeModel.Meta.hide, "dollar_reads_save")
 
 
 class CompassUpgrade(Combined[CompassUpgradeRow]):

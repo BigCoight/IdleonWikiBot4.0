@@ -17,6 +17,8 @@ from dataclasses import dataclass
 from idleonwikibot.core.diff.presentation.row_style import RowStyle
 from idleonwikibot.core.diff.presentation.words import words
 from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.wiki import template
+from idleonwikibot.core.wiki.changelog_page.cells import newest_names
 from idleonwikibot.core.wiki.changelog_page.fills import filled
 from idleonwikibot.core.wiki.history.shapes import Entry, objects, text
 from idleonwikibot.core.wiki.part import with_breaks
@@ -124,10 +126,17 @@ def _list_of(label: str) -> str:
 
 
 def _called(style: RowStyle, element: Json) -> str:
-    """What an element is called: its title, its ``name``, or the words its list tells it apart by."""
+    """What an element is called: its title, its ``name``, or the words its list tells it apart by; else its tier,
+    or the item it is of."""
     if not isinstance(element, dict):
         return ""
-    return style.name_of(element) or text(element, "name") or (key if " " in (key := text(element, style.key_field)) else "")
+    own = style.name_of(element) or text(element, "name") or (key if " " in (key := text(element, style.key_field)) else "")
+    if own:
+        return own
+    if isinstance(tier := element.get("tier"), int):
+        return f"Tier {tier}"
+    item = text(element, "item")
+    return text(element, "itemName") or text(element, "category") or newest_names("ItemRepo").get(item, "")
 
 
 def _name(style: RowStyle, element: Json, among: Json) -> str:
@@ -135,6 +144,11 @@ def _name(style: RowStyle, element: Json, among: Json) -> str:
     names = Counter(_called(style, one) for one in among) if isinstance(among, list) else Counter[str]()
     name = _called(style, element)
     return with_breaks(filled(name, element)) if name and names[name] <= 1 else ""
+
+
+def _tier_line(name: str) -> str:
+    """The line a tier's own number is drawn as, which its heading says: ``Tier {{Numdisplay|1}}``."""
+    return template.inline("Numdisplay", name.removeprefix("Tier ")).join(("Tier ", "")) if name.startswith("Tier ") else ""
 
 
 def _element(field: Entry, place: int, key: str, level: _Level) -> Entry:
@@ -146,7 +160,8 @@ def _element(field: Entry, place: int, key: str, level: _Level) -> Entry:
     was, now = _at(old, place), _at(new, place)
     name = _name(below, now, new) if now is not None else _name(below, was, old)
     inside = [one for one in tidied(objects(field["inside"]), below, was, now, level.rename)
-              if not name or [said for said in _leaves(one) if any(said)] not in ([("", name)], [(name, "")])]
+              if not name or f"{text(one, 'label')} {text(one, 'after') or text(one, 'before')}" != _tier_line(name)
+              and [said for said in _leaves(one) if any(said)] not in ([("", name)], [(name, "")])]
     if not name and len(inside) == 1 and text(inside[0], "label") == WORDS and "inside" not in inside[0]:
         return {**inside[0], "label": text(field, "label")}
     return {**field, "label": name or text(field, "label"), "inside": list(inside)}

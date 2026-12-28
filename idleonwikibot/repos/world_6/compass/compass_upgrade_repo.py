@@ -47,8 +47,21 @@ class CompassUpgradeRepo(Repository[CompassUpgrade]):
             except ValueError as error:
                 self.version.problem(f"CompassUpg row {index}: {error}")
                 continue
+            path = self._path(int(upgrade.path))
+            upgrade.path_length = len(path)
+            upgrade.path_place = path.index(str(index)) if str(index) in path else -1
             self.add(str(upgrade.name), upgrade)
         self._fills()
+
+    def _path(self, path: int) -> list[str]:
+        """The upgrades of a path by their numbers, in the order the cost counts them: a path's list is its group's.
+
+        A group with no list is a problem :meth:`_groups` records.
+        """
+        try:
+            return [str(one) for one in self.rando.elements(GROUPS[path][0])]
+        except KeyError:
+            return []
 
     def _groups(self) -> dict[int, str]:
         """Upgrade index to its group's name."""

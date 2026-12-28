@@ -258,6 +258,17 @@ excluded = [
   "AccountWideQuestRepo", # all 95 names are QuestNameRepo's
   "SteamAchievementRepo", # all 60 names are AchievementRepo's
   "AlchemyVialRepo",             # all 86 names are AlchemyBubbleRepo's
+
+  # A shop's stock by map number: VendorSlotRepo says each slot by its shop's name.
+  "VendorRepo",
+
+  # Rows with no name a player reads: each says which code gives a slot.
+  "JellyFreeSlotRepo", "JellySlotPurchaseRepo",
+
+  # Read from the game's server on the day a build is read, so an old build's
+  # rows hold another day's values: a raid's date, a season, a discount's share.
+  "PetMartDiscountRepo", "TournamentDivisionStandingRepo", "TournamentRaidDifficultyRepo", "TournamentRaidRewardRepo",
+  "TournamentRosterRepo", "TournamentSeasonListingRepo", "FriendBonusOfferRepo",
 ]
 
 # Kept deliberately, and why -- so the argument is not had twice.

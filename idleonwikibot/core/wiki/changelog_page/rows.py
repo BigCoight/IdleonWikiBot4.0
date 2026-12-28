@@ -12,7 +12,7 @@ from idleonwikibot.core.diff.presentation.model_style import style_for
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki import changes, template
-from idleonwikibot.core.wiki.changelog_page.cells import _ID, Cells, _fields
+from idleonwikibot.core.wiki.changelog_page.cells import _ID, Cells, _fields, newest_names
 from idleonwikibot.core.wiki.changelog_page.cost_lines import paid_items, with_costs
 from idleonwikibot.core.wiki.changelog_page.curve_levels import level_line
 from idleonwikibot.core.wiki.changelog_page.fills import curve_of, filled, marked
@@ -23,6 +23,7 @@ from idleonwikibot.core.wiki.changelog_page.slots import refilled
 from idleonwikibot.core.wiki.history.shapes import SIDES, Entry, objects, text
 from idleonwikibot.core.wiki.part import with_breaks
 from idleonwikibot.core.wiki.subject_drawings import heading_kind, is_drawn
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.overrides.constants import wiki_choice
 from idleonwikibot.views.picture_index import PictureIndex
 
@@ -92,16 +93,23 @@ def _named(rule: object, row: Json, key: str, export: Mapping[str, Json]) -> str
         return next((said for one in rule if (said := _named(one, row, key, export))), "")
     if isinstance(rule, dict):
         rows = next((v for k, v in export.items() if k.rpartition("/")[2] == rule["from"]), None)
-        joined = rows.get(str(row.get(rule["key"]))) if isinstance(rows, dict) else None
-        return _formatted(str(rule["format"]), joined, key) if isinstance(joined, dict) else ""
+        at = str(row.get(rule["key"]))
+        joined = rows.get(at) if isinstance(rows, dict) else None
+        if not isinstance(joined, dict):
+            joined = {"displayName": newest_names(rule["from"]).get(at, "")}
+        return _formatted(str(rule["format"]), {**joined, "row": row}, key)
     return _formatted(str(rule), row, key)
+
+
+#: The place a key ends in, counted from 0.
+_PLACE = re.compile(r"\d+$")
 
 
 def _formatted(form: str, row: Mapping[str, Json], key: str) -> str:
     """``form`` filled from the row, or ``""`` where a field it names is missing or empty."""
     filled = {name: value for name, value in row.items() if value not in (None, "")}
     try:
-        return form.format_map({**filled, "_key": key})
+        return form.format_map({**filled, "_key": key, **({"_count": int(found[0]) + 1} if (found := _PLACE.search(key)) else {})})
     except (KeyError, IndexError, ValueError):
         return ""
 
@@ -182,6 +190,8 @@ def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, Js
     cells.curve_shown = _marked(whole) and curve_of(whole) is not None
     fields: list[dict[str, Json]] = []
     for where, lines in row.groups:
+        if where and marking().hides(page.slug, where):
+            continue
         inside = _fields(list(lines), cells, rule, old, new)
         if where and inside:
             fields.append({"label": where, "inside": list(inside)})
@@ -211,6 +221,7 @@ def _heading(row: RowLine, page: Page, rule: Mapping[str, Json], whole: Json, ce
     if rule.get("first_sentence"):
         name = _SENTENCE_END.split(name, maxsplit=1)[0]
     if not is_drawn(name):
+        name = spaced(name)
         name = with_breaks(filled(_marked_by(rule, name, whole, row.key), whole)).replace("<br>", " ")
         if _ID.match(name) and (item := cells.names.item_name(name)) != name:
             name = template.inline("ItemDisplay", item)

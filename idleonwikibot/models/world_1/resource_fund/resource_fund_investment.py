@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.types import Count, DisplayText, ItemId, Numeric
 
 
@@ -23,10 +24,13 @@ class ResourceFundInvestment(Model):
     bonus: Numeric = column(4)
     #: Unread: nothing in the game reads column 5, which is `_` in every row.
     unread_column_5: DisplayText = column(5, asked=True)
+    #: How many of its resource it takes: the fund's cost list at :attr:`cost_tier`.
+    cost: Numeric | None = None
 
     class Meta:
         hide = ("index",)
         title = "name"
+        costs = (Cost(formula="{cost}", paid_in="resource", label="Cost", repeats=("cost_tier",)),)
 
     def render(self) -> str:
         return f"{self.fund}:{self.index} {self.name}"

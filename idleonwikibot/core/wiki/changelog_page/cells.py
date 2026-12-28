@@ -8,12 +8,12 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
 from functools import cache
 
-from idleonwikibot.core.diff.changelog.common import ABSENT, PATH
+from idleonwikibot.core.diff.changelog.common import ABSENT, NO_FIELD, PATH
 from idleonwikibot.core.diff.changelog.pages import FieldLine
 from idleonwikibot.core.diff.presentation.words import words
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.extract.game_values import Json
-from idleonwikibot.core.wiki import changes, numbers
+from idleonwikibot.core.wiki import changes, numbers, template
 from idleonwikibot.core.wiki.changelog_page.curve_levels import level_line
 from idleonwikibot.core.wiki.changelog_page.fills import entry_of, filled
 from idleonwikibot.core.wiki.changelog_page.marking import marking
@@ -37,6 +37,12 @@ _ID = re.compile(r"^[A-Za-z]+\d*[A-Za-z]*$")
 #: Phrases a screen fills from a save, cut from a text with the rest of their line.
 READOUTS = ("Total Bonus",)
 
+
+#: A yes or no as the differ writes it, and as a reader does.
+FLAGS = {"True": "Yes", "False": "No"}
+
+#: What the differ writes between the elements of a list.
+LISTED = " · "
 
 #: A bare number as the differ writes it, in full or in its own notation.
 _NUMBER = re.compile(r"^-?\d+(?:\.\d+)?(?:x10\^-?\d+)?$")
@@ -109,7 +115,7 @@ def _power(head: str, row: Json) -> str:
 
 
 @cache
-def _newest_names(repository: str) -> Mapping[str, str]:
+def newest_names(repository: str) -> Mapping[str, str]:
     """Names by id from the newest export: a comparison keeps only the rows it read."""
     found: dict[str, str] = {}
     for path in LATEST_ROOT.glob(f"repo/*/{repository}.json"):
@@ -123,7 +129,7 @@ _ITEM_ID = re.compile(r"(?<=\{\{ItemDisplay\|)\w+(?=[|}])")
 
 
 def _known_item(said: re.Match[str]) -> str:
-    return _newest_names("ItemRepo").get(said[0], said[0])
+    return newest_names("ItemRepo").get(said[0], said[0])
 
 
 def _spelled_out(value: object) -> str:
@@ -172,7 +178,7 @@ class Cells:
     def item_name(self, internal: str) -> str:
         """An item's name on the newer build, else on the newest export, else its id."""
         name = self.names.item_name(internal)
-        return _newest_names("ItemRepo").get(internal, internal) if name == internal else name
+        return newest_names("ItemRepo").get(internal, internal) if name == internal else name
 
     def picture(self, key: str, row: Json, name: str) -> RowPicture:
         """The row's picture on the wiki, or none: a name already drawn keeps its drawing."""
@@ -180,12 +186,19 @@ class Cells:
             return RowPicture()
         return self.pictures.of(self.repository, key) or self.pictures.named(self.repository, name)
 
+    def _items(self, value: str) -> list[str]:
+        """A list of items by their ids (``1) EquipmentHats1 · 2) EquipmentShirts1``), each drawn by its name, or
+        none where one is no item the build or the newest export names."""
+        ids = [one.partition(") ")[2] for one in value.split(LISTED)] if value.startswith("1) ") else []
+        names = [self.item_name(one) if _ID.match(one) else one for one in ids]
+        return [template.inline("ItemDisplay", name) for name in names] if all(map(str.__ne__, names, ids)) else []
+
     def _named_monster(self, internal: str) -> str:
         """A monster's name on the newer build, else on the newest export, else its id."""
         rows = next((v for k, v in self.export.items() if k.rpartition("/")[2] == "EnemyRepo"), None)
         row = rows.get(internal) if isinstance(rows, dict) else None
         name = row.get("displayName") if isinstance(row, dict) else None
-        return name if isinstance(name, str) and name else _newest_names("EnemyRepo").get(internal, internal)
+        return name if isinstance(name, str) and name else newest_names("EnemyRepo").get(internal, internal)
 
     def side(self, value: str, line: FieldLine, which: int, row: Json) -> str:
         """One side of a line as wikitext, or ``""`` for a side that does not exist."""
@@ -194,7 +207,7 @@ class Cells:
         return _ITEM_ID.sub(_known_item, _LONG_DECIMAL.sub(_short, written))
 
     def _written(self, value: str, line: FieldLine, which: int, row: Json) -> str:
-        if value == ABSENT or value == "":
+        if value in (ABSENT, NO_FIELD, ""):
             return ""
         # A value said whole (a curve's own sentence) is already notation: its
         # braces are not the game text's marks.
@@ -209,7 +222,13 @@ class Cells:
             item = self.names.item_name(value) if _ID.match(value) else value
             if item != value:
                 return f"{{{{ItemDisplay|{item}}}}}"
+            if items := self._items(value):
+                return "<br>".join(items)
             value = with_breaks(without_phrases(str(said(value)), READOUTS))
+        if value in FLAGS:
+            return FLAGS[value]
+        if marking().from_zero(self.repository, leaf) and value.isdigit():
+            return str(int(value) + 1)
         shown = changes._shown(value, line.subject[which], self.repository, line.label)
         if shown != value or _number(value) is None:
             return shown

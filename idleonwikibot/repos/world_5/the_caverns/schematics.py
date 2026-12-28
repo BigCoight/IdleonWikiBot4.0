@@ -4,6 +4,7 @@ he offers by his level (``SchematicsAvailable``)."""
 from __future__ import annotations
 
 from idleonwikibot.facts.world_5.the_caverns.cavern_rules import WORKSHOP_RULES
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 from idleonwikibot.models.world_5.the_caverns.building import (
     FlatCostApplies,
@@ -35,6 +36,10 @@ class SchematicRepoRow(SchematicSlot):
     flat_cost_applies: FlatCostApplies | None = None
     description: DisplayText | None = None
     cost: float | None = None
+
+    class Meta(SchematicSlot.Meta):
+        #: ``BuildCost``, run on each build: the row holds the price whole. The game names no resource of the Hole.
+        costs = (Cost(formula="{cost}", label="Cost", repeats=("cost_resource", "flat_cost", "flat_cost_applies")),)
 
 
 class SchematicSlotRepo(Repository[SchematicSlot]):

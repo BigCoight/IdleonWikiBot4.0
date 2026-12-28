@@ -301,3 +301,32 @@ since = "0.1.13"
 model = "MineheadGlimboTrade"
 label = "Price by trades made"
 since = "1.05"
+
+# `CompassUpgCost`, at no reduction and the least dust price the rule allows.
+[[cost]]
+model = "CompassUpgrade"
+since = "1.00"
+
+[[earlier]]
+model = "CompassUpgrade"
+since = "0.2.35"
+until = "0.2.38b"
+formula = "{base_cost} / 2 * max(1, pow(3.2 - {path_length} / 60, {path_place})) * pow({cost_scaling}, L)"
+
+[[earlier]]
+model = "CompassUpgrade"
+since = "0.2.40"
+until = "0.2.41"
+formula = "6.2 * {base_cost} / 2 * max(1, pow(3.2 - {path_length} / 60, {path_place})) * pow({cost_scaling}, L)"
+
+# The fund screen's own line, `ResourceFundInfo[5][ResourceFund[tab][i][2]]`.
+[[cost]]
+model = "ResourceFundInvestment"
+label = "Cost"
+since = "1.26"
+
+# The price is the build's own `BuildCost`, run for each place: the row holds it whole.
+[[cost]]
+model = "SchematicRepoRow"
+label = "Cost"
+since = "0.2.20"

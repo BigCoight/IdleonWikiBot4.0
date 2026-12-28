@@ -24,14 +24,23 @@ labels = [
   # A recipe worked down to raw materials: it follows from the components, so one
   # changed ingredient would read as a change on every item built from it.
   "Detailed recipe",
+  # How a thing is drawn: its picture's number, its colour, the shape of its map.
+  "Placeholder", "Frame", "Totem frame", "Hue", "Hue adjust", "Monster hue", "Image", "Bar image", "Picture", "Sprite",
+  "Layout", "Background", "Nodes", "Monster spawn", "Node neighbour types", "Node neighbours", "Path nodes",
+  "Path node flags", "Map node", "Node", "Entry node", "Entry map", "Arena map", "Vertices", "Angle", "Has tooltip",
 ]
-patterns = ['^Unread (column|value) [0-9]+$']
+# A place on a screen (`Info x`, `Map y`, `X offset`; a trap's `Qty x` is a multiple), and a column with no
+# meaning read from it.
+patterns = [
+  '^Unread (column|value) [0-9]+$', '^(?!(?:Qty|Exp|Shiny) x$)(?:.* )?[xyXY](?: offset)?$', '^C[0-9] node$',
+  '^Filler [0-9]+$', '^Unused .*$', '^(?:Bool[0-9]*|[A-Z])$',
+]
 
 # Texts the game ships where a value is still to come. An old value that is one
 # of `texts`, holds one of `phrases`, is a name in placeholders.toml or says
 # "filler" is not a value: the field reads as new. Matched without case.
 [placeholders]
-texts = ["fillername", "desc", "name"]
+texts = ["fillername", "desc", "name", "txt(0, 0)"]
 phrases = ["who knows", "not officially in the game"]
 # The game's text for an empty one: left off on either side.
 empty = ["blank420q", "PetNA", "blank", "Name"]
@@ -40,7 +49,8 @@ empty = ["blank420q", "PetNA", "blank", "Name"]
 #   name    What a row is called where its key is an index: a format over the
 #           row's own fields (`{name}`, `{_key}` for the key), or a table naming
 #           another repository's row: { from = "<Repo>", key = "<field>",
-#           format = "<format over that row>" }. A list is tried in order; a
+#           format = "<format over that row>" }, this row's own fields as
+#           `{row[field]}`. A list is tried in order; a
 #           format naming an empty field gives way to the next. Without one, a
 #           row headed by its key takes its own `name` or `displayName`.
 #   title   What the table is called, where its repository's name is not what a
@@ -51,14 +61,19 @@ empty = ["blank420q", "PetNA", "blank", "Name"]
 #   filled_by  In a table keyed by place (a shop slot), the field naming what
 #           fills the place: another thing there is drawn as one that came and
 #           one that left.
+#   from_zero  Fields whose number counts from 0 where a player counts from 1. In
+#           `name`, `{_count}` is the key's own last number, counted so.
+#   said_by  The tables that say this one's rows again: a row one of them draws
+#           under the same name is left to it.
 #   hide    Fields of this system only that a reader has no use for.
 #   first_sentence  True where the name is a game text whose first sentence says it.
 # Which upgrade lists the row most: the bot's own index.
 [readable.VaultCappedRepo]
-hide = ["Most listed"]
+hide = ["Description 1", "Description 2", "Most listed", "Cost multiplier", "Listed", "Bundled", "Mastery", "Every levels", "Extra levels", "Vault raise boosted", "Vault upgrade"]
 
 [readable.VaultTradedRepo]
-hide = ["Most listed"]
+hide = ["Most listed", "Cost multiplier", "Mastery", "Vault raise boosted", "Vault upgrade"]
+said_by = ["VaultCappedRepo"]
 
 [readable.AlchemyBubbleRepo]
 hide = ["Index", "Bonus key"]
@@ -68,9 +83,11 @@ name = "{name}, purchase {purchase}"
 
 [readable.BreedingArenaBonusRepo]
 name = "Rank {rank}"
+hide = ["Crucible"]
 
 [readable.BreedingInfiniteTerritoryRepo]
-name = "Territory {_key}"
+name = "Territory {_count}"
+hide = ["Enemies"]
 
 [readable.CardRepo]
 hide = ["Order"]
@@ -83,6 +100,7 @@ name = "{name}"
 
 [readable.CompanionRepo]
 rename = { "Desc" = "Description", "Desc2" = "Second description", "Bonus2" = "Second bonus" }
+hide = ["Band", "Pool", "Released"]
 
 [readable.CookingMealLevelCostRepo]
 name = "Level {level}"
@@ -93,7 +111,7 @@ name = "{shrine}"
 # A recipe's steps are its components' own recipes, each said on its own item.
 [readable.ItemRepo]
 spelled = ["Effect"]
-hide = ["Steps"]
+hide = ["Steps", "Members", "Flair marble", "Second bonus rolled", "Slots used", "Material text offset", "Kind", "Dk"]
 
 # What a dialogue line asks for is said by its quest.
 [readable.NpcRepo]
@@ -102,6 +120,7 @@ hide = ["Kind", "Level requirement", "Level type"]
 [readable.GemShopItemRepo]
 filled_by = "item"
 name = "{shopName}"
+said_by = ["GemShopListingRepo"]
 
 [readable.MenagerieJellyPanelRepo]
 hide = ["Position"]
@@ -129,19 +148,22 @@ rename = { "Desc" = "Description" }
 hide = ["Width", "Height", "Position"]
 
 [readable.SpelunkingChapterRepo]
-hide = ["Index"]
+hide = ["Index", "Read chances", "Artifact boosted", "Pages required to raise it"]
 
 [readable.Statue]
 name = "{name} Statue"
+hide = ["Dk", "Flair marble", "Obtainable", "Unlocked by"]
 
 [readable.TalentBookRepo]
 name = "{name}"
 
 [readable.CoralReefUpgradeRepo]
-name = "Upgrade {_key}"
+name = "{desc}"
+first_sentence = true
 
 [readable.GamingSuperbit]
 name = "{name}"
+hide = ["Column", "Page", "Name"]
 
 # Rows keyed by an index or an internal id, named by what a player reads.
 
@@ -150,15 +172,18 @@ name = "Level {level}"
 
 [readable.ArcadeBonus]
 name = "{effect}"
+hide = ["Type", "Lvl up text", "Cost to max reduced"]
 
 [readable.ArcadeShop]
 name = "{bonus}"
+hide = ["Steps", "Unit", "Cost to max reduced"]
 
 [readable.BallotBonusRepo]
 name = "{description}"
 
 [readable.BeanstalkFoodRepo]
 name = { from = "ItemRepo", key = "item", format = "{displayName}" }
+hide = ["Place"]
 
 [readable.BellBonusRepo]
 name = "{description}"
@@ -174,12 +199,14 @@ name = "Guess {guess}"
 
 [readable.BossEntryRepo]
 name = "{area} boss"
+hide = ["Boss"]
 
 [readable.BubbaBonusRepo]
 name = "{bonus}"
 
 [readable.ButtonPressRepo]
 name = "Press {press}"
+hide = ["Task"]
 
 [readable.ButtonTaskRepo]
 name = "{description}"
@@ -190,8 +217,13 @@ name = "{bonus}"
 # `hide`: the outcomes' conditions and amounts as the game's code writes them,
 # and the card-level and account tests on the way to an outcome.
 [readable.CardPackEntryRepo]
-hide = ["States", "Picks", "Item computed", "Quantity computed", "Card tests", "Account tests"]
 name = { from = "ItemRepo", key = "pack", format = "{displayName}" }
+hide = [
+  "States", "Picks", "Item computed", "Quantity computed", "Card tests", "Account tests",
+  "Ranges", "Passes", "Family", "Family low", "Family high", "Family except",
+  "Pack",
+]
+said_by = ["GemShopListingRepo"]
 
 [readable.CardSetBonusRepo]
 name = "{bonus}"
@@ -201,15 +233,18 @@ name = "Slot {index}"
 
 [readable.CookingRibbonRepo]
 name = "Rank {rank}"
+hide = ["Rank ones"]
 
 [readable.CoralKidUpgradeRepo]
 name = "{description}"
+hide = ["Kind", "Half", "Most", "Per"]
 
 [readable.DailyGiftCodeRepo]
 name = "{code}"
 
 [readable.DailyGiftSetRepo]
 name = [{ from = "ItemRepo", key = "hat", format = "{displayName} set" }, "Set {set}"]
+hide = ["Kind", "Colour step", "Misc", "Plushie", "Top plushie"]
 
 [readable.DartsShop]
 name = "{text}"
@@ -245,6 +280,7 @@ name = "{upgrade}"
 
 [readable.FarmingCropRepo]
 name = "Crop {cropId}"
+hide = ["Place", "Last"]
 
 [readable.FarmingSeedRepo]
 name = "{name} seed"
@@ -257,15 +293,19 @@ name = { from = "ItemRepo", key = "item", format = "{displayName}" }
 
 [readable.Gambit]
 name = "{description}"
+hide = ["Choosable", "Grows with points"]
 
 [readable.GamingMutationRepo]
 name = "{description}"
 
 [readable.GemShopListingRepo]
+filled_by = "item"
 name = "{shopName}"
+hide = ["Boss by pass", "First card", "First requirement", "First pulls", "Passes", "Rolls"]
 
 [readable.GlimboShop]
 name = "{upgrade[name]}"
+hide = ["Upgrade", "Vault raise boosted", "Vault upgrade"]
 
 [readable.GuildGiftboxListingRepo]
 name = { from = "ItemRepo", key = "item", format = "{displayName}" }
@@ -282,26 +322,32 @@ name = "{description}"
 # `hide`: a case's reward as the code computes it.
 [readable.JusticeCases]
 spelled = ["Mark"]
-hide = ["Value", "Chance"]
 name = "{text}"
+hide = ["Value", "Chance", "Appears", "Changes", "Redrawn", "Approve check", "Approve effects", "Reject effects", "Scaled currencies"]
 
 [readable.KillroySkullShopRepo]
 name = "{description}"
+hide = ["Bonus", "Rewards", "Unlocked by", "Unlocked at", "Drops item"]
 
 [readable.LeaderboardBoardRepo]
 name = "{boardName}"
+hide = ["Board"]
 
 [readable.Measurement]
 name = "{description}"
+hide = ["Approaches cap"]
 
 [readable.MeritocracyBonusRepo]
 name = "{description}"
 
 [readable.MonumentRewardRepo]
 name = "{description}"
+said_by = ["MonumentRepo", "MadeMonumentRepo"]
 
 [readable.MonumentUnlockRepo]
 name = "{description}"
+hide = ["Monument"]
+said_by = ["MonumentRepo", "MadeMonumentRepo"]
 
 [readable.OrionBonusRepo]
 name = "{bonus}"
@@ -318,6 +364,7 @@ name = "{bonus}"
 [readable.RandomEventRewardRepo]
 monsters = ["Boss"]
 name = { from = "ItemRepo", key = "item", format = "{displayName}" }
+hide = ["Event"]
 
 [readable.RefinerySaltRankRepo]
 name = "Rank {rank}"
@@ -337,10 +384,11 @@ name = "{description}"
 name = "{bonus}"
 
 [readable.SneakingFloorRepo]
-name = "Floor {floor}"
+name = "Floor {_count}"
 
 [readable.SneakingMasteryLootRepo]
 name = "{itemName}"
+hide = ["Item name", "Class type"]
 
 [readable.SneakingMasteryRepo]
 name = "Rank {rank}"
@@ -350,6 +398,8 @@ name = "{description}"
 
 [readable.StatueFlairListingRepo]
 name = { from = "ItemRepo", key = "statue", format = "{displayName}" }
+hide = ["Statue"]
+said_by = ["Statue"]
 
 [readable.Study]
 name = "{description}"
@@ -365,23 +415,32 @@ name = "{description}"
 
 [readable.StarChartConstellationRepo]
 name = "Constellation {name}"
+hide = ["Kind", "Requirement min", "Requirement max"]
 
 [readable.TaskShopListingRepo]
 name = "{text}"
+hide = ["Number", "Fills", "Reward"]
+from_zero = ["World"]
 
 [readable.TaskShopUpgradeRepo]
 rename = { "N" = "Monster" }
 monsters = ["Monster"]
 name = "{description1}"
+hide = ["Requires task", "Required task", "Required task count", "Reward", "Recipes"]
+from_zero = ["Shop"]
+said_by = ["TaskShopListingRepo"]
 
 [readable.TomeBonusListingRepo]
 name = "{text}"
+hide = ["Beside", "Bonus", "Bubble", "Coefficient", "Label", "Power", "Step", "Upgrade"]
 
 [readable.TomeEpilogueBonusRepo]
 name = "{bonus}"
+said_by = ["TomeEpilogueRepo"]
 
 [readable.TomeEpilogueRepo]
 name = "{bonus}"
+hide = ["Half", "Power", "Step"]
 
 [readable.TournamentRaidDifficultyRepo]
 name = "{difficulty}"
@@ -397,39 +456,290 @@ name = "{text}"
 
 [readable.WeeklyBossActionRepo]
 name = "{description}"
+hide = ["Scaling"]
 
 [readable.WeeklyTaskRepo]
 name = "{desc}"
+hide = ["Icon", "Req for"]
 
 [readable.WorldBossRepo]
 name = { from = "EnemyRepo", key = "id", format = "{displayName}" }
 
 [readable.WorshipTotemRepo]
 monsters = ["Monster"]
+said_by = ["WorshipTrialRepo"]
 
 [readable.WorshipTrialRepo]
 monsters = ["Monster"]
+hide = ["Colour", "Rank", "Size", "Trial"]
 
 [readable.RiftMonsterRepo]
 monsters = ["Monster"]
 
 [readable.ColosseumRepo]
 monsters = ["Monster"]
+hide = ["Platform"]
 
 [readable.CelestialSkullTaskRepo]
 monsters = ["Monster"]
+hide = ["Claimed", "Number"]
 
 [readable.DungeonItemRepo]
 spelled = ["Bonus"]
 
 [readable.SneakingItemRepo]
 spelled = ["Kind"]
+hide = ["Charm number", "Hand kind", "Scale", "Chance multiplier"]
 
 [readable.TomeListingRepo]
 spelled = ["Scaling"]
+hide = ["Decimal display", "Account level"]
 
 [readable.BribeRepo]
 hide = ["Int name"]
 
 [readable.TaskRepo]
-hide = ["N"]
+hide = ["N", "Group", "Targets"]
+said_by = ["TaskBoard", "TaskDailyRepo"]
+
+[readable.Amplifier]
+hide = ["Formula"]
+
+[readable.ArcadeBucketRepo]
+hide = ["Placed", "Portal", "Upper", "Below", "Money", "Gems", "Slots", "Currencies"]
+
+[readable.AreaFeatureRepo]
+name = ["{name}", "{area}, {kind}"]
+hide = ["Exit", "Map", "Side room"]
+
+[readable.ArmoryUpgradeRepo]
+hide = ["Cost type", "Shelf cost type", "Unlock requirement"]
+
+[readable.BreedingGeneRepo]
+hide = ["Ability type", "Lower letter", "Upper letter"]
+
+[readable.BreedingPetRepo]
+from_zero = ["World"]
+
+[readable.BreedingPetStatRepo]
+hide = ["Base gene type"]
+from_zero = ["World"]
+
+[readable.BreedingTerritoryFightRepo]
+hide = ["Colour", "Size"]
+
+[readable.CapeVineCapeRepo]
+hide = ["Auto deposit"]
+
+[readable.CogTier]
+hide = ["Letter"]
+
+[readable.CompassTitanRepo]
+hide = ["Face"]
+
+[readable.CompassUpgrade]
+hide = ["Bonus value", "Path", "Shows", "Circle shaped", "Dollar"]
+
+[readable.ConstructionBuildingRepo]
+hide = ["Misc", "Build requirement base"]
+
+[readable.DungeonEnemyRepo]
+hide = ["Card value"]
+
+[readable.DungeonEnhancementRepo]
+name = "{effect}"
+hide = ["Tier"]
+
+[readable.EnemyRepo]
+hide = ["Boss hp bar", "Special type", "Exp type", "Display name"]
+
+[readable.EquipmentSetRepo]
+hide = ["Description wide"]
+
+[readable.ExoticMarketUpgradeRepo]
+hide = ["Cost type", "Bonus value", "Diminishing"]
+
+[readable.FishingToolkitRepo]
+said_by = ["ItemRepo"]
+
+[readable.Fountain]
+hide = ["Dollar shows", "Group", "Unlocked by"]
+
+[readable.FriendBonusOfferRepo]
+hide = ["First", "Base", "Formula", "In server list", "Last listed", "Published", "Server", "Unlisted since"]
+
+[readable.GameClassRepo]
+hide = ["Promotions"]
+
+[readable.GamingPalette]
+hide = ["Red", "Green", "Blue", "Column", "Shifted", "Bonus value", "Unlock chance base", "Uses decay"]
+
+[readable.GamingShopUpgradeRepo]
+hide = ["Shop", "Bonus formula"]
+
+[readable.GuildBonus]
+said_by = ["GuildBonusListingRepo"]
+
+[readable.GuildBonusListingRepo]
+hide = ["Continued", "Inverse of", "Members from", "Needs level", "Name"]
+
+[readable.GuildTaskRepo]
+said_by = ["GuildTaskListingRepo"]
+
+[readable.HatRackHatRepo]
+hide = ["Auto deposit", "Item"]
+
+[readable.HintRepo]
+hide = ["Num"]
+from_zero = ["World"]
+
+[readable.HoleBuildingRepo]
+said_by = ["SchematicRepo"]
+
+[readable.JarCollectible]
+hide = ["Page"]
+
+[readable.JellyCellRepo]
+hide = ["Attack frames", "Obtainable", "Shape"]
+
+[readable.JellyFreeSlotRepo]
+hide = ["Slots"]
+
+[readable.JellySlotPurchaseRepo]
+hide = ["Kind"]
+
+[readable.LabBonusRepo]
+hide = ["Number"]
+
+[readable.LabChipRepo]
+hide = ["Stat"]
+
+[readable.MadeMonumentRepo]
+hide = ["Kind", "Stat", "Multiplies rewards", "Stacking", "Decays", "Monument"]
+
+[readable.MainQuestRepo]
+hide = ["Blue marker from", "Marker", "Main story"]
+
+[readable.MenagerieJellyRepo]
+hide = ["Box label", "Box outputs", "Reread divisor", "Reread most", "Reread power", "Reread spread", "Reread tries"]
+
+[readable.MineheadOpponent]
+hide = ["Ordinal", "Title"]
+
+[readable.MonumentChestRepo]
+hide = ["Most"]
+
+[readable.MonumentRepo]
+hide = ["Monument"]
+said_by = ["MadeMonumentRepo"]
+
+[readable.OccurrenceRepo]
+hide = ["Found on map"]
+
+[readable.OrbletGlorificationRepo]
+hide = ["Level set", "Glorified", "No outpost", "Set before paying", "Shown price"]
+
+[readable.OrbletShop]
+said_by = ["OrbletMarketUpgrade", "OrbletGlorificationRepo"]
+
+[readable.OrbletShopListingRepo]
+said_by = ["OrbletMarketUpgrade", "OrbletGlorificationRepo"]
+
+[readable.OrionFeatherRepo]
+hide = ["Cost exponent"]
+said_by = ["OrionUpgradeRepo"]
+
+[readable.PackMuleMaterialRepo]
+name = { from = "ItemRepo", key = "item", format = "{displayName}, {row[list]}" }
+hide = ["Item", "List"]
+
+[readable.PolytheismRepo]
+hide = ["Factor", "Talent"]
+
+[readable.PostOfficeRewardRepo]
+name = { from = "ItemRepo", key = "item", format = "{row[box]}: {displayName}" }
+hide = ["Box"]
+
+[readable.RefineryCostRepo]
+hide = ["Display name"]
+
+[readable.ResearchLensSourceRepo]
+hide = ["Reached", "Each", "Times", "Base"]
+
+[readable.ResearchShapeRepo]
+hide = ["Size"]
+
+[readable.ResourceFundInvestmentRepo]
+hide = ["Bonus line", "Fund"]
+
+[readable.RoyalStatueRepo]
+hide = ["Enchant rule"]
+
+[readable.RoyalStatueShop]
+hide = ["Enchant rule"]
+said_by = ["RoyalStatueRepo"]
+
+[readable.SailingIslandRepo]
+hide = ["Relic"]
+
+[readable.SchematicRepo]
+hide = ["Frame"]
+
+[readable.SpelunkingDiscoveryRepo]
+hide = ["Infinite pow scaling", "Tunnel"]
+
+[readable.SpelunkingHaulRepo]
+hide = ["Colour"]
+
+[readable.SpelunkingUpgradeRepo]
+hide = ["Unlocked by", "Max level unrounded"]
+
+[readable.StarSignRepo]
+hide = ["Previous required"]
+
+[readable.SummoningUpgradeRepo]
+hide = ["Colour", "Discount"]
+
+[readable.SuperTalent]
+hide = ["Afk activity", "First", "Second"]
+
+[readable.Sushi]
+hide = ["Knowledge base", "Knowledge category"]
+
+[readable.TalentTreeRepo]
+hide = ["Library book", "Real", "Afk activity", "Input req", "First", "Second"]
+
+[readable.TaskBoard]
+hide = ["Step", "Tier"]
+from_zero = ["World"]
+
+[readable.TaskDailyRepo]
+from_zero = ["World"]
+said_by = ["TaskBoard"]
+
+[readable.TomeBubbleRepo]
+hide = ["Number"]
+
+[readable.TournamentRosterRepo]
+hide = ["Entry"]
+
+[readable.VaultShop]
+said_by = ["VaultCappedRepo"]
+
+[readable.VendorSlotRepo]
+name = { from = "ItemRepo", key = "item", format = "{row[shop]}: {displayName}" }
+filled_by = "item"
+hide = ["Shop", "Number"]
+
+[readable.WeeklyBossRepo]
+hide = ["Task indices"]
+
+[readable.WorshipEnemyRepo]
+name = "Rank {_count}"
+hide = ["Kind", "Number"]
+
+[readable.WorshipTowerTraitRepo]
+hide = ["Bonus stat", "Upgraded bonus stat"]
+
+[readable.DungeonKeychainBonusRepo]
+hide = ["Name", "Display name"]

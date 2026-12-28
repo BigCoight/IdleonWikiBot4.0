@@ -157,7 +157,6 @@ PRICED = re.compile(r"cost_(?:growth|increment|inc|scal|exponent|formula|base)|b
 #: The models whose price a history draws by its parts, and why.
 IN_PARTS = {
     "AlchemyBubble": "only the Liquid Shop's rows hold it, beside the amounts of what they are paid in",
-    "CompassUpgradeRow": "the price follows the upgrade's place in its path, which the row does not hold",
     "GamingImport": "two halves of one number, drawn as that number",
     "GamingSuperbitRow": "two halves of one number, drawn as that number",
     "OrionFeather": "the rows of Orion's and Poppy's own tables, which draw the price",
