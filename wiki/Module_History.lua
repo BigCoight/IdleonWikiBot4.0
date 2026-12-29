@@ -302,9 +302,9 @@ local function draw_values(parent, fields)
 	end
 end
 
--- Whether a new row holds any value.
+-- Whether a new row holds any value; the wiki's read-only data has no length.
 local function holds(one)
-	return #(one.fields or {}) > 0
+	return (one.fields or {})[1] ~= nil
 end
 
 -- Each new row named on the left, its values beside it; those that hold none, on one line.
