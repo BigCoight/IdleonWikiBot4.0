@@ -96,6 +96,8 @@ def _named(rule: object, row: Json, key: str, export: Mapping[str, Json]) -> str
         at = str(row.get(rule["key"]))
         joined = rows.get(at) if isinstance(rows, dict) else None
         if not isinstance(joined, dict):
+            if "{row[" not in rule["format"]:
+                return ""  # the thing's own id, which the heading reads by the build's names
             joined = {"displayName": newest_names(rule["from"]).get(at, "")}
         return _formatted(str(rule["format"]), {**joined, "row": row}, key)
     return _formatted(str(rule), row, key)
