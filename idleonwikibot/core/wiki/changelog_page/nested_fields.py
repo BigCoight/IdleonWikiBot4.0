@@ -18,7 +18,7 @@ from idleonwikibot.core.diff.presentation.row_style import RowStyle
 from idleonwikibot.core.diff.presentation.words import words
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki import template
-from idleonwikibot.core.wiki.changelog_page.cells import newest_names
+from idleonwikibot.core.wiki.changelog_page.cells import LISTED, newest_names
 from idleonwikibot.core.wiki.changelog_page.fills import filled
 from idleonwikibot.core.wiki.history.shapes import Entry, objects, text
 from idleonwikibot.core.wiki.part import with_breaks
@@ -26,6 +26,9 @@ from idleonwikibot.core.wiki.words import ordinal
 
 _PLACED = re.compile(r"(?:(?P<list>.+) )?(?P<place>\d+)")
 _NUMBERS = re.compile(r"[-\d.,]+|\{\{(?:Numdisplay|Chancedisplay)\|[^{}]*\}\}")
+_NUMDISPLAY, _PLAIN = re.compile(r"\{\{Numdisplay\|([^{}]*)\}\}"), re.compile(r"-?\d+(?:\.\d+)?")
+#: The fields saying how an element's bonus grows.
+_CURVE = re.compile(r"(?i)(?:curve|^scaling)$")
 _BOTH = ("before", "after")
 #: The label of an element's own words: a line of dialogue is its text.
 WORDS = "Text"
@@ -81,11 +84,21 @@ def _leaves(field: Entry) -> Iterator[tuple[str, str]]:
         yield text(field, "before"), text(field, "after")
 
 
-def _without(field: Entry, said: set[tuple[str, str]]) -> Entry | None:
-    """The field without the lines already ``said``, or ``None`` where none is left."""
+def _numbers(value: str) -> frozenset[float]:
+    """Every number of a list of them (``1) 100 · 2) 50000``), or of one drawn value; none where it holds words."""
+    parts = [_NUMDISPLAY.sub(r"\1", part.partition(") ")[2] or part) for part in value.split(LISTED)]
+    return frozenset(map(float, parts)) if all(_PLAIN.fullmatch(part) for part in parts) else frozenset()
+
+
+def without_said(field: Entry, said: set[tuple[str, str]]) -> Entry | None:
+    """The field without the lines already ``said``, or ``None`` where none is left. A new row's list of numbers is
+    said where each of them is."""
     if "inside" not in field:
-        return None if (text(field, "before"), text(field, "after")) in said else field
-    inside = [left for one in objects(field["inside"]) if (left := _without(one, said)) is not None]
+        before, after = text(field, "before"), text(field, "after")
+        listed = _numbers(after) if not before else frozenset[float]()
+        each = {number for was, now in said if not was for number in _numbers(now)}
+        return None if (before, after) in said or (listed and listed <= each) else field
+    inside = [left for one in objects(field["inside"]) if (left := without_said(one, said)) is not None]
     return {**field, "inside": list(inside)} if inside else None
 
 
@@ -99,7 +112,7 @@ def _said_once(fields: list[Entry], level: _Level, known: Mapping[str, tuple[_Le
         sources = {source for name in names for source in follows.get(name, ())}
         said = {line for other, its in zip(fields, where, strict=True)
                 if other is not one and sources & its for line in _leaves(other)}
-        if (left := _without(one, said)) is not None:
+        if (left := without_said(one, said)) is not None:
             kept.append(left)
     return kept
 
@@ -159,7 +172,10 @@ def _element(field: Entry, place: int, key: str, level: _Level) -> Entry:
     old, new = _held(level.old, key), _held(level.new, key)
     was, now = _at(old, place), _at(new, place)
     name = _name(below, now, new) if now is not None else _name(below, was, old)
+    # A new element's name is its text with the curve in place: the curve's own fields would only repeat it.
+    curved = "{" in name and (was is None or now is None)
     inside = [one for one in tidied(objects(field["inside"]), below, was, now, level.rename)
+              if not (curved and _CURVE.search(text(one, "label")))
               if not name or f"{text(one, 'label')} {text(one, 'after') or text(one, 'before')}" != _tier_line(name)
               and [said for said in _leaves(one) if any(said)] not in ([("", name)], [(name, "")])]
     if not name and len(inside) == 1 and text(inside[0], "label") == WORDS and "inside" not in inside[0]:

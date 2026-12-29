@@ -34,6 +34,9 @@ CHANCE_WORDS = re.compile(r"\b(chance|odds|probability|rate)\b", re.IGNORECASE)
 _ID = re.compile(r"^[A-Za-z]+\d*[A-Za-z]*$")
 
 
+#: The field that holds an item, and an id in it that is not a name (``GemQ19``, ``RibbonBig16``).
+ITEM, _KEY = "Item", re.compile(r"[A-Z][A-Za-z]*\d+[A-Za-z]*")
+
 #: Phrases a screen fills from a save, cut from a text with the rest of their line.
 READOUTS = ("Total Bonus",)
 
@@ -222,6 +225,8 @@ class Cells:
             item = self.names.item_name(value) if _ID.match(value) else value
             if item != value:
                 return f"{{{{ItemDisplay|{item}}}}}"
+            if leaf == ITEM and _KEY.fullmatch(value):
+                return ""  # an id no build names: the row's own name says the thing
             if items := self._items(value):
                 return "<br>".join(items)
             value = with_breaks(without_phrases(str(said(value)), READOUTS))

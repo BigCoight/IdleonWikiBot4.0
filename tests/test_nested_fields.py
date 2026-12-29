@@ -6,7 +6,7 @@ import pytest
 
 from idleonwikibot.core.diff.presentation.model_style import style_of_model
 from idleonwikibot.core.extract.game_values import Json
-from idleonwikibot.core.wiki.changelog_page.nested_fields import tidied
+from idleonwikibot.core.wiki.changelog_page.nested_fields import tidied, without_said
 from idleonwikibot.core.wiki.history.shapes import Entry
 from idleonwikibot.models._core.base import Model
 
@@ -66,3 +66,9 @@ def test_a_follower_of_no_field_is_refused() -> None:
 
             class Meta:
                 follows = {"pages": ("pagse",)}
+
+
+def test_a_new_rows_list_is_not_drawn_where_each_of_its_numbers_is() -> None:
+    said = {("", "{{Numdisplay|100}}"), ("", "{{Numdisplay|50000}}")}
+    assert without_said({"label": "Thresholds", "after": "1) 100 · 2) 50000"}, said) is None
+    assert without_said({"label": "Thresholds", "after": "1) 100 · 2) 7"}, said) is not None

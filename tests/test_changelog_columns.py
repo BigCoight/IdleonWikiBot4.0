@@ -5,9 +5,11 @@ from __future__ import annotations
 import re
 from collections.abc import Iterator
 
+from idleonwikibot.core.diff.changelog.pages import FieldLine
 from idleonwikibot.core.diff.presentation.model_style import styles
 from idleonwikibot.core.diff.presentation.row_style import RowStyle
 from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.wiki.changelog_page.cells import Cells
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay, marking
 from idleonwikibot.core.wiki.changelog_page.restated import without_restated
 from idleonwikibot.core.wiki.changelog_page.rows import real_name
@@ -61,3 +63,8 @@ def test_a_table_whose_other_is_not_drawn_keeps_its_rows() -> None:
 def test_a_place_counted_from_zero_is_named_from_one() -> None:
     row: Json = {"floor": 0}
     assert real_name("SneakingFloorRepo", "0", row, {}) == "Floor 1"
+
+
+def test_an_item_no_build_names_is_not_drawn_by_its_id() -> None:
+    line = FieldLine("Item", "--", "NoSuchItem19")
+    assert Cells("GemShopListingRepo").side("NoSuchItem19", line, 1, {}) == ""
