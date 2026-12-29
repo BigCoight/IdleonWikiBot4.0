@@ -118,9 +118,9 @@ def test_a_new_last_level_alone_is_no_change_of_the_cost() -> None:
 
 
 def _declared() -> dict[tuple[str, str], type[Model]]:
-    assert list(all_repositories())  # every model is loaded by its repository
+    assert list(all_repositories())  # every model is loaded by its repository; another test's own is not one
     return {(costs.declarer(one, cost).__name__, cost.label): one for one in descendants(Model)
-            for cost in one.meta_options.costs if cost.held is None}
+            if one.__module__.startswith("idleonwikibot.") for cost in one.meta_options.costs if cost.held is None}
 
 
 def test_every_declared_cost_says_the_builds_it_holds_on() -> None:
