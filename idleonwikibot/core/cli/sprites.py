@@ -6,7 +6,8 @@ sheet in ``images/Enemies/Sprites/<world>/``.
 
 The NPCs are cut in the same run and reported separately, into
 ``images/Npc/Sprites/``, and so is the scenery (a forge, a chest, a shop, the
-reef's fish), into ``images/Scenery/Sprites/<actor type>/``, and the player's body,
+reef's fish), into ``images/Scenery/Sprites/<actor type>/``, the attacks, trapped critters,
+popups and coins, into ``images/Effects/Sprites/<actor type>/``, and the player's body,
 skill effects and gear, into ``images/Player/Sprites/`` (:mod:`store.player_sprites`). They are a different job wearing the same coat: a
 monster's strip has to have its grid worked out and its three animations found
 by two markers, while an NPC animation states its own grid and is one animation
@@ -57,7 +58,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "sprites",
         help="Cut a captured version's sprite sheets into animated GIFs.",
         description=(
-            "Cut a captured version's sprite sheets into animated GIFs: monsters, NPCs, scenery, and the "
+            "Cut a captured version's sprite sheets into animated GIFs: monsters, NPCs, scenery, effects, and the "
             "player's body, skill effects and gear under images/Player/Sprites/ (Player, Skills, Weapons, "
             "Helmets, Capes, Shirts), each gear picture named after its item, every frame listed in that "
             "folder's _index.json."

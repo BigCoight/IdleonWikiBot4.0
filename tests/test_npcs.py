@@ -119,6 +119,35 @@ def test_an_npcs_animation_is_written_at_the_scale_the_monsters_are(
         assert written.size == (cut[0].width * SCALE, cut[0].height * SCALE)
 
 
+def test_an_animation_of_several_clips_is_divided_at_its_long_holds() -> None:
+    # Nine frames standing and thirteen walking, twice over, each part closed by a hold.
+    unit = [*[100] * 8, 10000, *[100] * 12, 10000]
+    assert npcs.clips_of(unit * 2) == [range(0, 9), range(9, 22), range(22, 31), range(31, 44)]
+
+
+@pytest.mark.parametrize("durations", [
+    [100] * 9,
+    [*[100] * 6, 10000, *[100] * 19],  # one pause in the middle of one animation
+    [10000] * 12,  # a sheet of stills
+])
+def test_an_animation_that_is_one_clip_is_not_divided(durations: list[int]) -> None:
+    assert npcs.clips_of(durations) == []
+
+
+def test_a_clip_loops_without_its_closing_hold() -> None:
+    assert npcs.clip_timing([100, 100, 100, 10000, 50, 50, 50, 10000], range(4, 8)) == [50, 50, 50, 50]
+
+
+def test_each_clip_is_written_under_its_number(tmp_path: Path) -> None:
+    cut = [Image.new("RGBA", (6, 4), (10, 20 * at, 10, 255)) for at in range(12)]
+    one = Animation(id=0, name="Unit", frames=12, across=12, down=1, width=72, height=4,
+                    durations=(100, 100, 100, 10000) * 3, loop=True, origin_x=0, origin_y=0)
+    result = npcs.NpcExport(root=tmp_path)
+    npcs.write_clips(one, cut, result)
+    assert result.clips == ["Unit 0.gif", "Unit 1.gif", "Unit 2.gif"]
+    assert sorted(written.name for written in tmp_path.iterdir()) == result.clips
+
+
 def test_the_npc_pictures_are_named_after_rows_the_game_has() -> None:
     # The claim this whole export rests on. The resource table calls the actor
     # type `NPCs` and names each animation after the NPC it draws; here those

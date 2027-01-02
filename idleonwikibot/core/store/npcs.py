@@ -32,6 +32,7 @@ the exception -- and 100 of these 122 names already have a file on the wiki.
 from __future__ import annotations
 
 import io
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -51,6 +52,7 @@ from idleonwikibot.core.store.images import Pictures, picture_source
 from idleonwikibot.facts._core.registry import fact_named
 from idleonwikibot.facts.npcs.frame_rules import FRAME_RULES
 from idleonwikibot.models.npcs.frame_rules import FrameRules
+from idleonwikibot.overrides.constants import bot_parameter
 
 #: What the resource table calls the actor type every NPC is drawn as. Looked up
 #: by name rather than by its id: the name is the game's own word for what these
@@ -90,6 +92,8 @@ class NpcExport:
     sprite: str = ""
     #: The animations written in the order the code shows them, not the sheet's.
     replayed: list[str] = field(default_factory=list)
+    #: The files written for the single clips of animations that hold several (:func:`clips_of`).
+    clips: list[str] = field(default_factory=list)
     #: Why the frame rules could not be read from this build, where they could not:
     #: every animation is then its sheet's order.
     rules_refused: str = ""
@@ -98,7 +102,7 @@ class NpcExport:
         gaps = ", ".join(str(one) for one in self.absent) or "none"
         return (
             f"{self.written} NPC animations written to {self.root}, "
-            f"{self.single} of them a single picture; "
+            f"{self.single} of them a single picture, with {len(self.clips)} clips beside them; "
             f"{len(self.unresolved)} could not be cut. "
             f"Ids the sprite does not have: {gaps}."
         )
@@ -110,6 +114,13 @@ SCENERY_ACTORS = ("Scenery", "Scenery2", "Scenery3", "Portal")
 
 #: The folder the scenery animations go in.
 SCENERY_CATEGORY = "Scenery"
+
+#: The actor types drawn for a moment rather than placed on a map (a monster's attack, a tower's
+#: shot, a trapped critter, a popup, a spinning coin), each cut into ``Effects/Sprites/<actor type>/``.
+EFFECT_ACTORS = ("BulletM", "BulletTD", "TrapMob", "Popups", "Popups Copy", "ItemDrop")
+
+#: The folder those go in.
+EFFECT_CATEGORY = "Effects"
 
 
 def npc_sprite(source: bytes, pak: Pak) -> Sprite:
@@ -164,9 +175,10 @@ def export_version_scenery(
     destination: Path,
     progress: Progress | None = None,
 ) -> list[NpcExport]:
-    """Write every scenery animation as a GIF, each actor type into its own folder."""
-    return [export_version_actor(pictures, version, destination, actor, SCENERY_CATEGORY, actor, progress)
-            for actor in SCENERY_ACTORS]
+    """Write every scenery and effect animation as a GIF, each actor type into its own folder."""
+    return [export_version_actor(pictures, version, destination, actor, category, actor, progress)
+            for category, actors in ((SCENERY_CATEGORY, SCENERY_ACTORS), (EFFECT_CATEGORY, EFFECT_ACTORS))
+            for actor in actors]
 
 
 def export_version_actor(
@@ -264,8 +276,40 @@ def _write_one(
         save_transparent_gif(frames, durations, result.root / f"{stem}.gif")
     if rule is not None or bob is not None or squash is not None:
         result.replayed.append(animation.name)
+    if as_npcs:
+        write_clips(animation, cut, result)
     result.written += 1
     result.single += 1 if animation.single else 0
+
+
+def clips_of(durations: Sequence[int]) -> list[range]:
+    """The frames of each clip of an animation that holds several, or nothing where it is one.
+
+    Some animations are a set of clips end to end (every Royal Guardian unit standing, then
+    walking), each ending on a frame held so long that the code always moves on first. An
+    animation is read that way only where at least two such holds divide it and every part is
+    long enough to be a clip: a single pause, or a run of held frames (a sheet of stills), is not.
+    """
+    ends = [at + 1 for at, one in enumerate(durations[:-1]) if one >= CLIP_END]
+    clips = [range(start, end) for start, end in zip([0, *ends], [*ends, len(durations)], strict=True)]
+    return clips if len(ends) >= CLIP_HOLDS and min(map(len, clips)) >= CLIP_FRAMES else []
+
+
+def clip_timing(durations: Sequence[int], clip: range) -> list[int]:
+    """How long each frame of a clip lasts. Its closing hold is never played out, so that frame
+    lasts as long as the one before it."""
+    played = [min(durations[at], LONGEST_HOLD) for at in clip[:-1]]
+    return [*played, played[-1]]
+
+
+def write_clips(animation: Animation, cut: list[Image.Image], result: NpcExport) -> None:
+    """Write each clip of an animation that holds several as ``<name> <number>.gif``, numbered from 0."""
+    durations = stated_durations(animation)
+    for number, clip in enumerate(clips_of(durations)):
+        name = f"{_name(animation)} {number}.gif"
+        save_transparent_gif(upscaled(framed([cut[at] for at in clip])), clip_timing(durations, clip),
+                             result.root / name)
+        result.clips.append(name)
 
 
 def _name(animation: Animation) -> str:
@@ -283,6 +327,15 @@ def _name(animation: Animation) -> str:
 #: 10 s idle wait, the Auto Arm's 4 s pause); on a page such a hold reads as a
 #: frozen picture, so it plays for this long and every other frame keeps its time.
 LONGEST_HOLD = 1000
+
+#: A hold this many milliseconds long inside an animation marks the end of a clip: :func:`clips_of`.
+CLIP_END = bot_parameter(5000, why="longer than any pause a clip plays, shorter than the holds that close one")
+
+#: The fewest frames a clip has.
+CLIP_FRAMES = bot_parameter(4, why="a shorter run between two holds is a still or a pose, not a clip")
+
+#: The fewest holds that make an animation a set of clips: one alone is a pause.
+CLIP_HOLDS = bot_parameter(2, why="one hold is a pause inside a single animation")
 
 
 def stated_durations(animation: Animation) -> list[int]:
