@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import WordsInText
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
@@ -80,6 +81,9 @@ class MenagerieBoost(Model, WordsInText):
         match_on = "position"
         title = "text"
         hide = ("position",)
+        costs = (Cost(
+            held="cost_formula", currency="Lumi", repeats=("growth", "first_cost"),
+        ),)
 
     def render(self) -> str:
         return str(self.text)
@@ -167,6 +171,9 @@ class MenagerieJellyPanel(Model):
         match_on = "name"
         title = "name"
         hide = ("position",)
+        costs = (Cost(
+            held="cost_formula", currency="{cost_unit}", levels="max_level", repeats=("first_cost",),
+        ),)
 
     def render(self) -> str:
         return f"{self.jelly}: {self.name}"

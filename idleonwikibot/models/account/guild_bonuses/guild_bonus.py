@@ -7,6 +7,7 @@ from typing import ClassVar
 from idleonwikibot.models._core.columns import column, held
 from idleonwikibot.models._core.common.level_curve import BonusCurved
 from idleonwikibot.models._core.common.scaling import Scaling
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.types import Count, DisplayText
 
 
@@ -32,6 +33,9 @@ class GuildBonus(BonusCurved):
         width = 12
         match_on = "name"
         hide = ("req_index", "x_pos", "y_pos")
+        costs = (Cost(
+            formula="{gp_base_cost} + {gp_increase} * L", currency="GP", levels="max_level",
+        ),)
 
     def render(self) -> str:
         return str(self.name)

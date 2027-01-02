@@ -6,6 +6,7 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import WordsInBonus
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
@@ -32,6 +33,10 @@ class FarmingMarketUpgrade(BonusCurved, WordsInBonus):
         width = 9
         match_on = "name"
         hide = ("crop_id", "crop_id_increment")
+        #: ``MarketCostQTY`` with no discount, in the crop the level asks for.
+        costs = (
+            Cost(formula="floor({cost} * pow({cost_exponent}, L))", levels="max_level"),
+        )
 
     def render(self) -> str:
         return self.name

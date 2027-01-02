@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
@@ -41,6 +42,11 @@ class CompassUpgrade(BonusCurved):
     #: The group's name, or empty for the 8 in none.
     group: str = ""
 
+    #: The upgrade's place in its path's list, as the cost looks it up: `-1` where the list leaves it out.
+    path_place: int | None = None
+    #: How many upgrades its path's list holds.
+    path_length: Count | None = None
+
     #: What the screen fills the text's ``$`` with at each level, where it
     #: computes it from the level (its fill repository); None where it reads
     #: the player's state or writes no ``$``.
@@ -49,6 +55,13 @@ class CompassUpgrade(BonusCurved):
     class Meta:
         width = 12
         match_on = "name"
+        hide: tuple[str, ...] = ("path_place", "path_length")
+        #: ``CompassUpgCost``.
+        costs = (Cost(
+            formula="6.2 * {base_cost} / 2 * max(1, pow(3.69 - {path_length} / 27, {path_place})) * pow({cost_scaling}, L)",
+            paid_in="dust_type", item="Dust{}", levels="max_level",
+            note="At the lowest price of dust the server can set.",
+        ),)
 
     def render(self) -> str:
         return str(self.name)

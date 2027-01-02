@@ -6,6 +6,7 @@ from idleonwikibot.facts.world_7.ore_muncher.ore_munch_cost_item import (
     ORE_MUNCH_COST_ITEM,
 )
 from idleonwikibot.facts.world_7.ore_muncher.ore_munch_rules import ORE_MUNCH_RULES
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.rule_price import RULE_NAMED, RulePrice
 from idleonwikibot.models._core.types import ItemId
 from idleonwikibot.models.world_1.ore_muncher.ore_munch_food import (
@@ -59,6 +60,11 @@ class OreMunchFoodsRow(OreMunchFood):
     cost: RulePrice | None = None
     rank: float | None = None
     cost_item: ItemId | None = None
+
+    class Meta(OreMunchFood.Meta):
+        #: ``CostQTY`` with no discount; ``cost`` is the same rule as the page prices it.
+        hide = ("muncher", "food", "cost")
+        costs = (Cost(formula="{base_cost} * pow({cost_growth}, L)", paid_in="cost_item"),)
 
 
 class OreMunchFoods(Combined[OreMunchFoodsRow]):

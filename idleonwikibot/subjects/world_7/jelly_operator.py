@@ -51,7 +51,7 @@ from idleonwikibot.models.world_7.jelly_operation.jelly_rules import JellyRules
 from idleonwikibot.models.world_7.jelly_operation.jelly_upgrade_fill import (
     JellyUpgradeFill,
 )
-from idleonwikibot.models.world_7.sushi import SushiStationUpgrade
+from idleonwikibot.models.world_7.sushi import JellyUpgrade
 from idleonwikibot.overrides.constants import pending
 from idleonwikibot.overrides.constants.world_7.jelly_operation import NO_LIMIT
 from idleonwikibot.repos._core.places import Place
@@ -118,7 +118,7 @@ def _cells_in_order(source: Source, rules: JellyRules) -> list[str]:
 
 
 def _upgrade(
-    one: SushiStationUpgrade,
+    one: JellyUpgrade,
     row: int,
     position: int,
     rules: JellyRules,

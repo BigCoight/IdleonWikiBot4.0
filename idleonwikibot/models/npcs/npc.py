@@ -51,6 +51,8 @@ class Npc(Model):
         #: `head.location` is still the finding it was written to be. It is the
         #: *patch note* that has no business carrying it.
         hide = ("derived_maps", "internal_name")
+        #: A quest's words are the line of dialogue it is given in.
+        follows = {"dialogue": ("quests",)}
 
     def render(self) -> str:
         return f"{self.name}: {len(self.quests)} quests, {len(self.dialogue)} lines"

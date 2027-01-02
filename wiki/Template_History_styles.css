@@ -251,3 +251,5 @@
 		text-align: center;
 	}
 }
+/* A new thing's value; one below another is set in under its heading. */
+.hs-in .hs-in { margin-left: 14px; }

@@ -87,6 +87,8 @@ from idleonwikibot.models._core.model_options import Options, options_of
 #:               has no way to and writes the name. The value is a
 #:               :class:`SubjectKind`, which is the same vocabulary a sentence
 #:               uses to say what it is about.
+#: ``follows``  a field worked out from others of the row, and which: its change is left out where one of them
+#:               says the same one
 #: ``costs``    what a level costs, a :class:`~idleonwikibot.models._core.cost.Cost` each
 META_KEYS = OPTION_KEYS
 
@@ -151,6 +153,9 @@ class Model(BaseModel):
         super().__pydantic_init_subclass__()
         cls.meta_options = options_of(cls)
         refuse_unknown(cls.__name__, cls.meta_options.costs, frozenset(cls.model_fields))
+        follows = cls.meta_options.follows
+        if unknown := sorted({one for name, others in follows.items() for one in (name, *others)} - set(cls.model_fields)):
+            raise TypeError(f"{cls.__name__}.Meta: follows names no field of the row: {unknown}")
         # Start from whatever the parent already harvested. The scan below pops
         # `column` out of each field's schema extra, and `model_fields` are
         # shared with the parent -- so by the time a subclass is built the

@@ -25,7 +25,7 @@ from idleonwikibot.models.world_7.jelly_operation.jelly_upgrade_fill import (
 from idleonwikibot.models.world_7.jelly_operation.red_jelly_reread import (
     RedJellyReread as RedJellyReread,
 )
-from idleonwikibot.models.world_7.sushi import SushiStationUpgrade as SushiStationUpgrade
+from idleonwikibot.models.world_7.sushi import JellyUpgrade as JellyUpgrade
 from idleonwikibot.repos.world_7.jelly_operation.jelly_cell_repo import (
     JellyCellRepo as JellyCellRepo,
 )

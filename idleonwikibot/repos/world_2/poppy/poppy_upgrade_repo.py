@@ -6,7 +6,7 @@ Poppy's own slice, so a key means the same thing in both repositories.
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.owl_upgrade import OwlUpgrade, upgrade_from_row
+from idleonwikibot.models._core.owl_upgrade import PoppyUpgrade, upgrade_from_row
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
@@ -14,7 +14,7 @@ from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_1.orion.orion_upgrade_repo import POPPY_STARTS_AT
 
 
-class PoppyUpgradeRepo(Repository[OwlUpgrade]):
+class PoppyUpgradeRepo(Repository[PoppyUpgrade]):
     owls = Section(Texts, "Owlz")
     place = Place("Poppy")
 

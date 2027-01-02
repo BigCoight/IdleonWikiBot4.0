@@ -62,3 +62,271 @@ formula = "{coin_cost_base} * pow({coin_cost_growth} - L / (L + 5 * {upgrade_int
 model = "StampData"
 label = "Cost to raise the max level"
 since = "0.1.13"
+
+# Each of these is one rule, its discounts and the limit it is rounded down below aside, on every build that has it.
+
+# `AtomCost`.
+[[cost]]
+model = "AtomCollider"
+since = "0.1.75"
+
+# `PetUpgCostREAL`.
+[[cost]]
+model = "BreedingUpgrade"
+since = "0.1.75"
+
+# `PetUpgCostREAL`.
+[[cost]]
+model = "BreedingUpgrade"
+label = "Meals per level"
+since = "0.1.75"
+
+# `Cglunko_upgCost`.
+[[cost]]
+model = "CoveUpgrade"
+since = "1.18"
+
+# `Cost_FountainUPG`.
+[[cost]]
+model = "FountainUpgrade"
+since = "1.14"
+
+# `MarketCostQTY`.
+[[cost]]
+model = "FarmingMarketUpgrade"
+since = "0.2.00"
+
+# `Summoning UpgCost`.
+[[cost]]
+model = "SummoningUpgrade"
+since = "0.2.00"
+
+# `BigFishCost`.
+[[cost]]
+model = "BigFishBonus"
+since = "1.00"
+
+# `ReefCost`.
+[[cost]]
+model = "CoralReefUpgrade"
+since = "1.00"
+
+# `ZenithMarketCost`.
+[[cost]]
+model = "ZenithMarketUpgrade"
+since = "1.01"
+
+# `BellCosts`.
+[[cost]]
+model = "BellMethod"
+since = "0.2.20"
+
+# `LampWishCost`.
+[[cost]]
+model = "LampWish"
+since = "0.2.20"
+
+# `OrbletMarketCost`.
+[[cost]]
+model = "OrbletMarketUpgrade"
+since = "1.20"
+
+# `OreMunch CostQTY`.
+[[cost]]
+model = "OreMunchFoodsRow"
+since = "1.26"
+
+# The rules that price by the row's place in its table, discounts aside.
+
+# `VaultUpgCost`: the raise past the 62nd upgrade came later than the vault.
+[[cost]]
+model = "VaultUpgrade"
+since = "1.08"
+
+[[earlier]]
+model = "VaultUpgrade"
+since = "0.2.27"
+until = "1.07"
+formula = "L + ({base_cost} + L) * pow({cost_scaling}, L)"
+
+# `OwlCost`.
+[[cost]]
+model = "OrionUpgrade"
+since = "0.2.1"
+
+# `RooCost`, and `RooCost_T` for the tar pit.
+[[cost]]
+model = "PoppyUpgrade"
+since = "0.2.1a"
+
+# `Bubbastuff UpgCost`.
+[[cost]]
+model = "BubbaUpgrade"
+since = "1.02"
+
+# `PrayerCost`: one rule to the sixth level and one past it; the first builds had the first for every level, the next steeper ones past it.
+[[cost]]
+model = "WorshipPrayer"
+since = "0.1.50"
+
+[[earlier]]
+model = "WorshipPrayer"
+since = "0.1.20"
+until = "0.1.23b"
+formula = "jsround({cost_mult} * (1 + (4 + {place} / 25) * L))"
+
+[[earlier]]
+model = "WorshipPrayer"
+since = "0.1.30"
+until = "0.1.40c"
+formula = "jsround(ifless(L, 6, {cost_mult} * (1 + (4 + {place} / 25) * L), min(2000000000, {cost_mult} * (1 + (4 + {place} / 25) * L) * pow(ifequal({place}, 9, 1.5, 1.25), L - 5))))"
+
+# `GrimoireUpgCost`.
+[[cost]]
+model = "GrimoireUpgrade"
+since = "0.2.26"
+
+# `ArcaneUpgCost`.
+[[cost]]
+model = "TesseractUpgrade"
+since = "0.2.40"
+
+# `ArmoryUpgCost`: the shelf's own factors were lowered once.
+[[cost]]
+model = "ArmoryUpgrade"
+since = "1.20c"
+
+[[earlier]]
+model = "ArmoryUpgrade"
+since = "1.20"
+until = "1.20b"
+formula = "ifequal({place}, 46, ifless(L, 3, 2, 35 * pow(1.28, {shelf}) * (3 + 6 * {shelf}) * {base_cost} * pow({cost_scaling}, L)), ifequal({place}, 58, ifless(L, 1, 3, 35 * pow(1.28, {shelf}) * (3 + 6 * {shelf}) * {base_cost} * pow({cost_scaling}, L)), 35 * pow(1.28, {shelf}) * (3 + 6 * {shelf}) * {base_cost} * pow({cost_scaling}, L)))"
+
+# `CoralKidUpgCost`: the upgrades from the seventh, and their rule, came in 1.23.
+[[cost]]
+model = "CoralKidUpgrade"
+since = "1.00"
+
+# `JellyOperation UpgCost`.
+[[cost]]
+model = "JellyUpgrade"
+since = "1.22"
+
+# `SushiStuff UpgCost`.
+[[cost]]
+model = "SushiStationUpgrade"
+since = "1.10"
+
+# `Minehead UpgCost`.
+[[cost]]
+model = "MineheadUpgrade"
+since = "1.05"
+
+# `ShopUpgCost`: the raises past the 52nd and the 66th upgrade are not in the shop's first builds.
+[[cost]]
+model = "SpelunkingUpgrade"
+since = "1.20"
+
+[[earlier]]
+model = "SpelunkingUpgrade"
+since = "1.00"
+until = "1.19b"
+formula = "0.25 * {cost_base} * pow(9.5, {column}) * pow(6.3, {tier}) * (10 + L) * pow({cost_increment}, L) + pow(L, 2) + 5 * L"
+
+# The gem shop's own `_GemCost`: what was bought times the raise, and the first price.
+[[cost]]
+model = "GemShopItem"
+label = "Price"
+since = "0.1.13"
+
+# The guild screen's own line.
+[[cost]]
+model = "GuildBonus"
+since = "0.1.13"
+
+# The divinity screen's own line, `_DL3[4] * pow(_DL3[5], level)`.
+[[cost]]
+model = "DivinityGod"
+label = "Blessing cost per level"
+since = "0.1.70"
+
+# `LVupChance`, one over it, before luck.
+[[cost]]
+model = "GamingPalette"
+label = "Tries per level"
+since = "1.00"
+
+# `MeasurementCost`: from the eleventh on, six places fewer count.
+[[cost]]
+model = "HoleMeasurement"
+since = "0.2.31"
+
+[[earlier]]
+model = "HoleMeasurement"
+since = "0.2.20"
+until = "0.2.30"
+formula = "250 * pow(1.6, {index}) * (1 + L / 5) * pow(1.1, L)"
+
+# `Clam_Cost` with `Clam_PearlUpgReq`, at no promotion.
+[[cost]]
+model = "ClamworksUpgrade"
+since = "1.00"
+
+# `TowerBuildReq`: the first building has a rule of its own, eased once.
+[[cost]]
+model = "ConstructionBuilding"
+label = "Build required per level"
+since = "0.2.41"
+
+[[earlier]]
+model = "ConstructionBuilding"
+label = "Build required per level"
+since = "0.1.20"
+until = "0.2.40a"
+formula = "ifequal({place}, 0, 20 * pow(L + 1, 2) * pow(1.6, L + 1), {build_requirement_base} * pow({cost_increment}, L))"
+
+# The shop's own `_GemCost`, as its items'.
+[[cost]]
+model = "GemShopListing"
+label = "Price"
+since = "0.1.13"
+
+# As the guild's own bonuses.
+[[cost]]
+model = "GuildBonusListing"
+since = "0.1.13"
+
+# `Glimbo_Cost`.
+[[cost]]
+model = "MineheadGlimboTrade"
+label = "Price by trades made"
+since = "1.05"
+
+# `CompassUpgCost`, at no reduction and the least dust price the rule allows.
+[[cost]]
+model = "CompassUpgrade"
+since = "1.00"
+
+[[earlier]]
+model = "CompassUpgrade"
+since = "0.2.35"
+until = "0.2.38b"
+formula = "{base_cost} / 2 * max(1, pow(3.2 - {path_length} / 60, {path_place})) * pow({cost_scaling}, L)"
+
+[[earlier]]
+model = "CompassUpgrade"
+since = "0.2.40"
+until = "0.2.41"
+formula = "6.2 * {base_cost} / 2 * max(1, pow(3.2 - {path_length} / 60, {path_place})) * pow({cost_scaling}, L)"
+
+# The fund screen's own line, `ResourceFundInfo[5][ResourceFund[tab][i][2]]`.
+[[cost]]
+model = "ResourceFundInvestment"
+label = "Cost"
+since = "1.26"
+
+# The price is the build's own `BuildCost`, run for each place: the row holds it whole.
+[[cost]]
+model = "SchematicRepoRow"
+label = "Cost"
+since = "0.2.20"

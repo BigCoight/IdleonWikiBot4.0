@@ -8,6 +8,7 @@ from pydantic import BeforeValidator
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
@@ -54,6 +55,9 @@ class HoleMeasurement(BonusCurved, WordsInDescription, KeyedByIndex):
     class Meta:
         match_on = "index"
         hide = ("index", "stat_index")
+        costs = (Cost(
+            formula="250 * pow(1.6, {index} - 6 * floor({index} / 10)) * (1 + L / 5) * pow(1.1, L)", repeats=("cost_resource",),
+        ),)
 
     def render(self) -> str:
         return str(self.description)

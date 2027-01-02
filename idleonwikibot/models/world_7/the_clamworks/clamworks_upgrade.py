@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
@@ -29,6 +30,11 @@ class ClamworksUpgrade(Model):
     class Meta:
         match_on = "index"
         hide = ("index",)
+        costs = (Cost(
+            formula="ifequal({index}, 0, pow({cost_growth}, L) + 3 * L + pow(L, 2.5), "
+                    "4 * pow(10, max(0, {index} - 1)) * pow({cost_growth}, L) + 2 * L + pow(L, 1.5))",
+            currency="Pearls", note="Each promotion raises the price past the second upgrade.",
+        ),)
 
     def render(self) -> str:
         return str(self.description)

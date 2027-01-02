@@ -24,7 +24,8 @@ class OrbletMarketUpgradeRow(OrbletMarketUpgradeModel, WordsInDescription):
     prices: list[Numeric] | None = None
 
     class Meta(OrbletMarketUpgradeModel.Meta):
-        hide = ("position",)
+        #: The prices are the declared cost worked out at each level.
+        hide = ("position", "prices")
 
 
 class OrbletMarketUpgrade(Combined[OrbletMarketUpgradeRow]):

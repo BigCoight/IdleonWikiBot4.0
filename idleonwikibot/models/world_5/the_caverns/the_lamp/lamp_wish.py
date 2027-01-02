@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import WordsInDesc
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
@@ -25,6 +26,11 @@ class LampWish(Model, WordsInDesc):
 
     class Meta:
         hide = ("index",)
+        #: ``LampWishCost``, by the wishes already taken; the first and the third have a rule of their own.
+        costs = (
+            Cost(formula="ifequal({index}, 0, ifless(L, 11, floor(1 + (2 * L + pow(L, 2))), 999999), "
+                         "ifequal({index}, 2, floor(1 + (2 * L + pow(L, 1.7))), floor(L * {cost_increment} + {base_cost})))"),
+        )
         width = 5
         match_on = "name"
 

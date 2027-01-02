@@ -34,6 +34,8 @@ class ChangelogSystemsReadableEntry(OverrideRow):
     first_sentence: bool = False
     monsters: list[str] = []
     spelled: list[str] = []
+    from_zero: list[str] = []
+    said_by: list[str] = []
 
 
 class ChangelogSystemsFile(OverrideFile):

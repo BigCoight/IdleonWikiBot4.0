@@ -6,6 +6,7 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import WordsInBonus
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
@@ -71,6 +72,10 @@ Seven columns, all of them named by the developer's own notes -- whose
     class Meta:
         width = 7
         match_on = "name"
+        #: ``OrbletMarketCost``.
+        costs = (
+            Cost(formula="floor(L + {base_cost} * pow({cost_scaling}, L))", currency="Orblet", levels="max_level"),
+        )
 
     def render(self) -> str:
         return str(self.name)

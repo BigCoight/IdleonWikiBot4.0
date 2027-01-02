@@ -6,6 +6,7 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
@@ -53,6 +54,11 @@ class SpelunkingUpgrade(BonusCurved, WordsInDescription):
         #: Where in the upgrade grid this sits. Both are drawn positions
         #: rather than bonuses, and both set the price.
         hide = ("column", "tier")
+        costs = (Cost(
+            formula="0.25 * {cost_base} * pow(9.5, {column}) * pow(6.3, {tier}) * ifless({place}, 52, 1, 10000000) "
+                    "* ifless({place}, 66, 1, 1000000000) * (10 + L) * pow({cost_increment}, L) + pow(L, 2) + 5 * L",
+            currency="Amber", levels="max_level",
+        ),)
 
     def render(self) -> str:
         return str(self.name)

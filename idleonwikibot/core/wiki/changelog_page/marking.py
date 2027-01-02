@@ -70,6 +70,16 @@ class Marking:
         entry = override_file(ChangelogSystemsFile).readable.get(repository)
         return entry is not None and _LIST_ENTRY.sub("", label) in entry.spelled
 
+    def from_zero(self, repository: str, label: str) -> bool:
+        """Whether a field's number counts from 0 where a player counts from 1 (a world, a floor)."""
+        entry = override_file(ChangelogSystemsFile).readable.get(repository)
+        return entry is not None and label in entry.from_zero
+
+    def said_by(self, repository: str) -> tuple[str, ...]:
+        """The repositories whose tables say this one's rows again."""
+        entry = override_file(ChangelogSystemsFile).readable.get(repository)
+        return () if entry is None else tuple(entry.said_by)
+
     def name_rule(self, repository: str) -> object:
         """What a system's rows are called (its ``name`` rule), or ``None``."""
         return self.readable.get(repository, {}).get("name")
@@ -82,9 +92,11 @@ class Marking:
     def hides(self, repository: str, label: str) -> bool:
         """Whether a field is left off every row of a system, each entry of a
         hidden list (``States 2``) with it."""
-        system = self.readable.get(repository, {}).get("hide", ())
+        entry = override_file(ChangelogSystemsFile).readable.get(repository)
+        system = entry.hide if entry is not None else []
         return (
             label in self.hidden
+            or label in system
             or _LIST_ENTRY.sub("", label) in system
             or any(one.match(label) for one in self.hidden_patterns)
         )

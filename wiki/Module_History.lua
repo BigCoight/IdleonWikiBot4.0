@@ -159,6 +159,11 @@ local function table_path(one, entity)
 	return path
 end
 
+-- A bonus's text as a name: its formula as the ``x`` the game writes there.
+local function short(name)
+	return (name:gsub('%b{}x', 'x'):gsub('%b{}', 'x'))
+end
+
 local function rows_of(one)
 	local n = 0
 	for _, side in ipairs(SIDES) do
@@ -183,7 +188,7 @@ local function add_table(root, one, entity)
 				return
 			end
 			for at = #inside, 1, -1 do
-				change.label = joined(inside[at], change.label)
+				change.label = joined(short(inside[at]), change.label)
 			end
 			table.insert(under.items, change)
 		end)
@@ -287,26 +292,28 @@ local function names(items)
 	return table.concat(said, ', ')
 end
 
--- What a new row holds, a value a line with its name in bold, or ``nil`` where it holds none.
-local function values(one)
-	local lines = {}
-	each_field(one.fields, {}, function(path, label, field)
-		for at = #path, 1, -1 do
-			label = joined(path[at], label)
-		end
-		label = "'''" .. label .. (field.after and ':' or '') .. "'''"
-		table.insert(lines, field.after and label .. ' ' .. cell(field.after) or label)
-	end)
-	return #lines > 0 and table.concat(lines, '<br>') or nil
+-- What a new row holds, a value a line with its name in bold, nested ones set in under their heading.
+local function draw_values(parent, fields)
+	for _, field in ipairs(fields) do
+		local line = parent:tag('div'):addClass('hs-in')
+		local name = "'''" .. field.label .. (field.after and ':' or '') .. "'''"
+		line:wikitext(field.after and name .. ' ' .. cell(field.after) or name)
+		draw_values(line, field.inside or {})
+	end
+end
+
+-- Whether a new row holds any value; the wiki's read-only data has no length.
+local function holds(one)
+	return (one.fields or {})[1] ~= nil
 end
 
 -- Each new row named on the left, its values beside it; those that hold none, on one line.
 local function draw_new(parent, items, above)
 	local bare = {}
 	for _, one in ipairs(items) do
-		local held = values(one)
-		if held then
-			draw_row(parent, (above and above .. ': ' or '') .. "'''" .. one.row .. "''' (New)", nil, held)
+		if holds(one) then
+			local new = draw_row(parent, (above and above .. ': ' or '') .. "'''" .. one.row .. "''' (New)", nil, '')
+			draw_values(new, one.fields)
 		else
 			table.insert(bare, one)
 		end
@@ -320,12 +327,16 @@ end
 -- rows on a line. ``above`` names the node where no heading does.
 local function draw_items(parent, items, above)
 	local by = { arrived = {}, new = {}, removed = {} }
+	-- A thing with several changes is named once, on the first.
+	local named
 	for _, one in ipairs(items) do
 		if one.by_hand then
 			draw_row(parent, one.label, one.before, one.after, true)
 		elseif one.said or one.kind == 'changed' then
 			local what = joined(above, one.label) or ''
-			draw_row(parent, one.row and "'''" .. one.row .. "'''<br>" .. what or what, one.before, one.after)
+			local first = one.row and one.row ~= named
+			draw_row(parent, first and "'''" .. one.row .. "'''<br>" .. what or what, one.before, one.after)
+			named = one.row
 		else
 			table.insert(by[one.kind], one)
 		end
@@ -348,7 +359,7 @@ end
 -- rows all removed.
 local function one_line(tree)
 	for _, one in ipairs(tree.items) do
-		if one.kind == 'new' and #tree.items > 1 and values(one) then
+		if one.kind == 'new' and #tree.items > 1 and holds(one) then
 			return false
 		end
 		if one.by_hand or one.said or one.kind == 'changed' or one.kind ~= tree.items[1].kind then

@@ -228,3 +228,293 @@ texts = [
   """* pow(StampDetails(t + 1000 * e)[7], pow(round(cache.DNSM.StampCostNumber / StampDetails(t + 1000 * e)[4]) - 1, 0.8)))\n""",
   "if cache.DNSM.StampCostLIST[1] > 2000000000:",
 ]
+
+# Costs declared on a model whose page does not price them through a rules fact.
+
+[[declared]]
+function = "AtomCollider"
+rule = "AtomCost"
+texts = [
+  """(CustomLists.AtomInfo[floor(t)][3] + CustomLists.AtomInfo[floor(t)][1] * save.Atoms[floor(t)]) * pow(CustomLists.AtomInfo[floor(t)][2], save.Atoms[floor(t)])""",
+]
+
+[[declared]]
+function = "Breeding"
+rule = "PetUpgCostREAL"
+texts = [
+  """CustomLists.PetUpgradeINFO[floor(i)][floor(4 + 2 * s)] * (1 + save.Breeding[2][floor(i)]) * pow(CustomLists.PetUpgradeINFO[floor(i)][floor(2 * s + 5)], save.Breeding[2][floor(i)])""",
+]
+
+[[declared]]
+function = "Holes2"
+rule = "Cglunko_upgCost"
+texts = [
+  """(pow(CustomLists.RandoListo2[14 = Cglunko_upgCost][floor(t)], save.OptionsListAccount[round(630 + t)]) + save.OptionsListAccount[round(630 + t)])""",
+  """if t % 2 == 1:
+    cache.DNSM.Cglunko_upgCost = 5 * cache.DNSM.Cglunko_upgCost""",
+]
+
+[[declared]]
+function = "Holes2"
+rule = "Cost_FountainUPG"
+texts = [
+  """if HoleFountUPG_entry == 1 then (FountainUpgradeLevels_entry + HoleFountUPG_entry) * pow(CustomLists.HoleFountUPG[floor(t)][floor(i)][5], FountainUpgradeLevels_entry) else HoleFountUPG_entry * pow(CustomLists.HoleFountUPG[floor(t)][floor(i)][5], FountainUpgradeLevels_entry)""",
+]
+
+[[declared]]
+function = "FarmingStuffs"
+rule = "MarketCostQTY"
+texts = [
+  """CustomLists.MarketInfo[round(i + 8 * t)][4] * pow(CustomLists.MarketInfo[round(i + 8 * t)][5], save.FarmUpg[round(2 + i + 8 * t)])""",
+  """cache.DNSM.FarmiDNmcqty < 100000000""",
+]
+
+[[declared]]
+function = "Summoning"
+rule = "UpgCost"
+texts = [
+  """CustomLists.SummonUPG[floor(t)][4] * pow(CustomLists.SummonUPG[floor(t)][5], save.Summon[0][floor(t)])""",
+]
+
+[[declared]]
+function = "Spelunk"
+rule = "BigFishCost"
+texts = [
+  """pow(1.15, save.Spelunk[11][floor(t)]) * pow(10.01, str(CustomLists.Spelunky[18 = BigFishCost][floor(t)]).split(",")[3])""",
+]
+
+[[declared]]
+function = "Thingies"
+rule = "ReefCost"
+texts = [
+  """CustomLists.CoralReef[floor(t)][2] * pow(CustomLists.CoralReef[floor(t)][3], save.Spelunk[13][floor(t)])""",
+]
+
+[[declared]]
+function = "Thingies"
+rule = "ZenithMarketCost"
+texts = [
+  """cache.DNSM.Zenithcost = save.Spelunk[45][floor(t)] + CustomLists.ZenithMarket[floor(t)][1] * pow(CustomLists.ZenithMarket[floor(t)][2], save.Spelunk[45][floor(t)])
+return if cache.DNSM.Zenithcost < 1000000 then floor(cache.DNSM.Zenithcost) else cache.DNSM.Zenithcost""",
+]
+
+[[declared]]
+function = "Thingies"
+rule = "OrbletMarketCost"
+texts = [
+  """cache.DNSM.Orbletcost = save.RoyalG[23][floor(t)] + CustomLists.OrbletMarket[floor(t)][1] * pow(CustomLists.OrbletMarket[floor(t)][2], save.RoyalG[23][floor(t)])
+return if cache.DNSM.Orbletcost < 1000000 then floor(cache.DNSM.Orbletcost) else cache.DNSM.Orbletcost""",
+]
+
+[[declared]]
+function = "Holes"
+rule = "BellCosts"
+texts = [
+  """if t == 0 then CustomLists.HolesInfo[42 = BellCosts][floor(t)] * pow(1.25, save.Holes[16][floor(t)]) else if t == 2 then CustomLists.HolesInfo[42 = BellCosts][floor(t)] * pow(1.5, save.Holes[16][floor(t)]) else CustomLists.HolesInfo[42 = BellCosts][floor(t)] * pow(1.1, save.Holes[16][floor(t)])""",
+]
+
+[[declared]]
+function = "Holes"
+rule = "LampWishCost"
+texts = [
+  """Holes_entry = save.Holes[21][floor(t)]
+if t == 0:
+    return if Holes_entry < 11 then floor(1 + (2 * Holes_entry + pow(Holes_entry, 2))) else 999999
+elif t == 2:
+    return floor(1 + (2 * Holes_entry + pow(Holes_entry, 1.7)))
+else:
+    return floor(Holes_entry * CustomLists.LampWishes[floor(t)][2] + CustomLists.LampWishes[floor(t)][1])""",
+]
+
+[[declared]]
+function = "OreMunch"
+rule = "CostQTY"
+texts = [
+  """CustomLists.OreMunch[floor(t)][floor(i)][1] * pow(CustomLists.OreMunch[floor(t)][floor(i)][2], save.Research[20][round(5 * t + i)])""",
+]
+
+[[declared]]
+function = "Summoning"
+rule = "VaultUpgCost"
+texts = [
+  """* pow(1.1, max(0, t - 61)) * (UpgVault_entry + (CustomLists.UpgradeVault[floor(t)][1] + UpgVault_entry) * pow(CustomLists.UpgradeVault[floor(t)][2], UpgVault_entry))""",
+]
+
+[[declared]]
+function = "Summoning"
+rule = "OwlCost"
+texts = [
+  """if t == 0 then 1 / (1 + 10 * save.OptionsListAccount[257] / 100) * (1 / (1 + 20 * save.OptionsListAccount[261] / 100))""",
+  """* CustomLists.Owlz[floor(t)][1] * pow(CustomLists.Owlz[floor(t)][2], save.OptionsListAccount[floor(254 + t)])""",
+]
+
+[[declared]]
+function = "Summoning"
+rule = "RooCost"
+texts = [
+  """if t == 0:
+    cache.DNSM.RooDN1 = 1 + save.OptionsListAccount[268]""",
+  """(1 / (1 + 10 * save.OptionsListAccount[272] / 100))""",
+  """* CustomLists.Owlz[floor(t + 9)][1] * pow(CustomLists.Owlz[floor(t + 9)][2], save.OptionsListAccount[floor(268 + t)])""",
+]
+
+[[declared]]
+function = "Summoning"
+rule = "RooCost_T"
+texts = [
+  """save.OptionsListAccount[floor(297 + t)] + cache.DNSM.RooDN1 * CustomLists.Owlz[floor(t + 21)][1] * pow(CustomLists.Owlz[floor(t + 21)][2], save.OptionsListAccount[floor(297 + t)])""",
+]
+
+[[declared]]
+function = "Bubbastuff"
+rule = "UpgCost"
+texts = [
+  """(pow(t + 1, 2) * save.Bubba[1][floor(t)] + pow(2.4 + t / 3.65, t) * pow(CustomLists.BubbaUpg[floor(t)][2], save.Bubba[1][floor(t)])) * CustomLists.BubbaUpg[floor(t)][1]""",
+]
+
+[[declared]]
+function = "WorshipStuff"
+rule = "PrayerCost"
+texts = [
+  """if save.PrayersUnlocked[floor(t)] < 6 then round(CustomLists.PrayerInfo[floor(t)][6] * (1 + (4 + t / 25) * save.PrayersUnlocked[floor(t)]))""",
+  """(1 + (2 + t / 20) * save.PrayersUnlocked[floor(t)]) * pow(1.3, save.PrayersUnlocked[floor(t)] - 5)""",
+  """(1 + (1 + t / 20) * save.PrayersUnlocked[floor(t)]) * pow(1.12, save.PrayersUnlocked[floor(t)] - 5)""",
+]
+
+[[declared]]
+function = "Summoning"
+rule = "GrimoireUpgCost"
+texts = [
+  """3 * pow(1.05, t)""",
+  """(save.Grimoire[round(t)] + (CustomLists.GrimoireUpg[floor(t)][1] + save.Grimoire[round(t)]) * pow(CustomLists.GrimoireUpg[floor(t)][2] + 0.01, save.Grimoire[round(t)]))""",
+]
+
+[[declared]]
+function = "ArcaneType"
+rule = "ArcaneUpgCost"
+texts = [
+  """pow(1.04, t) * (save.Arcane[round(t)] + (CustomLists.ArcaneUpg[floor(t)][1] + save.Arcane[round(t)]) * pow(CustomLists.ArcaneUpg[floor(t)][2] + 0.01, save.Arcane[round(t)]))""",
+]
+
+[[declared]]
+function = "RoyalG"
+rule = "ArmoryUpgCost"
+texts = [
+  """save.RoyalG[2][46] < 3""",
+  """save.RoyalG[2][58] < 1""",
+  """== 46 then 2 else 3""",
+  """pow(1.24, t) * (3 + 5 * t)""",
+]
+
+[[declared]]
+function = "Thingies"
+rule = "CoralKidUpgCost"
+texts = [
+  """10000000 * pow(6, t)""",
+  """pow(5 + 2 * (t - 6), t - 6)""",
+  """pow(7 + 2 * (t - 6), t - 6)""",
+]
+
+[[declared]]
+function = "JellyOperation"
+rule = "UpgCost"
+texts = [
+  """(1 + t / 7) * (6 + 5 * t + pow(max(0, t), 2)) * pow(1.4 + max(0, t - 3) / 30, max(0, t - 4)) * pow(1.3, max(0, t - 20))""",
+]
+
+[[declared]]
+function = "SushiStuff"
+rule = "UpgCost"
+texts = [
+  """(5 + t + pow(max(0, t - 1), 2)) * pow(1.5 + max(0, t - 3) / 16, max(0, t - 4)) * pow(1.3, max(0, t - 20))""",
+]
+
+[[declared]]
+function = "Minehead"
+rule = "UpgCost"
+texts = [
+  """(5 + i + pow(max(0, i - 2), 1.3)) * pow(2, max(0, i - 4))""",
+  """max(0, i - 9)""",
+]
+
+[[declared]]
+function = "Spelunk"
+rule = "ShopUpgCost"
+texts = [
+  """* pow(9.5, CustomLists.SpelunkUpg[floor(t)][7]) * pow(6.3, CustomLists.SpelunkUpg[floor(t)][8])""",
+  """if t >= 52:
+    cache.DNSM.SpelunkyDN = 10000000 * cache.DNSM.SpelunkyDN""",
+  """if t >= 66:
+    cache.DNSM.SpelunkyDN = 1000000000 * cache.DNSM.SpelunkyDN""",
+  """0.25 * cache.DNSM.SpelunkyDN * pow(CustomLists.SpelunkUpg[floor(t)][2], Spelunk_entry) + (pow(Spelunk_entry, 2) + 5 * Spelunk_entry)""",
+]
+
+[[declared]]
+function = "GamingStatType"
+rule = "LVupChance"
+texts = [
+  """1 / (CustomLists.GamingPalette[floor(i)][6] * pow(max(1.2, CustomLists.GamingPalette[floor(i)][7] - 0.05), save.Spelunk[9][floor(i)]))""",
+]
+
+[[declared]]
+function = "Holes"
+rule = "MeasurementCost"
+texts = [
+  """(250 + 50 * save.Holes[22][floor(t)]) * pow(1.6, t - 6 * floor(t / 10)) * pow(1.1, save.Holes[22][floor(t)])""",
+]
+
+[[declared]]
+function = "Thingies"
+rule = "Clam_Cost"
+texts = [
+  """+ (3 * OptionsListAccount_entry + pow(OptionsListAccount_entry, 2.5))""",
+  """Thingies("Clam_PearlUpgReq", t, 0) / 5 * pow(CustomLists.Spelunky[29 = Clam_Cost][floor(t)], OptionsListAccount_entry)""",
+]
+
+[[declared]]
+function = "Thingies"
+rule = "Clam_PearlUpgReq"
+texts = [
+  """20 * pow(10 + 3 * save.OptionsListAccount[464], t - 1)""",
+]
+
+[[declared]]
+function = "WorkbenchStuff"
+rule = "TowerBuildReq"
+texts = [
+  """if t == 0 then 2 * pow(save.TowerInfo[floor(t)] + 1, 2) * pow(1.3, save.TowerInfo[floor(t)] + 1) else CustomLists.RANDOlist[13 = WorkbenchStuff][floor(t)] * pow(CustomLists.TowerInfo[floor(t)][9], save.TowerInfo[floor(t)])""",
+]
+
+[[handler]]
+handler = "SceneEvents_46._customEvent_MtxStuff"
+texts = [
+  """= round(save.GemItemsPurchased[floor(this._PurchaseInfoList[4])] * this._PurchaseInfoList[7] + this._PurchaseInfoList[3])""",
+]
+
+[[handler]]
+handler = "ActorEvents_577._event_5"
+texts = [
+  """= this._DL3[4] * pow(this._DL3[5], Divinity_entry)""",
+]
+
+[[handler]]
+handler = "ActorEvents_312._customEvent_GuildStuff"
+texts = [
+  """CustomLists.GuildBonuses[floor(this._GenINFO[64])][10] + this._GenINFO[59][floor(this._GenINFO[64])] * CustomLists.GuildBonuses[floor(this._GenINFO[64])][11]""",
+]
+
+[[declared]]
+function = "Minehead"
+rule = "Glimbo_Cost"
+texts = [
+  """(1 + Research_entry + 1.5 * Research_entry) * pow(CustomLists.Research[28 = Glimbo_Cost][floor(i)], Research_entry)""",
+]
+
+# A Compass upgrade's dust by level, at the least dust price.
+[[declared]]
+function = "Windwalker"
+rule = "CompassUpgCost"
+texts = [
+  """max(FirebaseStorage.getServerVarLoad("DustCost"), 6.2)""",
+  """(CustomLists.CompassUpg[floor(i)][1] / 2) * max(1, pow(3.69 - len(CustomLists.RANDOlist[round(105 + CustomLists.CompassUpg[floor(i)][10])]) / 27, CustomLists.RANDOlist[round(105 + CustomLists.CompassUpg[floor(i)][10])].indexOf(str(i)))) * pow(CustomLists.CompassUpg[floor(i)][2], save.Compass[0][floor(i)])""",
+]

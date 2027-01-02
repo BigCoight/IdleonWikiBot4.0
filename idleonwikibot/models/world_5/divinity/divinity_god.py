@@ -8,6 +8,7 @@ from typing import ClassVar
 from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import TermRead
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
@@ -55,6 +56,10 @@ class DivinityGod(BonusCurved):
         #: under the god that grants it (``granted_*``).
         hide = ("bonus_index", "major_bonus", "passive_bonus", "passive_max")
         labels = {"granted_major": "Major bonus", "granted_passive": "Passive bonus", "granted_passive_max": "Passive max"}
+        costs = (Cost(
+            formula="{blessing_base_cost} * pow({blessing_increment}, L)", currency="{blessing_currency}",
+            levels="blessing_max_level", label="Blessing cost per level",
+        ),)
 
     def render(self) -> str:
         return str(self.name)

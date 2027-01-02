@@ -7,6 +7,7 @@ from typing import ClassVar
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
@@ -48,8 +49,8 @@ class Sushi(Model):
         return str(self.name)
 
 
-class SushiStationUpgrade(BonusCurved, WordsInDescription):
-    """One upgrade to the station itself.
+class StationUpgrade(BonusCurved, WordsInDescription):
+    """One upgrade of the sushi station, of Minehead or of the Jelly Operation.
 
     **Every column here is named by a rule the game runs, and none of them by
     what the numbers look like.** The first column of a cost table is almost
@@ -67,7 +68,7 @@ class SushiStationUpgrade(BonusCurved, WordsInDescription):
     level is allowed to reach -- and the `> 998` arm is the game's own way of
     saying a 9999 means no limit at all.
 
-    **`MineheadUPG` shares this model and its own rules say the same three
+    **`MineheadUPG` shares these columns and its own rules say the same three
     things**, against `save.Research[8]` rather than `save.Sushi[2]`, and so
     do `JellyUPG`'s, against `save.Research[17]`. Sharing a model means sharing
     a claim about what the columns mean, so each table is evidenced rather than
@@ -104,3 +105,39 @@ class SushiStationUpgrade(BonusCurved, WordsInDescription):
 
     #: The bonus is the level times this.
     level_times: ClassVar[str] = "bonus_per_level"
+
+
+class SushiStationUpgrade(StationUpgrade):
+    """One upgrade to the station itself: its price follows where the screen lists it."""
+
+    class Meta(StationUpgrade.Meta):
+        costs = (Cost(
+            formula="ifequal({cost_multiplier}, 0, 1, max(0.1, {cost_multiplier})) "
+                    "* (5 + {display_order} + pow(max(0, {display_order} - 1), 2)) "
+                    "* pow(1.5 + max(0, {display_order} - 3) / 16, max(0, {display_order} - 4)) "
+                    "* pow(1.3, max(0, {display_order} - 20)) * pow({cost_exponent}, L)",
+            currency="Bucks", levels="max_level",
+        ),)
+
+
+class JellyUpgrade(StationUpgrade):
+    """One upgrade of the Jelly Operation: its price follows its place in the buying order, the first free."""
+
+    class Meta(StationUpgrade.Meta):
+        costs = (Cost(
+            formula="ifequal({display_order}, 0, 0, ifequal({cost_multiplier}, 0, 1, max(0.1, {cost_multiplier})) "
+                    "* (1 + {display_order} / 7) * (6 + 5 * {display_order} + pow({display_order}, 2)) "
+                    "* pow(1.4 + max(0, {display_order} - 3) / 30, max(0, {display_order} - 4)) "
+                    "* pow(1.3, max(0, {display_order} - 20)) * pow({cost_exponent}, L))",
+            levels="max_level",
+        ),)
+
+
+class MineheadUpgrade(StationUpgrade):
+    """One of Minehead's upgrades: its price follows its place in the table, the server's own factor at its least."""
+
+    class Meta(StationUpgrade.Meta):
+        costs = (Cost(
+            formula="(5 + {place} + pow(max(0, {place} - 2), 1.3)) * pow(2, max(0, {place} - 4)) * pow({cost_exponent}, L)",
+            levels="max_level", note="The server raises the price past the tenth upgrade.",
+        ),)

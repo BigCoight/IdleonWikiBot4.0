@@ -16,6 +16,7 @@ from idleonwikibot.core.export.run import PROBLEMS
 from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.core.wiki.changelog_page.marking import marking, published_in
+from idleonwikibot.core.wiki.changelog_page.restated import without_restated
 from idleonwikibot.core.wiki.changelog_page.rows import cards_kept, system
 from idleonwikibot.core.wiki.changelog_page.titles import (
     BUILDS_FILE,
@@ -196,7 +197,7 @@ def data_page(
         if page.slug in arrived:
             drawn["arrived"] = True
         tables.append(drawn)
-    was = former_name(pages.new_version)
+    tables, was = without_restated(tables), former_name(pages.new_version)
     return Built(
         page={
             "_generated": {"from": pages.new_version},

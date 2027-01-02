@@ -6,6 +6,7 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
@@ -30,6 +31,10 @@ class ZenithMarketUpgrade(BonusCurved, WordsInDescription):
     class Meta:
         width = 7
         match_on = "name"
+        #: ``ZenithMarketCost``.
+        costs = (
+            Cost(formula="floor(L + {unlock_cost} * pow({cost_exponent}, L))", currency="Zenith Cluster", levels="max_level"),
+        )
 
     def render(self) -> str:
         return str(self.name)

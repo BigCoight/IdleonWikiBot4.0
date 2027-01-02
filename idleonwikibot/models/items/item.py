@@ -99,6 +99,8 @@ class Item(Model):
         #: by the item and every row of it says one item's set. So its two
         #: fields are written on the item rather than under a heading.
         lift = ("item_set", "specific")
+        #: Its recipe and its kind's block carry its name again.
+        follows = {"recipe": ("display_name",), "specific": ("display_name",)}
 
     def render(self) -> str:
         return str(self.display_name or self.internal_name)

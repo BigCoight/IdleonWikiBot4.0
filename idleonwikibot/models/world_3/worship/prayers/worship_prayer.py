@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import at_slot
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
@@ -46,6 +47,12 @@ class WorshipPrayer(BonusCurved):
     class Meta:
         match_on = "name"
         hide = ("id",)
+        costs = (Cost(
+            formula="jsround(ifless(L, 6, {cost_mult} * (1 + (4 + {place} / 25) * L), min(2000000000, ifequal({place}, 9, "
+                    "{cost_mult} * (1 + (2 + {place} / 20) * L) * pow(1.3, L - 5), "
+                    "{cost_mult} * (1 + (1 + {place} / 20) * L) * pow(1.12, L - 5)))))",
+            paid_in="soul", levels="max_level",
+        ),)
 
     def render(self) -> str:
         return self.name

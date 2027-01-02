@@ -7,6 +7,7 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import TermRead, WordsInDesc
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
@@ -30,6 +31,10 @@ class AtomCollider(BonusCurved, WordsInDesc):
     class Meta:
         width = 6
         match_on = "name"
+        #: ``AtomCost`` with no discount.
+        costs = (
+            Cost(formula="floor(({base_cost} + {growth_factor} * L) * pow({base_exponent}, L))", currency="Atoms"),
+        )
 
     def render(self) -> str:
         return str(self.name)

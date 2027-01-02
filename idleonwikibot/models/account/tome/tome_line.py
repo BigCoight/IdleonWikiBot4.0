@@ -40,6 +40,7 @@ class TomeLine(Model):
         #: Where the line sits in the tome's own interface.
         hide = ("ui_position", "scaling_id", "index")
         show = ("key_quantity",)
+        follows = {"description": ("explanation",)}
 
     def render(self) -> str:
         return str(self.name)

@@ -17,16 +17,19 @@ from idleonwikibot.models._core.exported_data import ExportedRow
 from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos._core.renamed import stored_repositories
 
+#: Two builds' labels, which a cost's rule is looked up by.
+OLD, NEW = "1.00", "1.01"
+
 
 def _stored(tmp_path: Path, repos: dict[str, dict[str, ExportedRow]], changed: list[RowChange] | None = None) -> stored_change.Stored:
     """A pair's stored change holding ``repos``' rows, new unless ``changed`` lists them, saved and read back."""
-    diff = ExportDiff("a", "b", [
+    diff = ExportDiff(OLD, NEW, [
         RepoDiff(name, "Old Folder", added=[] if changed else list(rows), changed=changed or [], rows=rows, order=list(rows))
         for name, rows in repos.items()
     ])
     counts = {name: len(rows) for name, rows in repos.items()}
-    changelog_store.save(tmp_path, stored_change.Stored("a", "b", "rederived", "", diff, dict.fromkeys(counts, 1), counts))
-    found = stored_change.load(tmp_path, "a", "b")
+    changelog_store.save(tmp_path, stored_change.Stored(OLD, NEW, "rederived", "", diff, dict.fromkeys(counts, 1), counts))
+    found = stored_change.load(tmp_path, OLD, NEW)
     assert found is not None
     return found
 

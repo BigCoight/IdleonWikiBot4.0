@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.scaling import Scaling
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.types import Count, ItemId, Numeric
 from idleonwikibot.models.account.guild_bonuses.guild_task import GuildTask
 
@@ -26,6 +27,11 @@ class GuildBonusListing(Model):
     continued: str | None
     inverse_of: Numeric | None
     members_from: Numeric | None
+
+    class Meta:
+        costs = (Cost(
+            formula="{gp_base_cost} + {gp_increase} * L", currency="GP", levels="max_level",
+        ),)
 
 
 class GuildTaskListing(GuildTask):

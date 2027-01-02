@@ -14,7 +14,7 @@ from idleonwikibot.models.world_7.minehead.minehead_rules import (
 from idleonwikibot.models.world_7.minehead.minehead_upgrade_fill import (
     MineheadUpgradeFill as MineheadUpgradeFill,
 )
-from idleonwikibot.models.world_7.sushi import SushiStationUpgrade as SushiStationUpgrade
+from idleonwikibot.models.world_7.sushi import MineheadUpgrade as MineheadUpgrade
 from idleonwikibot.repos.account.upgrade_vault.vault_listing_repo import (
     GlimboListingRepo as GlimboListingRepo,
 )

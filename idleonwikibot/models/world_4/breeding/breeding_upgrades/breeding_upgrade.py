@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.bonus_face import BonusFace
 from idleonwikibot.models._core.columns import column
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import (
     Count,
@@ -33,6 +34,11 @@ class BreedingUpgrade(Model, WordsInDescription):
     class Meta:
         width = 12
         match_on = "upgrade_name"
+        #: ``PetUpgCostREAL``: Dead DNA, and the meal the upgrade names.
+        costs = (
+            Cost(formula="{base_mat_cost} * (1 + L) * pow({cost_mat_scale}, L)", currency="Dead DNA", levels="max_level"),
+            Cost(formula="{base_cost} * (1 + L) * pow({cost_scale}, L)", levels="max_level", label="Meals per level"),
+        )
 
     def render(self) -> str:
         return str(self.upgrade_name)

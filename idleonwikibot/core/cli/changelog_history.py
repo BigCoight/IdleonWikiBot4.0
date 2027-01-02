@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Sequence
 from pathlib import Path
 
 from idleonwikibot.core.cli.common import fail
-from idleonwikibot.core.diff import stored_change
+from idleonwikibot.core.diff import fingerprints, stored_change
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.published import pacific_day, published, years
@@ -16,9 +17,11 @@ from idleonwikibot.core.wiki.client import Wiki
 from idleonwikibot.core.wiki.errors import WikiError
 from idleonwikibot.core.wiki.history import added, pages
 from idleonwikibot.core.wiki.history.entities import entities
-from idleonwikibot.core.wiki.history.pairs import read_pairs
+from idleonwikibot.core.wiki.history.pairs import Pair, read_pairs
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.paths import ARCHIVE_ROOT, OLD_ARCHIVE_ROOT
+from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.views.picture_index import MissingIndex, PictureIndex
 
 
@@ -60,6 +63,22 @@ def _entries(published_in: dict[str, str], exported_root: Path, wiki: Wiki | Non
     return found
 
 
+#: How many repositories a run names before it only counts them.
+NAMED = bot_parameter(5, why="a change of shared code moves every repository, and one line says so")
+
+
+def older_code(pairs: Sequence[Pair]) -> list[str]:
+    """What to say of the stored pairs other code compared: their rows may lack a field, or hold a value since corrected."""
+    now = fingerprints.code_of({name for pair in pairs for name in pair.codes} & {one.__name__ for one in all_repositories()})
+    moved = Counter(name for pair in pairs for name, code in pair.codes.items() if now.get(name, code) != code)
+    unsaid = sum(not pair.codes for pair in pairs)
+    said = [f"{unsaid} pair(s) recorded no code: run wiki-changes --backfill --recompare with the names wanted"] if unsaid else []
+    if moved:
+        said.append(f"compared by older code, in up to {max(moved.values())} pair(s): {len(moved)} repositories "
+                    f"({', '.join(sorted(moved)[:NAMED])} ...)")
+    return said
+
+
 def write_history(
     everything: Sequence[ArchivedVersion], new: ArchivedVersion, names: Source, root: Path, exported_root: Path,
     wiki: Wiki | None = None,
@@ -82,6 +101,10 @@ def write_history(
     pairs, missing = read_pairs(exported_root, upto, found.names, pictured)
     for gap in missing:
         print(f"  History: NOT STORED {gap}: drawn without it")
+    for one in older_code(pairs):
+        print(f"  History: {one}")
+    if pictured != new.label:
+        print(f"  History: {new.label} has no picture index; pictures are drawn from {pictured or 'none'}")
     if not pairs:
         return fail("no stored pair to draw a History from")
     history = pages.histories(pairs, found, dates)

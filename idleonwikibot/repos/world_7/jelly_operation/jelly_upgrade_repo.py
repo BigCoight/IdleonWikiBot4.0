@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.plain_values import Texts, values_by_position
-from idleonwikibot.models.world_7.sushi import SushiStationUpgrade
+from idleonwikibot.models.world_7.sushi import JellyUpgrade
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
@@ -15,7 +15,7 @@ from idleonwikibot.repos._core.section import Section
 UPGRADE_ORDER = section_index("Research", "JellyUpgradeOrder")
 
 
-class JellyUpgradeRepo(Repository[SushiStationUpgrade]):
+class JellyUpgradeRepo(Repository[JellyUpgrade]):
     """`JellyUPG` and `Research[44]`, keyed by the upgrade's name.
 
     The same six columns as the sushi station's upgrades, and the Jelly rules
@@ -43,7 +43,7 @@ class JellyUpgradeRepo(Repository[SushiStationUpgrade]):
 
         for index, row in rows.items():
             try:
-                upgrade = SushiStationUpgrade.from_row(
+                upgrade = JellyUpgrade.from_row(
                     row, display_order=places.get(index, -1)
                 )
             except ValueError as error:

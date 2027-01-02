@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
@@ -26,6 +27,10 @@ class GamingPalette(BonusCurved):
     class Meta:
         width = 11
         match_on = "name"
+        #: A colour is levelled by luck: how many tries a level takes on average.
+        costs = (Cost(
+            formula="{level_up_base} * pow(max(1.2, {level_up_exponent} - 0.05), L)", label="Tries per level",
+        ),)
 
     def render(self) -> str:
         return str(self.name)

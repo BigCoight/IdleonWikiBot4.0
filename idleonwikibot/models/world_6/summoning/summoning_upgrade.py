@@ -6,6 +6,7 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.cost import Cost
 from idleonwikibot.models._core.term_row import WordsInBonus
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
@@ -39,6 +40,10 @@ class SummoningUpgrade(BonusCurved, WordsInBonus):
         width = 12
         match_on = "name"
         hide = ("id_req",)
+        #: ``UpgCost`` with no discount, in the essence of the upgrade's colour.
+        costs = (
+            Cost(formula="{cost} * pow({cost_exponent}, L)", levels="max_level"),
+        )
 
     def render(self) -> str:
         return self.name

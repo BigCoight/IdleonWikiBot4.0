@@ -55,6 +55,8 @@ class SpelunkingChapterBonus(BonusCurved):
         width = 8
         match_on = "name"
         show = ("read_chances",)
+        labels = {"required_pages": "Pages required", "least_pages": "Pages required to raise it"}
+        follows = {"least_pages": ("required_pages",)}
 
     def render(self) -> str:
         return f"{self.name} ({self.scaling})"
@@ -80,6 +82,7 @@ class SpelunkingChapter(GivesASlotsCurve, Model, KeyedByIndex):
     class Meta:
         match_on = "name"
         hide = ("index",)
+        follows = {"thresholds": ("bonuses",)}
 
     def render(self) -> str:
         return f"{self.name}: {len(self.bonuses)} bonuses"
