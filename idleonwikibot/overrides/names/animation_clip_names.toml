@@ -1,0 +1,29 @@
+# CHECKED BY: `core.store.clip_names` on every `sprites` run: an entry names an animation's clips only while the build cuts it into exactly one clip per subject and pose, and the build's text holds each subject's name; otherwise the clips keep their numbers and the run says why.
+#
+# What each clip of an animation that holds several shows, for the file names of the exported GIFs.
+#
+# WHAT THIS IS FOR. Some animations are many clips end to end (`core.store.npcs.clips_of`), and the
+# game tells them apart by a frame number alone. A person looks at each and writes what it is.
+#
+# AN ENTRY.
+#
+#   actor      the actor type the animation belongs to, as the resource table names it.
+#   animation  the animation's name in the resource table.
+#   subjects   who the clips show, in clip order.
+#   poses      what each subject does, in clip order: every pose of the first subject comes before
+#              the second subject. A clip is written as `<subject> <pose>.gif`.
+#
+# EVIDENCE.
+#
+# KngUnit, 1.27a: the Royal Guardian units, 22 frames each, standing then walking. The code spawns
+# the stationed units from "0", "2", "3", "4", and the game's text gives their order as "Worker,
+# Trader, Guard, then Surveyor". The map's other units are picked from "00001567" (Worker four
+# times, then three more) beside Militia at 1; those are told apart by their outfits.
+#
+# WRITTEN BY CODE: no.
+
+[[animation]]
+actor = "Scenery3"
+animation = "KngUnit"
+subjects = ["Worker", "Militia", "Trader", "Guard", "Surveyor", "Commander", "Knight", "Priest"]
+poses = ["Standing", "Walking"]

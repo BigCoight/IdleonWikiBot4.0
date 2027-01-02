@@ -2,10 +2,11 @@
 
 A file here claims *this thing is identified as X*, and the identification needs evidence.
 
-32 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
+33 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
 
 | File | What it controls | Read by | Written by code | Check |
 | --- | --- | --- | --- | --- |
+| `animation_clip_names.toml` | What each clip of an animation that holds several shows, for the file names of the exported GIFs. | `core/store/clip_names.py` | no | CHECKED BY: `core.store.clip_names` on every `sprites` run: an entry names an animation's clips only while the build cuts it into exactly one clip per subject and pose, and the build's text holds each subject's name; otherwise the clips keep their numbers and the run says why. |
 | `arcade_buckets.toml` | The Arcade's buckets, by tier, as the wiki names them. | `repos/_core/join.py`, `repos/world_2/arcade/arcade_buckets.py` | no | CHECKED BY: `ArcadeBucketRepo` on every run (its `Join` of this file): each name is a bucket tier the build's code draws, and each tier is named. |
 | `arcade_currencies.toml` | The Arcade Shop's currencies past its gold balls, and the arcade balls a gift box's Misc reward gives, by `OptionsListAccount` counter. | `core/wiki/override_claims.py`, `repos/world_2/arcade/arcade_levels.py`, `repos/world_2/arcade/arcade_overrides.py` | no | CHECKED BY: `ArcadeLevelStepRepo` on every run (its `JoinOverride`: each counter the `arcade_level_currencies` fact reads has an entry, and each entry a counter), `override_claims.table_claims` on every update (each item is in the build) and `override_claims.evidence_claims` on every update (the evidence item's field still says the quoted text). |
 | `asset_families.toml` | Which table an asset family's trailing number counts through. | `core/naming/store.py`, `repos/_core/overrides/names.py` | yes | CHECKED BY: `naming`: each run rebuilds every route from the build's code and reports an entry another route contradicts as contested; the loader refuses an entry without a verdict. |

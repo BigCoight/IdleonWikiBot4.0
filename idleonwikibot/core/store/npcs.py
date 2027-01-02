@@ -47,6 +47,7 @@ from idleonwikibot.core.sprites.grid import Grid
 from idleonwikibot.core.sprites.kept_gifs import save_transparent_gif
 from idleonwikibot.core.store.archived_version import SPRITES, ArchivedVersion
 from idleonwikibot.core.store.bundle_reading import catalogue_of, fact_of, layout
+from idleonwikibot.core.store.clip_names import clip_entries, contradicted
 from idleonwikibot.core.store.frame_replay import bob_offsets, bobbed, shown, squashed
 from idleonwikibot.core.store.images import Pictures, picture_source
 from idleonwikibot.facts._core.registry import fact_named
@@ -94,6 +95,10 @@ class NpcExport:
     replayed: list[str] = field(default_factory=list)
     #: The files written for the single clips of animations that hold several (:func:`clips_of`).
     clips: list[str] = field(default_factory=list)
+    #: ``animation name -> the names of its clips``, where a person has named them and the build agrees.
+    clip_names: dict[str, list[str]] = field(default_factory=dict)
+    #: Why an animation's clips are numbered though a person has named them.
+    clips_refused: list[str] = field(default_factory=list)
     #: Why the frame rules could not be read from this build, where they could not:
     #: every animation is then its sheet's order.
     rules_refused: str = ""
@@ -105,6 +110,7 @@ class NpcExport:
             f"{self.single} of them a single picture, with {len(self.clips)} clips beside them; "
             f"{len(self.unresolved)} could not be cut. "
             f"Ids the sprite does not have: {gaps}."
+            + "".join(f" Clips left numbered: {one}." for one in self.clips_refused)
         )
 
 
@@ -212,6 +218,7 @@ def export_version_actor(
     root = destination / IMAGES_DIR / category / SPRITES / (subfolder or "")
     result = NpcExport(root=root, sprite=sprite.name, absent=_absent(sprite))
     rules, result.rules_refused = frame_rules(source) if as_npcs else (None, "")
+    name_clips(sprite, actor, source, result)
     root.mkdir(parents=True, exist_ok=True)
 
     total = len(sprite.animations)
@@ -302,11 +309,28 @@ def clip_timing(durations: Sequence[int], clip: range) -> list[int]:
     return [*played, played[-1]]
 
 
+def name_clips(sprite: Sprite, actor: str, source: bytes, result: NpcExport) -> None:
+    """Take the names a person gave the clips of ``sprite``'s animations, where the build agrees with them."""
+    entries = clip_entries(actor)
+    for animation in sprite.animations:
+        entry = entries.get(animation.name)
+        if entry is None:
+            continue
+        refused = contradicted(entry, len(clips_of(stated_durations(animation))), source)
+        if refused:
+            result.clips_refused.append(refused)
+        else:
+            result.clip_names[animation.name] = entry.names
+
+
 def write_clips(animation: Animation, cut: list[Image.Image], result: NpcExport) -> None:
-    """Write each clip of an animation that holds several as ``<name> <number>.gif``, numbered from 0."""
+    """Write each clip of an animation that holds several under its own name, or as
+    ``<animation> <number>.gif``, numbered from 0, where it has none."""
     durations = stated_durations(animation)
-    for number, clip in enumerate(clips_of(durations)):
-        name = f"{_name(animation)} {number}.gif"
+    clips = clips_of(durations)
+    names = result.clip_names.get(animation.name) or [f"{_name(animation)} {at}" for at in range(len(clips))]
+    for stem, clip in zip(names, clips, strict=True):
+        name = f"{stem}.gif"
         save_transparent_gif(upscaled(framed([cut[at] for at in clip])), clip_timing(durations, clip),
                              result.root / name)
         result.clips.append(name)

@@ -148,6 +148,34 @@ def test_each_clip_is_written_under_its_number(tmp_path: Path) -> None:
     assert sorted(written.name for written in tmp_path.iterdir()) == result.clips
 
 
+def _units(clips: int) -> Sprite:
+    """A sprite of one animation, ``KngUnit``, holding ``clips`` clips of four frames."""
+    frames = clips * 4
+    unit = Animation(id=0, name="KngUnit", frames=frames, across=frames, down=1, width=frames * 6, height=4,
+                     durations=(100, 100, 100, 10000) * clips, loop=True, origin_x=0, origin_y=0)
+    return Sprite(id=0, name="Scenery3", default_animation=0, animations=(unit,))
+
+
+UNIT_TEXT = b"Worker Militia Trader Guard Surveyor Commander Knight Priest"
+
+
+def test_the_royal_guardian_units_are_written_under_their_names(tmp_path: Path) -> None:
+    sprite, result = _units(16), npcs.NpcExport(root=tmp_path)
+    npcs.name_clips(sprite, "Scenery3", UNIT_TEXT, result)
+    npcs.write_clips(sprite.animations[0], [Image.new("RGBA", (6, 4), (10, at, 10, 255)) for at in range(64)], result)
+    assert result.clips[:2] == ["Worker Standing.gif", "Worker Walking.gif"]
+    assert result.clips[5] == "Trader Walking.gif"
+    assert len(result.clips) == 16 and not result.clips_refused
+
+
+@pytest.mark.parametrize(("clips", "text"), [(18, UNIT_TEXT), (16, UNIT_TEXT.replace(b"Trader", b""))])
+def test_clips_the_build_contradicts_keep_their_numbers(tmp_path: Path, clips: int, text: bytes) -> None:
+    result = npcs.NpcExport(root=tmp_path)
+    npcs.name_clips(_units(clips), "Scenery3", text, result)
+    assert not result.clip_names
+    assert "Clips left numbered: KngUnit" in result.render()
+
+
 def test_the_npc_pictures_are_named_after_rows_the_game_has() -> None:
     # The claim this whole export rests on. The resource table calls the actor
     # type `NPCs` and names each animation after the NPC it draws; here those
